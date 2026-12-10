@@ -389,14 +389,16 @@ export class TreeNode implements ITreeNode {
    * Executes `destroy` to handle destroy.
    * @zh 执行 `destroy`，用于销毁。
    */
-  public destroy() {
-    let children = this.parent.children;
-    for (let k = 0; k < children.length; k++) {
-      if (children[k].id == this.id) {
-        children.splice(k, 1); // 修复原生BUG: 这里应该是 splice(k, 1)
-      }
+  @action public destroy() {
+    const children = this.parent?.children;
+    if (Array.isArray(children)) {
+      const next = children.filter((child) => Boolean(child) && child.id != this.id);
+      next.forEach((child, idx) => {
+        child.index = idx;
+      });
+      this.parent.children = next;
     }
-    this.parent.setIsActive(true);
+    this.parent?.setIsActive(true);
     // 被销毁时，将自己释放
     this.dispose();
   }
