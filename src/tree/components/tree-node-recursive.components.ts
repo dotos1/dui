@@ -283,18 +283,25 @@ export class TreeNodeCollectionComponent implements OnInit, OnDestroy {
 
     this._dispose = [
       reaction(
-        (): number[] => {
-          return this.virtualScroll.getViewportNodes(this.nodes).map((n: TreeNode): number => n.index);
+        (): Array<string | number> => {
+          return this.virtualScroll
+            .getViewportNodes(this.nodes)
+            .filter((n: TreeNode): boolean => Boolean(n))
+            .map((n: TreeNode): string | number => `${n.index}:${n.id}`);
         },
-        (nodeIndexes: number[]) => {
-          this.viewportNodes = nodeIndexes.map((i: number): TreeNode => this.nodes[i]);
+        () => {
+          this.viewportNodes = this.virtualScroll
+            .getViewportNodes(this.nodes)
+            .filter((n: TreeNode): boolean => Boolean(n));
         },
         { compareStructural: true, fireImmediately: true } as unknown
       ),
       reaction(
         (): TreeNode[] => this.nodes,
         (nodes: TreeNode[]) => {
-          this.viewportNodes = this.virtualScroll.getViewportNodes(nodes);
+          this.viewportNodes = this.virtualScroll
+            .getViewportNodes(nodes)
+            .filter((n: TreeNode): boolean => Boolean(n));
         }
       ),
     ];
@@ -315,6 +322,6 @@ export class TreeNodeCollectionComponent implements OnInit, OnDestroy {
    * @param node - node parameter (`TreeNode`) / 节点参数（`TreeNode`）
    */
   trackNode(index: number, node: TreeNode): string | number {
-    return node.id;
+    return node ? node.id : index;
   }
 }

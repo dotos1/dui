@@ -247,7 +247,7 @@ export class TreeVirtualScroll {
 
     if (!nodes) { return []; }
 
-    const visibleNodes = nodes.filter((node) => !node.isHidden);
+    const visibleNodes = nodes.filter((node) => Boolean(node) && !node.isHidden);
 
     if (!this.isEnabled()) { return visibleNodes; }
 
