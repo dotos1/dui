@@ -9,20 +9,22 @@ function jwt(payload: Record<string, unknown>): string {
   return `${b({ alg: 'RS256' })}.${b(payload)}.sig`;
 }
 
-function make(store: Record<string, string>) {
-  const self: any = Object.create(Oauth2Auth.prototype);
-  self.storage = {
-    get: (k: string) => store[k] ?? null,
-    set: (k: string, v: string) => (store[k] = v),
-    remove: (k: string) => delete store[k],
-  };
-  self.config = { getSettings: (k: string) => (k === 'security.lockScreenMinutes' ? 480 : undefined) };
-  self.jwtHelperService = {
-    getValueFromToken: (t: string, k: string) => JSON.parse(Buffer.from(t.split('.')[1], 'base64').toString())[k],
-  };
-  self.authentications = { oauth2: {}, basicAuth: {} };
-  self.setToken = () => {};
-  return self as Oauth2Auth;
+function make(store: Record<string, string>): Oauth2Auth {
+  const self = Object.create(Oauth2Auth.prototype) as Oauth2Auth;
+  Object.assign(self, {
+    storage: {
+      get: (k: string) => store[k] ?? null,
+      set: (k: string, v: string) => (store[k] = v),
+      remove: (k: string) => delete store[k],
+    },
+    config: { getSettings: (k: string) => (k === 'security.lockScreenMinutes' ? 480 : undefined) },
+    jwtHelperService: {
+      getValueFromToken: (t: string, k: string) => JSON.parse(Buffer.from(t.split('.')[1], 'base64').toString())[k],
+    },
+    authentications: { oauth2: {}, basicAuth: {} },
+    setToken: () => undefined,
+  });
+  return self;
 }
 
 describe('Oauth2Auth.storeAccessToken 本地到期时间（U0-1）', () => {
@@ -39,7 +41,7 @@ describe('Oauth2Auth.storeAccessToken 本地到期时间（U0-1）', () => {
   it('没有 expires_in 时取 JWT exp', () => {
     const store: Record<string, string> = {};
     const exp = Math.floor(Date.now() / 1000) + 600;
-    make(store).storeAccessToken(jwt({ exp }), undefined as unknown as number);
+    make(store).storeAccessToken(jwt({ exp }), Number.NaN);
     expect(Number(store['access_token_expires_in'])).toBe(exp * 1000);
   });
 
