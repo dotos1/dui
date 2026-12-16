@@ -90,8 +90,25 @@ jobs:
       - name: 门（本仓库）
         run: node tools/gates/no-legacy-vendor-gate.mjs --root .
 
+  phone-han-gate:
+    name: 手机类中文字面量
+    runs-on: ${{ github.event.repository.private && fromJSON('["self-hosted","Linux","X64","dotos-apps"]') || 'ubuntu-latest' }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          clean: true
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: 门自测（区分力：命中样例必红、干净样例必绿）
+        run: node gates/phone-han-gate.mjs --selftest
+      - name: 门（本仓库）
+        run: node gates/phone-han-gate.mjs --root .
+
   build-and-publish:
-    needs: [secret-scan, ts-suppress-gate, no-legacy-vendor-gate]
+    needs: [secret-scan, ts-suppress-gate, no-legacy-vendor-gate, phone-han-gate]
     # 私有时用自托管 dotos-apps（托管分钟额度为 0）；仓库公开后自动改用 GitHub 托管 ubuntu-latest（公开仓库免费），
     # 避免外部 fork 的 PR 在自托管机器上执行代码。
     runs-on: ${{ github.event.repository.private && fromJSON('["self-hosted","Linux","X64","dotos-apps"]') || 'ubuntu-latest' }}
