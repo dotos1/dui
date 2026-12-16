@@ -367,20 +367,20 @@ export class Oauth2Auth  {
         if (refreshToken) {
             this.storage.set('refresh_token', refreshToken); // 必须加上这一行
         }
-        let lockMinutes = 480;
-        try {
-            const cfgMinutes = Number(this.config?.getSettings('security.lockScreenMinutes'));
-            if (cfgMinutes > 0) {
-                lockMinutes = cfgMinutes;
-            }
-        } catch {
+        // 本地到期时间以令牌真实寿命为准：服务端回的 expires_in 优先（相对时长，不受本机时钟偏差影响），
+        // 没有时取 JWT 的 exp。以前写成 max(expires_in, 锁屏分钟 / 480 分钟)，刷新页面时把已过期的令牌当有效
+        // （服务端早已拒绝），首次换新要等轮询；锁屏由服务端会话空闲判定，与访问令牌寿命无关。
+        const now = Date.now();
+        let expiresAt = 0;
+        const seconds = Number(expiresIn);
+        if (Number.isFinite(seconds) && seconds > 0) {
+            expiresAt = now + seconds * 1000;
+        } else {
+            const exp = Number(this.jwtHelperService?.getValueFromToken<number>(accessToken, 'exp'));
+            expiresAt = Number.isFinite(exp) && exp > 0 ? exp * 1000 : now;
         }
-        const effectiveSeconds = Math.max(Number(expiresIn) || 0, lockMinutes * 60);
-        const expiresInMilliSeconds = effectiveSeconds * 1000;
-        const now = new Date();
-        const expiresAt = now.getTime() + expiresInMilliSeconds;
         this.storage.set('access_token_expires_in', expiresAt + "");
-        this.storage.set('access_token_stored_at', Date.now().toString());
+        this.storage.set('access_token_stored_at', now.toString());
         this.setToken(accessToken, refreshToken);
     }
 
