@@ -25,31 +25,31 @@ gridster-item.gridster-item-resizing, gridster-item.gridster-item-moving {
 .gridster-item-resizable-handler.handle-n {
   cursor: ns-resize;
   height: 10px;
-  right: 0;
+  inset-inline-end: 0;
   top: 0;
-  left: 0;
+  inset-inline-start: 0;
 }
 
 .gridster-item-resizable-handler.handle-e {
   cursor: ew-resize;
   width: 10px;
   bottom: 0;
-  right: 0;
+  inset-inline-end: 0;
   top: 0;
 }
 
 .gridster-item-resizable-handler.handle-s {
   cursor: ns-resize;
   height: 10px;
-  right: 0;
+  inset-inline-end: 0;
   bottom: 0;
-  left: 0;
+  inset-inline-start: 0;
 }
 
 .gridster-item-resizable-handler.handle-w {
   cursor: ew-resize;
   width: 10px;
-  left: 0;
+  inset-inline-start: 0;
   top: 0;
   bottom: 0;
 }
@@ -58,7 +58,7 @@ gridster-item.gridster-item-resizing, gridster-item.gridster-item-moving {
   cursor: ne-resize;
   width: 10px;
   height: 10px;
-  right: 0;
+  inset-inline-end: 0;
   top: 0;
 }
 
@@ -66,7 +66,7 @@ gridster-item.gridster-item-resizing, gridster-item.gridster-item-moving {
   cursor: nw-resize;
   width: 10px;
   height: 10px;
-  left: 0;
+  inset-inline-start: 0;
   top: 0;
 }
 
@@ -74,7 +74,7 @@ gridster-item.gridster-item-resizing, gridster-item.gridster-item-moving {
   cursor: se-resize;
   width: 0;
   height: 0;
-  right: 0;
+  inset-inline-end: 0;
   bottom: 0;
   border-style: solid;
   border-width: 0 0 10px 10px;
@@ -85,6 +85,6 @@ gridster-item.gridster-item-resizing, gridster-item.gridster-item-moving {
   cursor: sw-resize;
   width: 10px;
   height: 10px;
-  left: 0;
+  inset-inline-start: 0;
   bottom: 0;
 }

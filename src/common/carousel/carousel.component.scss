@@ -12,11 +12,11 @@
     @include centerY();
 
     &:first-of-type {
-      left: 30px;
+      inset-inline-start: 30px;
     }
 
     &:last-of-type {
-      right: 30px;
+      inset-inline-end: 30px;
     }
   }
 

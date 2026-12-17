@@ -59,28 +59,28 @@ import { TriggerPopup } from '@dotos1/dui/common/trigger';
   }
   .top-left-triangle > .triangle {
     top: -14px;
-    left: 10px;
+    inset-inline-start: 10px;
   }
   .top-left-triangle > .triangleShadow {
     top: -16px;
-    left: 9px;
+    inset-inline-start: 9px;
   }
   .top-right-triangle > .triangle {
     top: -14px;
-    right: 10px;
+    inset-inline-end: 10px;
   }
   .top-right-triangle > .triangleShadow {
     top: -16px;
-    right: 9px;
+    inset-inline-end: 9px;
   }
   .bottom-right-triangle > .triangle {
     top: 35px;
-    right: 10px;
+    inset-inline-end: 10px;
     transform: rotate(180deg);
   }
   .bottom-right-triangle > .triangleShadow {
     top: 37px;
-    right: 9px;
+    inset-inline-end: 9px;
     transform: rotate(180deg);
   }
   `,

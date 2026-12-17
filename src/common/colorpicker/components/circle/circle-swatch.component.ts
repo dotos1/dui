@@ -16,7 +16,7 @@ import { uuid } from '@dotos1/dui/util';
   template: `
   <div class="circle-swatch"
     [style.width.px]="circleSize" [style.height.px]="circleSize"
-    [style.margin-right.px]="circleSpacing" [style.margin-bottom.px]="circleSpacing"
+    [style.margin-inline-end.px]="circleSpacing" [style.margin-bottom.px]="circleSpacing"
     >
     <color-swatch
       [color]="color" [style]="swatchStyle" [focus]="focus" [focusStyle]="focusStyle"

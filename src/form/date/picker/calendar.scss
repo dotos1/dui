@@ -9,8 +9,8 @@
 $mat-calendar-padding: 8px !default;
 $mat-calendar-weekday-table-font-size: 11px !default;
 
-// Values chosen to approximate https://material.io/icons/#ic_navigate_before and
-// https://material.io/icons/#ic_navigate_next as closely as possible.
+/* Values chosen to approximate https://material.io/icons/#ic_navigate_before and*/
+/* https://material.io/icons/#ic_navigate_next as closely as possible.*/
 $mat-calendar-prev-next-icon-border-width: 2px;
 $mat-calendar-prev-next-icon-margin: 15.5px;
 $mat-calendar-prev-icon-transform: translateX(2px) rotate(-45deg);
@@ -81,7 +81,7 @@ $mat-calendar-next-icon-transform: translateX(-2px) rotate(45deg);
 }
 
 .mat-datetimepicker-calendar-header-time {
-  padding-left: 8px;
+  padding-inline-start: 8px;
 
   &:not(.active) {
     opacity: 0.6;
@@ -96,7 +96,7 @@ $mat-calendar-next-icon-transform: translateX(-2px) rotate(45deg);
 
   [mode='landscape'] & {
     display: block;
-    padding-left: 0;
+    padding-inline-start: 0;
   }
 }
 
@@ -140,7 +140,7 @@ $mat-calendar-next-icon-transform: translateX(-2px) rotate(45deg);
   box-sizing: border-box;
 
   &.disabled {
-    // color: rgba(black, 0.38);
+    /* color: rgba(black, 0.38);*/
     pointer-events: none;
   }
 
@@ -157,7 +157,7 @@ $mat-calendar-next-icon-transform: translateX(-2px) rotate(45deg);
 }
 
 .mat-datetimepicker-calendar-table-header {
-  // color: rgba(black, 0.38);
+  /* color: rgba(black, 0.38);*/
   th {
     text-align: center;
     font-size: $mat-calendar-weekday-table-font-size;
@@ -181,7 +181,7 @@ $mat-calendar-next-icon-transform: translateX(-2px) rotate(45deg);
 
     .mat-datetimepicker-calendar-header-time {
       display: block;
-      padding-left: 0;
+      padding-inline-start: 0;
     }
 
     .mat-datetimepicker-calendar-content {

@@ -34,12 +34,12 @@ export function duiPanelTheme(theme: Theme): Object {
         "border-bottom":" 5px solid "+foregroundIcon
     },
     ".Resizer .vertical": {
-        "border-left":" 5px solid "+backgroundColor,
-        "border-right": "5px solid "+backgroundColor
+        "border-inline-start":" 5px solid "+backgroundColor,
+        "border-inline-end": "5px solid "+backgroundColor
     },
     ".Resizer .vertical:hover": {
-        "border-left": "5px solid "+foregroundIcon,
-        "border-right": "5px solid "+foregroundIcon
+        "border-inline-start": "5px solid "+foregroundIcon,
+        "border-inline-end": "5px solid "+foregroundIcon
     },
     ".vertical header": {
         "background": background,

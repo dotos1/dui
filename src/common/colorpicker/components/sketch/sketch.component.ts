@@ -97,15 +97,15 @@ import { TriggerPopup } from '@dotos1/dui/common/trigger';
       height: 24px;
       position: relative;
       margin-top: 4px;
-      margin-left: 4px;
+      margin-inline-start: 4px;
       border-radius: 3px;
     }
     .sketch-active {
       position: absolute;
       top: 0px;
-      right: 0px;
+      inset-inline-end: 0px;
       bottom: 0px;
-      left: 0px;
+      inset-inline-start: 0px;
       border-radius: 2px;
     }
   `,

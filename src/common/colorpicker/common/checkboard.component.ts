@@ -25,9 +25,9 @@ import { getCheckerboard } from './helpers/checkboard';
     `
   .grid {
     top: 0px;
-    right: 0px;
+    inset-inline-end: 0px;
     bottom: 0px;
-    left: 0px;
+    inset-inline-start: 0px;
     position: absolute;
   }
   `,

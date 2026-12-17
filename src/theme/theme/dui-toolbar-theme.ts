@@ -23,11 +23,11 @@ export function duiToolbarTheme(theme: Theme): Object {
       ...matThemeElevation(1, theme, 1)
     },
     ".dui-separator": {
-      "border-left": "1px solid "+ matColor(theme.foreground, 'divider'),
+      "border-inline-start": "1px solid "+ matColor(theme.foreground, 'divider'),
       "border-left-color": matColor(theme.foreground, 'divider'),
     },
     "divider": {
-      " border-left":" 1px solid "+matColor(theme.foreground, 'divider'),
+      " border-inline-start":" 1px solid "+matColor(theme.foreground, 'divider'),
       " border-left-color":matColor(theme.foreground, 'divider'),
     }
   }

@@ -560,8 +560,8 @@ export class Spacer extends MenuItem {
   styles: [`
        :host {
           flex: 1 1 auto;
-          padding-left:20px;
-          padding-right:20px;
+          padding-inline-start:20px;
+          padding-inline-end:20px;
         }
     `],
   changeDetection: ChangeDetectionStrategy.OnPush,

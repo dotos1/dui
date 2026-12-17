@@ -6,7 +6,7 @@
          flex-direction: row;
          align-items: center;
          justify-content: flex-start;
-         // Remove browser link defaults
+         /* Remove browser link defaults*/
          text-decoration: none;
          color: unset;
          user-select: none;
@@ -15,16 +15,18 @@
             flex-direction: column;
             align-items: flex-start;
             justify-content: flex-start;
-            // Hide bg in normal theme
+            /* Hide bg in normal theme*/
             background-position: -9999px;
             background-repeat: no-repeat;
 
             &.preview-image {
-               padding: 5px 0 5px 5px;
-               margin-right: 6px;
+               padding-block: 5px;
+               padding-inline: 5px 0;
+               margin-inline-end: 6px;
             }
             &.text-data {
-               padding: 6px 6px 4px 0;
+               padding-block: 6px 4px;
+               padding-inline: 0 6px;
             }
             .image {
                border-radius: 3px;
@@ -41,8 +43,8 @@
             }
             .description {
                margin-top: 4px;
-               //max-height: 52px; // 4 lines
-               max-height: 40px; // 3 lines
+               /*max-height: 52px; // 4 lines*/
+               max-height: 40px; /* 3 lines*/
                font-size: 12px;
                filter: contrast(0.8);
                overflow: hidden;
@@ -81,7 +83,7 @@
    }
 }
 
-// Modern theme
+/* Modern theme*/
 :host.modern {
    .og-link-preview {
       .row {
@@ -99,8 +101,8 @@
       .col.preview-image {
          background-size: cover;
          background-position: center center !important;
-         border-bottom-left-radius: 4px;
-         border-top-left-radius: 4px;
+         border-end-start-radius: 4px;
+         border-start-start-radius: 4px;
       }
    }
 }

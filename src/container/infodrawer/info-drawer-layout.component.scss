@@ -21,18 +21,19 @@ $dui-info-drawer-icon-size: 48px !default;
     width: 100%;
     & .mat-mdc-tab-label {
       font-weight: bold;
-      text-align: left;
+      text-align: start;
       text-transform: uppercase;
     }
 
     &-header {
-      padding: 13px 0 0 23px;
+      padding-block: 13px 0;
+      padding-inline: 23px 0;
       display: flex;
       justify-content: space-between;
       margin-bottom: 25px;
 
       &-buttons {
-        padding-right: 18px;
+        padding-inline-end: 18px;
 
         mat-icon {
           cursor: pointer;
@@ -44,7 +45,7 @@ $dui-info-drawer-icon-size: 48px !default;
         height: 32px;
         line-height: 1.6;
         letter-spacing: -0.5px;
-        text-align: left;
+        text-align: start;
         font-size: 20px;
 
         &>div {

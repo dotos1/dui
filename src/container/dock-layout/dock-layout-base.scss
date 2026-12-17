@@ -1,20 +1,20 @@
 
-$width0: 100%; // Appears 3 times
-$width1: 20px; // Appears 2 times
-$width2: 100px; // Appears 1 time
-$width3: 14px; // Appears 1 time
-$width4: 32px; // Appears 1 time
-$width5: 15px; // Appears 1 time
-$width6: 2px; // Appears 1 time
+$width0: 100%; /* Appears 3 times*/
+$width1: 20px; /* Appears 2 times*/
+$width2: 100px; /* Appears 1 time*/
+$width3: 14px; /* Appears 1 time*/
+$width4: 32px; /* Appears 1 time*/
+$width5: 15px; /* Appears 1 time*/
+$width6: 2px; /* Appears 1 time*/
 
-// Height variables (appears count calculates by raw css)
-$height0: 100%; // Appears 4 times
-$height1: 20px; // Appears 2 times
-$height2: 14px; // Appears 2 times
-$height3: 10px; // Appears 1 time
-$height4: 19px; // Appears 1 time
-$height5: 32px; // Appears 1 time
-$height6: 15px; // Appears 1 time
+/* Height variables (appears count calculates by raw css)*/
+$height0: 100%; /* Appears 4 times*/
+$height1: 20px; /* Appears 2 times*/
+$height2: 14px; /* Appears 2 times*/
+$height3: 10px; /* Appears 1 time*/
+$height4: 19px; /* Appears 1 time*/
+$height5: 32px; /* Appears 1 time*/
+$height6: 15px; /* Appears 1 time*/
 
 dock-layout-host{
   height: 100%;
@@ -26,7 +26,7 @@ dock-layout-host{
 }
 
 .lm_row > .lm_item {
-  float: left;
+  float: inline-start;
 }
 
 .lm_content {
@@ -35,7 +35,7 @@ dock-layout-host{
   display:flex;
 }
 
-// ".lm_dragging" is applied to BODY tag during Drag and is also directly applied to the root of the object being dragged
+/* ".lm_dragging" is applied to BODY tag during Drag and is also directly applied to the root of the object being dragged*/
 .lm_dragging,
 .lm_dragging * {
   cursor: move !important;
@@ -45,7 +45,7 @@ dock-layout-host{
 .lm_maximised {
   position: absolute;
   top: 0;
-  left: 0;
+  inset-inline-start: 0;
   z-index: 40;
 }
 
@@ -53,7 +53,7 @@ dock-layout-host{
   display: none;
 }
 
-// Separator line (handle to change pane size)
+/* Separator line (handle to change pane size)*/
 .lm_splitter {
   position: relative;
   z-index: 2;
@@ -69,7 +69,7 @@ dock-layout-host{
   }
 
   &.lm_horizontal {
-    float: left;
+    float: inline-start;
     height: $height0;
 
     .lm_drag_handle {
@@ -82,7 +82,7 @@ dock-layout-host{
   }
 }
 
-// Pane Header (container of Tabs for each pane)
+/* Pane Header (container of Tabs for each pane)*/
 .lm_header {
   overflow: visible;
   position: relative;
@@ -97,15 +97,15 @@ dock-layout-host{
     box-sizing: content-box !important;
   }
 
-  // Pane controls (popout, maximize, minimize, close)
+  /* Pane controls (popout, maximize, minimize, close)*/
   .lm_controls {
     position: absolute;
-    right: 3px;
+    inset-inline-end: 3px;
     display: flex;
 
     > * {
       cursor: pointer;
-      float: left;
+      float: inline-start;
       width: $width4;
       height: $height5;
       text-align: center;
@@ -118,14 +118,14 @@ dock-layout-host{
     height: 100%;
   }
 
-  // Single Tab container. A single Tab is set for each pane, a group of Tabs are contained in ".lm_header"
+  /* Single Tab container. A single Tab is set for each pane, a group of Tabs are contained in ".lm_header"*/
   .lm_tab {
     cursor: pointer;
-    float: left;
+    float: inline-start;
     height: $height2;
     margin-top: 1px;
     padding: 0px 10px 5px;
-    padding-right: 25px;
+    padding-inline-end: 25px;
     position: relative;
     touch-action: none;
 
@@ -136,36 +136,36 @@ dock-layout-host{
 
       &.lm_left {
         top: 0;
-        left: -2px;
+        inset-inline-start: -2px;
       }
 
       &.lm_right {
         top: 0;
-        right: -2px;
+        inset-inline-end: -2px;
       }
     }
 
     .lm_title {
       display: inline-block;
       overflow: hidden;
-      margin-left: 10px;
-      margin-right: 10px;
+      margin-inline-start: 10px;
+      margin-inline-end: 10px;
       text-overflow: ellipsis;
     }
 
-    // Close Tab Icon
+    /* Close Tab Icon*/
     .lm_close_tab {
       width: $width3;
       height: $height2;
       position: absolute;
       top: 0;
-      right: 0;
+      inset-inline-end: 0;
       text-align: center;
     }
   }
 }
 
-// Change stack style to absolute positioning for docking transition ability
+/* Change stack style to absolute positioning for docking transition ability*/
 .lm_stack {
   position: relative;
 
@@ -176,20 +176,20 @@ dock-layout-host{
   &.lm_left {
     > .lm_items {
       position: absolute;
-      left: 20px;
+      inset-inline-start: 20px;
       top: 0;
     }
   }
   &.lm_right {
     > .lm_items {
       position: absolute;
-      right: 20px;
+      inset-inline-end: 20px;
       top: 0;
     }
 
     > .lm_header {
       position: absolute;
-      right: 0;
+      inset-inline-end: 0;
       top: 0;
     }
   }
@@ -206,7 +206,7 @@ dock-layout-host{
   }
 }
 
-// Headers positions
+/* Headers positions*/
 .lm_left,
 .lm_right {
   &.lm_stack {
@@ -218,7 +218,7 @@ dock-layout-host{
   &.lm_dragProxy {
     .lm_header,
     .lm_items {
-      float: left;
+      float: inline-start;
     }
   }
 
@@ -247,7 +247,7 @@ dock-layout-host{
   .lm_header {
     .lm_tabs {
       transform: rotate(-90deg) scaleX(-1);
-      left: 0;
+      inset-inline-start: 0;
       .lm_tab {
         transform: scaleX(-1);
         margin-top: 1px;
@@ -256,14 +256,14 @@ dock-layout-host{
 
     .lm_tabdropdown_list {
       top:initial;
-      right:initial;
-      left:20px;
+      inset-inline-end:initial;
+      inset-inline-start:20px;
     }
   }
 }
 
 .lm_dragProxy.lm_right .lm_content {
-  float: left;
+  float: inline-start;
 }
 
 .lm_dragProxy.lm_right,
@@ -271,17 +271,17 @@ dock-layout-host{
   .lm_header {
     .lm_tabs {
       transform: rotate(90deg) scaleX(1);
-      left: 100%;
-      margin-left: 0;
+      inset-inline-start: 100%;
+      margin-inline-start: 0;
     }
 
     .lm_controls {
-      left: 3px;
+      inset-inline-start: 3px;
     }
 
     .lm_tabdropdown_list {
       top:initial;
-      right:20px;
+      inset-inline-end:20px;
     }
   }
 }
@@ -307,12 +307,12 @@ dock-layout-host{
 }
 
 .lm_drop_tab_placeholder {
-  float: left;
+  float: inline-start;
   width: $width2;
   visibility: hidden;
 }
 
-// Dropdown arrow for additional tabs when too many to be displayed
+/* Dropdown arrow for additional tabs when too many to be displayed*/
 .lm_header {
   .lm_controls .lm_tabdropdown:before {
     content: '';
@@ -321,21 +321,21 @@ dock-layout-host{
     vertical-align: middle;
     display: inline-block;
     border-top: 5px dashed;
-    border-right: 5px solid transparent;
-    border-left: 5px solid transparent;
-    color: white; // Overriden in specific Themes
+    border-inline-end: 5px solid transparent;
+    border-inline-start: 5px solid transparent;
+    color: white; /* Overriden in specific Themes*/
   }
 
   .lm_tabdropdown_list {
     position: absolute;
     top: 20px;
-    right: 0;
+    inset-inline-end: 0;
     z-index: 5;
     overflow: hidden;
 
     .lm_tab {
       clear: both;
-      padding-right: 10px;
+      padding-inline-end: 10px;
       margin: 0;
 
       .lm_title {
@@ -353,11 +353,11 @@ dock-layout-host{
 * Drag Proxy
 ***********************************/
 
-// Single Pane content during Drag (style of moving window following mouse)
+/* Single Pane content during Drag (style of moving window following mouse)*/
 .lm_dragProxy {
   position: absolute;
   top: 0;
-  left: 0;
+  inset-inline-start: 0;
   z-index: 30;
 
   .lm_header {
@@ -370,20 +370,20 @@ dock-layout-host{
   }
 }
 
-// Placeholder Container of target position
+/* Placeholder Container of target position*/
 .lm_dropTargetIndicator {
   display: none;
   position: absolute;
   z-index: 35;
   transition: all 200ms ease;
 
-  // Inner Placeholder
+  /* Inner Placeholder*/
   .lm_inner {
     width: $width0;
     height: $height0;
     position: relative;
     top: 0;
-    left: 0;
+    inset-inline-start: 0;
   }
 }
 
@@ -393,17 +393,17 @@ dock-layout-host{
   height: $height1;
   position: absolute;
   top: 0;
-  left: 0;
+  inset-inline-start: 0;
   z-index: 20;
 }
 
-// If a specific Pane is Popped Out, so move it to a different Browser Window, Icon to restore original position is:
+/* If a specific Pane is Popped Out, so move it to a different Browser Window, Icon to restore original position is:*/
 .lm_popin {
   width: $width1;
   height: $height1;
   position: absolute;
   bottom: 0;
-  right: 0;
+  inset-inline-end: 0;
   z-index: 9999;
 
   > * {
@@ -411,7 +411,7 @@ dock-layout-host{
     height: $height0;
     position: absolute;
     top: 0;
-    left: 0;
+    inset-inline-start: 0;
   }
 
   > .lm_bg {

@@ -10,7 +10,7 @@ $trigger-field-calendar-height: 280px !default;
         --mat-mdc-form-field-label-offset-x:24px !important
 }
   .mat-mdc-text-field-wrapper.mdc-text-field--outlined .mdc-text-field__input{
-    padding-left: 8px;
+    padding-inline-start: 8px;
   }
 
 trigger-field {
@@ -31,7 +31,8 @@ trigger-field {
 
 .trigger-field-trigger {
   display: block;
-  padding: 18px 0 4px 46px;
+  padding-block: 18px 4px;
+  padding-inline: 46px 0;
   white-space: nowrap;
 }
 

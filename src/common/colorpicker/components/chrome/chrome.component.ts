@@ -82,8 +82,8 @@ import { TriggerPopup } from '@dotos1/dui/common/trigger';
         position: absolute;
         top: 0;
         bottom: 0;
-        left: 0;
-        right: 0;
+        inset-inline-start: 0;
+        inset-inline-end: 0;
         border-radius: 20px;
         z-index: 2;
       }

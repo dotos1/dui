@@ -32,23 +32,23 @@ import { HSLA, HSVA, HSVAsource } from './helpers/color.interfaces';
       position: absolute;
       top: 0;
       bottom: 0;
-      left: 0;
-      right: 0;
+      inset-inline-start: 0;
+      inset-inline-end: 0;
     }
     .saturation-black {
       background: linear-gradient(to top, #000, rgba(0,0,0,0));
       position: absolute;
       top: 0;
       bottom: 0;
-      left: 0;
-      right: 0;
+      inset-inline-start: 0;
+      inset-inline-end: 0;
     }
     .color-saturation {
       position: absolute;
       top: 0;
       bottom: 0;
-      left: 0;
-      right: 0;
+      inset-inline-start: 0;
+      inset-inline-end: 0;
     }
     .saturation-pointer {
       position: absolute;

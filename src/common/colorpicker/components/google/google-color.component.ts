@@ -58,7 +58,7 @@ export class GoogColorComponent implements OnChanges {
     width: '15px',
     height: '15px',
     float: 'left',
-    marginRight: '5px',
+    marginInlineEnd: '5px',
     marginBottom: '5px',
     position: 'relative',
     cursor: 'pointer',

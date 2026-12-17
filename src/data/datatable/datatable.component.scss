@@ -176,7 +176,7 @@
       .resize-handle--not-resizable {
         display: inline-block;
         position: absolute;
-        right: 0;
+        inset-inline-end: 0;
         top: 0;
         bottom: 0;
         width: 5px;
@@ -206,11 +206,11 @@
         bottom: 0;
 
         &.dragFromLeft {
-          right: 0;
+          inset-inline-end: 0;
         }
 
         &.dragFromRight {
-          left: 0;
+          inset-inline-start: 0;
         }
       }
 
@@ -313,7 +313,8 @@
 
   input[type='checkbox'] {
     position: relative;
-    margin: 0 1rem 0 0;
+    margin-block: 0;
+    margin-inline: 0 1rem;
     cursor: pointer;
     outline: none;
 
@@ -323,7 +324,7 @@
       transition: all 0.3s ease-in-out;
       content: "";
       position: absolute;
-      left: 0;
+      inset-inline-start: 0;
       z-index: 1;
     }
 
@@ -333,14 +334,14 @@
       -ms-transform: rotate(-45deg);
       transform: rotate(-45deg);
       border-top-style: none;
-      border-right-style: none;
+      border-inline-end-style: none;
     }
 
     &:after {
       content: "";
       position: absolute;
       top: 0;
-      left: 0;
+      inset-inline-start: 0;
       cursor: pointer;
     }
   }
@@ -370,13 +371,13 @@
   }
 
   .empty-row {
-    text-align: left;
+    text-align: start;
     vertical-align: top;
     border-top: 0;
   }
 
   .loading-row {
-    text-align: left;
+    text-align: start;
     vertical-align: top;
     border-top: 0;
   }
@@ -406,7 +407,7 @@
 
 
     .datatable-header-cell {
-      text-align: left;
+      text-align: start;
       vertical-align: bottom;
 
       .datatable-header-cell-wrapper {
@@ -436,7 +437,7 @@
 
       &.dragging {
         .resize-handle {
-          border-right: none;
+          border-inline-end: none;
         }
       }
     }
@@ -450,19 +451,19 @@
 
     .datatable-body-row {
       .datatable-body-cell {
-        text-align: left;
+        text-align: start;
         vertical-align: top;
         border-top: 0;
         transition: width 0.3s ease;
 
-        // cell active class
-        // &.active {
-        //  background: #0829e0
-        // }
+        /* cell active class*/
+        /* &.active {*/
+        /*  background: #0829e0*/
+        /* }*/
       }
 
       .datatable-body-group-cell {
-        text-align: left;
+        text-align: start;
         vertical-align: top;
         border-top: 0;
         transition: width 0.3s ease;
@@ -494,7 +495,7 @@
           transition: transform .2s linear;
 
           position: absolute;
-          left: 0;
+          inset-inline-start: 0;
           top: 0;
           bottom: 0;
           width: 100%;
@@ -504,7 +505,7 @@
   }
 
 
-  // Summary row styles
+  /* Summary row styles*/
   .datatable-summary-row {
     .datatable-body-row {
       .datatable-body-cell {
@@ -552,7 +553,8 @@
       font-weight: 500;
 
       .draggable::after {
-        margin: -30px 0 0 -30px;
+        margin-block: -30px 0;
+        margin-inline: -30px 0;
         height: 60px;
         width: 60px;
       }

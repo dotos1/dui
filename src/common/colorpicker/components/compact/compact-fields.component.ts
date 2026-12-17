@@ -56,13 +56,13 @@ import { isValidHex, RGBA } from '@dotos1/dui/common/colorpicker/common';
   .compact-fields {
     display: flex;
     padding-bottom: 6px;
-    padding-right: 5px;
+    padding-inline-end: 5px;
     position: relative;
   }
   .compact-active {
     position: absolute;
     top: 6px;
-    left: 5px;
+    inset-inline-start: 5px;
     height: 9px;
     width: 9px;
   }
@@ -116,7 +116,7 @@ export class CompactFieldsComponent {
   HEXinput: { [key: string]: string } = {
     width: '80%',
     padding: '0px',
-    paddingLeft: '20%',
+    paddingInlineStart: '20%',
     border: 'none',
     outline: 'none',
     background: 'none',
@@ -149,7 +149,7 @@ export class CompactFieldsComponent {
   RGBinput: { [key: string]: string } = {
     width: '80%',
     padding: '0px',
-    paddingLeft: '30%',
+    paddingInlineStart: '30%',
     border: 'none',
     outline: 'none',
     background: 'none',

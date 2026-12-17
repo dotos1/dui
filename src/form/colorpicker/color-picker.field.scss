@@ -19,15 +19,15 @@ color-picker-field {
 
 
 .color-picker-select-arrow {
-  border-left: 4px solid transparent !important;
-  border-right: 4px solid transparent !important;
+  border-inline-start: 4px solid transparent !important;
+  border-inline-end: 4px solid transparent !important;
   border-top: 4px solid !important;
 }
 .color-picker-select-arrow {
   width: 0;
   height: 0;
-  border-left: 5px solid transparent;
-  border-right: 5px solid transparent;
+  border-inline-start: 5px solid transparent;
+  border-inline-end: 5px solid transparent;
   border-top: 5px solid;
   margin: 0 4px;
 }

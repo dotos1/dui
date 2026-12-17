@@ -66,7 +66,7 @@ import { DomSanitizer } from '@angular/platform-browser';
             top: 0;
             width: 100%;
             z-index: -1;
-            left: 0;
+            inset-inline-start: 0;
         }
     `],
   standalone: false,

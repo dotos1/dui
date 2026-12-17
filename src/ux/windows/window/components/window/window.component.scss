@@ -33,7 +33,7 @@ dui-resizers {
             width: 100%;
             height: $border-resizer-size;
             top: $border-offset;
-            left: $border-offset;
+            inset-inline-start: $border-offset;
         }
 
         &.left {
@@ -42,7 +42,7 @@ dui-resizers {
             width: $border-resizer-size;
             height: 100%;
             top: $border-offset;
-            left: $border-offset;
+            inset-inline-start: $border-offset;
         }
 
         &.right {
@@ -51,7 +51,7 @@ dui-resizers {
             width: $border-resizer-size;
             height: 100%;
             top: $border-offset;
-            right: $border-offset;
+            inset-inline-end: $border-offset;
         }
 
         &.bottom {
@@ -60,34 +60,34 @@ dui-resizers {
             width: 100%;
             height: $border-resizer-size;
             bottom: $border-offset;
-            left: $border-offset;
+            inset-inline-start: $border-offset;
         }
 
         &.top-left {
             @include corner-resizer;
 
-            left: $border-offset;
+            inset-inline-start: $border-offset;
             top: $border-offset;
         }
 
         &.top-right {
             @include corner-resizer;
 
-            right: $border-offset;
+            inset-inline-end: $border-offset;
             top: $border-offset;
         }
 
         &.bottom-left {
             @include corner-resizer;
 
-            left: $border-offset;
+            inset-inline-start: $border-offset;
             bottom: $border-offset;
         }
 
         &.bottom-right {
             @include corner-resizer;
 
-            right: $border-offset;
+            inset-inline-end: $border-offset;
             bottom: $border-offset;
         }
     }

@@ -15,7 +15,7 @@
     border: none;
     margin: 0;
     padding: 0;
-    float: right;
+    float: inline-end;
   }
 
   &-dateitem-editable {
@@ -54,7 +54,7 @@
         height: 16px;
         position: relative;
         top: 4px;
-        padding-left: 8px;
+        padding-inline-start: 8px;
         opacity: 0.3;
       }
 

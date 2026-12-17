@@ -31,7 +31,7 @@
 
 
   &-update-icon {
-    padding-left: 13px;
+    padding-inline-start: 13px;
   }
 
   &-textitem-readonly {
@@ -116,7 +116,7 @@
 
   &-textitem-editable .mat-mdc-input-element:focus {
     padding: 5px;
-    left: -6px;
+    inset-inline-start: -6px;
     top: 0;
   }
 

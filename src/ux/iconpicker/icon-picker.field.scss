@@ -21,7 +21,8 @@ icon-picker-field {
 
 .icon-picker-field-icon-picker {
   display: block;
-  padding: 18px 0 4px 46px;
+  padding-block: 18px 4px;
+  padding-inline: 46px 0;
   white-space: nowrap;
 }
 
@@ -52,10 +53,10 @@ icon-picker-field {
 .icon-picker-select-arrow {
   width: 0;
   height: 0;
-  border-left: 5px solid transparent;
-  border-right: 5px solid transparent;
+  border-inline-start: 5px solid transparent;
+  border-inline-end: 5px solid transparent;
   border-top: 5px solid;
-  margin-right: 8px;
+  margin-inline-end: 8px;
   margin-top: 16px;
-  margin-left: 6px;
+  margin-inline-start: 6px;
 }

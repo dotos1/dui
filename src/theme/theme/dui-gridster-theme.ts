@@ -21,8 +21,8 @@ export function duiGridsterTheme(theme: Theme): Object {
       "background": matColor(theme.background, 'background')
     },
     "gridster .gridster-column": {
-      "border-left":" 1px solid "+matColor(theme.background, 'card'),
-      "border-right": "1px solid "+matColor(theme.background, 'card')
+      "border-inline-start":" 1px solid "+matColor(theme.background, 'card'),
+      "border-inline-end": "1px solid "+matColor(theme.background, 'card')
     },
    "gridster .gridster-row": {
      " border-top":" 1px solid "+matColor(theme.background, 'card'),

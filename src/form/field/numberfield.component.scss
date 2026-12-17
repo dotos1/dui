@@ -8,15 +8,15 @@
 :host ::ng-deep  .mat-mdc-select-value {
   flex: none !important;
   width: auto !important;
-  text-align: right !important;
-  padding-right: 4px !important;
+  text-align: end !important;
+  padding-inline-end: 4px !important;
 }
 
 :host ::ng-deep  .mat-mdc-select-trigger {
   display: flex !important;
   justify-content: flex-end !important;
   align-items: center !important;
-      padding-right: 10px;
+      padding-inline-end: 10px;
 }
 
 :host ::ng-deep  .mat-mdc-select-arrow-wrapper {
@@ -29,15 +29,15 @@
   width: 100%;
 }
 .right-aligned-panel .mat-mdc-option .mdc-list-item__primary-text {
-  text-align: right !important;
+  text-align: end !important;
 }
 
 .right-aligned-panel {
   .mat-mdc-option {
-    text-align: left !important;
+    text-align: start !important;
     justify-content: flex-start !important;
     .mdc-list-item__primary-text {
-      text-align: right !important;
+      text-align: end !important;
       width: 100%;
     }
   }

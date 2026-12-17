@@ -58,10 +58,10 @@ interface MatFieldConfig extends FieldConfig {
   encapsulation: ViewEncapsulation.None,
   styles: [`
         .mat-mdc-text-field-wrapper.mdc-text-field--outlined .mdc-text-field__input {
-          padding-left: 8px;
+          padding-inline-start: 8px;
         }
         .mat-mdc-select-trigger{
-          padding-left: 8px;
+          padding-inline-start: 8px;
         }
         /* 手机类专属，桌面不匹配。选择弹层铺满全屏（施工图 M2-15） */
         html.is-phone .cdk-overlay-pane:has(> .dui-phone-select-panel),

@@ -1,4 +1,4 @@
-// 在线代码编辑器：行号栏 + 高亮层 + 透明 textarea 叠放，三层字体度量必须完全一致
+/* 在线代码编辑器：行号栏 + 高亮层 + 透明 textarea 叠放，三层字体度量必须完全一致*/
 $lce-font: 12.5px;
 $lce-line: 20px;
 $lce-pad: 12px;
@@ -86,13 +86,14 @@ $lce-pad: 12px;
   overflow: hidden;
   background: #0d1528;
   color: #475569;
-  text-align: right;
+  text-align: end;
   font: #{$lce-font}/#{$lce-line} ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
   user-select: none;
 }
 
 .lce__ln {
-  padding: 0 10px 0 8px;
+  padding-block: 0;
+  padding-inline: 8px 10px;
   height: $lce-line;
 }
 
@@ -151,7 +152,7 @@ $lce-pad: 12px;
   cursor: default;
 }
 
-// highlight.js 暗色配色（仅作用于本编辑器，不依赖全局主题）
+/* highlight.js 暗色配色（仅作用于本编辑器，不依赖全局主题）*/
 :host ::ng-deep .lce__highlight {
   .hljs-tag,
   .hljs-name {

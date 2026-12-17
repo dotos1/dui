@@ -114,19 +114,19 @@ import { TinyColor } from '@dotos1/dui/core/color';
       .chrome-fields {
         flex: 1;
         display: flex;
-        margin-left: -6px;
+        margin-inline-start: -6px;
       }
       .chrome-field {
-        padding-left: 6px;
+        padding-inline-start: 6px;
         width: 100%;
       }
       .chrome-toggle {
         width: 32px;
-        text-align: right;
+        text-align: end;
         position: relative;
       }
       .chrome-icon {
-        margin-right: -4px;
+        margin-inline-end: -4px;
         margin-top: 12px;
         cursor: pointer;
         position: relative;

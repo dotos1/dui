@@ -81,7 +81,7 @@ export function dockLayoutTheme(theme: Theme): Object {
       background: matColor(theme.foreground, 'text'),
     },
     '.lm_popin .lm_icon': {
-      'border-left': '1px solid ' + matColor(theme.foreground, 'divider'),
+      'border-inline-start': '1px solid ' + matColor(theme.foreground, 'divider'),
       'border-top': '1px solid ' + matColor(theme.foreground, 'divider'),
     },
   };
