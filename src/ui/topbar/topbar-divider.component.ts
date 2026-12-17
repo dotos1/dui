@@ -19,8 +19,8 @@ import { Component, ViewEncapsulation, ChangeDetectionStrategy } from '@angular/
             height: 24px;
             width: 1px;
             background: rgba(0, 0, 0, 0.26);
-            margin-left: 5px;
-            margin-right: 5px;
+            margin-inline-start: 5px;
+            margin-inline-end: 5px;
         }
     `],
     encapsulation: ViewEncapsulation.None,

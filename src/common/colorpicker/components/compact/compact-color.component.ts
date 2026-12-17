@@ -31,9 +31,9 @@ import { getContrastingColor } from '@dotos1/dui/common/colorpicker/common';
   .compact-dot {
     position: absolute;
     top: 5px;
-    right: 5px;
+    inset-inline-end: 5px;
     bottom: 5px;
-    left: 5px;
+    inset-inline-start: 5px;
     border-radius: 50%;
     opacity: 0;
   }

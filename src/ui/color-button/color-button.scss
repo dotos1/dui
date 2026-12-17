@@ -8,8 +8,8 @@
 }
 
 :host ::ng-deep   .mat-mdc-button-base{
-    padding-left: 8px;
-    padding-right: 8px; 
+    padding-inline-start: 8px;
+    padding-inline-end: 8px; 
     height: 40px;
     width: 56px;
     display:flex;

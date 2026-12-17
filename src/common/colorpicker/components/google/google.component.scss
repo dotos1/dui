@@ -39,7 +39,7 @@
 .docs-gm .docs-colormenuitems-scheme-header {
   box-sizing: border-box;
   overflow: hidden;
-  padding-right: 35px;
+  padding-inline-end: 35px;
   text-overflow: ellipsis;
   white-space: nowrap;
   width: 100%;
@@ -50,17 +50,18 @@
   font-size: 11px;
   font-weight: 500;
   letter-spacing: .8px;
-  padding-left: 0px;
+  padding-inline-start: 0px;
   text-transform: uppercase;
 }
 
 .docs-gm .docs-colormenuitems-scheme-header {
-  padding: 4px 0 4px 5px;
+  padding-block: 4px;
+  padding-inline: 5px 0;
 }
 
 .docs-gm .colormenuitems-custom-header-add-button .docs-colormenuitems-custom-header,
 .docs-gm .docs-colormenuitems-scheme-header {
-  margin-left: 5px;
+  margin-inline-start: 5px;
 }
 
 .goog-inline-block {
@@ -70,7 +71,7 @@
 }
 
 .colormenuitems-ob-order .goog-menuitem.goog-inline-block.waffle-colormenuitems-scheme-header-edit-button {
-  margin-left: -35px;
+  margin-inline-start: -35px;
   vertical-align: top;
 }
 
@@ -82,17 +83,18 @@
   border-radius: 4px;
   border-width: 1px 0;
   height: 22px;
-  margin-left: 4px;
+  margin-inline-start: 4px;
   padding: 0;
   width: 24px;
 }
 
 .docs-gm .goog-menu .goog-menuitem {
-  padding: 6px 15px 6px 38px;
+  padding-block: 6px;
+  padding-inline: 38px 15px;
 }
 
 .docs-material.goog-menu .goog-menuitem {
-  padding-left: 36px;
+  padding-inline-start: 36px;
 }
 
 .docs-gm .goog-menuitem-highlight {
@@ -106,7 +108,7 @@
 }
 
 .goog-menu-noaccel .goog-menuitem {
-  padding-right: 44px;
+  padding-inline-end: 44px;
 }
 
 .goog-menuitem-highlight,
@@ -124,7 +126,8 @@
   cursor: pointer;
   list-style: none;
   margin: 0;
-  padding: 6px 8em 6px 30px;
+  padding-block: 6px;
+  padding-inline: 30px 8em;
   white-space: nowrap;
 }
 
@@ -137,34 +140,36 @@
 .docs-material .sketchy-toolbar-color-menu-button .goog-toolbar-menu-button-caption .docs-icon {
   height: 18px;
   width: 18px;
-  margin: 1px 2px 2px 1px;
+  margin-block: 1px 2px;
+  margin-inline: 1px 2px;
 }
 
 .docs-icon {
   direction: ltr;
-  text-align: left;
+  text-align: start;
   /* height: 21px; */
   /* width: 21px; */
   overflow: hidden;
   vertical-align: middle;
   height: 18px;
   width: 18px;
-  margin: 1px 2px 2px 1px;
+  margin-block: 1px 2px;
+  margin-inline: 1px 2px;
 }
 
 .docs-material .docs-icon-line-color {
-  left: -20px;
+  inset-inline-start: -20px;
   top: -1858px;
 }
 .docs-icon-no-color {
-  left: -20px;
+  inset-inline-start: -20px;
   top: -3144px;
 }
 .docs-icon-img {
   content: url(//ssl.gstatic.com/docs/common/material_common_sprite342_grey_medium.svg);
 }
 .docs-icon-line-color {
-  left: -21px;
+  inset-inline-start: -21px;
   top: -2694px;
 }
 
@@ -193,18 +198,20 @@
   box-sizing: border-box;
   cursor: pointer;
   height: 20px;
-  margin: 1px 1px 0 0;
+  margin-block: 1px 0;
+  margin-inline: 0 1px;
   width: 20px;
   position: relative;
 }
 
 .docs-gm .docs-colormenuitems .goog-menuseparator,
 .docs-gm .waffle-conditionalformat-default-menu .goog-menuseparator {
-  margin-left: 0;
+  margin-inline-start: 0;
 }
 
 .docs-gm .goog-menuseparator {
-  margin: 8px 0 8px 36px;
+  margin-block: 8px;
+  margin-inline: 36px 0;
 }
 
 .goog-menuseparator {
@@ -225,12 +232,13 @@
   cursor: pointer;
   list-style: none;
   margin: 0;
-  padding: 6px 8em 6px 30px;
+  padding-block: 6px;
+  padding-inline: 30px 8em;
   white-space: nowrap;
 }
 
 .docs-icon-add-item {
-  left: -20px;
+  inset-inline-start: -20px;
   top: -4658px;
 }
 
@@ -255,10 +263,10 @@
 }
 
 .goog-menuitem.colormenuitems-no-color .docs-icon {
-  left: auto;
+  inset-inline-start: auto;
   margin: 0;
   position: relative;
-  right: auto;
+  inset-inline-end: auto;
   top: auto;
   vertical-align: middle;
 }
@@ -271,14 +279,14 @@
 .goog-menuitem-icon {
   background-repeat: no-repeat;
   height: 21px;
-  left: 3px;
+  inset-inline-start: 3px;
   position: absolute;
-  right: auto;
+  inset-inline-end: auto;
   top: 3px;
   vertical-align: middle;
   width: 21px;
 }
-// 「自定义」行的添加按钮:和色块同高(色块约 20px),不撑高这一行;图标色跟随菜单文字色(暗色下自动变浅)。
+/* 「自定义」行的添加按钮:和色块同高(色块约 20px),不撑高这一行;图标色跟随菜单文字色(暗色下自动变浅)。*/
 .add-custom {
   --mat-icon-button-state-layer-size: 24px;
   inline-size: 24px;

@@ -29,16 +29,22 @@ import { HSL } from '@dotos1/dui/core/color';
     }
     .slider-swatch.active {
       transform: scaleY(1.8);
-      border-top-right-radius: 3.6px 2px;
-      border-top-left-radius: 3.6px 2px;
-      border-bottom-right-radius: 3.6px 2px;
-      border-bottom-left-radius: 3.6px 2px;
+      border-start-end-radius: 3.6px 2px;
+      border-start-start-radius: 3.6px 2px;
+      border-end-end-radius: 3.6px 2px;
+      border-end-start-radius: 3.6px 2px;
     }
     .slider-swatch.first {
-      border-radius: 2px 0px 0px 2px;
+      border-start-start-radius: 2px;
+      border-start-end-radius: 0px;
+      border-end-end-radius: 0px;
+      border-end-start-radius: 2px;
     }
     .slider-swatch.last {
-      border-radius: 0px 2px 2px 0px;
+      border-start-start-radius: 0px;
+      border-start-end-radius: 2px;
+      border-end-end-radius: 2px;
+      border-end-start-radius: 0px;
     }
 
   `,

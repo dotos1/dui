@@ -18,8 +18,8 @@
   }
 }
 :host ::ng-deep .mdc-text-field--outlined {
-  padding-right: 16px;
-  padding-left: 16px;
+  padding-inline-end: 16px;
+  padding-inline-start: 16px;
 }
 :host  ::ng-deep mat-form-field {
       .mat-mdc-form-field-subscript-wrapper {

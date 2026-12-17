@@ -6,39 +6,39 @@
 }
 .toast-top-center {
   top: 0;
-  right: 0;
+  inset-inline-end: 0;
   width: 100%;
 }
 .toast-bottom-center {
   bottom: 0;
-  right: 0;
+  inset-inline-end: 0;
   width: 100%;
 }
 .toast-top-full-width {
   top: 0;
-  right: 0;
+  inset-inline-end: 0;
   width: 100%;
 }
 .toast-bottom-full-width {
   bottom: 0;
-  right: 0;
+  inset-inline-end: 0;
   width: 100%;
 }
 .toast-top-left {
   top: 100px;
-  left: 12px;
+  inset-inline-start: 12px;
 }
 .toast-top-right {
   top: 100px;
-  right: 12px;
+  inset-inline-end: 12px;
 }
 .toast-bottom-right {
-  right: 12px;
+  inset-inline-end: 12px;
   bottom: 12px;
 }
 .toast-bottom-left {
   bottom: 12px;
-  left: 12px;
+  inset-inline-start: 12px;
 }
 
 /* toast styles */
@@ -58,9 +58,9 @@
 }
 .toast-close-button {
   position: relative;
-  right: -0.3em;
+  inset-inline-end: -0.3em;
   top: -0.3em;
-  float: right;
+  float: inline-end;
   font-size: 20px;
   font-weight: bold;
   color: #FFFFFF;
@@ -93,7 +93,8 @@ button.toast-close-button {
   position: relative;
   overflow: hidden;
   margin: 0 0 6px;
-  padding: 15px 15px 15px 50px;
+  padding-block: 15px;
+  padding-inline: 50px 15px;
   width: 300px;
   border-radius: 3px 3px 3px 3px;
   background-position: 15px center;
@@ -126,14 +127,14 @@ button.toast-close-button {
 .toast-container.toast-top-center .ngx-toastr,
 .toast-container.toast-bottom-center .ngx-toastr {
   width: 300px;
-  margin-left: auto;
-  margin-right: auto;
+  margin-inline-start: auto;
+  margin-inline-end: auto;
 }
 .toast-container.toast-top-full-width .ngx-toastr,
 .toast-container.toast-bottom-full-width .ngx-toastr {
   width: 96%;
-  margin-left: auto;
-  margin-right: auto;
+  margin-inline-start: auto;
+  margin-inline-end: auto;
 }
 .ngx-toastr {
   background-color: #030303;
@@ -153,7 +154,7 @@ button.toast-close-button {
 }
 .toast-progress {
   position: absolute;
-  left: 0;
+  inset-inline-start: 0;
   bottom: 0;
   height: 4px;
   background-color: #000000;
@@ -162,27 +163,30 @@ button.toast-close-button {
 /* Responsive Design */
 @media all and (max-width: 240px) {
   .toast-container .ngx-toastr.div {
-    padding: 8px 8px 8px 50px;
+    padding-block: 8px;
+    padding-inline: 50px 8px;
     width: 11em;
   }
   .toast-container .toast-close-button {
-    right: -0.2em;
+    inset-inline-end: -0.2em;
     top: -0.2em;
   }
 }
 @media all and (min-width: 241px) and (max-width: 480px) {
   .toast-container .ngx-toastr.div {
-    padding: 8px 8px 8px 50px;
+    padding-block: 8px;
+    padding-inline: 50px 8px;
     width: 18em;
   }
   .toast-container .toast-close-button {
-    right: -0.2em;
+    inset-inline-end: -0.2em;
     top: -0.2em;
   }
 }
 @media all and (min-width: 481px) and (max-width: 768px) {
   .toast-container .ngx-toastr.div {
-    padding: 15px 15px 15px 50px;
+    padding-block: 15px;
+    padding-inline: 50px 15px;
     width: 25em;
   }
 }

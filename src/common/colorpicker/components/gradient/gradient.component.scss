@@ -30,8 +30,8 @@ body {
 }
 
 .rbgcp-control-btn {
-  padding-left: 8px;
-  padding-right: 8px;
+  padding-inline-start: 8px;
+  padding-inline-end: 8px;
   line-height: 1;
   border-radius: 4px;
   font-weight: 700;
@@ -73,7 +73,7 @@ body {
 
 .rbgcp-color-model-dropdown {
   position: absolute;
-  right: -2px;
+  inset-inline-end: -2px;
   top: 34px;
   padding: 5px;
   background: #e9e9f5;
@@ -84,7 +84,7 @@ body {
 
 .rbgcp-eyedropper-cover {
   position: fixed;
-  left: 0px;
+  inset-inline-start: 0px;
   top: 0px;
   z-index: 100000000;
   width: 100vw;
@@ -183,7 +183,7 @@ body {
 
 .rbgcp-opacity-overlay {
   position: absolute;
-  left: 0px;
+  inset-inline-start: 0px;
   top: 0px;
   width: 100%;
   height: 100%;
@@ -260,7 +260,7 @@ body {
     color: rgb(212, 212, 212);
   }
 }
-//===============
+/*===============*/
 
 
 /* coreCss */
@@ -296,8 +296,8 @@ body {
 }
 
 .rbgcpControlBtn {
-  padding-left: 8px;
-  padding-right: 8px;
+  padding-inline-start: 8px;
+  padding-inline-end: 8px;
   line-height: 1;
   border-radius: 4px;
   font-weight: 700;
@@ -342,7 +342,7 @@ body {
 
 .rbgcpColorModelDropdown {
   position: absolute;
-  right: -2px;
+  inset-inline-end: -2px;
   top: 34px;
   padding: 5px;
   background: #e9e9f5;
@@ -354,7 +354,7 @@ body {
 /* coreCss (continuazione) */
 .rbgcpEyedropperCover {
   position: fixed;
-  left: 0px;
+  inset-inline-start: 0px;
   top: 0px;
   z-index: 100000000;
   width: 100vw;
@@ -452,7 +452,7 @@ body {
 
 .rbgcpOpacityOverlay {
   position: absolute;
-  left: 0px;
+  inset-inline-start: 0px;
   top: 0px;
   width: 100%;
   height: 100%;

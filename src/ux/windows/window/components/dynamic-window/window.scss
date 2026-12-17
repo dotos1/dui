@@ -56,7 +56,7 @@
     width: var(--dui-width);
     height: var(--dui-height);
     top: var(--dui-top);
-    left: var(--dui-left);
+    inset-inline-start: var(--dui-left);
 
     --fullscreen-width: calc(100% - var(--dui-fullscreen-offset-right) - var(--dui-fullscreen-offset-left));
     --fullscreen-height: calc(100% - var(--dui-fullscreen-offset-bottom) - var(--dui-fullscreen-offset-top));
@@ -96,7 +96,7 @@
         to {
             transform: scale(.1);
             top: calc(var(--dui-coordinate-y-for-hiding) - var(--dui-real-height) / 2);
-            left: calc(var(--dui-coordinate-x-for-hiding) - var(--dui-real-width) / 2);
+            inset-inline-start: calc(var(--dui-coordinate-x-for-hiding) - var(--dui-real-width) / 2);
             opacity: 0;
         }
     }
@@ -105,7 +105,7 @@
         from {
             transform: scale(.1);
             top: calc(var(--dui-coordinate-y-for-hiding) - var(--dui-real-height) / 2);
-            left: calc(var(--dui-coordinate-x-for-hiding) - var(--dui-real-width) / 2);
+            inset-inline-start: calc(var(--dui-coordinate-x-for-hiding) - var(--dui-real-width) / 2);
             opacity: 0;
         }
 
@@ -119,7 +119,7 @@
         to {
             width: var(--fullscreen-width);
             height: var(--fullscreen-height);
-            left: var(--fullscreen-left);
+            inset-inline-start: var(--fullscreen-left);
             top: var(--fullscreen-top);
             box-shadow: none;
         }
@@ -130,7 +130,7 @@
             width: var(--fullscreen-width);
             height: 29px !important;
             top: var(--fullscreen-top);
-            left: var(--fullscreen-left);
+            inset-inline-start: var(--fullscreen-left);
         }
     }
 
@@ -171,7 +171,7 @@
     &.dui-fullscreen {
         width: var(--fullscreen-width);
         height: var(--fullscreen-height);
-        left: var(--fullscreen-left);
+        inset-inline-start: var(--fullscreen-left);
         top: var(--fullscreen-top);
         box-shadow: none;
     }
@@ -249,7 +249,7 @@
     .dui-title-bar-content {
         width: 100%;
         height: 100%;
-        padding-left: 8px;
+        padding-inline-start: 8px;
         padding-top: 8px;
         padding-bottom: 8px;
         font-size: 12px;
@@ -263,14 +263,14 @@
         .dui-title-bar-icon {
             width: 16px;
             height: 16px;
-            margin-right: 5px;
+            margin-inline-end: 5px;
             background-position: 50%;
             background-size: contain;
             background-repeat: no-repeat;
         }
         .dui-text{
-          padding-left: 20px;
-          padding-left: 8px;
+          padding-inline-start: 20px;
+          padding-inline-start: 8px;
           font-weight: bold;
           padding-top: 2px;
           font-size: 12px;

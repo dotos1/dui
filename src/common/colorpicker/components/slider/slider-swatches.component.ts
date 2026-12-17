@@ -67,8 +67,8 @@ import { HSL } from '@dotos1/dui/common/colorpicker/common';
     .slider-swatch-wrap {
       box-sizing: border-box;
       width: 20%;
-      padding-right: 1px;
-      float: left;
+      padding-inline-end: 1px;
+      float: inline-start;
     }
   `],
   changeDetection: ChangeDetectionStrategy.OnPush,

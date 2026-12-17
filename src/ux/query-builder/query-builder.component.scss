@@ -8,8 +8,9 @@
   }
 
   .q-arrow-icon-button {
-    float: left;
-    margin: 4px 6px 4px 0;
+    float: inline-start;
+    margin-block: 4px;
+    margin-inline: 0 6px;
     transform: rotate(90deg);
     transition: linear 0.25s transform;
     cursor: pointer;
@@ -26,11 +27,11 @@
   }
 
   .q-right-align {
-    float: right;
+    float: inline-end;
   }
 
   .q-button {
-    margin-left: 8px;
+    margin-inline-start: 8px;
     padding: 0 8px;
     &:disabled {
       display: none;
@@ -40,7 +41,7 @@
   .q-control-size {
     display: inline-block;
     vertical-align: top;
-    padding-right: 10px;
+    padding-inline-end: 10px;
   }
 
   .q-input-control, .q-operator-control, .q-field-control, .q-entity-control {
@@ -61,7 +62,7 @@
   }
 
   .q-switch-label, .q-button {
-    float: left;
+    float: inline-start;
     margin-bottom: 0;
     font-size: 14px;
     line-height: 30px;
@@ -148,7 +149,7 @@
 
     &::before, &::after {
       content: '';
-      left: -12px;
+      inset-inline-start: -12px;
       border-style: solid;
       width: 9px;
       height: calc(50% + 6px);

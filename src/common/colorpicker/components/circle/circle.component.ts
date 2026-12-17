@@ -112,7 +112,7 @@ import { TriggerPopup } from '@dotos1/dui/common/trigger';
     <div
       class="circle-picker {{ className }}"
       [style.width.px]="width"
-      [style.margin-right.px]="-circleSpacing"
+      [style.margin-inline-end.px]="-circleSpacing"
       [style.margin-bottom.px]="-circleSpacing"
     >
       <color-circle-swatch

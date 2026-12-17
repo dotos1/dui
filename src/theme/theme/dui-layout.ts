@@ -27,13 +27,13 @@ export function duiLayoutTheme(theme: Theme): Object {
       "background-color":backgroundColor
     },
     ".dui-horizontal > .dui-split-gutter":{
-      "border-left": "4px solid "+backgroundColor,
-      "border-right": "4px solid "+backgroundColor
+      "border-inline-start": "4px solid "+backgroundColor,
+      "border-inline-end": "4px solid "+backgroundColor
     },
     ".dui-horizontal > .dui-split-gutter:hover":{
       "background-color":matColor(theme.foreground, 'secondary-text'),
-      "border-left": "4px solid "+matColor(theme.foreground, 'disabled'),
-      "border-right": "4px solid "+matColor(theme.foreground, 'disabled')
+      "border-inline-start": "4px solid "+matColor(theme.foreground, 'disabled'),
+      "border-inline-end": "4px solid "+matColor(theme.foreground, 'disabled')
     },
     ".dui-vertical > .dui-split-gutter":{
       "border-top": "4px solid "+backgroundColor,

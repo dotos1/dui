@@ -4,13 +4,14 @@
 }
 
 .dui-fieldset-toggleable .dui-fieldset-legend {
-  padding: 0.5em 1em 0.5em 0.5em;
+  padding-block: 0.5em;
+  padding-inline: 0.5em 1em;
   cursor: pointer;
   white-space: nowrap;
 }
 
 .dui-fieldset .dui-fieldset-toggler {
-  margin-right: .1em;
+  margin-inline-end: .1em;
   display: inline-block;
   vertical-align: middle;
 }

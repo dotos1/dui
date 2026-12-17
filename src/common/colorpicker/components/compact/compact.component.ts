@@ -50,7 +50,7 @@ import { TriggerPopup } from '@dotos1/dui/common/trigger';
     }
     .compact-picker {
       padding-top: 5px;
-      padding-left: 5px;
+      padding-inline-start: 5px;
       box-sizing: border-box;
       width: 245px;
     }

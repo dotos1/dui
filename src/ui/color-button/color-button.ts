@@ -93,7 +93,7 @@ export class ColorPickerButton extends ButtonBase implements OnInit,DoCheck {
    * Host-bound getter `paddingLeft` (`string`) computing padding left.
    * @zh 宿主绑定读取器 `paddingLeft`（绑定至 `style.padding-left.px`），计算并返回内边距左侧位置。
    */
-  @HostBinding('style.padding-left.px')
+  @HostBinding('style.padding-inline-start.px')
   get paddingLeft(): string {
     if(this.hidden){
       return '0';
@@ -106,7 +106,7 @@ export class ColorPickerButton extends ButtonBase implements OnInit,DoCheck {
    * Host-bound getter `paddingRight` (`string`) computing padding right.
    * @zh 宿主绑定读取器 `paddingRight`（绑定至 `style.padding-right.px`），计算并返回内边距右侧位置。
    */
-  @HostBinding('style.padding-right.px')
+  @HostBinding('style.padding-inline-end.px')
   get paddingRight(): string {
     if(this.hidden){
       return '0';

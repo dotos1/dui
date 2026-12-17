@@ -7,7 +7,7 @@
   position: absolute;
   display: inline-block;
   bottom: 150px;
-  right: 120px;
+  inset-inline-end: 120px;
   z-index: 999;
 }
 
@@ -15,7 +15,7 @@
   position: absolute;
   display: inline-block;
   top: 100px;
-  right: 80px;
+  inset-inline-end: 80px;
 }
 
 .mat-mdc-card .mat-divider-horizontal {

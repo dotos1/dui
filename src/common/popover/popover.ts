@@ -471,8 +471,8 @@ export class Popover implements PopoverPanel, OnDestroy {
   setCurrentStyles() {
 
     this.popoverArrowStyles = {
-      'right': this.positionX === 'before' ? (this.arrowOffsetX - this.arrowWidth) + 'px' : '',
-      'left': this.positionX === 'after' ? (this.arrowOffsetX - this.arrowWidth) + 'px' : '',
+      'inset-inline-end': this.positionX === 'before' ? (this.arrowOffsetX - this.arrowWidth) + 'px' : '',
+      'inset-inline-start': this.positionX === 'after' ? (this.arrowOffsetX - this.arrowWidth) + 'px' : '',
       'border-top': this.positionY === 'below' ?
         this.arrowWidth + 'px solid ' + this.arrowColor : '0px solid transparent',
       'border-right': 'undefined' === undefined ?

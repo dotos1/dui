@@ -38,7 +38,7 @@ export function duiEditorTheme(theme: Theme): Object {
       color: matColor(theme.foreground, 'text'),
     },
     '.BubbleMenu__Seperator': {
-      'border-left': '1px solid ' + matColor(theme.background, 'card'),
+      'border-inline-start': '1px solid ' + matColor(theme.background, 'card'),
     },
     '.Editor': {
       background: 'white',
@@ -90,7 +90,7 @@ export function duiEditorTheme(theme: Theme): Object {
       'background-color': matColor(theme.background, 'card'),
     },
     '.Editor__Seperator': {
-      'border-left': ' 1px solid ' + matColor(theme.foreground, 'divider'),
+      'border-inline-start': ' 1px solid ' + matColor(theme.foreground, 'divider'),
     },
     ' .Editor__HelpText .Editor__HelpText--Error': {
       color: matColor(theme.warn),

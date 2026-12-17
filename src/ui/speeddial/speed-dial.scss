@@ -105,7 +105,7 @@ speed-dial {
 
         speed-dial-actions {
             bottom: 2px;
-            left: 3px;
+            inset-inline-start: 3px;
         }
 
         .speed-dial-container {
@@ -124,7 +124,7 @@ speed-dial {
     &.eco-up {
         speed-dial-actions {
             top: 2px;
-            left: 3px;
+            inset-inline-start: 3px;
         }
 
         .speed-dial-container {
@@ -143,7 +143,7 @@ speed-dial {
     &.eco-left {
         speed-dial-actions {
             top: 3px;
-            left: 2px;
+            inset-inline-start: 2px;
         }
 
         .speed-dial-container {
@@ -162,7 +162,7 @@ speed-dial {
     &.eco-right {
         speed-dial-actions {
             top: 3px;
-            right: 2px;
+            inset-inline-end: 2px;
         }
         .speed-dial-container {
             @include speed-dial-container(horizontal, row);
@@ -178,7 +178,7 @@ speed-dial {
     &.eco-mini-down {
         speed-dial-actions {
             bottom: 0px;
-            left: 0px;
+            inset-inline-start: 0px;
         }
         .speed-dial-container {
             @include speed-dial-container(vertical, column);
@@ -194,7 +194,7 @@ speed-dial {
     &.eco-mini-up {
         speed-dial-actions {
             top: 0px;
-            left: 0px;
+            inset-inline-start: 0px;
         }
         .speed-dial-container {
             @include speed-dial-container(vertical, column);
@@ -210,7 +210,7 @@ speed-dial {
     &.eco-mini-left {
         speed-dial-actions {
             top: 0px;
-            left: 0px;
+            inset-inline-start: 0px;
         }
         .speed-dial-container {
             @include speed-dial-container(horizontal, row);
@@ -226,7 +226,7 @@ speed-dial {
     &.eco-mini-right {
         speed-dial-actions {
             top: 0px;
-            right: 0px;
+            inset-inline-end: 0px;
         }
         .speed-dial-container {
             @include speed-dial-container(horizontal, row);

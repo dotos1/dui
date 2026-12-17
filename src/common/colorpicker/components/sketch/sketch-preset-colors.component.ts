@@ -32,7 +32,8 @@ import { Shape } from '@dotos1/dui/common/colorpicker/common';
     `
     .sketch-swatches {
       margin: 0px -10px;
-      padding: 10px 0px 0px 10px;
+      padding-block: 10px 0px;
+      padding-inline: 10px 0px;
       border-top: 1px solid rgb(238, 238, 238);
       display: flex;
       flex-wrap: wrap;

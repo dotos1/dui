@@ -78,12 +78,12 @@ import { TinyColor } from '@dotos1/dui/core/color';
     }
     .sketch-single {
       flex: 1 1 0%;
-      padding-left: 6px;
+      padding-inline-start: 6px;
     }
     .sketch-alpha {
       -webkit-box-flex: 1;
       flex: 1 1 0%;
-      padding-left: 6px;
+      padding-inline-start: 6px;
     }
   `,
   ],

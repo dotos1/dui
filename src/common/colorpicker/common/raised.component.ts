@@ -34,9 +34,9 @@ export type zDepth = 0 | 1 | 2 | 3 | 4 | 5;
     .raised-bg {
       position: absolute;
       top: 0px;
-      right: 0px;
+      inset-inline-end: 0px;
       bottom: 0px;
-      left: 0px;
+      inset-inline-start: 0px;
     }
     .raised-content {
       position: relative;

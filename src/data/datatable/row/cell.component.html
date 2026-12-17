@@ -1,4 +1,4 @@
-<div class="datatable-body-cell-label" [style.margin-left.px]="calcLeftMargin(column, row)">
+<div class="datatable-body-cell-label" [style.margin-inline-start.px]="calcLeftMargin(column, row)">
   <label
     *ngIf="column.checkboxable && (!displayCheck || isDisplayCheck(row, column, value))"
     class="datatable-checkbox"
