@@ -135,6 +135,12 @@ export class ToggleButtonComponent extends ComponentBase implements OnInit,DoChe
   public toolTip='';
 
   /**
+   * Property `ariaLabel` (`string`) explicit accessible name; overrides the automatic label taken from `text`.
+   * @zh 属性 `ariaLabel`（类型：`string`），显式无障碍名称；优先于自动取的 `text`。
+   */
+  public ariaLabel: string;
+
+  /**
    * Property `text` (`string`) storing text (default: `''`).
    * @zh 属性 `text`（类型：`string`），用于存储或配置文本（默认值：`''`）。
    */
