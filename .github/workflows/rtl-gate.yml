@@ -21,7 +21,7 @@ concurrency:
 jobs:
   gate:
     name: CSS 物理方向属性只减不增
-    runs-on: [self-hosted, Linux, X64, dotos-apps]
+    runs-on: ${{ github.event.repository.private && fromJSON('["self-hosted","Linux","X64","dotos-apps"]') || 'ubuntu-latest' }}
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7
