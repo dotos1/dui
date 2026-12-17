@@ -5,10 +5,14 @@
 
 
 import { Inject, Injectable, InjectionToken, Optional } from '@angular/core';
+import { getLocaleDirection } from '@angular/common';
 import { Observable } from 'rxjs';
 import { CookieStorage } from '@dotos1/dui/core/cookie';
 import { TranslateService } from './translate.service';
 import { TranslateLoaderService } from './translate-loader.service';
+/** RTL 语言前缀表(locale 数据未注册时的回退)。 */
+const RTL_LANG_PREFIXES = new Set(['ar', 'he', 'iw', 'fa', 'ur', 'ps', 'sd', 'ug', 'yi', 'dv', 'ckb', 'ku']);
+
 /**
  * Angular dependency-injection token `TRANSLATION_PROVIDER` for providing translation provider.
  * @zh Angular 依赖注入令牌 `TRANSLATION_PROVIDER`，用于提供与注入翻译文本提供者。
@@ -166,22 +170,51 @@ export class TranslationService {
   }
 
   /**
-   * Publishes the active locale to CSS/`:lang()` selectors.
+   * Publishes the active locale and text direction to `<html>` / `<body>` (single entry point).
    *
-   * 文档方向一律 ltr。RTL 翻转(postcss-rtlcss)已整体撤掉:它把方向属性拆成
-   * `[dir=ltr] .x { right: … }`,而 Angular 样式封装又把 `[dir=ltr]` 改写成要求
-   * 带组件作用域属性,匹配不到 <html>,结果 LTR 下方向属性全部失效。
-   * 真要支持阿语等 RTL 语种时再重新设计。
-
-   * @zh Publishes the active locale to CSS/`:lang()` selectors.
+   * 方向按语言计算:优先 `getLocaleDirection`(需已注册 locale 数据),未注册时回退到 RTL 语言前缀表
+   * (ar/he/fa/ur 等)。LTR 语言一律恢复 ltr。若应用在我们上次写入之后自行改过 `dir`,
+   * 且语言方向没有变化,则尊重应用的显式设置,不再覆盖。
+   * @zh 按语言设置 html / body 的 dir 与 lang。
    */
   applyDocumentDirection(lang: string) {
     if (typeof document === 'undefined' || !document.documentElement) {
       return;
     }
     const root = document.documentElement;
-    root.setAttribute('dir', 'ltr');
+    const computed = TranslationService.directionOf(lang);
+    const current = root.getAttribute('dir');
+    const appOverrode = this.lastAppliedDir !== undefined
+      && current !== this.lastAppliedDir
+      && computed === this.lastComputedDir;
+    if (!appOverrode) {
+      root.setAttribute('dir', computed);
+      if (document.body) {
+        document.body.setAttribute('dir', computed);
+      }
+      this.lastAppliedDir = computed;
+    }
+    this.lastComputedDir = computed;
     root.setAttribute('lang', (lang || '').replace('_', '-'));
+  }
+
+  /** 上次由本服务写入的方向。 */
+  private lastAppliedDir?: 'ltr' | 'rtl';
+  /** 上次按语言计算出的方向。 */
+  private lastComputedDir?: 'ltr' | 'rtl';
+
+  /**
+   * Computes text direction for a language code (`ar_SA`, `ar-SA`, `he`...).
+   * @zh 计算语言的文字方向。
+   */
+  static directionOf(lang: string): 'ltr' | 'rtl' {
+    const code = (lang || '').replace('_', '-');
+    try {
+      return getLocaleDirection(code) === 'rtl' ? 'rtl' : 'ltr';
+    } catch {
+      const prefix = code.split('-')[0].toLowerCase();
+      return RTL_LANG_PREFIXES.has(prefix) ? 'rtl' : 'ltr';
+    }
   }
 
   /**
