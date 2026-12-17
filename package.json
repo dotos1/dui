@@ -34,7 +34,10 @@
     "test:jest": "jest --runInBand",
     "generate:m2-tokens": "node tools/m2-parity/generate-m2-tokens.mjs",
     "test:m2-theme": "jest --runInBand src/theme/theme.service.spec.ts",
-    "parity:m2": "node tools/m2-parity/run-m2-parity.mjs"
+    "parity:m2": "node tools/m2-parity/run-m2-parity.mjs",
+    "rtl:check": "node gates/rtl-gate.mjs",
+    "rtl:fix": "node gates/rtl-gate.mjs --fix",
+    "rtl:baseline": "node gates/rtl-gate.mjs --update"
   },
   "dependencies": {
     "@angular/animations": "22.2.6",

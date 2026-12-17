@@ -1,0 +1,37 @@
+# CSS 物理方向属性「只减不增」门（RTL 地基，2026-12-16 平台负责人定：先做地基，暂不做全面镜像）。
+# 规则与说明见 gates/rtl-gate.mjs 文件头；基线 .rtl-physical-baseline.json 按文件登记，只能变小。
+# 新写 margin-left / padding-right / left: / float:left / text-align:left 等会红；请改用逻辑属性
+# （margin-inline-start、padding-inline-end、inset-inline-start、text-align:start 等），本地可 npm run rtl:fix。
+# 只读源码、零依赖、不装包；检查名为新增，不改任何现有必需检查。
+name: rtl-physical-gate
+
+on:
+  pull_request:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: rtl-physical-gate-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  gate:
+    name: CSS 物理方向属性只减不增
+    runs-on: ${{ github.event.repository.private && fromJSON('["self-hosted","Linux","X64","dotos-apps"]') || 'ubuntu-latest' }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          clean: true
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: 自测
+        run: node gates/rtl-gate.mjs --selftest
+      - name: 检查
+        run: node gates/rtl-gate.mjs
