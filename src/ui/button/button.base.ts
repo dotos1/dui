@@ -160,6 +160,12 @@ export class ButtonBase extends ComponentBase {
   public toolTip: string;
 
   /**
+   * Property `ariaLabel` (`string`) explicit accessible name; takes precedence over the automatic label of icon-only buttons.
+   * @zh 属性 `ariaLabel`（类型：`string`），显式无障碍名称；优先于无文字图标钮自动取的提示文字。
+   */
+  public ariaLabel: string;
+
+  /**
    * Property `icon` (`string`) storing icon.
    * @zh 属性 `icon`（类型：`string`），用于存储或配置图标。
    */
