@@ -4,7 +4,7 @@
     <input
       type="text"
       class="nav-tree__search-input"
-      placeholder="搜索分类或模块..."
+      [placeholder]="'DOCS.NAV.SEARCH_PLACEHOLDER' | translate"
       [value]="searchQuery"
       (input)="onSearchInput($event)" />
     <button
@@ -19,7 +19,7 @@
 
   <div class="nav-tree__home">
     <a routerLink="/components" routerLinkActive="nav-tree__link--active" [routerLinkActiveOptions]="{exact: true}">
-      组件总览
+      {{ 'DOCS.NAV.OVERVIEW' | translate }}
     </a>
   </div>
 
@@ -29,7 +29,7 @@
         *ngFor="let category of categories"
         class="nav-tree__panel"
         [expanded]="!!searchQuery.trim()">
-        <mat-expansion-panel-header [matTooltip]="categoryTagline(category.id)" matTooltipPosition="right">
+        <mat-expansion-panel-header [matTooltip]="categoryTagline(category.id) | translate" matTooltipPosition="right">
           <mat-panel-title>
             <mat-icon class="nav-tree__panel-icon">{{ categoryIcon(category.id) }}</mat-icon>
             {{ category.id }}
@@ -41,7 +41,7 @@
            [routerLink]="['/components', category.id]"
            routerLinkActive="nav-tree__link--active"
            class="nav-tree__link nav-tree__link--muted">
-          （无可导入模块，仅说明文档）
+          {{ 'DOCS.NAV.NO_IMPORTABLE_MODULE' | translate }}
         </a>
 
         <a *ngFor="let module of category.modules"
@@ -49,7 +49,7 @@
            routerLinkActive="nav-tree__link--active"
            class="nav-tree__link">
           {{ module.id }}
-          <span class="nav-tree__badge" *ngIf="module.isFlagship">示例</span>
+          <span class="nav-tree__badge" *ngIf="module.isFlagship">{{ 'DOCS.NAV.EXAMPLE_BADGE' | translate }}</span>
         </a>
       </mat-expansion-panel>
     </mat-accordion>
@@ -57,10 +57,10 @@
 
   <ng-template #emptyState>
     <p class="nav-tree__empty" *ngIf="searchQuery.trim(); else notGenerated">
-      未找到与 <code>{{ searchQuery }}</code> 匹配的分类或模块。
+      {{ 'DOCS.NAV.NO_MATCH' | translate:{ query: searchQuery } }}
     </p>
     <ng-template #notGenerated>
-      <p class="nav-tree__empty">尚未生成文档数据。请运行 <code>npm run docs:generate</code>。</p>
+      <p class="nav-tree__empty">{{ 'DOCS.NAV.NOT_GENERATED' | translate:{ cmd: 'npm run docs:generate' } }}</p>
     </ng-template>
   </ng-template>
 </ng-container>

@@ -111,5 +111,63 @@
   },
   "DEMO_COLOR": {
     "COLOR": "Farbe"
+  },
+  "DOCS": {
+    "CATEGORY_TAGLINE": {
+      "BASE": "Grundlegende Laufzeitinfrastruktur der Komponentenbibliothek mit Ereignissen, Basisklassen und DOM-Hilfsfunktionen.",
+      "COMMON": "Größte Sammlung wiederverwendbarer Bausteine für Hinweise, Dialoge, Drag-and-Drop, Farbauswahl und mehr.",
+      "CONTAINER": "Container-Komponenten für Anwendungslayouts – von Registerkarten-Panels bis hin zu IDE-Dock-Systemen.",
+      "CORE": "Framework-Infrastruktur für den Anwendungsstart mit Authentifizierung, Konfiguration, Speicher und reaktiver Integration.",
+      "DATA": "Datengesteuerte Präsentationskomponenten rund um eine funktionsreiche, leistungsstarke Datentabelle.",
+      "FORM": "JSON-gesteuerte dynamische Formular-Engine zur deklarativen Erstellung vollständiger Formulare ohne manuelle Vorlagen.",
+      "I18N": "Mitgelieferte Übersetzungsressourcen-Verzeichnisse, die vom Translator zur Laufzeit bei Bedarf geladen werden.",
+      "NET": "HTTP-Anfrage-Infrastruktur mit globalen Ladeindikatoren und Verwaltung des Anfragestatus.",
+      "THEME": "JSS-basierter Laufzeit-Design-Dienst zum dynamischen Wechseln von Primär-, Akzentfarben und Hell-/Dunkelmodus.",
+      "THEMING": "Sammlung statischer Sass-Style-Fragmente für Szenarien mit Theming zur Kompilierzeit.",
+      "TRANSLATOR": "Internationalisierungs-Laufzeit mit Übersetzungsdiensten, Direktiven, Pipes und Verwaltung mehrerer Ressourcenordner.",
+      "TREE": "Reaktive Baumansicht auf MobX-Basis mit virtuellem Scrollen und Drag-and-Drop-Sortierung.",
+      "UI": "Kleine, häufig genutzte UI-Steuerelemente wie Schaltflächen, Symbolleisten, Menüs und Speed-Dials.",
+      "UTIL": "Framework-unabhängige Hilfsfunktionen, Pipes und binäre Codecs.",
+      "UX": "Größere, funktionsreiche Komponenten wie Rich-Text-Editoren, Code-Editoren und Terminalemulatoren."
+    },
+    "NAV": {
+      "SEARCH_PLACEHOLDER": "Kategorien oder Module suchen...",
+      "OVERVIEW": "Komponentenübersicht",
+      "NO_IMPORTABLE_MODULE": "(Kein importierbares Modul, nur Dokumentation)",
+      "EXAMPLE_BADGE": "Beispiel",
+      "NO_MATCH": "Keine Kategorien oder Module passend zu „{{query}}“ gefunden.",
+      "NOT_GENERATED": "Dokumentationsdaten wurden noch nicht erzeugt. Bitte führen Sie {{cmd}} aus."
+    },
+    "HOME": {
+      "TITLE": "DUI Enterprise-Komponenten- und Architekturdokumentation",
+      "LEAD": "@dotos/dui ist eine Angular-Komponentenbibliothek für Cloud-native und industrielle Digital-Twin-Arbeitsbereiche, gegliedert in 15 Kernbereiche und 102 unabhängig importierbare Sekundär-Einstiegspunkte – alle mit zweisprachiger API-Referenz und Interactive Studio.",
+      "SUBMODULES_COUNT": "{{count}} Untermodule · 100 % interaktiv"
+    },
+    "CATEGORY": {
+      "MODULE_LIST": "Modulliste",
+      "HAS_INTERACTIVE_EXAMPLES": "Interaktive Beispiele"
+    },
+    "MODULE": {
+      "ENTRY_POINT_EYEBROW": "MODUL-EINSTIEGSPUNKT · Sekundärer Einstiegspunkt",
+      "EXPORTED_SYMBOLS": "{{count}} exportierte Symbole",
+      "TAB_OVERVIEW": "Übersicht",
+      "TAB_API": "API-Referenz ({{count}})",
+      "TAB_EXAMPLES": "Beispiele",
+      "NO_DESCRIPTION": "Keine Beschreibung",
+      "USAGE_EXAMPLE": "Verwendungsbeispiel",
+      "NOT_GENERATED": "Für dieses Modul wurden noch keine Dokumentationsdaten erzeugt. Bitte führen Sie {{cmd}} aus.",
+      "SELECTOR": "Selektor: ",
+      "PIPE_NAME": "Pipe-Name: ",
+      "COL_NAME": "Bezeichnung",
+      "COL_TYPE": "Typ",
+      "COL_DEFAULT": "Standardwert",
+      "COL_DESCRIPTION": "Beschreibung",
+      "COL_PARAMS": "Parameter",
+      "COL_RETURN_TYPE": "Rückgabewert",
+      "SECTION_METHODS": "Methoden",
+      "SECTION_PROPERTIES": "Eigenschaften",
+      "SOURCE_FILE": "Quelldatei: ",
+      "PAGE_NAV": "Auf dieser Seite"
+    }
   }
 }

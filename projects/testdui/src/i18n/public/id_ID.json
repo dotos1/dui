@@ -111,5 +111,63 @@
   },
   "DEMO_COLOR": {
     "COLOR": "Warna"
+  },
+  "DOCS": {
+    "CATEGORY_TAGLINE": {
+      "BASE": "Infrastruktur runtime tingkat dasar pustaka komponen yang menyediakan event, kelas dasar, dan utilitas DOM.",
+      "COMMON": "Kumpulan terbesar komponen kecil yang dapat digunakan ulang, mencakup notifikasi, dialog, seret-lepas, dan pemilih warna.",
+      "CONTAINER": "Komponen kontainer untuk membangun kerangka tata letak aplikasi, mulai dari panel tab hingga sistem dock kelas IDE.",
+      "CORE": "Infrastruktur kerangka inti untuk inisialisasi aplikasi, mencakup autentikasi, konfigurasi, penyimpanan, dan integrasi reaktif.",
+      "DATA": "Komponen tampilan berbasis data yang berpusat pada tabel data berkinerja tinggi dan kaya fitur.",
+      "FORM": "Mesin formulir dinamis berbasis konfigurasi JSON untuk menghasilkan formulir lengkap secara deklaratif tanpa templat manual.",
+      "I18N": "Direktori aset terjemahan bawaan yang disertakan bersama pustaka untuk dimuat sesuai kebutuhan oleh translator.",
+      "NET": "Infrastruktur permintaan HTTP yang menyediakan indikator pemuatan global dan manajemen status permintaan.",
+      "THEME": "Layanan tema runtime berbasis JSS untuk mengganti warna utama, aksen, dan mode terang/gelap secara dinamis.",
+      "THEMING": "Kumpulan fragmen gaya Sass statis yang dapat diimpor sesuai kebutuhan untuk tema waktu kompilasi.",
+      "TRANSLATOR": "Runtime internasionalisasi yang menyediakan layanan terjemahan, direktif, pipe, dan pengelolaan banyak folder aset.",
+      "TREE": "Komponen tampilan pohon reaktif berbasis MobX yang mendukung virtual scrolling dan pengurutan seret-lepas.",
+      "UI": "Kontrol tampilan kecil yang sering dipakai ulang seperti tombol, bilah alat, menu, dan speed dial.",
+      "UTIL": "Kumpulan fungsi utilitas, pipe, dan codec biner yang tidak bergantung pada framework.",
+      "UX": "Komponen besar berfitur lengkap seperti editor teks kaya, editor kode, dan emulator terminal."
+    },
+    "NAV": {
+      "SEARCH_PLACEHOLDER": "Cari kategori atau modul...",
+      "OVERVIEW": "Ringkasan komponen",
+      "NO_IMPORTABLE_MODULE": "(Tidak ada modul yang dapat diimpor, hanya dokumentasi)",
+      "EXAMPLE_BADGE": "Contoh",
+      "NO_MATCH": "Tidak ditemukan kategori atau modul yang cocok dengan \"{{query}}\".",
+      "NOT_GENERATED": "Data dokumentasi belum dibuat. Silakan jalankan {{cmd}}."
+    },
+    "HOME": {
+      "TITLE": "Pusat Dokumentasi Komponen & Arsitektur Enterprise DUI",
+      "LEAD": "@dotos/dui adalah pustaka komponen Angular untuk workbench cloud-native dan kembaran digital industri, terbagi dalam 15 domain inti dan 102 modul titik masuk sekunder yang dapat diimpor mandiri, lengkap dengan referensi API dwibahasa dan Interactive Studio.",
+      "SUBMODULES_COUNT": "{{count}} submodul · 100% interaktif"
+    },
+    "CATEGORY": {
+      "MODULE_LIST": "Daftar modul",
+      "HAS_INTERACTIVE_EXAMPLES": "Contoh interaktif"
+    },
+    "MODULE": {
+      "ENTRY_POINT_EYEBROW": "TITIK MASUK MODUL · Titik masuk sekunder",
+      "EXPORTED_SYMBOLS": "{{count}} simbol diekspor",
+      "TAB_OVERVIEW": "Ringkasan",
+      "TAB_API": "Referensi API ({{count}})",
+      "TAB_EXAMPLES": "Contoh interaktif",
+      "NO_DESCRIPTION": "Belum ada deskripsi",
+      "USAGE_EXAMPLE": "Contoh penggunaan",
+      "NOT_GENERATED": "Data dokumentasi untuk modul ini belum dibuat. Silakan jalankan {{cmd}}.",
+      "SELECTOR": "Selektor: ",
+      "PIPE_NAME": "Nama pipe: ",
+      "COL_NAME": "Nama",
+      "COL_TYPE": "Tipe",
+      "COL_DEFAULT": "Nilai bawaan",
+      "COL_DESCRIPTION": "Deskripsi",
+      "COL_PARAMS": "Parameter",
+      "COL_RETURN_TYPE": "Nilai kembalian",
+      "SECTION_METHODS": "Metode",
+      "SECTION_PROPERTIES": "Properti",
+      "SOURCE_FILE": "Berkas sumber: ",
+      "PAGE_NAV": "Di halaman ini"
+    }
   }
 }

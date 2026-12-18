@@ -111,5 +111,63 @@
   },
   "DEMO_COLOR": {
     "COLOR": "颜色"
+  },
+  "DOCS": {
+    "CATEGORY_TAGLINE": {
+      "BASE": "组件库的最底层运行时基础设施，提供事件、基类与 DOM 操作等公共能力。",
+      "COMMON": "数量最多的可复用小型构建块集合，涵盖提示、对话框、拖拽、颜色选择等高频场景。",
+      "CONTAINER": "搭建应用布局骨架的容器型组件，从面板标签页到 IDE 级窗口停靠系统。",
+      "CORE": "应用启动阶段必备的框架级基础设施，涵盖鉴权、配置、存储与响应式集成。",
+      "DATA": "数据驱动的展示型组件，核心是功能完整的高性能数据表格。",
+      "FORM": "JSON 配置驱动的动态表单引擎，声明式生成完整表单，无需手写模板。",
+      "I18N": "随库发布的中英文翻译资源目录，供 translator 运行时按需加载。",
+      "NET": "HTTP 请求相关的基础设施，提供全局加载指示与请求状态管理。",
+      "THEME": "基于 JSS 的运行时主题服务，动态切换主色、强调色与明暗模式。",
+      "THEMING": "一组静态 Sass 样式片段，供需要编译期主题能力的场景按需引入。",
+      "TRANSLATOR": "国际化运行时，提供翻译服务、指令与管道及多资源目录管理能力。",
+      "TREE": "基于 MobX 的响应式树形视图组件，支持虚拟滚动与拖拽排序。",
+      "UI": "小型高频复用的展示型控件，如按钮、工具栏、菜单与速度拨号。",
+      "UTIL": "框架无关的工具函数、管道与二进制编解码器集合。",
+      "UX": "体量更大、功能更完整的重型组件，如富文本、代码编辑器与终端模拟器。"
+    },
+    "NAV": {
+      "SEARCH_PLACEHOLDER": "搜索分类或模块...",
+      "OVERVIEW": "组件总览",
+      "NO_IMPORTABLE_MODULE": "（无可导入模块，仅说明文档）",
+      "EXAMPLE_BADGE": "示例",
+      "NO_MATCH": "未找到与 {{query}} 匹配的分类或模块。",
+      "NOT_GENERATED": "尚未生成文档数据。请运行 {{cmd}}。"
+    },
+    "HOME": {
+      "TITLE": "DUI 企业级组件与架构文档中心",
+      "LEAD": "@dotos/dui 是面向云原生与工业数字孪生工作台的 Angular 组件库，按职责划分为 15 个核心领域分类、102 个可独立按需引入的二级入口模块。全部 102 个模块均配备完整的双语 API 参考与实时可交互示例演练台 (Interactive Studio)。",
+      "SUBMODULES_COUNT": "{{count}} 个子模块 · 100% 可交互"
+    },
+    "CATEGORY": {
+      "MODULE_LIST": "模块列表",
+      "HAS_INTERACTIVE_EXAMPLES": "含可交互示例"
+    },
+    "MODULE": {
+      "ENTRY_POINT_EYEBROW": "MODULE ENTRY POINT · 二级模块入口",
+      "EXPORTED_SYMBOLS": "{{count}} 个导出符号",
+      "TAB_OVERVIEW": "概览 (Overview)",
+      "TAB_API": "API 参考 ({{count}})",
+      "TAB_EXAMPLES": "可交互示例 (Examples)",
+      "NO_DESCRIPTION": "暂无描述",
+      "USAGE_EXAMPLE": "用法示例",
+      "NOT_GENERATED": "该模块的文档数据尚未生成，请运行 {{cmd}}。",
+      "SELECTOR": "选择器：",
+      "PIPE_NAME": "管道名：",
+      "COL_NAME": "名称",
+      "COL_TYPE": "类型",
+      "COL_DEFAULT": "默认值",
+      "COL_DESCRIPTION": "说明",
+      "COL_PARAMS": "参数",
+      "COL_RETURN_TYPE": "返回值",
+      "SECTION_METHODS": "方法",
+      "SECTION_PROPERTIES": "属性",
+      "SOURCE_FILE": "源文件：",
+      "PAGE_NAV": "本页导航"
+    }
   }
 }

@@ -111,5 +111,63 @@
   },
   "DEMO_COLOR": {
     "COLOR": "Couleur"
+  },
+  "DOCS": {
+    "CATEGORY_TAGLINE": {
+      "BASE": "Infrastructure d’exécution de bas niveau de la bibliothèque, fournissant événements, classes de base et utilitaires DOM.",
+      "COMMON": "Plus vaste collection de briques réutilisables : notifications, dialogues, glisser-déposer, sélecteurs de couleur, etc.",
+      "CONTAINER": "Composants conteneurs pour structurer la mise en page applicative, des panneaux à onglets aux systèmes d’ancrage de type IDE.",
+      "CORE": "Infrastructure essentielle au démarrage de l’application : authentification, configuration, stockage et intégration réactive.",
+      "DATA": "Composants d’affichage orientés données, articulés autour d’un tableau de données complet et performant.",
+      "FORM": "Moteur de formulaires dynamiques piloté par JSON permettant de générer des formulaires complets de façon déclarative.",
+      "I18N": "Répertoires de ressources de traduction fournis avec la bibliothèque et chargés à la demande par translator.",
+      "NET": "Infrastructure dédiée aux requêtes HTTP offrant indicateurs de chargement globaux et gestion d’état.",
+      "THEME": "Service de thèmes à l’exécution basé sur JSS permettant de changer dynamiquement couleurs et mode clair/sombre.",
+      "THEMING": "Ensemble de fragments Sass statiques à importer à la demande pour la gestion de thèmes à la compilation.",
+      "TRANSLATOR": "Moteur d’internationalisation offrant services de traduction, directives, pipes et gestion multi-répertoires.",
+      "TREE": "Composant d’arborescence réactif basé sur MobX prenant en charge le défilement virtuel et le glisser-déposer.",
+      "UI": "Petits contrôles d’interface très réutilisés : boutons, barres d’outils, menus et accès rapides.",
+      "UTIL": "Ensemble de fonctions utilitaires, pipes et codecs binaires indépendants du framework.",
+      "UX": "Composants riches et complets tels que éditeurs de texte enrichi, éditeurs de code et émulateurs de terminal."
+    },
+    "NAV": {
+      "SEARCH_PLACEHOLDER": "Rechercher des catégories ou modules...",
+      "OVERVIEW": "Aperçu des composants",
+      "NO_IMPORTABLE_MODULE": "(Aucun module importable, documentation uniquement)",
+      "EXAMPLE_BADGE": "Exemple",
+      "NO_MATCH": "Aucune catégorie ni aucun module ne correspond à « {{query}} ».",
+      "NOT_GENERATED": "Les données de documentation n’ont pas encore été générées. Veuillez exécuter {{cmd}}."
+    },
+    "HOME": {
+      "TITLE": "Centre de documentation des composants et de l’architecture DUI",
+      "LEAD": "@dotos/dui est une bibliothèque de composants Angular dédiée aux environnements cloud-native et jumeaux numériques industriels, structurée en 15 domaines et 102 modules secondaires importables à la demande, chacun doté d’une référence API bilingue et d’un Interactive Studio.",
+      "SUBMODULES_COUNT": "{{count}} sous-modules · 100 % interactif"
+    },
+    "CATEGORY": {
+      "MODULE_LIST": "Liste des modules",
+      "HAS_INTERACTIVE_EXAMPLES": "Exemples interactifs"
+    },
+    "MODULE": {
+      "ENTRY_POINT_EYEBROW": "POINT D’ENTRÉE DU MODULE · Entrée secondaire",
+      "EXPORTED_SYMBOLS": "{{count}} symboles exportés",
+      "TAB_OVERVIEW": "Aperçu",
+      "TAB_API": "Référence API ({{count}})",
+      "TAB_EXAMPLES": "Exemples",
+      "NO_DESCRIPTION": "Aucune description",
+      "USAGE_EXAMPLE": "Exemple d’utilisation",
+      "NOT_GENERATED": "Les données de documentation de ce module n’ont pas encore été générées. Veuillez exécuter {{cmd}}.",
+      "SELECTOR": "Sélecteur : ",
+      "PIPE_NAME": "Nom du pipe : ",
+      "COL_NAME": "Nom",
+      "COL_TYPE": "Type de données",
+      "COL_DEFAULT": "Valeur par défaut",
+      "COL_DESCRIPTION": "Descriptif",
+      "COL_PARAMS": "Paramètres",
+      "COL_RETURN_TYPE": "Valeur de retour",
+      "SECTION_METHODS": "Méthodes",
+      "SECTION_PROPERTIES": "Propriétés",
+      "SOURCE_FILE": "Fichier source : ",
+      "PAGE_NAV": "Sur cette page"
+    }
   }
 }

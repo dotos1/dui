@@ -111,5 +111,63 @@
   },
   "DEMO_COLOR": {
     "COLOR": "Tono de color"
+  },
+  "DOCS": {
+    "CATEGORY_TAGLINE": {
+      "BASE": "Infraestructura de tiempo de ejecución de nivel más bajo de la biblioteca, con eventos, clases base y utilidades DOM.",
+      "COMMON": "La mayor colección de bloques reutilizables: avisos, diálogos, arrastrar y soltar, selectores de color y más.",
+      "CONTAINER": "Componentes contenedores para construir la estructura de diseño de la aplicación, desde pestañas hasta sistemas de acoplamiento tipo IDE.",
+      "CORE": "Infraestructura esencial de arranque del marco: autenticación, configuración, almacenamiento e integración reactiva.",
+      "DATA": "Componentes de presentación orientados a datos, centrados en una tabla de datos completa y de alto rendimiento.",
+      "FORM": "Motor de formularios dinámicos basado en JSON que genera formularios completos de forma declarativa sin plantillas manuales.",
+      "I18N": "Directorios de recursos de traducción incluidos con la biblioteca para carga bajo demanda mediante translator.",
+      "NET": "Infraestructura para solicitudes HTTP que ofrece indicadores globales de carga y gestión de estado.",
+      "THEME": "Servicio de temas en tiempo de ejecución basado en JSS para cambiar dinámicamente colores primarios, acentos y modos claro/oscuro.",
+      "THEMING": "Conjunto de fragmentos Sass estáticos para importar bajo demanda en escenarios de temas en tiempo de compilación.",
+      "TRANSLATOR": "Entorno de internacionalización con servicios de traducción, directivas, pipes y gestión de múltiples directorios de recursos.",
+      "TREE": "Componente de vista de árbol reactiva basado en MobX con desplazamiento virtual y reordenación mediante arrastre.",
+      "UI": "Controles visuales pequeños y de uso frecuente como botones, barras de herramientas, menús y marcación rápida.",
+      "UTIL": "Colección de funciones utilitarias, pipes y códecs binarios independientes del marco.",
+      "UX": "Componentes completos de mayor alcance como editores de texto enriquecido, editores de código y emuladores de terminal."
+    },
+    "NAV": {
+      "SEARCH_PLACEHOLDER": "Buscar categorías o módulos...",
+      "OVERVIEW": "Resumen de componentes",
+      "NO_IMPORTABLE_MODULE": "(Sin módulo importable, solo documentación)",
+      "EXAMPLE_BADGE": "Ejemplo",
+      "NO_MATCH": "No se encontraron categorías ni módulos que coincidan con \"{{query}}\".",
+      "NOT_GENERATED": "Los datos de documentación aún no se han generado. Ejecute {{cmd}}."
+    },
+    "HOME": {
+      "TITLE": "Centro de documentación empresarial de componentes y arquitectura DUI",
+      "LEAD": "@dotos/dui es una biblioteca de componentes Angular para entornos nativos de la nube y gemelos digitales industriales, organizada en 15 dominios y 102 módulos secundarios importables bajo demanda, todos con referencia API bilingüe y un Interactive Studio en vivo.",
+      "SUBMODULES_COUNT": "{{count}} submódulos · 100 % interactivo"
+    },
+    "CATEGORY": {
+      "MODULE_LIST": "Lista de módulos",
+      "HAS_INTERACTIVE_EXAMPLES": "Ejemplos interactivos"
+    },
+    "MODULE": {
+      "ENTRY_POINT_EYEBROW": "PUNTO DE ENTRADA DEL MÓDULO · Entrada secundaria",
+      "EXPORTED_SYMBOLS": "{{count}} símbolos exportados",
+      "TAB_OVERVIEW": "Resumen",
+      "TAB_API": "Referencia API ({{count}})",
+      "TAB_EXAMPLES": "Ejemplos",
+      "NO_DESCRIPTION": "Sin descripción",
+      "USAGE_EXAMPLE": "Ejemplo de uso",
+      "NOT_GENERATED": "Aún no se han generado los datos de documentación de este módulo. Ejecute {{cmd}}.",
+      "SELECTOR": "Selector de componente: ",
+      "PIPE_NAME": "Nombre del pipe: ",
+      "COL_NAME": "Nombre",
+      "COL_TYPE": "Tipo",
+      "COL_DEFAULT": "Valor predeterminado",
+      "COL_DESCRIPTION": "Descripción",
+      "COL_PARAMS": "Parámetros",
+      "COL_RETURN_TYPE": "Valor de retorno",
+      "SECTION_METHODS": "Métodos",
+      "SECTION_PROPERTIES": "Propiedades",
+      "SOURCE_FILE": "Archivo fuente: ",
+      "PAGE_NAV": "En esta página"
+    }
   }
 }

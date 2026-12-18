@@ -111,5 +111,63 @@
   },
   "DEMO_COLOR": {
     "COLOR": "顏色"
+  },
+  "DOCS": {
+    "CATEGORY_TAGLINE": {
+      "BASE": "元件庫的最底層執行時基礎設施，提供事件、基底類別與 DOM 操作等公共能力。",
+      "COMMON": "數量最多的可重複使用小型構建塊集合，涵蓋提示、對話方塊、拖曳、顏色選擇等高頻場景。",
+      "CONTAINER": "搭建應用版面骨架的容器型元件，從面板分頁到 IDE 級視窗停靠系統。",
+      "CORE": "應用啟動階段必備的框架級基礎設施，涵蓋驗證、設定、儲存與響應式整合。",
+      "DATA": "資料驅動的展示型元件，核心是功能完整的高效能資料表格。",
+      "FORM": "JSON 設定驅動的動態表單引擎，宣告式產生完整表單，無需手寫範本。",
+      "I18N": "隨程式庫發佈的中英文翻譯資源目錄，供 translator 執行時按需載入。",
+      "NET": "HTTP 請求相關的基礎設施，提供全域載入指示與請求狀態管理。",
+      "THEME": "基於 JSS 的執行時佈景主題服務，動態切換主色、強調色與明暗模式。",
+      "THEMING": "一組靜態 Sass 樣式片段，供需要編譯期佈景主題能力的場景按需引入。",
+      "TRANSLATOR": "國際化執行時，提供翻譯服務、指令與管道及多資源目錄管理能力。",
+      "TREE": "基於 MobX 的響應式樹狀檢視元件，支援虛擬捲動與拖曳排序。",
+      "UI": "小型高頻重複使用的展示型控制項，如按鈕、工具列、選單與快速撥號。",
+      "UTIL": "框架無關的工具函式、管道與二進位編解碼器集合。",
+      "UX": "體量更大、功能更完整的重型元件，如富文本、程式碼編輯器與終端機模擬器。"
+    },
+    "NAV": {
+      "SEARCH_PLACEHOLDER": "搜尋分類或模組...",
+      "OVERVIEW": "元件總覽",
+      "NO_IMPORTABLE_MODULE": "（無可匯入模組，僅說明文件）",
+      "EXAMPLE_BADGE": "範例",
+      "NO_MATCH": "未找到與 {{query}} 相符的分類或模組。",
+      "NOT_GENERATED": "尚未產生文件資料。請執行 {{cmd}}。"
+    },
+    "HOME": {
+      "TITLE": "DUI 企業級元件與架構文件中心",
+      "LEAD": "@dotos/dui 是面向雲原生與工業數位雙生工作台的 Angular 元件庫，按職責劃分為 15 個核心領域分類、102 個可獨立按需引入的二級入口模組。全部 102 個模組均配備完整的雙語 API 參考與即時可互動範例演練台 (Interactive Studio)。",
+      "SUBMODULES_COUNT": "{{count}} 個子模組 · 100% 可互動"
+    },
+    "CATEGORY": {
+      "MODULE_LIST": "模組清單",
+      "HAS_INTERACTIVE_EXAMPLES": "含可互動範例"
+    },
+    "MODULE": {
+      "ENTRY_POINT_EYEBROW": "MODULE ENTRY POINT · 二級模組入口",
+      "EXPORTED_SYMBOLS": "{{count}} 個匯出符號",
+      "TAB_OVERVIEW": "概覽 (Overview)",
+      "TAB_API": "API 參考 ({{count}})",
+      "TAB_EXAMPLES": "可互動範例 (Examples)",
+      "NO_DESCRIPTION": "暫無描述",
+      "USAGE_EXAMPLE": "用法範例",
+      "NOT_GENERATED": "該模組的文件資料尚未產生，請執行 {{cmd}}。",
+      "SELECTOR": "選擇器：",
+      "PIPE_NAME": "管道名稱：",
+      "COL_NAME": "名稱",
+      "COL_TYPE": "類型",
+      "COL_DEFAULT": "預設值",
+      "COL_DESCRIPTION": "說明",
+      "COL_PARAMS": "參數",
+      "COL_RETURN_TYPE": "傳回值",
+      "SECTION_METHODS": "方法",
+      "SECTION_PROPERTIES": "屬性",
+      "SOURCE_FILE": "原始檔：",
+      "PAGE_NAV": "本頁導覽"
+    }
   }
 }

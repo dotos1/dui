@@ -111,5 +111,63 @@
   },
   "DEMO_COLOR": {
     "COLOR": "Color"
+  },
+  "DOCS": {
+    "CATEGORY_TAGLINE": {
+      "BASE": "Lowest-level runtime foundation of the component library, providing events, base classes, and DOM helpers.",
+      "COMMON": "Largest collection of reusable building blocks covering toasts, dialogs, drag-and-drop, color pickers, and more.",
+      "CONTAINER": "Container components for building application layout skeletons, from tabbed panels to IDE-grade dock layouts.",
+      "CORE": "Framework-level bootstrap infrastructure covering authentication, configuration, storage, and reactive integrations.",
+      "DATA": "Data-driven presentation components centered around a full-featured, high-performance data table.",
+      "FORM": "JSON-driven dynamic form engine that declaratively generates complete forms without hand-written templates.",
+      "I18N": "Built-in multilingual translation asset folders shipped with the library for on-demand loading by translator.",
+      "NET": "HTTP request infrastructure providing global loading indicators and request state management.",
+      "THEME": "JSS-based runtime theming service for dynamically switching primary, accent, and light/dark modes.",
+      "THEMING": "A set of static Sass style partials imported on demand when compile-time theming is needed.",
+      "TRANSLATOR": "Internationalization runtime providing translation services, directives, pipes, and multi-folder asset loading.",
+      "TREE": "MobX-powered reactive tree view component supporting virtual scrolling and drag-and-drop reordering.",
+      "UI": "Small, frequently reused UI controls such as buttons, toolbars, menus, and speed dials.",
+      "UTIL": "Framework-agnostic utility functions, pipes, and binary codecs.",
+      "UX": "Larger, full-featured heavyweight widgets such as rich text editors, code editors, and terminal emulators."
+    },
+    "NAV": {
+      "SEARCH_PLACEHOLDER": "Search categories or modules...",
+      "OVERVIEW": "Components overview",
+      "NO_IMPORTABLE_MODULE": "(No importable module, documentation only)",
+      "EXAMPLE_BADGE": "Demo",
+      "NO_MATCH": "No categories or modules matched \"{{query}}\".",
+      "NOT_GENERATED": "Documentation data has not been generated yet. Please run {{cmd}}."
+    },
+    "HOME": {
+      "TITLE": "DUI Enterprise Component & Architecture Docs",
+      "LEAD": "@dotos/dui is an Angular component library built for cloud-native and industrial digital-twin workbenches, organized into 15 core domains and 102 independently importable secondary entry-point modules. All 102 modules come with complete bilingual API references and a live Interactive Studio.",
+      "SUBMODULES_COUNT": "{{count}} submodules · 100% interactive"
+    },
+    "CATEGORY": {
+      "MODULE_LIST": "Modules",
+      "HAS_INTERACTIVE_EXAMPLES": "Interactive examples"
+    },
+    "MODULE": {
+      "ENTRY_POINT_EYEBROW": "MODULE ENTRY POINT · Secondary entry point",
+      "EXPORTED_SYMBOLS": "{{count}} exported symbols",
+      "TAB_OVERVIEW": "Overview",
+      "TAB_API": "API Reference ({{count}})",
+      "TAB_EXAMPLES": "Examples",
+      "NO_DESCRIPTION": "No description",
+      "USAGE_EXAMPLE": "Usage example",
+      "NOT_GENERATED": "Documentation data for this module has not been generated yet. Please run {{cmd}}.",
+      "SELECTOR": "Selector: ",
+      "PIPE_NAME": "Pipe name: ",
+      "COL_NAME": "Name",
+      "COL_TYPE": "Type",
+      "COL_DEFAULT": "Default",
+      "COL_DESCRIPTION": "Description",
+      "COL_PARAMS": "Parameters",
+      "COL_RETURN_TYPE": "Return value",
+      "SECTION_METHODS": "Methods",
+      "SECTION_PROPERTIES": "Properties",
+      "SOURCE_FILE": "Source file: ",
+      "PAGE_NAV": "On this page"
+    }
   }
 }

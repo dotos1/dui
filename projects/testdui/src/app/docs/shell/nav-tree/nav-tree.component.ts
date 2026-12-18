@@ -3,8 +3,9 @@
  * @zh 模块文件 `projects/testdui/src/app/docs/shell/nav-tree/nav-tree.component.ts`，提供nav树形控件组件相关的定义与实现。
  */
 
-import { Component, ChangeDetectionStrategy } from '@angular/core';
+import { Component, ChangeDetectionStrategy, Optional } from '@angular/core';
 import { Observable } from 'rxjs';
+import { TranslationService } from '@dotos1/dui/translator';
 
 import { DocsDataService } from '../../services/docs-data.service';
 import { DocsManifest, DocsManifestCategory } from '../../models/docs-manifest.model';
@@ -50,8 +51,12 @@ export class NavTreeComponent {
    * Creates an instance of `NavTreeComponent` and initializes its dependencies and internal state.
    * @zh 创建 `NavTreeComponent` 实例，并初始化其依赖项与内部状态。
    * @param docsData - Injected or initial docs data (`DocsDataService`) / 注入或传入的文档数据（`DocsDataService`）
+   * @param translation - Optional injected translation service (`TranslationService`) / 可选注入的翻译服务（`TranslationService`）
    */
-  constructor(private docsData: DocsDataService) {
+  constructor(
+    private docsData: DocsDataService,
+    @Optional() private translation?: TranslationService
+  ) {
     this.manifest$ = this.docsData.getManifest();
   }
 
@@ -86,10 +91,12 @@ export class NavTreeComponent {
 
     const result: DocsManifestCategory[] = [];
     for (const cat of categories) {
+      const taglineKey = this.categoryTagline(cat.id);
+      const taglineText = taglineKey && this.translation ? this.translation.instant(taglineKey) : taglineKey;
       const catMatch =
         cat.id.toLowerCase().includes(q) ||
         cat.importPath.toLowerCase().includes(q) ||
-        this.categoryTagline(cat.id).toLowerCase().includes(q);
+        taglineText.toLowerCase().includes(q);
       const matchedModules = cat.modules.filter(
         (m) => m.id.toLowerCase().includes(q) || m.importPath.toLowerCase().includes(q)
       );

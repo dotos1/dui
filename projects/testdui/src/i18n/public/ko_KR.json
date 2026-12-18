@@ -111,5 +111,63 @@
   },
   "DEMO_COLOR": {
     "COLOR": "색상"
+  },
+  "DOCS": {
+    "CATEGORY_TAGLINE": {
+      "BASE": "이벤트, 기본 클래스 및 DOM 유틸리티 등 공통 기능을 제공하는 컴포넌트 라이브러리의 최하위 런타임 인프라입니다.",
+      "COMMON": "토스트, 대화상자, 드래그 앤 드롭, 색상 선택기 등 자주 쓰이는 시나리오를 포괄하는 재사용 빌딩 블록 모음입니다.",
+      "CONTAINER": "탭 패널부터 IDE 수준의 창 도킹 시스템까지 애플리케이션 레이아웃 골격을 구성하는 컨테이너 컴포넌트입니다.",
+      "CORE": "인증, 설정, 스토리지 및 반응형 통합 등 앱 부트스트랩에 필수적인 프레임워크 인프라입니다.",
+      "DATA": "완전한 기능의 고성능 데이터 테이블을 중심으로 한 데이터 기반 표시 컴포넌트입니다.",
+      "FORM": "수동 템플릿 작성 없이 JSON 설정으로 완전한 폼을 선언적으로 생성하는 동적 폼 엔진입니다.",
+      "I18N": "translator 런타임이 필요 시 로드할 수 있도록 라이브러리와 함께 배포되는 번역 리소스 디렉터리입니다.",
+      "NET": "전역 로딩 표시기와 요청 상태 관리를 제공하는 HTTP 요청 인프라입니다.",
+      "THEME": "기본 색상, 강조 색상 및 라이트/다크 모드를 런타임에 동적으로 전환하는 JSS 기반 테마 서비스입니다.",
+      "THEMING": "컴파일 타임 테마가 필요한 시나리오에서 선택적으로 가져올 수 있는 정적 Sass 스타일 조각 모음입니다.",
+      "TRANSLATOR": "번역 서비스, 디렉티브, 파이프 및 다중 리소스 디렉터리 관리를 제공하는 국제화 런타임입니다.",
+      "TREE": "가상 스크롤과 드래그 앤 드롭 정렬을 지원하는 MobX 기반 반응형 트리 뷰 컴포넌트입니다.",
+      "UI": "버튼, 툴바, 메뉴, 스피드 다이얼 등 자주 재사용되는 소형 UI 컨트롤 모음입니다.",
+      "UTIL": "프레임워크에 독립적인 유틸리티 함수, 파이프 및 바이너리 코덱 모음입니다.",
+      "UX": "리치 텍스트, 코드 편집기, 터미널 에뮬레이터 등 기능이 풍부한 대형 위젯 컴포넌트입니다."
+    },
+    "NAV": {
+      "SEARCH_PLACEHOLDER": "카테고리 또는 모듈 검색...",
+      "OVERVIEW": "컴포넌트 개요",
+      "NO_IMPORTABLE_MODULE": "(가져올 수 있는 모듈 없음, 설명 문서만 제공)",
+      "EXAMPLE_BADGE": "예제",
+      "NO_MATCH": "\"{{query}}\"와 일치하는 카테고리 또는 모듈을 찾을 수 없습니다.",
+      "NOT_GENERATED": "문서 데이터가 아직 생성되지 않았습니다. {{cmd}} 명령을 실행하세요."
+    },
+    "HOME": {
+      "TITLE": "DUI 엔터프라이즈 컴포넌트 및 아키텍처 문서 센터",
+      "LEAD": "@dotos/dui는 클라우드 네이티브 및 산업용 디지털 트윈 워크벤치를 위한 Angular 컴포넌트 라이브러리로, 15개 핵심 영역과 102개의 독립형 보조 엔트리포인트 모듈로 구성되며 모든 모듈에 API 레퍼런스와 실시간 Interactive Studio를 제공합니다.",
+      "SUBMODULES_COUNT": "하위 모듈 {{count}}개 · 100% 인터랙티브"
+    },
+    "CATEGORY": {
+      "MODULE_LIST": "모듈 목록",
+      "HAS_INTERACTIVE_EXAMPLES": "인터랙티브 예제 포함"
+    },
+    "MODULE": {
+      "ENTRY_POINT_EYEBROW": "MODULE ENTRY POINT · 보조 모듈 엔트리포인트",
+      "EXPORTED_SYMBOLS": "내보낸 심볼 {{count}}개",
+      "TAB_OVERVIEW": "개요",
+      "TAB_API": "API 레퍼런스 ({{count}})",
+      "TAB_EXAMPLES": "인터랙티브 예제",
+      "NO_DESCRIPTION": "설명 없음",
+      "USAGE_EXAMPLE": "사용 예제",
+      "NOT_GENERATED": "이 모듈의 문서 데이터가 아직 생성되지 않았습니다. {{cmd}} 명령을 실행하세요.",
+      "SELECTOR": "선택자: ",
+      "PIPE_NAME": "파이프 이름: ",
+      "COL_NAME": "이름",
+      "COL_TYPE": "타입",
+      "COL_DEFAULT": "기본값",
+      "COL_DESCRIPTION": "설명",
+      "COL_PARAMS": "매개변수",
+      "COL_RETURN_TYPE": "반환값",
+      "SECTION_METHODS": "메서드",
+      "SECTION_PROPERTIES": "속성",
+      "SOURCE_FILE": "소스 파일: ",
+      "PAGE_NAV": "이 페이지 목차"
+    }
   }
 }
