@@ -268,7 +268,7 @@ export class ResizableComponent implements OnInit, OnChanges, AfterViewInit, OnD
       e = e.touches[0];
     }
     const isRtl = typeof document !== 'undefined' && document.documentElement.dir === 'rtl';
-    const physicalDir =
+    const physicalDir: string =
       isRtl && typeof dir === 'string'
         ? dir.replace(/left|right/g, (m) => (m === 'left' ? 'right' : 'left'))
         : dir;
