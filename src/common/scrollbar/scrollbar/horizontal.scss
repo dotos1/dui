@@ -3,16 +3,16 @@
 :host {
   // Sticky scrollbar track scrollbars variables
   --_scrollbar-wrapper-top: var(--_scrollbar-wrapper-x-top);
-  --_scrollbar-wrapper-left: 0;
-  --_scrollbar-wrapper-right: 0;
+  --_scrollbar-wrapper-start: 0;
+  --_scrollbar-wrapper-end: 0;
 
   --_scrollbar-wrapper-height: var(--_scrollbar-thickness);
   --_scrollbar-wrapper-width: var(--viewport-width);
 
   --_scrollbar-track-top: var(--_horizontal-top);
   --_scrollbar-track-bottom: var(--_horizontal-bottom);
-  --_scrollbar-track-right: var(--_horizontal-right);
-  --_scrollbar-track-left: var(--_horizontal-left);
+  --_scrollbar-track-end: var(--_horizontal-end);
+  --_scrollbar-track-start: var(--_horizontal-start);
 
   // Calculate the horizontal thumb size
   --thumb-size: max(calc(var(--viewport-width) * var(--track-size) / var(--content-width)), var(--INTERNAL-scrollbar-thumb-min-size));
@@ -80,9 +80,11 @@
 
 @keyframes scrollbarThumbRTLAnimation {
   from {
+    /* rtl-keep: 针对 W3C CSSWG #4350，Chromium RTL scroll-timeline 水平滑块动画需使用物理 right */
     right: var(--_scrollbar-thumb-transform-from);
   }
   to {
+    /* rtl-keep: 针对 W3C CSSWG #4350，Chromium RTL scroll-timeline 水平滑块动画需使用物理 right */
     right: calc(var(--_scrollbar-thumb-transform-to) * -1);
   }
 }

@@ -1,5 +1,3 @@
-@use "selectors" as selector;
-
 @mixin SetReachedEventsStyles() {
   --reached-offset: 1px;
   --reached-offset-top: var(--reached-offset);
@@ -14,36 +12,17 @@
   --dropped-offset-end: var(--dropped-offset);
 
 
-  @include selector.LTR {
-    ::ng-deep {
-      .scroll-reached-trigger-element,
-      .scroll-dropped-trigger-element {
-        &[trigger="start"] {
-          left: 0;
-          right: unset;
-        }
-
-        &[trigger="end"] {
-          right: 0;
-          left: unset;
-        }
+  ::ng-deep {
+    .scroll-reached-trigger-element,
+    .scroll-dropped-trigger-element {
+      &[trigger="start"] {
+        inset-inline-start: 0;
+        inset-inline-end: unset;
       }
-    }
-  }
 
-  @include selector.RTL {
-    ::ng-deep {
-      .scroll-reached-trigger-element,
-      .scroll-dropped-trigger-element {
-        &[trigger="start"] {
-          right: 0;
-          left: unset;
-        }
-
-        &[trigger="end"] {
-          left: 0;
-          right: unset;
-        }
+      &[trigger="end"] {
+        inset-inline-end: 0;
+        inset-inline-start: unset;
       }
     }
   }
@@ -63,8 +42,7 @@
     .ng-scroll-dropped-wrapper {
       visibility: hidden;
       top: 0;
-      left: 0;
-      right: 0;
+      inset-inline: 0;
       bottom: 0;
       min-width: calc(var(--viewport-width) * 1px);
       min-height: calc(var(--viewport-height) * 1px);
@@ -94,8 +72,7 @@
       background: red;
 
       &[trigger="top"], &[trigger="bottom"] {
-        left: 0;
-        right: 0;
+        inset-inline: 0;
       }
 
       &[trigger="start"], &[trigger="end"] {
@@ -127,8 +104,7 @@
     background: blue;
 
     &[trigger="top"], &[trigger="bottom"] {
-      left: 0;
-      right: 0;
+      inset-inline: 0;
     }
 
     &[trigger="start"], &[trigger="end"] {

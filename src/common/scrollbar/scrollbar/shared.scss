@@ -1,8 +1,7 @@
 :host {
   position: absolute;
   top: 0;
-  left: 0;
-  right: 0;
+  inset-inline: 0;
   bottom: 0;
   pointer-events: none;
   min-width: calc(var(--viewport-width) * 1px);
@@ -11,8 +10,8 @@
 
 .ng-scrollbar-sticky {
   top: calc(var(--_scrollbar-wrapper-top) * 1px);
-  left: calc(var(--_scrollbar-wrapper-left) * 1px);
-  right: calc(var(--_scrollbar-wrapper-right) * 1px);
+  inset-inline-start: calc(var(--_scrollbar-wrapper-start) * 1px);
+  inset-inline-end: calc(var(--_scrollbar-wrapper-end) * 1px);
   height: calc(var(--_scrollbar-wrapper-height) * 1px);
   width: calc(var(--_scrollbar-wrapper-width) * 1px);
   position: sticky;
@@ -31,8 +30,8 @@
   // Set the proper direction of size transition on hover
   top: var(--_scrollbar-track-top);
   bottom: var(--_scrollbar-track-bottom);
-  right: var(--_scrollbar-track-right);
-  left: var(--_scrollbar-track-left);
+  inset-inline-end: var(--_scrollbar-track-end);
+  inset-inline-start: var(--_scrollbar-track-start);
   transition: var(--INTERNAL-scrollbar-track-wrapper-transition);
   position: absolute;
   overflow: hidden;
