@@ -687,7 +687,7 @@ $input-height: 3rem !default;
       }
 
       .ranges, .calendar {
-        float: inline-start;
+        float: left; float: inline-start;
       }
     }
   }
@@ -720,7 +720,7 @@ $input-height: 3rem !default;
     &.ltr,
     &.rtl {
       .ranges {
-        float: inline-start;
+        float: left; float: inline-start;
       }
     }
 

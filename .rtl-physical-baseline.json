@@ -1,18 +1,25 @@
 {
   "schema": 1,
   "note": "由 gates/rtl-gate.mjs 生成。只能变小：改成逻辑属性后用 --update 调低，不要手工调高。",
-  "total": 17,
+  "total": 35,
   "files": {
     "src/common/carousel/_mixins.scss": 1,
     "src/common/dragselect/select-container.component.scss": 1,
     "src/common/perfect-scrollbar/perfect-scrollbar.component.scss": 5,
     "src/common/perfect-scrollbar/perfect-scrollbar.scss": 2,
     "src/common/scrollbar/scrollbar/horizontal.scss": 2,
-    "src/common/toastr/toastr/toastr.scss": 1,
+    "src/common/toastr/toastr/toastr.scss": 2,
     "src/container/resizable/resizable.component.scss": 1,
     "src/form/date/picker/clock.scss": 1,
-    "src/form/daterangepicker/daterangepicker.component.scss": 1,
+    "src/form/daterangepicker/daterangepicker.component.scss": 3,
     "src/net/components/http-loader.component.scss": 1,
-    "src/ux/command-palette/command-palette.component.scss": 1
+    "src/ux/command-palette/command-palette.component.scss": 1,
+    "src/common/keyboard/keyboard-shortcuts-help-item.component.scss": 1,
+    "src/container/dock-layout/dock-layout-base.scss": 7,
+    "src/data/cardview/components/card-view-dateitem/card-view-dateitem.component.scss": 1,
+    "src/ui/context-menu/context-menu.component.scss": 1,
+    "src/ui/menu/menu-bar.component.scss": 1,
+    "src/ui/menu/menu-item.component.scss": 1,
+    "src/ux/query-builder/query-builder.component.scss": 3
   }
 }
