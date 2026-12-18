@@ -30,12 +30,11 @@ tree-viewport {
 tree-root .angular-tree-component-rtl {
   direction: rtl;
 }
-tree-root .angular-tree-component-rtl .toggle-children-wrapper-collapsed .toggle-children {
-  transform: rotate(180deg) !important;
-}
-tree-root .angular-tree-component-rtl .tree-children {
-  padding-right: 20px;
-  padding-left: 0;
+tree-root .angular-tree-component-rtl .toggle-children-wrapper-collapsed .toggle-children,
+[dir='rtl'] tree-root .toggle-children-wrapper-collapsed .toggle-children,
+tree-root .angular-tree-component-rtl .toggle-children-wrapper mat-icon,
+[dir='rtl'] tree-root .toggle-children-wrapper mat-icon {
+  transform: scaleX(-1);
 }
 .tree-node {
     border: 10px;
@@ -58,10 +57,10 @@ tree-root .angular-tree-component-rtl .tree-children {
 }
 
 .tree-children.tree-children-no-padding {
-  padding-left: 0
+  padding-inline-start: 0;
  }
 .tree-children {
-  padding-left: 20px; overflow: hidden
+  padding-inline-start: 20px; overflow: hidden
  }
  .toggle-children-wrapper {
    height: 40px;
@@ -81,7 +80,7 @@ tree-root .angular-tree-component-rtl .tree-children {
    width: 24px;
    position: relative;
    top: 1px;
-   padding-right: 25px;
+   padding-inline-end: 25px;
  }
 
 .node-drop-slot {
@@ -104,7 +103,7 @@ tree-root .angular-tree-component-rtl .tree-children {
   align-items: center
 }
 .node-content-title{
-  padding-left: 10px
+  padding-inline-start: 10px
 }
 .empty-tree-drop-slot .node-drop-slot {
   height: 40px;
@@ -131,3 +130,7 @@ tree-node-checkbox {
 .dui-phone-tree-list { flex: 1; min-height: 0; overflow-y: auto; }
 .dui-phone-tree-row { display: flex; align-items: center; gap: 4px; min-height: 48px; padding-inline: 4px 12px; border-block-end: 1px solid var(--mat-divider-color, rgba(128, 128, 128, .2)); }
 .dui-phone-tree-main { flex: 1; min-width: 0; min-height: 44px; justify-content: flex-start; text-align: start; height: auto; }
+[dir='rtl'] .dui-phone-tree-back mat-icon,
+[dir='rtl'] .dui-phone-tree-row > mat-icon {
+  transform: scaleX(-1);
+}

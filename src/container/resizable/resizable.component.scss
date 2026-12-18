@@ -40,10 +40,11 @@
 .dui-grabber.dui-left::after, .dui-grabber.dui-right::after {
   width: 2px;
   height: 100%;
-  left: 50%;
+  inset-inline-start: 50%;
 }
 
 .dui-grabber.dui-top::before, .dui-grabber.dui-bottom::before {
+  /* rtl-keep: 与 translateX(-50%) 耦合实现水平居中，LTR/RTL 下均居中对称 */
   left: 50%;
   top: 4px;
   transform: translateX(-50%);
@@ -51,7 +52,7 @@
 
 .dui-grabber.dui-left::before, .dui-grabber.dui-right::before {
   top: 50%;
-  left: 4px;
+  inset-inline-start: 4px;
   transform: translateY(-50%);
 }
 
@@ -112,4 +113,14 @@
   cursor: nwse-resize;
   bottom: -5px;
   inset-inline-end: -5px;
+}
+
+[dir='rtl'] .dui-grabber.dui-top-left,
+[dir='rtl'] .dui-grabber.dui-bottom-right {
+  cursor: nesw-resize;
+}
+
+[dir='rtl'] .dui-grabber.dui-top-right,
+[dir='rtl'] .dui-grabber.dui-bottom-left {
+  cursor: nwse-resize;
 }

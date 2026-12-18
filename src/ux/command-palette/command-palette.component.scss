@@ -24,6 +24,7 @@
     position: fixed;
     margin: 10vh auto;
     top: 0;
+    /* rtl-keep: 与 translateX(-50%) 耦合实现水平居中，LTR/RTL 下均居中对称 */
     left: 50%;
     transform: translateX(-50%);
     width: 448px;
