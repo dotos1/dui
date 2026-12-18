@@ -169,5 +169,136 @@
       "SOURCE_FILE": "Source file: ",
       "PAGE_NAV": "On this page"
     }
+  },
+  "STUDIO": {
+    "EDITOR": {
+      "CURSOR": "Ln {{line}}, Col {{col}}",
+      "COMPILE_MS": "Compiled in {{ms}} ms",
+      "COPIED": "Copied",
+      "COPY": "Copy",
+      "RUN": "▶ Run"
+    },
+    "SANDBOX": {
+      "ERR_ROOT_OBJECT": "State data root must be a JSON object, e.g. { \"title\": \"...\" }",
+      "ERR_STATE_PARSE": "Failed to parse state JSON: {{error}}",
+      "ERR_COMPILE": "Template compilation failed: {{error}}",
+      "ERR_RENDER": "Template rendering failed: {{error}}",
+      "ERR_RENDER_ROLLBACK": "Rendering failed after state update (rolled back): {{error}}"
+    },
+    "HERO": {
+      "STATUS_PILL": "LIVE INTERACTIVE STUDIO",
+      "COPIED": "Copied!",
+      "CLICK_TO_COPY": "Click to copy",
+      "METRIC_TOTAL": "Total exports",
+      "METRIC_UI": "Components / Directives / Modules",
+      "METRIC_LOGIC": "Services / Pipes / Classes",
+      "METRIC_TYPES": "Interfaces / Constants / Enums",
+      "QUICK_ACTIONS": "Quick presets:"
+    },
+    "STAGE": {
+      "TITLE": "Interactive Stage",
+      "LIVE_TOGGLE": "⚡ Live Code Sandbox",
+      "THEME_BLUEPRINT": "Blueprint grid",
+      "THEME_LIGHT": "Light canvas",
+      "THEME_DARK": "Dark canvas"
+    },
+    "DEMO": {
+      "COLOR_PRIMARY_PREVIEW": "Primary button preview",
+      "COLOR_DESC": "Selected color: {{color}} · Space: {{space}} · Checkerboard: {{checkerboard}}",
+      "STATE_ON": "On",
+      "STATE_OFF": "Off",
+      "DURATION": "Duration: {{ms}}ms",
+      "LOOP_STATE": "Loop: {{state}}",
+      "REPLAY_ANIMATION": "Replay animation ({{option}})",
+      "CAROUSEL_METRIC": "{{metric}} · Interval {{ms}}ms",
+      "CAROUSEL_OVERRIDE_TITLE": "Current override title: {{title}}",
+      "OVERLAY_META": "Placement/Mode: {{option}} · Value: {{value}}",
+      "OVERLAY_PREVIEW_TITLE": "Live overlay & notification preview ({{moduleId}})",
+      "OVERLAY_SWITCH_STATE": "Current toggle state: {{state}}",
+      "OVERLAY_OPEN": "Active / Open",
+      "OVERLAY_CLOSED": "Closed / Idle",
+      "OVERLAY_POPOVER_EXPANDED": "Overlay / Popover expanded (alignment: {{option}})",
+      "DND_SELECTED": "Selected cards: ",
+      "DND_SIZE": "Size/Step: ",
+      "DND_STRATEGY": "Strategy: ",
+      "DND_ZONE_SOURCE": "Source zone",
+      "DND_ZONE_TARGET": "Target zone",
+      "DND_TRANSFER": "Transfer zone",
+      "COPY_OR_RUN": "Copy / Run",
+      "CURRENT_STRATEGY": "Current strategy: ",
+      "PARAM_THRESHOLD": "Threshold: ",
+      "STATE_SWITCH": "Toggle state: ",
+      "CORE_TITLE": "Runtime state table & pipeline sandbox ({{importPath}})",
+      "BASE64_DIGEST": "Base64 digest: ",
+      "WRITE_STATE_ENTRY": "Write state entry",
+      "COL_KEY": "Key / Channel",
+      "COL_PAYLOAD": "Payload",
+      "COL_TTL": "Lifecycle / Policy",
+      "COL_ACTIONS": "Action",
+      "REMOVE": "Remove",
+      "ACTIVE_FORMAT": "Active format / segment: {{option}}",
+      "RANGE_LOWER": "Lower bound: ",
+      "RANGE_UPPER": "Current / Upper bound: ",
+      "SAVE": "Save",
+      "CALIBRATE": "Calibrate",
+      "SPACING": "Spacing {{px}}px",
+      "PIPE_BYTES": "bytes size conversion pipe",
+      "PIPE_KEBAB": "camelCaseToDash hyphenation pipe",
+      "PIPE_BASE64": "Base64 / Image quality codec preview",
+      "UX_META": "Mode: {{option}} · Size/Offset: {{value}}",
+      "ADD_RULE": "Add condition rule"
+    },
+    "CONTROLS": {
+      "TITLE": "Live Parameter Deck",
+      "CURRENT_SYMBOL": "Inspected exported symbol ({{count}}):"
+    },
+    "CONSOLE": {
+      "TITLE": "Event Inspector",
+      "CLEAR": "Clear"
+    },
+    "CODE": {
+      "TITLE": "Live Code Editor (hot compiles on edit; Ctrl/Cmd + Enter to run immediately)",
+      "SUBTITLE": "Use state (from state JSON) and log(label, payload?) (streams to the Event Inspector) directly in templates · Target symbol: {{symbol}} · Import path: {{importPath}}",
+      "RESET": "Reset default code",
+      "OPEN_STACKBLITZ": "Open in StackBlitz",
+      "TAB_HTML": "Edit HTML template",
+      "TAB_JSON": "Edit state JSON",
+      "TAB_TS": "Full TypeScript integration (read-only)",
+      "USAGE_CHEATSHEET": "Inspected symbol usage cheatsheet (synced with controls)",
+      "DIAG_STATE_ERR": "State JSON error",
+      "DIAG_COMPILE_ERR": "Template compile error",
+      "DIAG_RENDER_ERR": "Render error",
+      "DIAG_KEPT_PREV": " · Previous frame preserved",
+      "DIAG_RECOMPILED": "Template hot-compiled in place · {{ms}} ms",
+      "DIAG_PATCHED": "State hot-patched (no recompile) · {{ms}} ms"
+    },
+    "LOG": {
+      "MOUNTED": "Mounted interactive studio for {{importPath}}",
+      "SELECT_EXPORT": "Switched inspected symbol: {{name}}",
+      "SET_CANVAS_THEME": "Switched stage canvas theme",
+      "UPDATE_PARAM": "Updated parameter [{{label}}]",
+      "ADJUST_NUMERIC": "Adjusted numeric value [{{label}}]",
+      "SELECT_OPTION": "Switched option [{{label}}]",
+      "TOGGLE_SWITCH": "Toggled switch [{{label}}]",
+      "RUN_ACTION": "Triggered action: {{label}}",
+      "COLOR_CHANGE": "ColorChange event emitted",
+      "CAROUSEL_SWITCH": "Carousel switched to slide #{{index}}",
+      "CAROUSEL_JUMP": "Jumped to slide #{{index}} via indicator",
+      "DND_TRANSFER": "dndDrop transferred card [{{id}}]",
+      "DND_TOGGLE": "Toggled selection [{{id}}]",
+      "COPIED_CHARS": "Copied {{count}} characters to clipboard",
+      "REMOVE_KEY": "Removed storage key: {{key}}",
+      "REMOVE_RULE": "Removed query rule #{{index}}",
+      "LIVE_ON": "Live Code Sandbox enabled",
+      "LIVE_OFF": "Live Code Sandbox disabled",
+      "RESET_CODE": "Reset to default code",
+      "HOT_COMPILED": "Template hot-compiled in place",
+      "SANDBOX_PREFIX": "[Sandbox] {{label}}",
+      "CLEARED": "Cleared event inspector"
+    },
+    "STACKBLITZ": {
+      "TITLE": "@dotos/dui Live Example · {{moduleId}}",
+      "DESC": "{{title}} (exported from testdui Live Code Sandbox, source module {{importPath}})"
+    }
   }
 }

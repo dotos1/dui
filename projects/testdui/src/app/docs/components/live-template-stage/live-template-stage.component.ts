@@ -24,9 +24,11 @@ import {
   ɵcompileComponent,
 } from '@angular/core';
 
+import { TranslationService } from '@dotos1/dui/translator';
 import { liveSandboxRuntimeImports } from './live-sandbox.runtime-scope';
 import {
   JsonObject,
+  LIVE_SANDBOX_ROOT_OBJECT_ERROR_KEY,
   LiveCompilePhase,
   LiveCompileStatus,
   LiveStageEvent,
@@ -208,6 +210,23 @@ export class LiveTemplateStageComponent implements OnChanges, OnDestroy {
   private readonly cdr = inject(ChangeDetectorRef);
 
   /**
+   * Optional translation service for diagnostic messages.
+   * @zh 可选注入的翻译服务，用于格式化沙箱诊断信息。
+   */
+  private readonly translation = inject(TranslationService, { optional: true });
+
+  /**
+   * Formats a localized diagnostic message.
+   * @zh 格式化本地化诊断信息。
+   * @param key - Translation key / 翻译键
+   * @param params - Interpolation parameters / 插值参数
+   * @returns Localized string / 翻译结果
+   */
+  private t(key: string, params?: Record<string, unknown>): string {
+    return this.translation ? this.translation.instant(key, params) : key;
+  }
+
+  /**
    * Stable logger bound to this stage.
    * @zh 绑定到本舞台的稳定 log 回调。
    */
@@ -281,9 +300,9 @@ export class LiveTemplateStageComponent implements OnChanges, OnDestroy {
     const start = performance.now();
     let state: JsonObject;
     try {
-      state = parseJsonObject(this.stateJson ?? '');
+      state = parseJsonObject(this.stateJson ?? '', this.t(LIVE_SANDBOX_ROOT_OBJECT_ERROR_KEY));
     } catch (err) {
-      this.report(false, false, 'state', `状态 JSON 解析失败：${errorMessage(err)}`, start);
+      this.report(false, false, 'state', this.t('STUDIO.SANDBOX.ERR_STATE_PARSE', { error: errorMessage(err) }), start);
       return;
     }
 
@@ -310,7 +329,7 @@ export class LiveTemplateStageComponent implements OnChanges, OnDestroy {
         elementInjector: this.injector,
       });
     } catch (err) {
-      this.report(false, true, 'compile', `模板编译失败：${errorMessage(err)}`, start);
+      this.report(false, true, 'compile', this.t('STUDIO.SANDBOX.ERR_COMPILE', { error: errorMessage(err) }), start);
       return;
     }
 
@@ -321,7 +340,7 @@ export class LiveTemplateStageComponent implements OnChanges, OnDestroy {
       trial.changeDetectorRef.detectChanges();
     } catch (err) {
       this.safeDestroy(trial);
-      this.report(false, true, 'render', `模板渲染失败：${errorMessage(err)}`, start);
+      this.report(false, true, 'render', this.t('STUDIO.SANDBOX.ERR_RENDER', { error: errorMessage(err) }), start);
       return;
     }
 
@@ -356,7 +375,7 @@ export class LiveTemplateStageComponent implements OnChanges, OnDestroy {
       } catch {
         // 回滚后仍失败时保持现有 DOM，不再继续抛出
       }
-      this.report(false, false, 'render', `状态更新后渲染失败（已回滚）：${errorMessage(err)}`, start);
+      this.report(false, false, 'render', this.t('STUDIO.SANDBOX.ERR_RENDER_ROLLBACK', { error: errorMessage(err) }), start);
       return;
     }
     ref.changeDetectorRef.markForCheck();

@@ -83,15 +83,22 @@ export function isJsonObject(value: JsonValue | undefined): value is JsonObject 
 }
 
 /**
+ * Translation key for the error raised when state JSON root is not a plain object.
+ * @zh 状态 JSON 根节点非对象时的错误信息翻译键。
+ */
+export const LIVE_SANDBOX_ROOT_OBJECT_ERROR_KEY = 'STUDIO.SANDBOX.ERR_ROOT_OBJECT';
+
+/**
  * Parses JSON text into a `JsonObject`, throwing on syntax error or non-object root.
  * @zh 将 JSON 文本解析为 `JsonObject`；语法错误或根节点非对象时抛出异常。
  * @param text - JSON source / JSON 源文本
+ * @param rootObjectErrorMessage - Optional custom error message / 可选自定义错误文案
  * @returns Parsed object / 解析后的对象
  */
-export function parseJsonObject(text: string): JsonObject {
+export function parseJsonObject(text: string, rootObjectErrorMessage?: string): JsonObject {
   const parsed: JsonValue = JSON.parse(text.trim() === '' ? '{}' : text);
   if (!isJsonObject(parsed)) {
-    throw new Error('状态数据的根节点必须是 JSON 对象，例如 { "title": "..." }');
+    throw new Error(rootObjectErrorMessage || LIVE_SANDBOX_ROOT_OBJECT_ERROR_KEY);
   }
   return parsed;
 }

@@ -169,5 +169,136 @@
       "SOURCE_FILE": "الملف المصدري: ",
       "PAGE_NAV": "في هذه الصفحة"
     }
+  },
+  "STUDIO": {
+    "EDITOR": {
+      "CURSOR": "السطر {{line}}، العمود {{col}}",
+      "COMPILE_MS": "التجميع {{ms}} مللي ثانية",
+      "COPIED": "تم النسخ",
+      "COPY": "نسخ",
+      "RUN": "▶ تشغيل"
+    },
+    "SANDBOX": {
+      "ERR_ROOT_OBJECT": "يجب أن يكون جذر بيانات الحالة كائن JSON، مثل { \"title\": \"...\" }",
+      "ERR_STATE_PARSE": "فشل تحليل JSON للحالة: {{error}}",
+      "ERR_COMPILE": "فشل تجميع القالب: {{error}}",
+      "ERR_RENDER": "فشل تصيير القالب: {{error}}",
+      "ERR_RENDER_ROLLBACK": "فشل التصيير بعد تحديث الحالة (تم التراجع): {{error}}"
+    },
+    "HERO": {
+      "STATUS_PILL": "الاستوديو التفاعلي المباشر",
+      "COPIED": "تم النسخ!",
+      "CLICK_TO_COPY": "انقر للنسخ",
+      "METRIC_TOTAL": "إجمالي الرموز المُصدَّرة",
+      "METRIC_UI": "المكونات / التوجيهات / الوحدات",
+      "METRIC_LOGIC": "الخدمات / الأنابيب / الفئات",
+      "METRIC_TYPES": "الواجهات / الثوابت / التعدادات",
+      "QUICK_ACTIONS": "إعدادات تفاعلية سريعة:"
+    },
+    "STAGE": {
+      "TITLE": "منصة المعاينة التفاعلية المباشرة",
+      "LIVE_TOGGLE": "⚡ بيئة التشغيل المباشر للشيفرة",
+      "THEME_BLUEPRINT": "شبكة المخطط",
+      "THEME_LIGHT": "خلفية فاتحة",
+      "THEME_DARK": "خلفية داكنة"
+    },
+    "DEMO": {
+      "COLOR_PRIMARY_PREVIEW": "معاينة الزر الأساسي",
+      "COLOR_DESC": "اللون المحدد: {{color}} · الفضاء: {{space}} · شبكة التباين: {{checkerboard}}",
+      "STATE_ON": "مُفعَّل",
+      "STATE_OFF": "مُعطَّل",
+      "DURATION": "المدة: {{ms}} مللي ثانية",
+      "LOOP_STATE": "التكرار: {{state}}",
+      "REPLAY_ANIMATION": "إعادة تشغيل الحركة ({{option}})",
+      "CAROUSEL_METRIC": "{{metric}} · الفاصل {{ms}} مللي ثانية",
+      "CAROUSEL_OVERRIDE_TITLE": "عنوان التجاوز الحالي: {{title}}",
+      "OVERLAY_META": "الموضع/الوضع: {{option}} · القيمة: {{value}}",
+      "OVERLAY_PREVIEW_TITLE": "معاينة الطبقة العائمة والإشعارات المباشرة ({{moduleId}})",
+      "OVERLAY_SWITCH_STATE": "حالة التبديل الحالية: {{state}}",
+      "OVERLAY_OPEN": "نشط / مفتوح",
+      "OVERLAY_CLOSED": "مغلق / خامل",
+      "OVERLAY_POPOVER_EXPANDED": "تم توسيع الطبقة العائمة / البطاقة المنبثقة (المحاذاة: {{option}})",
+      "DND_SELECTED": "البطاقات المحددة: ",
+      "DND_SIZE": "الحجم/الخطوة: ",
+      "DND_STRATEGY": "الاستراتيجية: ",
+      "DND_ZONE_SOURCE": "منطقة المصدر",
+      "DND_ZONE_TARGET": "منطقة الهدف",
+      "DND_TRANSFER": "نقل بين المناطق",
+      "COPY_OR_RUN": "نسخ / تشغيل",
+      "CURRENT_STRATEGY": "الاستراتيجية الحالية: ",
+      "PARAM_THRESHOLD": "الحد: ",
+      "STATE_SWITCH": "حالة المفتاح: ",
+      "CORE_TITLE": "جدول حالة وقت التشغيل وبيئة الاختبار ({{importPath}})",
+      "BASE64_DIGEST": "ملخص Base64: ",
+      "WRITE_STATE_ENTRY": "إضافة إدخال حالة",
+      "COL_KEY": "المفتاح / القناة",
+      "COL_PAYLOAD": "القيمة الحالية",
+      "COL_TTL": "دورة الحياة / السياسة",
+      "COL_ACTIONS": "إجراء",
+      "REMOVE": "إزالة",
+      "ACTIVE_FORMAT": "التنسيق / القسم النشط: {{option}}",
+      "RANGE_LOWER": "الحد الأدنى: ",
+      "RANGE_UPPER": "القيمة الحالية / الحد الأعلى: ",
+      "SAVE": "حفظ",
+      "CALIBRATE": "معايرة",
+      "SPACING": "التباعد {{px}}px",
+      "PIPE_BYTES": "أنبوب تحويل حجم البايتات (bytes)",
+      "PIPE_KEBAB": "أنبوب تحويل camelCaseToDash",
+      "PIPE_BASE64": "معاينة ترميز Base64 / جودة الصورة",
+      "UX_META": "الوضع: {{option}} · الحجم/الإزاحة: {{value}}",
+      "ADD_RULE": "إضافة قاعدة شرطية"
+    },
+    "CONTROLS": {
+      "TITLE": "لوحة التحكم المباشر بالمعاملات",
+      "CURRENT_SYMBOL": "الرمز المُصدَّر قيد الفحص ({{count}}):"
+    },
+    "CONSOLE": {
+      "TITLE": "مراقب الأحداث والحالة المباشر",
+      "CLEAR": "مسح"
+    },
+    "CODE": {
+      "TITLE": "محرر الشيفرة المباشر (تجميع فوري عند التحرير، وCtrl/Cmd + Enter للتشغيل فورًا)",
+      "SUBTITLE": "يمكن استخدام state (من JSON الحالة) وlog(label, payload?) (تتدفق إلى مراقب الأحداث) مباشرة في القالب · الرمز المستهدف: {{symbol}} · مسار الاستيراد: {{importPath}}",
+      "RESET": "إعادة تعيين الشيفرة الافتراضية",
+      "OPEN_STACKBLITZ": "فتح في StackBlitz",
+      "TAB_HTML": "تحرير قالب HTML",
+      "TAB_JSON": "تحرير بيانات الحالة JSON",
+      "TAB_TS": "مثال تكامل TypeScript الكامل (للقراءة فقط)",
+      "USAGE_CHEATSHEET": "مرجع سريع لاستخدام الرمز المحدد (متزامن مع لوحة التحكم)",
+      "DIAG_STATE_ERR": "خطأ في JSON الحالة",
+      "DIAG_COMPILE_ERR": "خطأ في تجميع القالب",
+      "DIAG_RENDER_ERR": "خطأ في التصيير",
+      "DIAG_KEPT_PREV": " · تم الاحتفاظ بالإطار السابق",
+      "DIAG_RECOMPILED": "تم التجميع الفوري للقالب · {{ms}} مللي ثانية",
+      "DIAG_PATCHED": "تم تحديث الحالة مباشرة (دون إعادة تجميع) · {{ms}} مللي ثانية"
+    },
+    "LOG": {
+      "MOUNTED": "تم تحميل الاستوديو التفاعلي لوحدة {{importPath}}",
+      "SELECT_EXPORT": "تم التبديل إلى الرمز: {{name}}",
+      "SET_CANVAS_THEME": "تم تبديل خلفية منصة المعاينة",
+      "UPDATE_PARAM": "تم تحديث المعامل [{{label}}]",
+      "ADJUST_NUMERIC": "تم ضبط القيمة الرقمية [{{label}}]",
+      "SELECT_OPTION": "تم تبديل الخيار [{{label}}]",
+      "TOGGLE_SWITCH": "تم تبديل المفتاح [{{label}}]",
+      "RUN_ACTION": "تم تنفيذ الإجراء: {{label}}",
+      "COLOR_CHANGE": "تم إطلاق حدث ColorChange",
+      "CAROUSEL_SWITCH": "تم التبديل إلى الشريحة رقم {{index}}",
+      "CAROUSEL_JUMP": "تم الانتقال إلى الشريحة رقم {{index}} عبر المؤشر",
+      "DND_TRANSFER": "نقل dndDrop البطاقة [{{id}}] بين المناطق",
+      "DND_TOGGLE": "تم تبديل التحديد [{{id}}]",
+      "COPIED_CHARS": "تم نسخ {{count}} حرفًا إلى الحافظة",
+      "REMOVE_KEY": "تمت إزالة مفتاح التخزين: {{key}}",
+      "REMOVE_RULE": "تم حذف شرط الاستعلام #{{index}}",
+      "LIVE_ON": "تم تفعيل بيئة التشغيل المباشر للشيفرة",
+      "LIVE_OFF": "تم إيقاف بيئة التشغيل المباشر للشيفرة",
+      "RESET_CODE": "تمت إعادة التعيين إلى الشيفرة الافتراضية",
+      "HOT_COMPILED": "تم التجميع الفوري للقالب",
+      "SANDBOX_PREFIX": "[بيئة الاختبار] {{label}}",
+      "CLEARED": "تم مسح مراقب الأحداث"
+    },
+    "STACKBLITZ": {
+      "TITLE": "مثال مباشر لـ @dotos/dui · {{moduleId}}",
+      "DESC": "{{title}} (مُصدَّر من بيئة التشغيل المباشر في testdui، الوحدة المصدرية {{importPath}})"
+    }
   }
 }

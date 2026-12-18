@@ -169,5 +169,136 @@
       "SOURCE_FILE": "소스 파일: ",
       "PAGE_NAV": "이 페이지 목차"
     }
+  },
+  "STUDIO": {
+    "EDITOR": {
+      "CURSOR": "{{line}}행 {{col}}열",
+      "COMPILE_MS": "컴파일 {{ms}} ms",
+      "COPIED": "복사됨",
+      "COPY": "복사",
+      "RUN": "▶ 실행"
+    },
+    "SANDBOX": {
+      "ERR_ROOT_OBJECT": "상태 데이터의 루트는 JSON 객체여야 합니다(예: { \"title\": \"...\" })",
+      "ERR_STATE_PARSE": "상태 JSON 파싱 실패: {{error}}",
+      "ERR_COMPILE": "템플릿 컴파일 실패: {{error}}",
+      "ERR_RENDER": "템플릿 렌더링 실패: {{error}}",
+      "ERR_RENDER_ROLLBACK": "상태 업데이트 후 렌더링 실패(롤백됨): {{error}}"
+    },
+    "HERO": {
+      "STATUS_PILL": "LIVE INTERACTIVE STUDIO · 실시간 인터랙티브 스튜디오",
+      "COPIED": "복사됨!",
+      "CLICK_TO_COPY": "클릭하여 복사",
+      "METRIC_TOTAL": "전체 내보내기 수",
+      "METRIC_UI": "컴포넌트 / 디렉티브 / 모듈",
+      "METRIC_LOGIC": "서비스 / 파이프 / 클래스",
+      "METRIC_TYPES": "인터페이스 / 상수 / 열거형",
+      "QUICK_ACTIONS": "빠른 프리셋:"
+    },
+    "STAGE": {
+      "TITLE": "실시간 인터랙티브 스테이지",
+      "LIVE_TOGGLE": "⚡ 라이브 코드 샌드박스",
+      "THEME_BLUEPRINT": "블루프린트 그리드",
+      "THEME_LIGHT": "밝은 캔버스",
+      "THEME_DARK": "어두운 캔버스"
+    },
+    "DEMO": {
+      "COLOR_PRIMARY_PREVIEW": "기본 버튼 미리보기",
+      "COLOR_DESC": "선택한 색상: {{color}} · 공간: {{space}} · 체커보드 대비: {{checkerboard}}",
+      "STATE_ON": "켜짐",
+      "STATE_OFF": "꺼짐",
+      "DURATION": "지속 시간: {{ms}}ms",
+      "LOOP_STATE": "반복 상태: {{state}}",
+      "REPLAY_ANIMATION": "애니메이션 다시 재생 ({{option}})",
+      "CAROUSEL_METRIC": "{{metric}} · 간격 {{ms}}ms",
+      "CAROUSEL_OVERRIDE_TITLE": "현재 재정의 제목: {{title}}",
+      "OVERLAY_META": "위치/모드: {{option}} · 값: {{value}}",
+      "OVERLAY_PREVIEW_TITLE": "실시간 오버레이 및 알림 미리보기 ({{moduleId}})",
+      "OVERLAY_SWITCH_STATE": "현재 토글 상태: {{state}}",
+      "OVERLAY_OPEN": "활성 / 열림",
+      "OVERLAY_CLOSED": "닫힘 / 유휴",
+      "OVERLAY_POPOVER_EXPANDED": "오버레이 / 팝오버 펼쳐짐 (정렬: {{option}})",
+      "DND_SELECTED": "선택된 카드: ",
+      "DND_SIZE": "크기/단계: ",
+      "DND_STRATEGY": "전략: ",
+      "DND_ZONE_SOURCE": "원본 영역",
+      "DND_ZONE_TARGET": "대상 영역",
+      "DND_TRANSFER": "영역 이동",
+      "COPY_OR_RUN": "복사 / 실행",
+      "CURRENT_STRATEGY": "현재 전략: ",
+      "PARAM_THRESHOLD": "임계값: ",
+      "STATE_SWITCH": "상태 스위치: ",
+      "CORE_TITLE": "런타임 상태 테이블 및 파이프라인 샌드박스 ({{importPath}})",
+      "BASE64_DIGEST": "Base64 요약: ",
+      "WRITE_STATE_ENTRY": "상태 항목 기록",
+      "COL_KEY": "키 / 채널",
+      "COL_PAYLOAD": "현재 값 (Payload)",
+      "COL_TTL": "수명 주기 / 정책",
+      "COL_ACTIONS": "작업",
+      "REMOVE": "제거",
+      "ACTIVE_FORMAT": "활성 형식 / 세그먼트: {{option}}",
+      "RANGE_LOWER": "구간 하한: ",
+      "RANGE_UPPER": "현재 값 / 상한: ",
+      "SAVE": "저장",
+      "CALIBRATE": "보정",
+      "SPACING": "간격 {{px}}px",
+      "PIPE_BYTES": "bytes 용량 변환 파이프",
+      "PIPE_KEBAB": "camelCaseToDash 하이픈 변환 파이프",
+      "PIPE_BASE64": "Base64 / 이미지 품질 코덱 미리보기",
+      "UX_META": "모드: {{option}} · 크기/오프셋: {{value}}",
+      "ADD_RULE": "조건 규칙 추가"
+    },
+    "CONTROLS": {
+      "TITLE": "실시간 파라미터 컨트롤 데크",
+      "CURRENT_SYMBOL": "현재 검사 중인 내보내기 심볼 ({{count}}개):"
+    },
+    "CONSOLE": {
+      "TITLE": "실시간 이벤트 및 상태 인스펙터",
+      "CLEAR": "지우기"
+    },
+    "CODE": {
+      "TITLE": "라이브 코드 편집기 (편집 즉시 핫 컴파일, Ctrl/Cmd + Enter로 즉시 실행)",
+      "SUBTITLE": "템플릿에서 state(상태 JSON)와 log(label, payload?)(오른쪽 이벤트 인스펙터로 출력)를 바로 사용 가능 · 대상 심볼: {{symbol}} · 가져오기 경로: {{importPath}}",
+      "RESET": "기본 코드로 재설정",
+      "OPEN_STACKBLITZ": "StackBlitz에서 열기",
+      "TAB_HTML": "HTML 템플릿 편집",
+      "TAB_JSON": "상태 데이터 JSON 편집",
+      "TAB_TS": "전체 TypeScript 통합 예제(읽기 전용)",
+      "USAGE_CHEATSHEET": "검사 중인 심볼 사용법 요약 (오른쪽 제어판과 실시간 동기화)",
+      "DIAG_STATE_ERR": "상태 JSON 오류",
+      "DIAG_COMPILE_ERR": "템플릿 컴파일 오류",
+      "DIAG_RENDER_ERR": "렌더링 오류",
+      "DIAG_KEPT_PREV": " · 이전 프레임 뷰 유지됨",
+      "DIAG_RECOMPILED": "템플릿 즉시 핫 컴파일됨 · {{ms}} ms",
+      "DIAG_PATCHED": "상태 핫 교체됨(재컴파일 없음) · {{ms}} ms"
+    },
+    "LOG": {
+      "MOUNTED": "{{importPath}} 인터랙티브 스튜디오가 마운트되었습니다",
+      "SELECT_EXPORT": "검사 심볼 변경: {{name}}",
+      "SET_CANVAS_THEME": "스테이지 캔버스 배경 변경",
+      "UPDATE_PARAM": "매개변수 업데이트 [{{label}}]",
+      "ADJUST_NUMERIC": "숫자 값 조정 [{{label}}]",
+      "SELECT_OPTION": "옵션 변경 [{{label}}]",
+      "TOGGLE_SWITCH": "스위치 전환 [{{label}}]",
+      "RUN_ACTION": "액션 실행: {{label}}",
+      "COLOR_CHANGE": "ColorChange 이벤트 발생",
+      "CAROUSEL_SWITCH": "캐러셀 {{index}}번 슬라이드로 전환",
+      "CAROUSEL_JUMP": "표시기를 클릭하여 {{index}}번 슬라이드로 이동",
+      "DND_TRANSFER": "dndDrop으로 카드 [{{id}}] 영역 이동",
+      "DND_TOGGLE": "선택 상태 전환 [{{id}}]",
+      "COPIED_CHARS": "{{count}}자를 클립보드에 복사했습니다",
+      "REMOVE_KEY": "스토리지 키 제거: {{key}}",
+      "REMOVE_RULE": "쿼리 조건 #{{index}} 삭제",
+      "LIVE_ON": "라이브 코드 샌드박스가 활성화되었습니다",
+      "LIVE_OFF": "라이브 코드 샌드박스가 비활성화되었습니다",
+      "RESET_CODE": "기본 코드로 재설정되었습니다",
+      "HOT_COMPILED": "템플릿이 즉시 핫 컴파일되었습니다",
+      "SANDBOX_PREFIX": "[샌드박스] {{label}}",
+      "CLEARED": "이벤트 인스펙터를 비웠습니다"
+    },
+    "STACKBLITZ": {
+      "TITLE": "@dotos/dui 라이브 예제 · {{moduleId}}",
+      "DESC": "{{title}} (testdui 라이브 코드 샌드박스에서 내보냄, 원본 모듈 {{importPath}})"
+    }
   }
 }

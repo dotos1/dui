@@ -169,5 +169,136 @@
       "SOURCE_FILE": "源文件：",
       "PAGE_NAV": "本页导航"
     }
+  },
+  "STUDIO": {
+    "EDITOR": {
+      "CURSOR": "行 {{line}}，列 {{col}}",
+      "COMPILE_MS": "编译 {{ms}} ms",
+      "COPIED": "已复制",
+      "COPY": "复制",
+      "RUN": "▶ 运行"
+    },
+    "SANDBOX": {
+      "ERR_ROOT_OBJECT": "状态数据的根节点必须是 JSON 对象，例如 { \"title\": \"...\" }",
+      "ERR_STATE_PARSE": "状态 JSON 解析失败：{{error}}",
+      "ERR_COMPILE": "模板编译失败：{{error}}",
+      "ERR_RENDER": "模板渲染失败：{{error}}",
+      "ERR_RENDER_ROLLBACK": "状态更新后渲染失败（已回滚）：{{error}}"
+    },
+    "HERO": {
+      "STATUS_PILL": "LIVE INTERACTIVE STUDIO · 实时可交互演练台",
+      "COPIED": "已复制!",
+      "CLICK_TO_COPY": "点击复制",
+      "METRIC_TOTAL": "导出符号总数",
+      "METRIC_UI": "组件 / 指令 / 模块",
+      "METRIC_LOGIC": "服务 / 管道 / 类",
+      "METRIC_TYPES": "接口 / 常量 / 枚举",
+      "QUICK_ACTIONS": "快捷交互预设："
+    },
+    "STAGE": {
+      "TITLE": "实时交互预览画布 (Interactive Stage)",
+      "LIVE_TOGGLE": "⚡ 在线代码实时沙箱",
+      "THEME_BLUEPRINT": "蓝图网格",
+      "THEME_LIGHT": "浅色画布",
+      "THEME_DARK": "深色沉浸"
+    },
+    "DEMO": {
+      "COLOR_PRIMARY_PREVIEW": "主色按钮预览",
+      "COLOR_DESC": "当前选中色值：{{color}} · 空间：{{space}} · 棋盘格对比：{{checkerboard}}",
+      "STATE_ON": "开启",
+      "STATE_OFF": "关闭",
+      "DURATION": "时长: {{ms}}ms",
+      "LOOP_STATE": "循环态: {{state}}",
+      "REPLAY_ANIMATION": "立即重播动画 ({{option}})",
+      "CAROUSEL_METRIC": "{{metric}} · 间隔 {{ms}}ms",
+      "CAROUSEL_OVERRIDE_TITLE": "当前覆盖标题：{{title}}",
+      "OVERLAY_META": "方位/模式：{{option}} · 参数值：{{value}}",
+      "OVERLAY_PREVIEW_TITLE": "实时浮层与通知反馈预览 ({{moduleId}})",
+      "OVERLAY_SWITCH_STATE": "当前开关状态：{{state}}",
+      "OVERLAY_OPEN": "已激活 (Active / Open)",
+      "OVERLAY_CLOSED": "已收起 (Closed / Idle)",
+      "OVERLAY_POPOVER_EXPANDED": "浮动层 / 气泡卡片已展开 (对齐策略: {{option}})",
+      "DND_SELECTED": "已选中卡片: ",
+      "DND_SIZE": "尺寸/步长参数: ",
+      "DND_STRATEGY": "策略: ",
+      "DND_ZONE_SOURCE": "源拖放区",
+      "DND_ZONE_TARGET": "目标区",
+      "DND_TRANSFER": "跨区投递",
+      "COPY_OR_RUN": "复制/执行",
+      "CURRENT_STRATEGY": "当前策略: ",
+      "PARAM_THRESHOLD": "参数阈值: ",
+      "STATE_SWITCH": "状态开关: ",
+      "CORE_TITLE": "运行时状态表与管道沙箱 ({{importPath}})",
+      "BASE64_DIGEST": "Base64 摘要: ",
+      "WRITE_STATE_ENTRY": "写入状态条目",
+      "COL_KEY": "键名 / 通道 (Key)",
+      "COL_PAYLOAD": "当前值 (Payload)",
+      "COL_TTL": "生命周期 / 策略",
+      "COL_ACTIONS": "操作",
+      "REMOVE": "移除",
+      "ACTIVE_FORMAT": "激活格式 / 分段：{{option}}",
+      "RANGE_LOWER": "区间下界: ",
+      "RANGE_UPPER": "当前主值 / 上界: ",
+      "SAVE": "保存",
+      "CALIBRATE": "校准",
+      "SPACING": "间距 {{px}}px",
+      "PIPE_BYTES": "bytes 容量换算管道",
+      "PIPE_KEBAB": "camelCaseToDash 连字符管道",
+      "PIPE_BASE64": "Base64 / 图像质量编码预览",
+      "UX_META": "模式：{{option}} · 尺寸/偏移：{{value}}",
+      "ADD_RULE": "新增条件规则"
+    },
+    "CONTROLS": {
+      "TITLE": "实时参数控制台 (Live Parameter Deck)",
+      "CURRENT_SYMBOL": "当前检视导出符号 ({{count}} 个)："
+    },
+    "CONSOLE": {
+      "TITLE": "实时事件与状态流 (Event Inspector)",
+      "CLEAR": "清空"
+    },
+    "CODE": {
+      "TITLE": "在线代码编辑器（编辑即原位热编译，Ctrl/Cmd + Enter 立即运行）",
+      "SUBTITLE": "模板中可直接使用 state（来自状态 JSON）与 log(label, payload?)（回流到右侧事件控制台） · 当前目标符号：{{symbol}} · 导入路径：{{importPath}}",
+      "RESET": "重置默认代码",
+      "OPEN_STACKBLITZ": "在 StackBlitz 中打开",
+      "TAB_HTML": "在线编辑 HTML 模板",
+      "TAB_JSON": "在线编辑状态数据 JSON",
+      "TAB_TS": "完整 TypeScript 集成示例（只读）",
+      "USAGE_CHEATSHEET": "当前检视符号用法速查（随右侧参数动态同步）",
+      "DIAG_STATE_ERR": "状态 JSON 错误",
+      "DIAG_COMPILE_ERR": "模板编译错误",
+      "DIAG_RENDER_ERR": "渲染错误",
+      "DIAG_KEPT_PREV": " · 已保留上一帧视图",
+      "DIAG_RECOMPILED": "模板已原位热编译 · {{ms}} ms",
+      "DIAG_PATCHED": "状态已热替换（未重编译） · {{ms}} ms"
+    },
+    "LOG": {
+      "MOUNTED": "已挂载 {{importPath}} 可交互演练台",
+      "SELECT_EXPORT": "切换检视符号: {{name}}",
+      "SET_CANVAS_THEME": "切换预览舞台画布背景",
+      "UPDATE_PARAM": "更新参数 [{{label}}]",
+      "ADJUST_NUMERIC": "调整数值 [{{label}}]",
+      "SELECT_OPTION": "切换选项 [{{label}}]",
+      "TOGGLE_SWITCH": "切换开关 [{{label}}]",
+      "RUN_ACTION": "触发动作: {{label}}",
+      "COLOR_CHANGE": "ColorChange 事件触发",
+      "CAROUSEL_SWITCH": "轮播切换至第 {{index}} 帧",
+      "CAROUSEL_JUMP": "点击指示器跳转至第 {{index}} 帧",
+      "DND_TRANSFER": "dndDrop 跨区转移卡片 [{{id}}]",
+      "DND_TOGGLE": "切换框选状态 [{{id}}]",
+      "COPIED_CHARS": "已复制 {{count}} 个字符到系统剪贴板",
+      "REMOVE_KEY": "移除存储键: {{key}}",
+      "REMOVE_RULE": "删除查询条件 #{{index}}",
+      "LIVE_ON": "已开启在线代码实时沙箱",
+      "LIVE_OFF": "已关闭在线代码实时沙箱",
+      "RESET_CODE": "已重置为默认代码",
+      "HOT_COMPILED": "模板已原位热编译",
+      "SANDBOX_PREFIX": "[沙箱] {{label}}",
+      "CLEARED": "已清空事件监控台"
+    },
+    "STACKBLITZ": {
+      "TITLE": "@dotos/dui 在线示例 · {{moduleId}}",
+      "DESC": "{{title}}（由 testdui 在线代码实时沙箱导出，源模块 {{importPath}}）"
+    }
   }
 }

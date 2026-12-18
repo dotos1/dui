@@ -169,5 +169,136 @@
       "SOURCE_FILE": "Berkas sumber: ",
       "PAGE_NAV": "Di halaman ini"
     }
+  },
+  "STUDIO": {
+    "EDITOR": {
+      "CURSOR": "Br {{line}}, Kl {{col}}",
+      "COMPILE_MS": "Dikompilasi {{ms}} ms",
+      "COPIED": "Disalin",
+      "COPY": "Salin",
+      "RUN": "▶ Jalankan"
+    },
+    "SANDBOX": {
+      "ERR_ROOT_OBJECT": "Akar data status harus berupa objek JSON, misalnya { \"title\": \"...\" }",
+      "ERR_STATE_PARSE": "Gagal mengurai JSON status: {{error}}",
+      "ERR_COMPILE": "Kompilasi templat gagal: {{error}}",
+      "ERR_RENDER": "Perenderan templat gagal: {{error}}",
+      "ERR_RENDER_ROLLBACK": "Perenderan gagal setelah pembaruan status (dikembalikan): {{error}}"
+    },
+    "HERO": {
+      "STATUS_PILL": "STUDIO INTERAKTIF LANGSUNG",
+      "COPIED": "Disalin!",
+      "CLICK_TO_COPY": "Klik untuk menyalin",
+      "METRIC_TOTAL": "Total simbol diekspor",
+      "METRIC_UI": "Komponen / Direktif / Modul",
+      "METRIC_LOGIC": "Layanan / Pipe / Kelas",
+      "METRIC_TYPES": "Antarmuka / Konstanta / Enum",
+      "QUICK_ACTIONS": "Preset cepat:"
+    },
+    "STAGE": {
+      "TITLE": "Kanvas Pratinjau Interaktif",
+      "LIVE_TOGGLE": "⚡ Sandbox Kode Langsung",
+      "THEME_BLUEPRINT": "Grid cetak biru",
+      "THEME_LIGHT": "Kanvas terang",
+      "THEME_DARK": "Kanvas gelap"
+    },
+    "DEMO": {
+      "COLOR_PRIMARY_PREVIEW": "Pratinjau tombol utama",
+      "COLOR_DESC": "Warna terpilih: {{color}} · Ruang: {{space}} · Papan catur: {{checkerboard}}",
+      "STATE_ON": "Aktif",
+      "STATE_OFF": "Nonaktif",
+      "DURATION": "Durasi: {{ms}}ms",
+      "LOOP_STATE": "Perulangan: {{state}}",
+      "REPLAY_ANIMATION": "Putar ulang animasi ({{option}})",
+      "CAROUSEL_METRIC": "{{metric}} · Jeda {{ms}}ms",
+      "CAROUSEL_OVERRIDE_TITLE": "Judul timpa saat ini: {{title}}",
+      "OVERLAY_META": "Posisi/Mode: {{option}} · Nilai: {{value}}",
+      "OVERLAY_PREVIEW_TITLE": "Pratinjau overlay & notifikasi langsung ({{moduleId}})",
+      "OVERLAY_SWITCH_STATE": "Status sakelar saat ini: {{state}}",
+      "OVERLAY_OPEN": "Aktif / Terbuka",
+      "OVERLAY_CLOSED": "Tertutup / Diam",
+      "OVERLAY_POPOVER_EXPANDED": "Overlay / Popover dibuka (perataan: {{option}})",
+      "DND_SELECTED": "Kartu terpilih: ",
+      "DND_SIZE": "Ukuran/Langkah: ",
+      "DND_STRATEGY": "Strategi: ",
+      "DND_ZONE_SOURCE": "Zona sumber",
+      "DND_ZONE_TARGET": "Zona tujuan",
+      "DND_TRANSFER": "Pindahkan zona",
+      "COPY_OR_RUN": "Salin / Jalankan",
+      "CURRENT_STRATEGY": "Strategi saat ini: ",
+      "PARAM_THRESHOLD": "Ambang batas: ",
+      "STATE_SWITCH": "Sakelar status: ",
+      "CORE_TITLE": "Tabel status runtime & sandbox pipeline ({{importPath}})",
+      "BASE64_DIGEST": "Ringkasan Base64: ",
+      "WRITE_STATE_ENTRY": "Tulis entri status",
+      "COL_KEY": "Kunci / Kanal",
+      "COL_PAYLOAD": "Nilai saat ini",
+      "COL_TTL": "Siklus hidup / Kebijakan",
+      "COL_ACTIONS": "Aksi",
+      "REMOVE": "Hapus",
+      "ACTIVE_FORMAT": "Format / segmen aktif: {{option}}",
+      "RANGE_LOWER": "Batas bawah: ",
+      "RANGE_UPPER": "Nilai saat ini / Batas atas: ",
+      "SAVE": "Simpan",
+      "CALIBRATE": "Kalibrasi",
+      "SPACING": "Jarak {{px}}px",
+      "PIPE_BYTES": "Pipe konversi ukuran bytes",
+      "PIPE_KEBAB": "Pipe tanda hubung camelCaseToDash",
+      "PIPE_BASE64": "Pratinjau codec Base64 / kualitas gambar",
+      "UX_META": "Mode: {{option}} · Ukuran/Offset: {{value}}",
+      "ADD_RULE": "Tambah aturan kondisi"
+    },
+    "CONTROLS": {
+      "TITLE": "Dek Parameter Langsung",
+      "CURRENT_SYMBOL": "Simbol ekspor yang diperiksa ({{count}}):"
+    },
+    "CONSOLE": {
+      "TITLE": "Inspektor Event & Status Langsung",
+      "CLEAR": "Bersihkan"
+    },
+    "CODE": {
+      "TITLE": "Editor Kode Langsung (kompilasi instan saat diedit, Ctrl/Cmd + Enter untuk jalankan)",
+      "SUBTITLE": "Gunakan state (dari JSON status) dan log(label, payload?) (mengalir ke Inspektor Event) langsung di templat · Simbol: {{symbol}} · Jalur impor: {{importPath}}",
+      "RESET": "Atur ulang kode bawaan",
+      "OPEN_STACKBLITZ": "Buka di StackBlitz",
+      "TAB_HTML": "Edit templat HTML",
+      "TAB_JSON": "Edit data status JSON",
+      "TAB_TS": "Contoh integrasi TypeScript lengkap (hanya baca)",
+      "USAGE_CHEATSHEET": "Panduan cepat simbol yang diperiksa (sinkron dengan kontrol)",
+      "DIAG_STATE_ERR": "Kesalahan JSON status",
+      "DIAG_COMPILE_ERR": "Kesalahan kompilasi templat",
+      "DIAG_RENDER_ERR": "Kesalahan render",
+      "DIAG_KEPT_PREV": " · Tampilan sebelumnya dipertahankan",
+      "DIAG_RECOMPILED": "Templat dikompilasi ulang instan · {{ms}} ms",
+      "DIAG_PATCHED": "Status diperbarui instan (tanpa kompilasi ulang) · {{ms}} ms"
+    },
+    "LOG": {
+      "MOUNTED": "Studio interaktif terpasang untuk {{importPath}}",
+      "SELECT_EXPORT": "Simbol yang diperiksa diganti: {{name}}",
+      "SET_CANVAS_THEME": "Latar kanvas pratinjau diganti",
+      "UPDATE_PARAM": "Parameter diperbarui [{{label}}]",
+      "ADJUST_NUMERIC": "Nilai numerik disesuaikan [{{label}}]",
+      "SELECT_OPTION": "Opsi diganti [{{label}}]",
+      "TOGGLE_SWITCH": "Sakelar diubah [{{label}}]",
+      "RUN_ACTION": "Aksi dipicu: {{label}}",
+      "COLOR_CHANGE": "Event ColorChange dipancarkan",
+      "CAROUSEL_SWITCH": "Karusel beralih ke slide #{{index}}",
+      "CAROUSEL_JUMP": "Melompat ke slide #{{index}} melalui indikator",
+      "DND_TRANSFER": "dndDrop memindahkan kartu [{{id}}]",
+      "DND_TOGGLE": "Status pilihan diubah [{{id}}]",
+      "COPIED_CHARS": "Menyalin {{count}} karakter ke papan klip",
+      "REMOVE_KEY": "Kunci penyimpanan dihapus: {{key}}",
+      "REMOVE_RULE": "Aturan kueri #{{index}} dihapus",
+      "LIVE_ON": "Sandbox Kode Langsung diaktifkan",
+      "LIVE_OFF": "Sandbox Kode Langsung dinonaktifkan",
+      "RESET_CODE": "Diatur ulang ke kode bawaan",
+      "HOT_COMPILED": "Templat dikompilasi ulang instan",
+      "SANDBOX_PREFIX": "[Kotak pasir] {{label}}",
+      "CLEARED": "Inspektor event dibersihkan"
+    },
+    "STACKBLITZ": {
+      "TITLE": "Contoh Langsung @dotos/dui · {{moduleId}}",
+      "DESC": "{{title}} (diekspor dari Sandbox Kode Langsung testdui, modul sumber {{importPath}})"
+    }
   }
 }

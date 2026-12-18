@@ -169,5 +169,136 @@
       "SOURCE_FILE": "Исходный файл: ",
       "PAGE_NAV": "На этой странице"
     }
+  },
+  "STUDIO": {
+    "EDITOR": {
+      "CURSOR": "Стр {{line}}, Стб {{col}}",
+      "COMPILE_MS": "Компиляция {{ms}} мс",
+      "COPIED": "Скопировано",
+      "COPY": "Копировать",
+      "RUN": "▶ Запустить"
+    },
+    "SANDBOX": {
+      "ERR_ROOT_OBJECT": "Корневой элемент данных состояния должен быть JSON-объектом, например { \"title\": \"...\" }",
+      "ERR_STATE_PARSE": "Ошибка разбора JSON состояния: {{error}}",
+      "ERR_COMPILE": "Ошибка компиляции шаблона: {{error}}",
+      "ERR_RENDER": "Ошибка рендеринга шаблона: {{error}}",
+      "ERR_RENDER_ROLLBACK": "Ошибка рендеринга после обновления состояния (выполнен откат): {{error}}"
+    },
+    "HERO": {
+      "STATUS_PILL": "ИНТЕРАКТИВНАЯ СТУДИЯ В РЕАЛЬНОМ ВРЕМЕНИ",
+      "COPIED": "Скопировано!",
+      "CLICK_TO_COPY": "Нажмите, чтобы скопировать",
+      "METRIC_TOTAL": "Всего экспортов",
+      "METRIC_UI": "Компоненты / Директивы / Модули",
+      "METRIC_LOGIC": "Сервисы / Пайпы / Классы",
+      "METRIC_TYPES": "Интерфейсы / Константы / Перечисления",
+      "QUICK_ACTIONS": "Быстрые пресеты:"
+    },
+    "STAGE": {
+      "TITLE": "Интерактивная сцена предпросмотра",
+      "LIVE_TOGGLE": "⚡ Живая песочница кода",
+      "THEME_BLUEPRINT": "Сетка чертежа",
+      "THEME_LIGHT": "Светлый холст",
+      "THEME_DARK": "Тёмный холст"
+    },
+    "DEMO": {
+      "COLOR_PRIMARY_PREVIEW": "Предпросмотр основной кнопки",
+      "COLOR_DESC": "Выбранный цвет: {{color}} · Пространство: {{space}} · Шахматный фон: {{checkerboard}}",
+      "STATE_ON": "Вкл.",
+      "STATE_OFF": "Выкл.",
+      "DURATION": "Длительность: {{ms}} мс",
+      "LOOP_STATE": "Цикл: {{state}}",
+      "REPLAY_ANIMATION": "Повторить анимацию ({{option}})",
+      "CAROUSEL_METRIC": "{{metric}} · Интервал {{ms}} мс",
+      "CAROUSEL_OVERRIDE_TITLE": "Текущий заголовок: {{title}}",
+      "OVERLAY_META": "Позиция/Режим: {{option}} · Значение: {{value}}",
+      "OVERLAY_PREVIEW_TITLE": "Предпросмотр оверлея и уведомлений ({{moduleId}})",
+      "OVERLAY_SWITCH_STATE": "Текущее состояние переключателя: {{state}}",
+      "OVERLAY_OPEN": "Активно / Открыто",
+      "OVERLAY_CLOSED": "Закрыто / Ожидание",
+      "OVERLAY_POPOVER_EXPANDED": "Всплывающий слой развёрнут (выравнивание: {{option}})",
+      "DND_SELECTED": "Выбрано карточек: ",
+      "DND_SIZE": "Размер/Шаг: ",
+      "DND_STRATEGY": "Стратегия: ",
+      "DND_ZONE_SOURCE": "Исходная зона",
+      "DND_ZONE_TARGET": "Целевая зона",
+      "DND_TRANSFER": "Переместить в другую зону",
+      "COPY_OR_RUN": "Копировать / Выполнить",
+      "CURRENT_STRATEGY": "Текущая стратегия: ",
+      "PARAM_THRESHOLD": "Порог: ",
+      "STATE_SWITCH": "Переключатель: ",
+      "CORE_TITLE": "Таблица состояния выполнения и песочница ({{importPath}})",
+      "BASE64_DIGEST": "Дайджест Base64: ",
+      "WRITE_STATE_ENTRY": "Записать элемент состояния",
+      "COL_KEY": "Ключ / Канал",
+      "COL_PAYLOAD": "Текущее значение",
+      "COL_TTL": "Жизненный цикл / Политика",
+      "COL_ACTIONS": "Действие",
+      "REMOVE": "Удалить",
+      "ACTIVE_FORMAT": "Активный формат / сегмент: {{option}}",
+      "RANGE_LOWER": "Нижняя граница: ",
+      "RANGE_UPPER": "Текущее / Верхняя граница: ",
+      "SAVE": "Сохранить",
+      "CALIBRATE": "Калибровка",
+      "SPACING": "Отступ {{px}}px",
+      "PIPE_BYTES": "Пайп преобразования размера bytes",
+      "PIPE_KEBAB": "Пайп дефисов camelCaseToDash",
+      "PIPE_BASE64": "Предпросмотр кодирования Base64 / качества изображения",
+      "UX_META": "Режим: {{option}} · Размер/Смещение: {{value}}",
+      "ADD_RULE": "Добавить правило условия"
+    },
+    "CONTROLS": {
+      "TITLE": "Панель живых параметров",
+      "CURRENT_SYMBOL": "Проверяемый экспортируемый символ ({{count}}):"
+    },
+    "CONSOLE": {
+      "TITLE": "Инспектор событий и состояния",
+      "CLEAR": "Очистить"
+    },
+    "CODE": {
+      "TITLE": "Живой редактор кода (горячая компиляция при правке, Ctrl/Cmd + Enter для запуска)",
+      "SUBTITLE": "В шаблоне доступны state (из JSON состояния) и log(label, payload?) (вывод в инспектор событий) · Целевой символ: {{symbol}} · Путь импорта: {{importPath}}",
+      "RESET": "Сбросить код по умолчанию",
+      "OPEN_STACKBLITZ": "Открыть в StackBlitz",
+      "TAB_HTML": "Редактировать HTML-шаблон",
+      "TAB_JSON": "Редактировать JSON состояния",
+      "TAB_TS": "Полный пример интеграции TypeScript (только чтение)",
+      "USAGE_CHEATSHEET": "Шпаргалка по использованию выбранного символа (синхронизируется)",
+      "DIAG_STATE_ERR": "Ошибка JSON состояния",
+      "DIAG_COMPILE_ERR": "Ошибка компиляции шаблона",
+      "DIAG_RENDER_ERR": "Ошибка рендеринга",
+      "DIAG_KEPT_PREV": " · Предыдущий кадр сохранён",
+      "DIAG_RECOMPILED": "Шаблон скомпилирован на лету · {{ms}} мс",
+      "DIAG_PATCHED": "Состояние обновлено на лету (без перекомпиляции) · {{ms}} мс"
+    },
+    "LOG": {
+      "MOUNTED": "Интерактивная студия для {{importPath}} смонтирована",
+      "SELECT_EXPORT": "Выбран символ: {{name}}",
+      "SET_CANVAS_THEME": "Фон сцены предпросмотра изменён",
+      "UPDATE_PARAM": "Обновлён параметр [{{label}}]",
+      "ADJUST_NUMERIC": "Изменено числовое значение [{{label}}]",
+      "SELECT_OPTION": "Переключена опция [{{label}}]",
+      "TOGGLE_SWITCH": "Переключатель изменён [{{label}}]",
+      "RUN_ACTION": "Выполнено действие: {{label}}",
+      "COLOR_CHANGE": "Событие ColorChange вызвано",
+      "CAROUSEL_SWITCH": "Карусель переключена на слайд №{{index}}",
+      "CAROUSEL_JUMP": "Переход на слайд №{{index}} по индикатору",
+      "DND_TRANSFER": "dndDrop переместил карточку [{{id}}]",
+      "DND_TOGGLE": "Переключён выбор [{{id}}]",
+      "COPIED_CHARS": "Скопировано {{count}} символов в буфер обмена",
+      "REMOVE_KEY": "Удалён ключ хранилища: {{key}}",
+      "REMOVE_RULE": "Удалено условие запроса №{{index}}",
+      "LIVE_ON": "Живая песочница кода включена",
+      "LIVE_OFF": "Живая песочница кода выключена",
+      "RESET_CODE": "Код сброшен к значениям по умолчанию",
+      "HOT_COMPILED": "Шаблон скомпилирован на лету",
+      "SANDBOX_PREFIX": "[Песочница] {{label}}",
+      "CLEARED": "Инспектор событий очищен"
+    },
+    "STACKBLITZ": {
+      "TITLE": "Онлайн-пример @dotos/dui · {{moduleId}}",
+      "DESC": "{{title}} (экспортировано из живой песочницы testdui, исходный модуль {{importPath}})"
+    }
   }
 }

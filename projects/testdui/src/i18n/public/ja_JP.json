@@ -169,5 +169,136 @@
       "SOURCE_FILE": "ソースファイル：",
       "PAGE_NAV": "このページの目次"
     }
+  },
+  "STUDIO": {
+    "EDITOR": {
+      "CURSOR": "{{line}} 行 {{col}} 列",
+      "COMPILE_MS": "コンパイル {{ms}} ms",
+      "COPIED": "コピー済み",
+      "COPY": "コピー",
+      "RUN": "▶ 実行"
+    },
+    "SANDBOX": {
+      "ERR_ROOT_OBJECT": "状態データのルートは JSON オブジェクトである必要があります（例：{ \"title\": \"...\" }）",
+      "ERR_STATE_PARSE": "状態 JSON の解析に失敗しました：{{error}}",
+      "ERR_COMPILE": "テンプレートのコンパイルに失敗しました：{{error}}",
+      "ERR_RENDER": "テンプレートのレンダリングに失敗しました：{{error}}",
+      "ERR_RENDER_ROLLBACK": "状態更新後のレンダリングに失敗しました（ロールバック済み）：{{error}}"
+    },
+    "HERO": {
+      "STATUS_PILL": "LIVE INTERACTIVE STUDIO · リアルタイム演練台",
+      "COPIED": "コピーしました!",
+      "CLICK_TO_COPY": "クリックしてコピー",
+      "METRIC_TOTAL": "エクスポート総数",
+      "METRIC_UI": "コンポーネント / ディレクティブ / モジュール",
+      "METRIC_LOGIC": "サービス / パイプ / クラス",
+      "METRIC_TYPES": "インターフェース / 定数 / 列挙型",
+      "QUICK_ACTIONS": "クイックプリセット："
+    },
+    "STAGE": {
+      "TITLE": "インタラクティブプレビューキャンバス",
+      "LIVE_TOGGLE": "⚡ ライブコードサンドボックス",
+      "THEME_BLUEPRINT": "ブループリント",
+      "THEME_LIGHT": "ライトキャンバス",
+      "THEME_DARK": "ダークキャンバス"
+    },
+    "DEMO": {
+      "COLOR_PRIMARY_PREVIEW": "プライマリボタンプレビュー",
+      "COLOR_DESC": "選択中の色：{{color}} · 色空間：{{space}} · 市松模様比較：{{checkerboard}}",
+      "STATE_ON": "オン",
+      "STATE_OFF": "オフ",
+      "DURATION": "時間: {{ms}}ms",
+      "LOOP_STATE": "ループ状態: {{state}}",
+      "REPLAY_ANIMATION": "アニメーションを再再生 ({{option}})",
+      "CAROUSEL_METRIC": "{{metric}} · 間隔 {{ms}}ms",
+      "CAROUSEL_OVERRIDE_TITLE": "現在の上書きタイトル：{{title}}",
+      "OVERLAY_META": "配置/モード：{{option}} · パラメータ値：{{value}}",
+      "OVERLAY_PREVIEW_TITLE": "オーバーレイ＆通知のライブプレビュー ({{moduleId}})",
+      "OVERLAY_SWITCH_STATE": "現在のトグル状態：{{state}}",
+      "OVERLAY_OPEN": "アクティブ / 開",
+      "OVERLAY_CLOSED": "閉じている / 待機中",
+      "OVERLAY_POPOVER_EXPANDED": "オーバーレイ / ポップオーバー展開中（配置: {{option}}）",
+      "DND_SELECTED": "選択中のカード: ",
+      "DND_SIZE": "サイズ/ステップ: ",
+      "DND_STRATEGY": "ストラテジー: ",
+      "DND_ZONE_SOURCE": "ソース領域",
+      "DND_ZONE_TARGET": "ターゲット領域",
+      "DND_TRANSFER": "領域間移動",
+      "COPY_OR_RUN": "コピー / 実行",
+      "CURRENT_STRATEGY": "現在のストラテジー: ",
+      "PARAM_THRESHOLD": "しきい値: ",
+      "STATE_SWITCH": "状態スイッチ: ",
+      "CORE_TITLE": "ランタイム状態テーブル＆パイプラインサンドボックス ({{importPath}})",
+      "BASE64_DIGEST": "Base64 ダイジェスト: ",
+      "WRITE_STATE_ENTRY": "状態エントリを書込",
+      "COL_KEY": "キー / チャネル",
+      "COL_PAYLOAD": "現在値 (Payload)",
+      "COL_TTL": "ライフサイクル / ポリシー",
+      "COL_ACTIONS": "操作",
+      "REMOVE": "削除",
+      "ACTIVE_FORMAT": "アクティブ形式 / セグメント：{{option}}",
+      "RANGE_LOWER": "下限値: ",
+      "RANGE_UPPER": "現在値 / 上限値: ",
+      "SAVE": "保存",
+      "CALIBRATE": "キャリブレーション",
+      "SPACING": "間隔 {{px}}px",
+      "PIPE_BYTES": "bytes 容量変換パイプ",
+      "PIPE_KEBAB": "camelCaseToDash ハイフン変換パイプ",
+      "PIPE_BASE64": "Base64 / 画質エンコードプレビュー",
+      "UX_META": "モード：{{option}} · サイズ/オフセット：{{value}}",
+      "ADD_RULE": "条件ルールを追加"
+    },
+    "CONTROLS": {
+      "TITLE": "ライブパラメータコントロール",
+      "CURRENT_SYMBOL": "現在確認中のエクスポートシンボル（{{count}} 件）："
+    },
+    "CONSOLE": {
+      "TITLE": "リアルタイムイベント＆状態インスペクタ",
+      "CLEAR": "クリア"
+    },
+    "CODE": {
+      "TITLE": "ライブコードエディタ（編集時に即時コンパイル、Ctrl/Cmd + Enter で即実行）",
+      "SUBTITLE": "テンプレート内で state（状態 JSON）と log(label, payload?)（右側インスペクタへ出力）を直接使用可能 · 対象シンボル：{{symbol}} · インポートパス：{{importPath}}",
+      "RESET": "デフォルトコードに戻す",
+      "OPEN_STACKBLITZ": "StackBlitz で開く",
+      "TAB_HTML": "HTML テンプレートを編集",
+      "TAB_JSON": "状態データ JSON を編集",
+      "TAB_TS": "完全な TypeScript 統合例（読み取り専用）",
+      "USAGE_CHEATSHEET": "確認中シンボルのクイックリファレンス（右側パラメータと同期）",
+      "DIAG_STATE_ERR": "状態 JSON エラー",
+      "DIAG_COMPILE_ERR": "テンプレートコンパイルエラー",
+      "DIAG_RENDER_ERR": "レンダリングエラー",
+      "DIAG_KEPT_PREV": " · 前のフレーム表示を保持しています",
+      "DIAG_RECOMPILED": "テンプレートを即時ホットコンパイル済み · {{ms}} ms",
+      "DIAG_PATCHED": "状態をホット更新済み（再コンパイルなし） · {{ms}} ms"
+    },
+    "LOG": {
+      "MOUNTED": "{{importPath}} のインタラクティブ演練台をマウントしました",
+      "SELECT_EXPORT": "確認シンボルを切替: {{name}}",
+      "SET_CANVAS_THEME": "プレビューキャンバス背景を切替",
+      "UPDATE_PARAM": "パラメータを更新 [{{label}}]",
+      "ADJUST_NUMERIC": "数値を調整 [{{label}}]",
+      "SELECT_OPTION": "オプションを切替 [{{label}}]",
+      "TOGGLE_SWITCH": "スイッチを切替 [{{label}}]",
+      "RUN_ACTION": "アクションを実行: {{label}}",
+      "COLOR_CHANGE": "ColorChange イベント発火",
+      "CAROUSEL_SWITCH": "カルーセルを {{index}} 番目のスライドへ切替",
+      "CAROUSEL_JUMP": "インジケータから {{index}} 番目のスライドへ移動",
+      "DND_TRANSFER": "dndDrop でカード [{{id}}] を別領域へ移動",
+      "DND_TOGGLE": "選択状態を切替 [{{id}}]",
+      "COPIED_CHARS": "{{count}} 文字をクリップボードにコピーしました",
+      "REMOVE_KEY": "ストレージキーを削除: {{key}}",
+      "REMOVE_RULE": "クエリ条件 #{{index}} を削除",
+      "LIVE_ON": "ライブコードサンドボックスを有効にしました",
+      "LIVE_OFF": "ライブコードサンドボックスを無効にしました",
+      "RESET_CODE": "デフォルトコードにリセットしました",
+      "HOT_COMPILED": "テンプレートを即時ホットコンパイルしました",
+      "SANDBOX_PREFIX": "[サンドボックス] {{label}}",
+      "CLEARED": "イベントインスペクタをクリアしました"
+    },
+    "STACKBLITZ": {
+      "TITLE": "@dotos/dui オンライン例 · {{moduleId}}",
+      "DESC": "{{title}}（testdui ライブコードサンドボックスからエクスポート、ソースモジュール {{importPath}}）"
+    }
   }
 }

@@ -169,5 +169,136 @@
       "SOURCE_FILE": "原始檔：",
       "PAGE_NAV": "本頁導覽"
     }
+  },
+  "STUDIO": {
+    "EDITOR": {
+      "CURSOR": "行 {{line}}，欄 {{col}}",
+      "COMPILE_MS": "編譯 {{ms}} ms",
+      "COPIED": "已複製",
+      "COPY": "複製",
+      "RUN": "▶ 執行"
+    },
+    "SANDBOX": {
+      "ERR_ROOT_OBJECT": "狀態資料的根節點必須是 JSON 物件，例如 { \"title\": \"...\" }",
+      "ERR_STATE_PARSE": "狀態 JSON 解析失敗：{{error}}",
+      "ERR_COMPILE": "範本編譯失敗：{{error}}",
+      "ERR_RENDER": "範本算繪失敗：{{error}}",
+      "ERR_RENDER_ROLLBACK": "狀態更新後算繪失敗（已復原）：{{error}}"
+    },
+    "HERO": {
+      "STATUS_PILL": "LIVE INTERACTIVE STUDIO · 即時可互動演練台",
+      "COPIED": "已複製!",
+      "CLICK_TO_COPY": "點擊複製",
+      "METRIC_TOTAL": "匯出符號總數",
+      "METRIC_UI": "元件 / 指令 / 模組",
+      "METRIC_LOGIC": "服務 / 管道 / 類別",
+      "METRIC_TYPES": "介面 / 常數 / 列舉",
+      "QUICK_ACTIONS": "快速互動預設："
+    },
+    "STAGE": {
+      "TITLE": "即時互動預覽畫布 (Interactive Stage)",
+      "LIVE_TOGGLE": "⚡ 線上程式碼即時沙箱",
+      "THEME_BLUEPRINT": "藍圖網格",
+      "THEME_LIGHT": "淺色畫布",
+      "THEME_DARK": "深色沉浸"
+    },
+    "DEMO": {
+      "COLOR_PRIMARY_PREVIEW": "主色按鈕預覽",
+      "COLOR_DESC": "目前選取色值：{{color}} · 空間：{{space}} · 棋盤格對比：{{checkerboard}}",
+      "STATE_ON": "開啟",
+      "STATE_OFF": "關閉",
+      "DURATION": "時長: {{ms}}ms",
+      "LOOP_STATE": "循環態: {{state}}",
+      "REPLAY_ANIMATION": "立即重播動畫 ({{option}})",
+      "CAROUSEL_METRIC": "{{metric}} · 間隔 {{ms}}ms",
+      "CAROUSEL_OVERRIDE_TITLE": "目前覆蓋標題：{{title}}",
+      "OVERLAY_META": "方位/模式：{{option}} · 參數值：{{value}}",
+      "OVERLAY_PREVIEW_TITLE": "即時浮層與通知回饋預覽 ({{moduleId}})",
+      "OVERLAY_SWITCH_STATE": "目前開關狀態：{{state}}",
+      "OVERLAY_OPEN": "已啟用 (Active / Open)",
+      "OVERLAY_CLOSED": "已收合 (Closed / Idle)",
+      "OVERLAY_POPOVER_EXPANDED": "浮動層 / 氣泡卡片已展開 (對齊策略: {{option}})",
+      "DND_SELECTED": "已選取卡片: ",
+      "DND_SIZE": "尺寸/步長參數: ",
+      "DND_STRATEGY": "策略: ",
+      "DND_ZONE_SOURCE": "來源拖放區",
+      "DND_ZONE_TARGET": "目標區",
+      "DND_TRANSFER": "跨區投遞",
+      "COPY_OR_RUN": "複製/執行",
+      "CURRENT_STRATEGY": "目前策略: ",
+      "PARAM_THRESHOLD": "參數閾值: ",
+      "STATE_SWITCH": "狀態開關: ",
+      "CORE_TITLE": "執行時狀態表與管道沙箱 ({{importPath}})",
+      "BASE64_DIGEST": "Base64 摘要: ",
+      "WRITE_STATE_ENTRY": "寫入狀態項目",
+      "COL_KEY": "鍵名 / 通道 (Key)",
+      "COL_PAYLOAD": "目前值 (Payload)",
+      "COL_TTL": "生命週期 / 策略",
+      "COL_ACTIONS": "操作",
+      "REMOVE": "移除",
+      "ACTIVE_FORMAT": "啟用格式 / 分段：{{option}}",
+      "RANGE_LOWER": "區間下界: ",
+      "RANGE_UPPER": "目前主值 / 上界: ",
+      "SAVE": "儲存",
+      "CALIBRATE": "校準",
+      "SPACING": "間距 {{px}}px",
+      "PIPE_BYTES": "bytes 容量換算管道",
+      "PIPE_KEBAB": "camelCaseToDash 連字號管道",
+      "PIPE_BASE64": "Base64 / 影像品質編碼預覽",
+      "UX_META": "模式：{{option}} · 尺寸/偏移：{{value}}",
+      "ADD_RULE": "新增條件規則"
+    },
+    "CONTROLS": {
+      "TITLE": "即時參數控制台 (Live Parameter Deck)",
+      "CURRENT_SYMBOL": "目前檢視匯出符號 ({{count}} 個)："
+    },
+    "CONSOLE": {
+      "TITLE": "即時事件與狀態流 (Event Inspector)",
+      "CLEAR": "清空"
+    },
+    "CODE": {
+      "TITLE": "線上程式碼編輯器（編輯即原位熱編譯，Ctrl/Cmd + Enter 立即執行）",
+      "SUBTITLE": "範本中可直接使用 state（來自狀態 JSON）與 log(label, payload?)（回流到右側事件控制台） · 目前目標符號：{{symbol}} · 匯入路徑：{{importPath}}",
+      "RESET": "重設預設程式碼",
+      "OPEN_STACKBLITZ": "在 StackBlitz 中開啟",
+      "TAB_HTML": "線上編輯 HTML 範本",
+      "TAB_JSON": "線上編輯狀態資料 JSON",
+      "TAB_TS": "完整 TypeScript 整合範例（唯讀）",
+      "USAGE_CHEATSHEET": "目前檢視符號用法速查（隨右側參數動態同步）",
+      "DIAG_STATE_ERR": "狀態 JSON 錯誤",
+      "DIAG_COMPILE_ERR": "範本編譯錯誤",
+      "DIAG_RENDER_ERR": "算繪錯誤",
+      "DIAG_KEPT_PREV": " · 已保留上一影格檢視",
+      "DIAG_RECOMPILED": "範本已原位熱編譯 · {{ms}} ms",
+      "DIAG_PATCHED": "狀態已熱替換（未重編譯） · {{ms}} ms"
+    },
+    "LOG": {
+      "MOUNTED": "已掛載 {{importPath}} 可互動演練台",
+      "SELECT_EXPORT": "切換檢視符號: {{name}}",
+      "SET_CANVAS_THEME": "切換預覽舞台畫布背景",
+      "UPDATE_PARAM": "更新參數 [{{label}}]",
+      "ADJUST_NUMERIC": "調整數值 [{{label}}]",
+      "SELECT_OPTION": "切換選項 [{{label}}]",
+      "TOGGLE_SWITCH": "切換開關 [{{label}}]",
+      "RUN_ACTION": "觸發動作: {{label}}",
+      "COLOR_CHANGE": "ColorChange 事件觸發",
+      "CAROUSEL_SWITCH": "輪播切換至第 {{index}} 影格",
+      "CAROUSEL_JUMP": "點擊指示器跳轉至第 {{index}} 影格",
+      "DND_TRANSFER": "dndDrop 跨區轉移卡片 [{{id}}]",
+      "DND_TOGGLE": "切換框選狀態 [{{id}}]",
+      "COPIED_CHARS": "已複製 {{count}} 個字元到系統剪貼簿",
+      "REMOVE_KEY": "移除儲存鍵: {{key}}",
+      "REMOVE_RULE": "刪除查詢條件 #{{index}}",
+      "LIVE_ON": "已開啟線上程式碼即時沙箱",
+      "LIVE_OFF": "已關閉線上程式碼即時沙箱",
+      "RESET_CODE": "已重設為預設程式碼",
+      "HOT_COMPILED": "範本已原位熱編譯",
+      "SANDBOX_PREFIX": "[沙箱] {{label}}",
+      "CLEARED": "已清空事件監控台"
+    },
+    "STACKBLITZ": {
+      "TITLE": "@dotos/dui 線上範例 · {{moduleId}}",
+      "DESC": "{{title}}（由 testdui 線上程式碼即時沙箱匯出，來源模組 {{importPath}}）"
+    }
   }
 }

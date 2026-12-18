@@ -169,5 +169,136 @@
       "SOURCE_FILE": "Quelldatei: ",
       "PAGE_NAV": "Auf dieser Seite"
     }
+  },
+  "STUDIO": {
+    "EDITOR": {
+      "CURSOR": "Z {{line}}, Sp {{col}}",
+      "COMPILE_MS": "Kompiliert in {{ms}} ms",
+      "COPIED": "Kopiert",
+      "COPY": "Kopieren",
+      "RUN": "▶ Ausführen"
+    },
+    "SANDBOX": {
+      "ERR_ROOT_OBJECT": "Der Stamm der Zustandsdaten muss ein JSON-Objekt sein, z. B. { \"title\": \"...\" }",
+      "ERR_STATE_PARSE": "Fehler beim Parsen des Zustands-JSON: {{error}}",
+      "ERR_COMPILE": "Vorlagenkompilierung fehlgeschlagen: {{error}}",
+      "ERR_RENDER": "Vorlagen-Rendering fehlgeschlagen: {{error}}",
+      "ERR_RENDER_ROLLBACK": "Rendering nach Zustandsaktualisierung fehlgeschlagen (zurückgesetzt): {{error}}"
+    },
+    "HERO": {
+      "STATUS_PILL": "LIVE INTERACTIVE STUDIO · Interaktive Vorschau",
+      "COPIED": "Kopiert!",
+      "CLICK_TO_COPY": "Zum Kopieren klicken",
+      "METRIC_TOTAL": "Exportierte Symbole",
+      "METRIC_UI": "Komponenten / Direktiven / Module",
+      "METRIC_LOGIC": "Dienste / Pipes / Klassen",
+      "METRIC_TYPES": "Schnittstellen / Konstanten / Enums",
+      "QUICK_ACTIONS": "Schnellaktionen:"
+    },
+    "STAGE": {
+      "TITLE": "Interaktive Vorschaufläche",
+      "LIVE_TOGGLE": "⚡ Live-Code-Sandbox",
+      "THEME_BLUEPRINT": "Blaupausenraster",
+      "THEME_LIGHT": "Helle Fläche",
+      "THEME_DARK": "Dunkle Fläche"
+    },
+    "DEMO": {
+      "COLOR_PRIMARY_PREVIEW": "Vorschau Primärschaltfläche",
+      "COLOR_DESC": "Gewählte Farbe: {{color}} · Farbraum: {{space}} · Schachbrett: {{checkerboard}}",
+      "STATE_ON": "Ein",
+      "STATE_OFF": "Aus",
+      "DURATION": "Dauer: {{ms}} ms",
+      "LOOP_STATE": "Schleife: {{state}}",
+      "REPLAY_ANIMATION": "Animation wiederholen ({{option}})",
+      "CAROUSEL_METRIC": "{{metric}} · Intervall {{ms}} ms",
+      "CAROUSEL_OVERRIDE_TITLE": "Aktueller Überschreibungstitel: {{title}}",
+      "OVERLAY_META": "Position/Modus: {{option}} · Wert: {{value}}",
+      "OVERLAY_PREVIEW_TITLE": "Live-Vorschau für Overlay & Benachrichtigung ({{moduleId}})",
+      "OVERLAY_SWITCH_STATE": "Aktueller Schalterstatus: {{state}}",
+      "OVERLAY_OPEN": "Aktiv / Geöffnet",
+      "OVERLAY_CLOSED": "Geschlossen / Inaktiv",
+      "OVERLAY_POPOVER_EXPANDED": "Overlay / Popover geöffnet (Ausrichtung: {{option}})",
+      "DND_SELECTED": "Ausgewählte Karten: ",
+      "DND_SIZE": "Größe/Schritt: ",
+      "DND_STRATEGY": "Strategie: ",
+      "DND_ZONE_SOURCE": "Quellbereich",
+      "DND_ZONE_TARGET": "Zielbereich",
+      "DND_TRANSFER": "Bereich wechseln",
+      "COPY_OR_RUN": "Kopieren / Ausführen",
+      "CURRENT_STRATEGY": "Aktuelle Strategie: ",
+      "PARAM_THRESHOLD": "Schwellenwert: ",
+      "STATE_SWITCH": "Schalter: ",
+      "CORE_TITLE": "Laufzeit-Statustabelle & Pipeline-Sandbox ({{importPath}})",
+      "BASE64_DIGEST": "Base64-Auszug: ",
+      "WRITE_STATE_ENTRY": "Zustandseintrag schreiben",
+      "COL_KEY": "Schlüssel / Kanal",
+      "COL_PAYLOAD": "Aktueller Wert",
+      "COL_TTL": "Lebensdauer / Richtlinie",
+      "COL_ACTIONS": "Aktion",
+      "REMOVE": "Entfernen",
+      "ACTIVE_FORMAT": "Aktives Format / Segment: {{option}}",
+      "RANGE_LOWER": "Untergrenze: ",
+      "RANGE_UPPER": "Aktueller Wert / Obergrenze: ",
+      "SAVE": "Speichern",
+      "CALIBRATE": "Kalibrieren",
+      "SPACING": "Abstand {{px}} px",
+      "PIPE_BYTES": "bytes-Größenumrechnungs-Pipe",
+      "PIPE_KEBAB": "camelCaseToDash-Bindestrich-Pipe",
+      "PIPE_BASE64": "Base64- / Bildqualitäts-Codec-Vorschau",
+      "UX_META": "Modus: {{option}} · Größe/Versatz: {{value}}",
+      "ADD_RULE": "Bedingungsregel hinzufügen"
+    },
+    "CONTROLS": {
+      "TITLE": "Live-Parameter-Steuerpult",
+      "CURRENT_SYMBOL": "Aktuell geprüftes Exportsymbol ({{count}}):"
+    },
+    "CONSOLE": {
+      "TITLE": "Ereignis- und Statusinspektor",
+      "CLEAR": "Leeren"
+    },
+    "CODE": {
+      "TITLE": "Live-Code-Editor (Hot-Kompilierung beim Bearbeiten, Ctrl/Cmd + Enter zum sofortigen Ausführen)",
+      "SUBTITLE": "Verwenden Sie state (aus Zustands-JSON) und log(label, payload?) (fließt in den Ereignisinspektor) direkt in Vorlagen · Zielsymbol: {{symbol}} · Importpfad: {{importPath}}",
+      "RESET": "Standardcode zurücksetzen",
+      "OPEN_STACKBLITZ": "In StackBlitz öffnen",
+      "TAB_HTML": "HTML-Vorlage bearbeiten",
+      "TAB_JSON": "Zustands-JSON bearbeiten",
+      "TAB_TS": "Vollständige TypeScript-Integration (schreibgeschützt)",
+      "USAGE_CHEATSHEET": "Verwendungs-Kurzübersicht des geprüften Symbols (live synchronisiert)",
+      "DIAG_STATE_ERR": "Zustands-JSON-Fehler",
+      "DIAG_COMPILE_ERR": "Vorlagen-Kompilierungsfehler",
+      "DIAG_RENDER_ERR": "Renderfehler",
+      "DIAG_KEPT_PREV": " · Vorherige Ansicht beibehalten",
+      "DIAG_RECOMPILED": "Vorlage direkt heiß kompiliert · {{ms}} ms",
+      "DIAG_PATCHED": "Zustand direkt aktualisiert (ohne Neukompilierung) · {{ms}} ms"
+    },
+    "LOG": {
+      "MOUNTED": "Interaktives Studio für {{importPath}} geladen",
+      "SELECT_EXPORT": "Geprüftes Symbol gewechselt: {{name}}",
+      "SET_CANVAS_THEME": "Hintergrund der Vorschaufläche gewechselt",
+      "UPDATE_PARAM": "Parameter aktualisiert [{{label}}]",
+      "ADJUST_NUMERIC": "Zahlenwert angepasst [{{label}}]",
+      "SELECT_OPTION": "Option gewechselt [{{label}}]",
+      "TOGGLE_SWITCH": "Schalter umgeschaltet [{{label}}]",
+      "RUN_ACTION": "Aktion ausgelöst: {{label}}",
+      "COLOR_CHANGE": "ColorChange-Ereignis ausgelöst",
+      "CAROUSEL_SWITCH": "Karussell auf Folie #{{index}} gewechselt",
+      "CAROUSEL_JUMP": "Über Indikator zu Folie #{{index}} gesprungen",
+      "DND_TRANSFER": "dndDrop hat Karte [{{id}}] verschoben",
+      "DND_TOGGLE": "Auswahl umgeschaltet [{{id}}]",
+      "COPIED_CHARS": "{{count}} Zeichen in die Zwischenablage kopiert",
+      "REMOVE_KEY": "Speicherschlüssel entfernt: {{key}}",
+      "REMOVE_RULE": "Abfragebedingung #{{index}} entfernt",
+      "LIVE_ON": "Live-Code-Sandbox aktiviert",
+      "LIVE_OFF": "Live-Code-Sandbox deaktiviert",
+      "RESET_CODE": "Auf Standardcode zurückgesetzt",
+      "HOT_COMPILED": "Vorlage direkt heiß kompiliert",
+      "SANDBOX_PREFIX": "[Testumgebung] {{label}}",
+      "CLEARED": "Ereignisinspektor geleert"
+    },
+    "STACKBLITZ": {
+      "TITLE": "@dotos/dui Live-Beispiel · {{moduleId}}",
+      "DESC": "{{title}} (exportiert aus der testdui Live-Code-Sandbox, Quellmodul {{importPath}})"
+    }
   }
 }

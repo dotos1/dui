@@ -18,6 +18,7 @@ import {
   ViewChild,
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { TranslateModule } from '@dotos1/dui/translator';
 import hljs from 'highlight.js';
 
 /**
@@ -53,7 +54,7 @@ function escapeHtml(text: string): string {
 @Component({
   selector: 'app-live-code-editor',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, TranslateModule],
   templateUrl: './live-code-editor.component.html',
   styleUrls: ['./live-code-editor.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,

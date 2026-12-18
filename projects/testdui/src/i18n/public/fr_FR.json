@@ -169,5 +169,136 @@
       "SOURCE_FILE": "Fichier source : ",
       "PAGE_NAV": "Sur cette page"
     }
+  },
+  "STUDIO": {
+    "EDITOR": {
+      "CURSOR": "Lig {{line}}, Col {{col}}",
+      "COMPILE_MS": "Compilé en {{ms}} ms",
+      "COPIED": "Copié",
+      "COPY": "Copier",
+      "RUN": "▶ Exécuter"
+    },
+    "SANDBOX": {
+      "ERR_ROOT_OBJECT": "La racine des données d’état doit être un objet JSON, par ex. { \"title\": \"...\" }",
+      "ERR_STATE_PARSE": "Échec de l’analyse du JSON d’état : {{error}}",
+      "ERR_COMPILE": "Échec de la compilation du modèle : {{error}}",
+      "ERR_RENDER": "Échec du rendu du modèle : {{error}}",
+      "ERR_RENDER_ROLLBACK": "Échec du rendu après mise à jour de l’état (annulé) : {{error}}"
+    },
+    "HERO": {
+      "STATUS_PILL": "STUDIO INTERACTIF EN DIRECT",
+      "COPIED": "Copié !",
+      "CLICK_TO_COPY": "Cliquer pour copier",
+      "METRIC_TOTAL": "Total des exports",
+      "METRIC_UI": "Composants / Directives / Modules",
+      "METRIC_LOGIC": "Services / Filtres / Classes",
+      "METRIC_TYPES": "Interfaces / Constantes / Énumérations",
+      "QUICK_ACTIONS": "Actions rapides :"
+    },
+    "STAGE": {
+      "TITLE": "Scène d’aperçu interactif",
+      "LIVE_TOGGLE": "⚡ Bac à sable en direct",
+      "THEME_BLUEPRINT": "Grille bleu",
+      "THEME_LIGHT": "Fond clair",
+      "THEME_DARK": "Fond sombre"
+    },
+    "DEMO": {
+      "COLOR_PRIMARY_PREVIEW": "Aperçu du bouton principal",
+      "COLOR_DESC": "Couleur sélectionnée : {{color}} · Espace : {{space}} · Damier : {{checkerboard}}",
+      "STATE_ON": "Activé",
+      "STATE_OFF": "Désactivé",
+      "DURATION": "Durée : {{ms}} ms",
+      "LOOP_STATE": "Boucle : {{state}}",
+      "REPLAY_ANIMATION": "Rejouer l’animation ({{option}})",
+      "CAROUSEL_METRIC": "{{metric}} · Intervalle {{ms}} ms",
+      "CAROUSEL_OVERRIDE_TITLE": "Titre remplacé actuel : {{title}}",
+      "OVERLAY_META": "Position/Mode : {{option}} · Valeur : {{value}}",
+      "OVERLAY_PREVIEW_TITLE": "Aperçu en direct de superposition et notification ({{moduleId}})",
+      "OVERLAY_SWITCH_STATE": "État actuel du commutateur : {{state}}",
+      "OVERLAY_OPEN": "Actif / Ouvert",
+      "OVERLAY_CLOSED": "Fermé / Inactif",
+      "OVERLAY_POPOVER_EXPANDED": "Superposition / Popover ouvert (alignement : {{option}})",
+      "DND_SELECTED": "Cartes sélectionnées : ",
+      "DND_SIZE": "Taille/Pas : ",
+      "DND_STRATEGY": "Stratégie : ",
+      "DND_ZONE_SOURCE": "Zone source",
+      "DND_ZONE_TARGET": "Zone cible",
+      "DND_TRANSFER": "Transférer",
+      "COPY_OR_RUN": "Copier / Exécuter",
+      "CURRENT_STRATEGY": "Stratégie actuelle : ",
+      "PARAM_THRESHOLD": "Seuil : ",
+      "STATE_SWITCH": "Interrupteur : ",
+      "CORE_TITLE": "Table d’état d’exécution et bac à sable ({{importPath}})",
+      "BASE64_DIGEST": "Empreinte Base64 : ",
+      "WRITE_STATE_ENTRY": "Écrire une entrée d’état",
+      "COL_KEY": "Clé / Canal",
+      "COL_PAYLOAD": "Valeur actuelle",
+      "COL_TTL": "Cycle de vie / Politique",
+      "COL_ACTIONS": "Action de ligne",
+      "REMOVE": "Supprimer",
+      "ACTIVE_FORMAT": "Format / segment actif : {{option}}",
+      "RANGE_LOWER": "Borne inférieure : ",
+      "RANGE_UPPER": "Valeur actuelle / Borne sup. : ",
+      "SAVE": "Enregistrer",
+      "CALIBRATE": "Calibrer",
+      "SPACING": "Espacement {{px}} px",
+      "PIPE_BYTES": "Pipe de conversion de taille bytes",
+      "PIPE_KEBAB": "Pipe de tirets camelCaseToDash",
+      "PIPE_BASE64": "Aperçu d’encodage Base64 / qualité d’image",
+      "UX_META": "Mode : {{option}} · Taille/Décalage : {{value}}",
+      "ADD_RULE": "Ajouter une règle de condition"
+    },
+    "CONTROLS": {
+      "TITLE": "Panneau de paramètres en direct",
+      "CURRENT_SYMBOL": "Symbole exporté inspecté ({{count}}) :"
+    },
+    "CONSOLE": {
+      "TITLE": "Inspecteur d’événements et d’état",
+      "CLEAR": "Effacer"
+    },
+    "CODE": {
+      "TITLE": "Éditeur de code en direct (compilation à chaud à la saisie, Ctrl/Cmd + Enter pour exécuter)",
+      "SUBTITLE": "Utilisez directement state (du JSON d’état) et log(label, payload?) (vers l’inspecteur d’événements) · Symbole cible : {{symbol}} · Import : {{importPath}}",
+      "RESET": "Réinitialiser le code",
+      "OPEN_STACKBLITZ": "Ouvrir dans StackBlitz",
+      "TAB_HTML": "Modifier le modèle HTML",
+      "TAB_JSON": "Modifier le JSON d’état",
+      "TAB_TS": "Intégration TypeScript complète (lecture seule)",
+      "USAGE_CHEATSHEET": "Aide-mémoire d’utilisation du symbole inspecté (synchronisé)",
+      "DIAG_STATE_ERR": "Erreur JSON d’état",
+      "DIAG_COMPILE_ERR": "Erreur de compilation du modèle",
+      "DIAG_RENDER_ERR": "Erreur de rendu",
+      "DIAG_KEPT_PREV": " · Vue précédente conservée",
+      "DIAG_RECOMPILED": "Modèle compilé à chaud · {{ms}} ms",
+      "DIAG_PATCHED": "État mis à jour à chaud (sans recompilation) · {{ms}} ms"
+    },
+    "LOG": {
+      "MOUNTED": "Studio interactif monté pour {{importPath}}",
+      "SELECT_EXPORT": "Symbole inspecté changé : {{name}}",
+      "SET_CANVAS_THEME": "Arrière-plan de la scène modifié",
+      "UPDATE_PARAM": "Paramètre mis à jour [{{label}}]",
+      "ADJUST_NUMERIC": "Valeur numérique ajustée [{{label}}]",
+      "SELECT_OPTION": "Option modifiée [{{label}}]",
+      "TOGGLE_SWITCH": "Interrupteur basculé [{{label}}]",
+      "RUN_ACTION": "Action déclenchée : {{label}}",
+      "COLOR_CHANGE": "Événement ColorChange émis",
+      "CAROUSEL_SWITCH": "Carrousel passé à la diapositive n°{{index}}",
+      "CAROUSEL_JUMP": "Allé à la diapositive n°{{index}} via l’indicateur",
+      "DND_TRANSFER": "dndDrop a transféré la carte [{{id}}]",
+      "DND_TOGGLE": "Sélection basculée [{{id}}]",
+      "COPIED_CHARS": "{{count}} caractères copiés dans le presse-papiers",
+      "REMOVE_KEY": "Clé de stockage supprimée : {{key}}",
+      "REMOVE_RULE": "Condition de requête n°{{index}} supprimée",
+      "LIVE_ON": "Bac à sable de code en direct activé",
+      "LIVE_OFF": "Bac à sable de code en direct désactivé",
+      "RESET_CODE": "Réinitialisé au code par défaut",
+      "HOT_COMPILED": "Modèle compilé à chaud",
+      "SANDBOX_PREFIX": "[Bac à sable] {{label}}",
+      "CLEARED": "Inspecteur d’événements vidé"
+    },
+    "STACKBLITZ": {
+      "TITLE": "Exemple en direct @dotos/dui · {{moduleId}}",
+      "DESC": "{{title}} (exporté depuis le bac à sable en direct testdui, module source {{importPath}})"
+    }
   }
 }
