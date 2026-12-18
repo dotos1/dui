@@ -1543,7 +1543,7 @@
     },
     "TABLE_HEADERS": {
       "MODULES": {
-        "ID": "ID",
+        "ID": "المعرّف",
         "TITLE": "العنوان",
         "DESCRIPTION": "الوصف",
         "INSTALL_DATE": "تاريخ التثبيت",
