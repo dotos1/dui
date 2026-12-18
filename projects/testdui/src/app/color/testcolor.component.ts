@@ -32,7 +32,7 @@ export class TestColorComponent {
         items: [
             {
                 name: 'color',
-                label: '颜色',
+                label: 'DEMO_COLOR.COLOR',
                 colorType: 'sketch',
                 wrappers: ['form-field'],
                 flex:  50,

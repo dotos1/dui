@@ -14,6 +14,7 @@ import { MatTabsModule } from '@angular/material/tabs';
 import { MatTooltipModule } from '@angular/material/tooltip';
 
 import { HighlightModule } from '@dotos1/dui/ux/highlight';
+import { TranslateModule } from '@dotos1/dui/translator';
 
 import { DocsRoutingModule } from './docs-routing.module';
 import { DocsMarkdownComponent } from './shared/docs-markdown.component';
@@ -56,6 +57,7 @@ import { LiveTemplateStageComponent } from './components/live-template-stage/liv
     MatTabsModule,
     MatTooltipModule,
     HighlightModule,
+    TranslateModule,
     LiveCodeEditorComponent,
     LiveTemplateStageComponent,
   ],

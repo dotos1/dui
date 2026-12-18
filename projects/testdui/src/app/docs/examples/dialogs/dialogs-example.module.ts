@@ -8,6 +8,7 @@ import { Component, NgModule, ChangeDetectionStrategy } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
 import { DialogsModule, DialogService } from '@dotos1/dui/common/dialogs';
+import { TranslateModule, TranslationService } from '@dotos1/dui/translator';
 import { HighlightModule } from '@dotos1/dui/ux/highlight';
 
 /**
@@ -17,14 +18,14 @@ import { HighlightModule } from '@dotos1/dui/ux/highlight';
 @Component({
   selector: 'app-dialogs-example',
   template: `
-    <h2>对话框示例</h2>
+    <h2>{{ 'EXAMPLES.DIALOGS.TITLE' | translate }}</h2>
     <div style="display:flex; gap:12px;">
-      <button mat-raised-button (click)="openAlert()">打开提示框</button>
-      <button mat-raised-button (click)="openConfirm()">打开确认框</button>
+      <button mat-raised-button (click)="openAlert()">{{ 'EXAMPLES.DIALOGS.OPEN_ALERT' | translate }}</button>
+      <button mat-raised-button (click)="openConfirm()">{{ 'EXAMPLES.DIALOGS.OPEN_CONFIRM' | translate }}</button>
     </div>
-    <p style="margin-top:12px;">最近结果：{{ lastResult }}</p>
+    <p style="margin-top:12px;">{{ 'EXAMPLES.DIALOGS.LAST_RESULT' | translate }}{{ lastResult | translate }}</p>
 
-    <h3>示例代码</h3>
+    <h3>{{ 'EXAMPLES.COMMON.EXAMPLE_CODE' | translate }}</h3>
     <dui-highlight [content]="exampleSource" [codeLang]="'typescript'" [copyCodeToClipboard]="true"></dui-highlight>
   `,
   standalone: false,
@@ -32,10 +33,10 @@ import { HighlightModule } from '@dotos1/dui/ux/highlight';
 })
 export class DialogsExampleComponent {
   /**
-   * Property `lastResult` (`string`) storing last result (default: `'（尚未操作）'`).
-   * @zh 属性 `lastResult`（类型：`string`），用于存储或配置末尾结果（默认值：`'（尚未操作）'`）。
+   * Property `lastResult` (`string`) storing last result (default: `'EXAMPLES.COMMON.NOT_OPERATED'`).
+   * @zh 属性 `lastResult`（类型：`string`），用于存储或配置末尾结果（默认值：`'EXAMPLES.COMMON.NOT_OPERATED'`）。
    */
-  lastResult = '（尚未操作）';
+  lastResult = 'EXAMPLES.COMMON.NOT_OPERATED';
 
   /**
    * Property `exampleSource` (`string`) storing example source.
@@ -61,8 +62,12 @@ openConfirm(): void {
    * Creates an instance of `DialogsExampleComponent` and initializes its dependencies and internal state.
    * @zh 创建 `DialogsExampleComponent` 实例，并初始化其依赖项与内部状态。
    * @param dialogService - Injected or initial dialog service (`DialogService`) / 注入或传入的对话框服务（`DialogService`）
+   * @param translation - Injected translation service (`TranslationService`) / 注入的翻译服务（`TranslationService`）
    */
-  constructor(private dialogService: DialogService) {}
+  constructor(
+    private dialogService: DialogService,
+    private translation: TranslationService
+  ) {}
 
   /**
    * Executes `openAlert` to handle open alert.
@@ -70,9 +75,12 @@ openConfirm(): void {
    */
   openAlert(): void {
     this.dialogService
-      .openAlert({ title: '提示', message: '这是一个提示框示例。' } as any)
+      .openAlert({
+        title: this.translation.instant('EXAMPLES.DIALOGS.ALERT_TITLE'),
+        message: this.translation.instant('EXAMPLES.DIALOGS.ALERT_MESSAGE'),
+      } as any)
       .afterClosed()
-      .subscribe(() => (this.lastResult = '提示框已关闭'));
+      .subscribe(() => (this.lastResult = 'EXAMPLES.DIALOGS.ALERT_CLOSED'));
   }
 
   /**
@@ -81,9 +89,12 @@ openConfirm(): void {
    */
   openConfirm(): void {
     this.dialogService
-      .openConfirm({ title: '确认', message: '确定要执行此操作吗？' } as any)
+      .openConfirm({
+        title: this.translation.instant('EXAMPLES.DIALOGS.CONFIRM_TITLE'),
+        message: this.translation.instant('EXAMPLES.DIALOGS.CONFIRM_MESSAGE'),
+      } as any)
       .afterClosed()
-      .subscribe((result: boolean) => (this.lastResult = result ? '用户点击了确认' : '用户取消了'));
+      .subscribe((result: boolean) => (this.lastResult = result ? 'EXAMPLES.DIALOGS.CONFIRMED' : 'EXAMPLES.DIALOGS.CANCELLED'));
   }
 }
 
@@ -99,6 +110,6 @@ const routes: Routes = [{ path: '', component: DialogsExampleComponent }];
  */
 @NgModule({
   declarations: [DialogsExampleComponent],
-  imports: [CommonModule, MatButtonModule, DialogsModule, HighlightModule, RouterModule.forChild(routes)],
+  imports: [CommonModule, MatButtonModule, DialogsModule, TranslateModule, HighlightModule, RouterModule.forChild(routes)],
 })
 export class DialogsExampleModule {}

@@ -8,6 +8,7 @@ import { Component, NgModule, ChangeDetectionStrategy } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
 import { ToastrService } from '@dotos1/dui/common/toastr';
+import { TranslateModule, TranslationService } from '@dotos1/dui/translator';
 import { HighlightModule } from '@dotos1/dui/ux/highlight';
 
 /**
@@ -17,15 +18,15 @@ import { HighlightModule } from '@dotos1/dui/ux/highlight';
 @Component({
   selector: 'app-toastr-example',
   template: `
-    <h2>消息通知示例</h2>
+    <h2>{{ 'EXAMPLES.TOASTR.TITLE' | translate }}</h2>
     <div style="display:flex; gap:12px;">
-      <button mat-raised-button color="primary" (click)="toastr.success('操作已成功', '成功')">成功</button>
-      <button mat-raised-button color="warn" (click)="toastr.error('发生了一个错误', '错误')">错误</button>
-      <button mat-raised-button (click)="toastr.info('这是一条提示信息', '提示')">提示</button>
-      <button mat-raised-button (click)="toastr.warning('请注意', '警告')">警告</button>
+      <button mat-raised-button color="primary" (click)="show('success')">{{ 'EXAMPLES.TOASTR.SUCCESS' | translate }}</button>
+      <button mat-raised-button color="warn" (click)="show('error')">{{ 'EXAMPLES.TOASTR.ERROR' | translate }}</button>
+      <button mat-raised-button (click)="show('info')">{{ 'EXAMPLES.TOASTR.INFO' | translate }}</button>
+      <button mat-raised-button (click)="show('warning')">{{ 'EXAMPLES.TOASTR.WARNING' | translate }}</button>
     </div>
 
-    <h3>示例代码</h3>
+    <h3>{{ 'EXAMPLES.COMMON.EXAMPLE_CODE' | translate }}</h3>
     <dui-highlight [content]="exampleSource" [codeLang]="'typescript'" [copyCodeToClipboard]="true"></dui-highlight>
   `,
   standalone: false,
@@ -47,8 +48,25 @@ export class ToastrExampleComponent {
    * Creates an instance of `ToastrExampleComponent` and initializes its dependencies and internal state.
    * @zh 创建 `ToastrExampleComponent` 实例，并初始化其依赖项与内部状态。
    * @param toastr - Injected or initial toastr (`ToastrService`) / 注入或传入的轻提示（`ToastrService`）
+   * @param translation - Injected translation service (`TranslationService`) / 注入的翻译服务（`TranslationService`）
    */
-  constructor(public toastr: ToastrService) {}
+  constructor(
+    public toastr: ToastrService,
+    private translation: TranslationService
+  ) {}
+
+  /**
+   * Shows a localized toast notification of the specified type.
+   * @zh 按类型弹出本地化消息通知。
+   * @param type - Toast type (`'success' | 'error' | 'info' | 'warning'`) / 通知类型
+   */
+  show(type: 'success' | 'error' | 'info' | 'warning'): void {
+    const key = type.toUpperCase();
+    this.toastr[type](
+      this.translation.instant(`EXAMPLES.TOASTR.${key}_MSG`),
+      this.translation.instant(`EXAMPLES.TOASTR.${key}`)
+    );
+  }
 }
 
 /**
@@ -63,6 +81,6 @@ const routes: Routes = [{ path: '', component: ToastrExampleComponent }];
  */
 @NgModule({
   declarations: [ToastrExampleComponent],
-  imports: [CommonModule, MatButtonModule, HighlightModule, RouterModule.forChild(routes)],
+  imports: [CommonModule, MatButtonModule, TranslateModule, HighlightModule, RouterModule.forChild(routes)],
 })
 export class ToastrExampleModule {}

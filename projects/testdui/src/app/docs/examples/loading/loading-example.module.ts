@@ -8,6 +8,7 @@ import { Component, NgModule, ChangeDetectionStrategy } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
 import { LoadingMode, LoadingModule, LoadingStrategy, LoadingType } from '@dotos1/dui/common/loading';
+import { TranslateModule } from '@dotos1/dui/translator';
 import { HighlightModule } from '@dotos1/dui/ux/highlight';
 
 /**
@@ -17,24 +18,24 @@ import { HighlightModule } from '@dotos1/dui/ux/highlight';
 @Component({
   selector: 'app-loading-example',
   template: `
-    <h2>加载指示器示例 (duiLoading 指令)</h2>
+    <h2>{{ 'EXAMPLES.LOADING.TITLE' | translate }}</h2>
     <div style="display:flex; gap:12px; align-items:center; margin-bottom:16px;">
       <button mat-raised-button color="primary" (click)="toggleLoading()">
-        {{ contentLoaded ? '触发加载态 (Loading)' : '完成加载 (Resolve)' }}
+        {{ (contentLoaded ? 'EXAMPLES.LOADING.TRIGGER' : 'EXAMPLES.LOADING.RESOLVE') | translate }}
       </button>
       <button mat-stroked-button (click)="toggleType()">
-        切换样式（当前：{{ loadingType === LoadingType.Circular ? '圆形 Circular' : '线性 Linear' }}）
+        {{ 'EXAMPLES.LOADING.TOGGLE_STYLE' | translate:{ style: ((loadingType === LoadingType.Circular ? 'EXAMPLES.LOADING.STYLE_CIRCULAR' : 'EXAMPLES.LOADING.STYLE_LINEAR') | translate) } }}
       </button>
     </div>
 
     <div
       *duiLoading="'demoLoading'; until: contentLoaded; type: loadingType; mode: LoadingMode.Indeterminate; strategy: LoadingStrategy.Overlay; color: 'primary'"
       style="padding:20px; border:1px solid rgba(128,128,128,0.25); border-radius:6px; min-height:100px; margin-bottom:16px;">
-      <h4 style="margin-top:0;">业务数据卡片</h4>
-      <p>当 <code>duiLoadingUntil</code> 为 <code>false</code> 时，会在当前容器上方渲染遮罩加载动画；变为 <code>true</code> 后自动恢复交互。</p>
+      <h4 style="margin-top:0;">{{ 'EXAMPLES.LOADING.CARD_TITLE' | translate }}</h4>
+      <p>{{ 'EXAMPLES.LOADING.CARD_DESC' | translate }}</p>
     </div>
 
-    <h3>示例代码</h3>
+    <h3>{{ 'EXAMPLES.COMMON.EXAMPLE_CODE' | translate }}</h3>
     <dui-highlight [content]="exampleSource" [codeLang]="'html'" [copyCodeToClipboard]="true"></dui-highlight>
   `,
   standalone: false,
@@ -114,6 +115,6 @@ const routes: Routes = [{ path: '', component: LoadingExampleComponent }];
  */
 @NgModule({
   declarations: [LoadingExampleComponent],
-  imports: [CommonModule, MatButtonModule, LoadingModule, HighlightModule, RouterModule.forChild(routes)],
+  imports: [CommonModule, MatButtonModule, LoadingModule, TranslateModule, HighlightModule, RouterModule.forChild(routes)],
 })
 export class LoadingExampleModule {}

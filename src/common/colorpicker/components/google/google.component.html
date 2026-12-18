@@ -1,14 +1,14 @@
 <div style="padding: 10px;">
 <div class="goog-menuitem colormenuitems-custom-header-add-button" role="button" style="user-select: none;" id=":qj">
   <div class="goog-menuitem-content">
-    <div class="docs-colormenuitems-custom-header">自定义
+    <div class="docs-colormenuitems-custom-header">{{ 'COLORPICKER.CUSTOM' | translate }}
     </div>
   </div>
 </div>
 <div class="docs-material-colorpalette docs-colormenuitems-custom-palette sketch-colors" data-grid-width="10"
   style="user-select: none;" >
   <ng-container *ngFor="let color of customcolors; let i=index">
-      <div class="docs-material-colorpalette-colorswatch" title="主题背景颜色：{{color}}"
+      <div class="docs-material-colorpalette-colorswatch" [title]="'COLORPICKER.THEME_BACKGROUND_COLOR' | translate:{ color: color }"
         [style.background-color]="color" [ngClass]="{ 'docs-material-colorpalette-cell-selected': color.toUpperCase()==='#ff0000'.toUpperCase() }"
         (click)="handleBlockChange({hex:color,$event})" 
         ></div>
@@ -21,14 +21,14 @@
 <div class="docs-material-colorpalette  sketch-colors" data-grid-width="10" style="user-select: none;" id=":qm">
   <ng-container *ngFor="let color of colors; let i=index">
     <div class="docs-material-colorpalette-colorswatch docs-material-colorpalette-colorswatch-border"
-      [title]="color[1]"    [style.background-color]="color[0]"     (click)="handleBlockChange({hex:color[0],$event})"></div>
+      [title]="color[1] | translate"    [style.background-color]="color[0]"     (click)="handleBlockChange({hex:color[0],$event})"></div>
   </ng-container>
 </div>
 <div class="goog-menuitem colormenuitems-no-color" role="button" style="user-select: none;" id=":qn"   (click)="handleBlockChange({hex:undefined,$event})">
   <div class="goog-menuitem-content">
     <div class="docs-icon goog-inline-block goog-menuitem-icon">
       <mat-icon>format_color_reset</mat-icon>
-    </div>无
+    </div>{{ 'COLORPICKER.NONE' | translate }}
   </div>
 </div>
 </div>

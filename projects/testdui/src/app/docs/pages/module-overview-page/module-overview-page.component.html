@@ -8,17 +8,17 @@
       <span class="overview__kind" matListItemIcon>{{ item.kind }}</span>
       <span matListItemTitle>
         <span class="overview__name">{{ item.name }}</span>
-        <span class="overview__summary">{{ summaryOf(item) || '暂无描述' }}</span>
+        <span class="overview__summary">{{ summaryOf(item) || ('DOCS.MODULE.NO_DESCRIPTION' | translate) }}</span>
       </span>
     </mat-list-item>
   </mat-list>
 
-  <h2 class="overview__subheading" *ngIf="api.suggestedUsageSnippet">用法示例</h2>
+  <h2 class="overview__subheading" *ngIf="api.suggestedUsageSnippet">{{ 'DOCS.MODULE.USAGE_EXAMPLE' | translate }}</h2>
   <dui-highlight *ngIf="api.suggestedUsageSnippet"
                  [content]="api.suggestedUsageSnippet"
                  [copyCodeToClipboard]="true"></dui-highlight>
 </ng-container>
 
 <ng-template #noData>
-  <p class="overview__empty">该模块的文档数据尚未生成，请运行 <code>npm run docs:generate</code>。</p>
+  <p class="overview__empty">{{ 'DOCS.MODULE.NOT_GENERATED' | translate:{ cmd: 'npm run docs:generate' } }}</p>
 </ng-template>

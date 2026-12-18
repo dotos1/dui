@@ -449,6 +449,17 @@ export class ModuleExamplePageComponent implements OnInit, OnDestroy {
   ) {}
 
   /**
+   * Translates a UI message key using the optional `TranslationService`.
+   * @zh 使用可选注入的 `TranslationService` 翻译界面提示键。
+   * @param key - Translation key / 翻译键
+   * @param params - Interpolation parameters / 插值参数
+   * @returns Localized string / 翻译结果
+   */
+  private t(key: string, params?: Record<string, unknown>): string {
+    return this.translation ? this.translation.instant(key, params) : key;
+  }
+
+  /**
    * Subscribes to route parameters and loads the module's API metadata and scenario preset.
    * @zh 组件初始化时订阅路由参数，加载对应模块的 API 元数据并初始化可交互场景预设。
    */
@@ -494,7 +505,7 @@ export class ModuleExamplePageComponent implements OnInit, OnDestroy {
         this.resetLiveCode(false);
         this.appendLog(
           'lifecycle',
-          `已挂载 ${importPath} 可交互演练台`,
+          this.t('STUDIO.LOG.MOUNTED', { importPath }),
           `mode=${this.preset.mode}, exports=${exportsList.length}, primarySymbol=${this.selectedExport?.name || 'N/A'}`
         );
       });
@@ -543,7 +554,7 @@ export class ModuleExamplePageComponent implements OnInit, OnDestroy {
    */
   selectExport(item: ApiExport): void {
     this.selectedExport = item;
-    this.appendLog('input', `切换检视符号: ${item.name}`, `kind=${item.kind}, selector=${item.selector || item.pipeName || 'N/A'}`);
+    this.appendLog('input', this.t('STUDIO.LOG.SELECT_EXPORT', { name: item.name }), `kind=${item.kind}, selector=${item.selector || item.pipeName || 'N/A'}`);
   }
 
   /**
@@ -553,7 +564,7 @@ export class ModuleExamplePageComponent implements OnInit, OnDestroy {
    */
   setCanvasTheme(theme: 'light' | 'dark' | 'blueprint'): void {
     this.canvasTheme = theme;
-    this.appendLog('input', `切换预览舞台画布背景`, `canvasTheme="${theme}"`);
+    this.appendLog('input', this.t('STUDIO.LOG.SET_CANVAS_THEME'), `canvasTheme="${theme}"`);
   }
 
   /**
@@ -568,7 +579,7 @@ export class ModuleExamplePageComponent implements OnInit, OnDestroy {
       this.selectedColor = value.trim();
     }
     this.syncLiveStateFromControls();
-    this.appendLog('input', `更新参数 [${this.preset.primaryLabel}]`, `value="${value}"`);
+    this.appendLog('input', this.t('STUDIO.LOG.UPDATE_PARAM', { label: this.preset.primaryLabel }), `value="${value}"`);
   }
 
   /**
@@ -580,7 +591,7 @@ export class ModuleExamplePageComponent implements OnInit, OnDestroy {
     const raw = Number((event.target as HTMLInputElement)?.value ?? this.numericValue);
     this.numericValue = Number.isFinite(raw) ? raw : this.preset.numericDefault;
     this.syncLiveStateFromControls();
-    this.appendLog('input', `调整数值 [${this.preset.numericLabel}]`, `value=${this.numericValue}`);
+    this.appendLog('input', this.t('STUDIO.LOG.ADJUST_NUMERIC', { label: this.preset.numericLabel }), `value=${this.numericValue}`);
   }
 
   /**
@@ -598,7 +609,7 @@ export class ModuleExamplePageComponent implements OnInit, OnDestroy {
       this.triggerAnimationPulse();
     }
     this.syncLiveStateFromControls();
-    this.appendLog('input', `切换选项 [${this.preset.optionLabel}]`, `selected="${option}"`);
+    this.appendLog('input', this.t('STUDIO.LOG.SELECT_OPTION', { label: this.preset.optionLabel }), `selected="${option}"`);
   }
 
   /**
@@ -608,7 +619,7 @@ export class ModuleExamplePageComponent implements OnInit, OnDestroy {
   toggleBoolean(): void {
     this.booleanToggle = !this.booleanToggle;
     this.syncLiveStateFromControls();
-    this.appendLog('input', `切换开关 [${this.preset.toggleLabel}]`, `enabled=${this.booleanToggle}`);
+    this.appendLog('input', this.t('STUDIO.LOG.TOGGLE_SWITCH', { label: this.preset.toggleLabel }), `enabled=${this.booleanToggle}`);
   }
 
   /**
@@ -670,7 +681,7 @@ export class ModuleExamplePageComponent implements OnInit, OnDestroy {
     }
 
     this.syncLiveStateFromControls();
-    this.appendLog('action', `触发动作: ${action.label}`, action.payload);
+    this.appendLog('action', this.t('STUDIO.LOG.RUN_ACTION', { label: action.label }), action.payload);
   }
 
   /**
@@ -682,7 +693,7 @@ export class ModuleExamplePageComponent implements OnInit, OnDestroy {
     this.selectedColor = hex;
     this.primaryText = hex;
     this.syncLiveStateFromControls();
-    this.appendLog('output', `ColorChange 事件触发`, `{ hex: "${hex}", alpha: ${(this.numericValue / 100).toFixed(2)} }`);
+    this.appendLog('output', this.t('STUDIO.LOG.COLOR_CHANGE'), `{ hex: "${hex}", alpha: ${(this.numericValue / 100).toFixed(2)} }`);
   }
 
   /**
@@ -702,7 +713,7 @@ export class ModuleExamplePageComponent implements OnInit, OnDestroy {
    */
   prevSlide(): void {
     this.carouselIndex = (this.carouselIndex - 1 + this.carouselSlides.length) % this.carouselSlides.length;
-    this.appendLog('output', `轮播切换至第 ${this.carouselIndex + 1} 帧`, this.carouselSlides[this.carouselIndex].title);
+    this.appendLog('output', this.t('STUDIO.LOG.CAROUSEL_SWITCH', { index: this.carouselIndex + 1 }), this.carouselSlides[this.carouselIndex].title);
   }
 
   /**
@@ -711,7 +722,7 @@ export class ModuleExamplePageComponent implements OnInit, OnDestroy {
    */
   nextSlide(): void {
     this.carouselIndex = (this.carouselIndex + 1) % this.carouselSlides.length;
-    this.appendLog('output', `轮播切换至第 ${this.carouselIndex + 1} 帧`, this.carouselSlides[this.carouselIndex].title);
+    this.appendLog('output', this.t('STUDIO.LOG.CAROUSEL_SWITCH', { index: this.carouselIndex + 1 }), this.carouselSlides[this.carouselIndex].title);
   }
 
   /**
@@ -721,7 +732,7 @@ export class ModuleExamplePageComponent implements OnInit, OnDestroy {
    */
   goToSlide(idx: number): void {
     this.carouselIndex = idx;
-    this.appendLog('output', `点击指示器跳转至第 ${idx + 1} 帧`, this.carouselSlides[idx].title);
+    this.appendLog('output', this.t('STUDIO.LOG.CAROUSEL_JUMP', { index: idx + 1 }), this.carouselSlides[idx].title);
   }
 
   /**
@@ -733,10 +744,10 @@ export class ModuleExamplePageComponent implements OnInit, OnDestroy {
   toggleGridItem(item: SelectableGridItem, transfer = false): void {
     if (transfer) {
       item.zone = item.zone === 'source' ? 'target' : 'source';
-      this.appendLog('output', `dndDrop 跨区转移卡片 [${item.id}]`, `newZone="${item.zone}"`);
+      this.appendLog('output', this.t('STUDIO.LOG.DND_TRANSFER', { id: item.id }), `newZone="${item.zone}"`);
     } else {
       item.selected = !item.selected;
-      this.appendLog('output', `切换框选状态 [${item.id}]`, `selected=${item.selected}`);
+      this.appendLog('output', this.t('STUDIO.LOG.DND_TOGGLE', { id: item.id }), `selected=${item.selected}`);
     }
   }
 
@@ -768,7 +779,7 @@ export class ModuleExamplePageComponent implements OnInit, OnDestroy {
     setTimeout(() => {
       this.copiedBanner = false;
     }, 1800);
-    this.appendLog('output', `ClipboardService.copyFromContent()`, `已复制 ${text.length} 个字符到系统剪贴板`);
+    this.appendLog('output', `ClipboardService.copyFromContent()`, this.t('STUDIO.LOG.COPIED_CHARS', { count: text.length }));
   }
 
   /**
@@ -802,7 +813,7 @@ export class ModuleExamplePageComponent implements OnInit, OnDestroy {
    */
   removeKvEntry(key: string): void {
     this.kvEntries = this.kvEntries.filter((e) => e.key !== key);
-    this.appendLog('output', `移除存储键: ${key}`, `remaining=${this.kvEntries.length}`);
+    this.appendLog('output', this.t('STUDIO.LOG.REMOVE_KEY', { key }), `remaining=${this.kvEntries.length}`);
   }
 
   /**
@@ -829,7 +840,7 @@ export class ModuleExamplePageComponent implements OnInit, OnDestroy {
    */
   removeQueryRule(index: number): void {
     this.queryRules = this.queryRules.filter((_, idx) => idx !== index);
-    this.appendLog('output', `删除查询条件 #${index + 1}`, `rulesCount=${this.queryRules.length}`);
+    this.appendLog('output', this.t('STUDIO.LOG.REMOVE_RULE', { index: index + 1 }), `rulesCount=${this.queryRules.length}`);
   }
 
   /**
@@ -1033,7 +1044,7 @@ ${this.api?.suggestedUsageSnippet ? '\n' + this.api.suggestedUsageSnippet : ''}`
    */
   toggleLiveMode(): void {
     this.liveMode = !this.liveMode;
-    this.appendLog('lifecycle', this.liveMode ? '已开启在线代码实时沙箱' : '已关闭在线代码实时沙箱', `mode=${this.preset.mode}`);
+    this.appendLog('lifecycle', this.t(this.liveMode ? 'STUDIO.LOG.LIVE_ON' : 'STUDIO.LOG.LIVE_OFF'), `mode=${this.preset.mode}`);
   }
 
   /**
@@ -1093,7 +1104,7 @@ ${this.api?.suggestedUsageSnippet ? '\n' + this.api.suggestedUsageSnippet : ''}`
       if (this.preset.mode === 'color' && this.primaryText.startsWith('#')) {
         this.selectedColor = this.primaryText;
       }
-      this.appendLog('lifecycle', '已重置为默认代码', `mode=${this.preset.mode}`);
+      this.appendLog('lifecycle', this.t('STUDIO.LOG.RESET_CODE'), `mode=${this.preset.mode}`);
     }
   }
 
@@ -1107,7 +1118,7 @@ ${this.api?.suggestedUsageSnippet ? '\n' + this.api.suggestedUsageSnippet : ''}`
     if (status.ok) {
       this.liveCompileMs = status.durationMs;
       if (status.recompiled) {
-        this.appendLog('lifecycle', '模板已原位热编译', `${status.durationMs} ms`);
+        this.appendLog('lifecycle', this.t('STUDIO.LOG.HOT_COMPILED'), `${status.durationMs} ms`);
       }
     }
   }
@@ -1118,7 +1129,7 @@ ${this.api?.suggestedUsageSnippet ? '\n' + this.api.suggestedUsageSnippet : ''}`
    * @param event - Stage event / 舞台事件
    */
   onLiveStageEvent(event: LiveStageEvent): void {
-    this.appendLog('output', `[沙箱] ${event.label}`, event.payload);
+    this.appendLog('output', this.t('STUDIO.LOG.SANDBOX_PREFIX', { label: event.label }), event.payload);
   }
 
   /**
@@ -1129,14 +1140,14 @@ ${this.api?.suggestedUsageSnippet ? '\n' + this.api.suggestedUsageSnippet : ''}`
     const importPath = this.api?.importPath || `@dotos1/dui/${this.categoryId}/${this.moduleId}`;
     openInStackblitz(
       {
-        title: `@dotos/dui 在线示例 · ${this.moduleId}`,
-        description: `${this.preset.title}（由 testdui 在线代码实时沙箱导出，源模块 ${importPath.replace('@dotos1/dui', '@dotos/dui')}）`,
+        title: this.t('STUDIO.STACKBLITZ.TITLE', { moduleId: this.moduleId }),
+        description: this.t('STUDIO.STACKBLITZ.DESC', { title: this.preset.title, importPath: importPath.replace('@dotos1/dui', '@dotos/dui') }),
         template: this.liveTemplate,
         stateJson: this.liveState,
       },
       this.document
     );
-    this.appendLog('action', '在 StackBlitz 中打开', 'POST https://stackblitz.com/run');
+    this.appendLog('action', this.t('STUDIO.CODE.OPEN_STACKBLITZ'), 'POST https://stackblitz.com/run');
   }
 
   /**
@@ -1201,7 +1212,7 @@ ${this.api?.suggestedUsageSnippet ? '\n' + this.api.suggestedUsageSnippet : ''}`
    */
   clearLogs(): void {
     this.eventLogs = [];
-    this.appendLog('lifecycle', '已清空事件监控台', 'Ready for new interactive events');
+    this.appendLog('lifecycle', this.t('STUDIO.LOG.CLEARED'), 'Ready for new interactive events');
   }
 
   /**

@@ -7,6 +7,7 @@ import { CommonModule } from '@angular/common';
 import { Component, NgModule, ChangeDetectionStrategy } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import { MenuModule } from '@dotos1/dui/ui/menu';
+import { TranslateModule } from '@dotos1/dui/translator';
 import { HighlightModule } from '@dotos1/dui/ux/highlight';
 
 /**
@@ -16,11 +17,11 @@ import { HighlightModule } from '@dotos1/dui/ux/highlight';
 @Component({
   selector: 'app-menu-example',
   template: `
-    <h2>菜单栏示例</h2>
+    <h2>{{ 'EXAMPLES.MENU.TITLE' | translate }}</h2>
     <dui-menu-bar [items]="items"></dui-menu-bar>
-    <p style="margin-top:12px;">最近点击：{{ lastAction || '（尚未点击）' }}</p>
+    <p style="margin-top:12px;">{{ 'EXAMPLES.COMMON.LAST_CLICKED' | translate }}{{ (lastAction || 'EXAMPLES.COMMON.NOT_CLICKED') | translate }}</p>
 
-    <h3>示例代码</h3>
+    <h3>{{ 'EXAMPLES.COMMON.EXAMPLE_CODE' | translate }}</h3>
     <dui-highlight [content]="exampleSource" [codeLang]="'typescript'" [copyCodeToClipboard]="true"></dui-highlight>
   `,
   standalone: false,
@@ -38,19 +39,19 @@ export class MenuExampleComponent {
    */
   items = [
     {
-      title: '文件',
+      title: 'EXAMPLES.MENU.FILE',
       children: [
-        { title: '新建', handler: () => (this.lastAction = '新建') },
-        { title: '打开', handler: () => (this.lastAction = '打开') },
+        { title: 'EXAMPLES.MENU.NEW', handler: () => (this.lastAction = 'EXAMPLES.MENU.NEW') },
+        { title: 'EXAMPLES.MENU.OPEN', handler: () => (this.lastAction = 'EXAMPLES.MENU.OPEN') },
         { type: 'divider' },
-        { title: '退出', handler: () => (this.lastAction = '退出') },
+        { title: 'EXAMPLES.MENU.EXIT', handler: () => (this.lastAction = 'EXAMPLES.MENU.EXIT') },
       ],
     },
     {
-      title: '编辑',
+      title: 'EXAMPLES.COMMON.EDIT',
       children: [
-        { title: '撤销', handler: () => (this.lastAction = '撤销') },
-        { title: '重做', handler: () => (this.lastAction = '重做') },
+        { title: 'EXAMPLES.MENU.UNDO', handler: () => (this.lastAction = 'EXAMPLES.MENU.UNDO') },
+        { title: 'EXAMPLES.MENU.REDO', handler: () => (this.lastAction = 'EXAMPLES.MENU.REDO') },
       ],
     },
   ];
@@ -86,6 +87,6 @@ const routes: Routes = [{ path: '', component: MenuExampleComponent }];
  */
 @NgModule({
   declarations: [MenuExampleComponent],
-  imports: [CommonModule, MenuModule, HighlightModule, RouterModule.forChild(routes)],
+  imports: [CommonModule, MenuModule, TranslateModule, HighlightModule, RouterModule.forChild(routes)],
 })
 export class MenuExampleModule {}

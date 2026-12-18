@@ -8,6 +8,7 @@ import { Component, NgModule, AfterViewInit, ViewChild, ChangeDetectionStrategy 
 import { RouterModule, Routes } from '@angular/router';
 import { Dui } from '@dotos1/dui/core';
 import { DockLayoutModule, DockLayoutHostComponent } from '@dotos1/dui/container/dock-layout';
+import { TranslateModule, TranslationService } from '@dotos1/dui/translator';
 import { HighlightModule } from '@dotos1/dui/ux/highlight';
 
 /**
@@ -16,7 +17,7 @@ import { HighlightModule } from '@dotos1/dui/ux/highlight';
  */
 @Component({
   selector: 'app-dock-widget',
-  template: `<div style="padding:12px;">停靠面板内容：{{ label }}</div>`,
+  template: `<div style="padding:12px;">{{ 'EXAMPLES.DOCK_LAYOUT.PANEL_CONTENT' | translate:{ label: label } }}</div>`,
   standalone: false,
   changeDetection: ChangeDetectionStrategy.Default,
 })
@@ -35,10 +36,10 @@ export class DockWidgetComponent {
 @Component({
   selector: 'app-dock-layout-example',
   template: `
-    <h2>停靠布局示例</h2>
+    <h2>{{ 'EXAMPLES.DOCK_LAYOUT.TITLE' | translate }}</h2>
     <dock-layout-host #host style="display:block; width:100%; height:360px;"></dock-layout-host>
 
-    <h3>示例代码</h3>
+    <h3>{{ 'EXAMPLES.COMMON.EXAMPLE_CODE' | translate }}</h3>
     <dui-highlight [content]="exampleSource" [codeLang]="'typescript'" [copyCodeToClipboard]="true"></dui-highlight>
   `,
   standalone: false,
@@ -72,6 +73,13 @@ ngAfterViewInit(): void {
 }`;
 
   /**
+   * Creates an instance of `DockLayoutExampleComponent` and initializes its dependencies and internal state.
+   * @zh 创建 `DockLayoutExampleComponent` 实例，并初始化其依赖项与内部状态。
+   * @param translation - Injected translation service (`TranslationService`) / 注入的翻译服务（`TranslationService`）
+   */
+  constructor(private translation: TranslationService) {}
+
+  /**
    * Angular lifecycle hook invoked once after the component's view and child views are initialized.
    * @zh Angular 生命周期钩子：在组件视图及其子视图初始化完成后调用一次。
    */
@@ -80,8 +88,8 @@ ngAfterViewInit(): void {
       root: {
         type: 'row',
         content: [
-          { type: 'component', title: '左侧面板', componentType: { xtype: 'app-dock-widget' } },
-          { type: 'component', title: '右侧面板', componentType: { xtype: 'app-dock-widget' } },
+          { type: 'component', title: this.translation.instant('EXAMPLES.DOCK_LAYOUT.LEFT_PANEL'), componentType: { xtype: 'app-dock-widget' } },
+          { type: 'component', title: this.translation.instant('EXAMPLES.DOCK_LAYOUT.RIGHT_PANEL'), componentType: { xtype: 'app-dock-widget' } },
         ],
       },
     } as any);
@@ -100,7 +108,7 @@ const routes: Routes = [{ path: '', component: DockLayoutExampleComponent }];
  */
 @NgModule({
   declarations: [DockLayoutExampleComponent, DockWidgetComponent],
-  imports: [CommonModule, DockLayoutModule.forRoot(), HighlightModule, RouterModule.forChild(routes)],
+  imports: [CommonModule, DockLayoutModule.forRoot(), TranslateModule, HighlightModule, RouterModule.forChild(routes)],
 })
 export class DockLayoutExampleModule {
   /**

@@ -93,5 +93,394 @@
     "STEP5_P2": "長期間の Observable 購読は ngOnDestroy で takeUntil(this.destroy$) を使って必ず解除し、メモリリークを防いでください。更新頻度の高いコンポーネントには ChangeDetectionStrategy.OnPush を推奨します：",
     "STEP5_H3": "バイリンガル JSDoc（@zh）とドキュメントの自動生成",
     "STEP5_P3": "エクスポートするすべてのクラス、インターフェース、列挙型、関数、公開メンバーに英語の JSDoc と中国語の @zh タグを書き、npm run docs:generate を実行してドキュメントポータルを更新してください："
+  },
+  "THEME_SETTINGS": {
+    "TITLE": "テーマ設定",
+    "CLOSE": "テーマ設定を閉じる",
+    "APPEARANCE": "外観モード",
+    "PRIMARY": "プライマリカラー",
+    "ACCENT": "アクセントカラー",
+    "WARN": "警告カラー",
+    "FORM_STYLE": "フォームスタイル",
+    "RESET": "デフォルトに戻す",
+    "TYPE_LIGHT": "ライト",
+    "TYPE_DARK": "ダーク",
+    "TYPE_DARKBLUE": "ダークブルー",
+    "FORM_FILL": "塗りつぶし",
+    "FORM_OUTLINE": "アウトライン"
+  },
+  "DEMO_COLOR": {
+    "COLOR": "色"
+  },
+  "DOCS": {
+    "CATEGORY_TAGLINE": {
+      "BASE": "イベント、基底クラス、DOM 操作などの共通機能を提供するコンポーネントライブラリの最下層ランタイム基盤です。",
+      "COMMON": "トースト、ダイアログ、ドラッグ＆ドロップ、カラーピッカーなど頻出シーンを網羅する再利用可能な小規模モジュール群です。",
+      "CONTAINER": "タブパネルから IDE レベルのウィンドウ・ドッキングシステムまで、アプリ骨格を構築するコンテナ群です。",
+      "CORE": "認証、設定、ストレージ、リアクティブ連携などアプリ起動時に必須となるフレームワーク基盤です。",
+      "DATA": "高機能・高性能なデータテーブルを中心とするデータ駆動型表示コンポーネント群です。",
+      "FORM": "手書きテンプレート不要で JSON 設定から完全なフォームを宣言的に生成する動的フォームエンジンです。",
+      "I18N": "translator ランタイムが必要に応じて読み込むライブラリ同梱の多言語翻訳リソースディレクトリです。",
+      "NET": "グローバルなローディング表示やリクエスト状態管理を提供する HTTP 通信基盤です。",
+      "THEME": "プライマリ色・アクセント色・明暗モードを実行時に動的切替できる JSS ベースのテーマサービスです。",
+      "THEMING": "コンパイル時のテーマ構成が必要な場面でオンデマンド導入できる静的 Sass スタイル群です。",
+      "TRANSLATOR": "翻訳サービス、ディレクティブ、パイプ、複数リソースディレクトリ管理を提供する国際化ランタイムです。",
+      "TREE": "仮想スクロールやドラッグ＆ドロップ並び替えに対応する MobX ベースのリアクティブツリーコンポーネントです。",
+      "UI": "ボタン、ツールバー、メニュー、スピードダイヤルなど高頻度で利用される小規模 UI コントロール群です。",
+      "UTIL": "フレームワーク非依存のユーティリティ関数、パイプ、バイナリコーデック集です。",
+      "UX": "リッチテキスト、コードエディタ、ターミナルエミュレータなど高機能な大型ウィジェット群です。"
+    },
+    "NAV": {
+      "SEARCH_PLACEHOLDER": "カテゴリまたはモジュールを検索...",
+      "OVERVIEW": "コンポーネント概要",
+      "NO_IMPORTABLE_MODULE": "（インポート可能なモジュールなし、ドキュメントのみ）",
+      "EXAMPLE_BADGE": "例",
+      "NO_MATCH": "「{{query}}」に一致するカテゴリまたはモジュールが見つかりません。",
+      "NOT_GENERATED": "ドキュメントデータがまだ生成されていません。{{cmd}} を実行してください。"
+    },
+    "HOME": {
+      "TITLE": "DUI エンタープライズ・コンポーネント＆アーキテクチャドキュメント",
+      "LEAD": "@dotos/dui はクラウドネイティブおよび産業デジタルツイン向け Angular コンポーネントライブラリです。15 のコア領域・102 の独立したセカンダリエントリーポイントで構成され、全モジュールに日英/中英 API リファレンスと Interactive Studio を備えています。",
+      "SUBMODULES_COUNT": "{{count}} サブモジュール · 100% インタラクティブ"
+    },
+    "CATEGORY": {
+      "MODULE_LIST": "モジュール一覧",
+      "HAS_INTERACTIVE_EXAMPLES": "インタラクティブ例あり"
+    },
+    "MODULE": {
+      "ENTRY_POINT_EYEBROW": "MODULE ENTRY POINT · セカンダリエントリーポイント",
+      "EXPORTED_SYMBOLS": "{{count}} 個のエクスポートシンボル",
+      "TAB_OVERVIEW": "概要",
+      "TAB_API": "API リファレンス ({{count}})",
+      "TAB_EXAMPLES": "インタラクティブ例",
+      "NO_DESCRIPTION": "説明なし",
+      "USAGE_EXAMPLE": "使用例",
+      "NOT_GENERATED": "このモジュールのドキュメントデータはまだ生成されていません。{{cmd}} を実行してください。",
+      "SELECTOR": "セレクタ：",
+      "PIPE_NAME": "パイプ名：",
+      "COL_NAME": "名前",
+      "COL_TYPE": "型",
+      "COL_DEFAULT": "デフォルト値",
+      "COL_DESCRIPTION": "説明",
+      "COL_PARAMS": "パラメータ",
+      "COL_RETURN_TYPE": "戻り値",
+      "SECTION_METHODS": "メソッド",
+      "SECTION_PROPERTIES": "プロパティ",
+      "SOURCE_FILE": "ソースファイル：",
+      "PAGE_NAV": "このページの目次"
+    }
+  },
+  "STUDIO": {
+    "EDITOR": {
+      "CURSOR": "{{line}} 行 {{col}} 列",
+      "COMPILE_MS": "コンパイル {{ms}} ms",
+      "COPIED": "コピー済み",
+      "COPY": "コピー",
+      "RUN": "▶ 実行"
+    },
+    "SANDBOX": {
+      "ERR_ROOT_OBJECT": "状態データのルートは JSON オブジェクトである必要があります（例：{ \"title\": \"...\" }）",
+      "ERR_STATE_PARSE": "状態 JSON の解析に失敗しました：{{error}}",
+      "ERR_COMPILE": "テンプレートのコンパイルに失敗しました：{{error}}",
+      "ERR_RENDER": "テンプレートのレンダリングに失敗しました：{{error}}",
+      "ERR_RENDER_ROLLBACK": "状態更新後のレンダリングに失敗しました（ロールバック済み）：{{error}}"
+    },
+    "HERO": {
+      "STATUS_PILL": "LIVE INTERACTIVE STUDIO · リアルタイム演練台",
+      "COPIED": "コピーしました!",
+      "CLICK_TO_COPY": "クリックしてコピー",
+      "METRIC_TOTAL": "エクスポート総数",
+      "METRIC_UI": "コンポーネント / ディレクティブ / モジュール",
+      "METRIC_LOGIC": "サービス / パイプ / クラス",
+      "METRIC_TYPES": "インターフェース / 定数 / 列挙型",
+      "QUICK_ACTIONS": "クイックプリセット："
+    },
+    "STAGE": {
+      "TITLE": "インタラクティブプレビューキャンバス",
+      "LIVE_TOGGLE": "⚡ ライブコードサンドボックス",
+      "THEME_BLUEPRINT": "ブループリント",
+      "THEME_LIGHT": "ライトキャンバス",
+      "THEME_DARK": "ダークキャンバス"
+    },
+    "DEMO": {
+      "COLOR_PRIMARY_PREVIEW": "プライマリボタンプレビュー",
+      "COLOR_DESC": "選択中の色：{{color}} · 色空間：{{space}} · 市松模様比較：{{checkerboard}}",
+      "STATE_ON": "オン",
+      "STATE_OFF": "オフ",
+      "DURATION": "時間: {{ms}}ms",
+      "LOOP_STATE": "ループ状態: {{state}}",
+      "REPLAY_ANIMATION": "アニメーションを再再生 ({{option}})",
+      "CAROUSEL_METRIC": "{{metric}} · 間隔 {{ms}}ms",
+      "CAROUSEL_OVERRIDE_TITLE": "現在の上書きタイトル：{{title}}",
+      "OVERLAY_META": "配置/モード：{{option}} · パラメータ値：{{value}}",
+      "OVERLAY_PREVIEW_TITLE": "オーバーレイ＆通知のライブプレビュー ({{moduleId}})",
+      "OVERLAY_SWITCH_STATE": "現在のトグル状態：{{state}}",
+      "OVERLAY_OPEN": "アクティブ / 開",
+      "OVERLAY_CLOSED": "閉じている / 待機中",
+      "OVERLAY_POPOVER_EXPANDED": "オーバーレイ / ポップオーバー展開中（配置: {{option}}）",
+      "DND_SELECTED": "選択中のカード: ",
+      "DND_SIZE": "サイズ/ステップ: ",
+      "DND_STRATEGY": "ストラテジー: ",
+      "DND_ZONE_SOURCE": "ソース領域",
+      "DND_ZONE_TARGET": "ターゲット領域",
+      "DND_TRANSFER": "領域間移動",
+      "COPY_OR_RUN": "コピー / 実行",
+      "CURRENT_STRATEGY": "現在のストラテジー: ",
+      "PARAM_THRESHOLD": "しきい値: ",
+      "STATE_SWITCH": "状態スイッチ: ",
+      "CORE_TITLE": "ランタイム状態テーブル＆パイプラインサンドボックス ({{importPath}})",
+      "BASE64_DIGEST": "Base64 ダイジェスト: ",
+      "WRITE_STATE_ENTRY": "状態エントリを書込",
+      "COL_KEY": "キー / チャネル",
+      "COL_PAYLOAD": "現在値 (Payload)",
+      "COL_TTL": "ライフサイクル / ポリシー",
+      "COL_ACTIONS": "操作",
+      "REMOVE": "削除",
+      "ACTIVE_FORMAT": "アクティブ形式 / セグメント：{{option}}",
+      "RANGE_LOWER": "下限値: ",
+      "RANGE_UPPER": "現在値 / 上限値: ",
+      "SAVE": "保存",
+      "CALIBRATE": "キャリブレーション",
+      "SPACING": "間隔 {{px}}px",
+      "PIPE_BYTES": "bytes 容量変換パイプ",
+      "PIPE_KEBAB": "camelCaseToDash ハイフン変換パイプ",
+      "PIPE_BASE64": "Base64 / 画質エンコードプレビュー",
+      "UX_META": "モード：{{option}} · サイズ/オフセット：{{value}}",
+      "ADD_RULE": "条件ルールを追加"
+    },
+    "CONTROLS": {
+      "TITLE": "ライブパラメータコントロール",
+      "CURRENT_SYMBOL": "現在確認中のエクスポートシンボル（{{count}} 件）："
+    },
+    "CONSOLE": {
+      "TITLE": "リアルタイムイベント＆状態インスペクタ",
+      "CLEAR": "クリア"
+    },
+    "CODE": {
+      "TITLE": "ライブコードエディタ（編集時に即時コンパイル、Ctrl/Cmd + Enter で即実行）",
+      "SUBTITLE": "テンプレート内で state（状態 JSON）と log(label, payload?)（右側インスペクタへ出力）を直接使用可能 · 対象シンボル：{{symbol}} · インポートパス：{{importPath}}",
+      "RESET": "デフォルトコードに戻す",
+      "OPEN_STACKBLITZ": "StackBlitz で開く",
+      "TAB_HTML": "HTML テンプレートを編集",
+      "TAB_JSON": "状態データ JSON を編集",
+      "TAB_TS": "完全な TypeScript 統合例（読み取り専用）",
+      "USAGE_CHEATSHEET": "確認中シンボルのクイックリファレンス（右側パラメータと同期）",
+      "DIAG_STATE_ERR": "状態 JSON エラー",
+      "DIAG_COMPILE_ERR": "テンプレートコンパイルエラー",
+      "DIAG_RENDER_ERR": "レンダリングエラー",
+      "DIAG_KEPT_PREV": " · 前のフレーム表示を保持しています",
+      "DIAG_RECOMPILED": "テンプレートを即時ホットコンパイル済み · {{ms}} ms",
+      "DIAG_PATCHED": "状態をホット更新済み（再コンパイルなし） · {{ms}} ms"
+    },
+    "LOG": {
+      "MOUNTED": "{{importPath}} のインタラクティブ演練台をマウントしました",
+      "SELECT_EXPORT": "確認シンボルを切替: {{name}}",
+      "SET_CANVAS_THEME": "プレビューキャンバス背景を切替",
+      "UPDATE_PARAM": "パラメータを更新 [{{label}}]",
+      "ADJUST_NUMERIC": "数値を調整 [{{label}}]",
+      "SELECT_OPTION": "オプションを切替 [{{label}}]",
+      "TOGGLE_SWITCH": "スイッチを切替 [{{label}}]",
+      "RUN_ACTION": "アクションを実行: {{label}}",
+      "COLOR_CHANGE": "ColorChange イベント発火",
+      "CAROUSEL_SWITCH": "カルーセルを {{index}} 番目のスライドへ切替",
+      "CAROUSEL_JUMP": "インジケータから {{index}} 番目のスライドへ移動",
+      "DND_TRANSFER": "dndDrop でカード [{{id}}] を別領域へ移動",
+      "DND_TOGGLE": "選択状態を切替 [{{id}}]",
+      "COPIED_CHARS": "{{count}} 文字をクリップボードにコピーしました",
+      "REMOVE_KEY": "ストレージキーを削除: {{key}}",
+      "REMOVE_RULE": "クエリ条件 #{{index}} を削除",
+      "LIVE_ON": "ライブコードサンドボックスを有効にしました",
+      "LIVE_OFF": "ライブコードサンドボックスを無効にしました",
+      "RESET_CODE": "デフォルトコードにリセットしました",
+      "HOT_COMPILED": "テンプレートを即時ホットコンパイルしました",
+      "SANDBOX_PREFIX": "[サンドボックス] {{label}}",
+      "CLEARED": "イベントインスペクタをクリアしました"
+    },
+    "STACKBLITZ": {
+      "TITLE": "@dotos/dui オンライン例 · {{moduleId}}",
+      "DESC": "{{title}}（testdui ライブコードサンドボックスからエクスポート、ソースモジュール {{importPath}}）"
+    }
+  },
+  "EXAMPLES": {
+    "COMMON": {
+      "EXAMPLE_CODE": "サンプルコード",
+      "LAST_CLICKED": "直前のクリック：",
+      "LAST_SELECTED": "直前の選択：",
+      "NOT_CLICKED": "（未クリック）",
+      "NOT_OPERATED": "（未操作）",
+      "EDIT": "編集",
+      "DELETE": "削除"
+    },
+    "BREADCRUMBS": {
+      "TITLE": "パンくずリスト例 (dui-breadcrumbs)",
+      "SEP_DEFAULT": "デフォルト矢印 (chevron_right)",
+      "SEP_NEXT": "次へ矢印 (navigate_next)",
+      "SEP_DOUBLE": "細矢印 (arrow_forward_ios)",
+      "ACTIVE_NODE": "クリックされたパスノード："
+    },
+    "BUTTON": {
+      "TITLE": "ボタン例",
+      "PRIMARY": "プライマリボタン",
+      "TEXT": "テキストボタン",
+      "ICON": "アイコンボタン"
+    },
+    "CARDVIEW": {
+      "TITLE": "カードビュー例 (dui-card-view)",
+      "ALLOW_INLINE_EDIT": "インライン編集を許可 (editable = {{editable}})",
+      "APP_NAME": "アプリ名",
+      "MODULE": "所属モジュール",
+      "ENABLE_AUDIT": "監査ログを有効化"
+    },
+    "COLLAPSIBLE": {
+      "TITLE": "折りたたみパネル例",
+      "DESC": "見出し横の矢印アイコンをクリックして内容を開閉します：",
+      "TOGGLE_TITLE": "ここをクリックして開閉",
+      "CONTENT": "ここが折りたたみ可能なコンテンツ領域です。"
+    },
+    "COMMAND_PALETTE": {
+      "TITLE": "コマンドパレット例",
+      "HINT": "Ctrl/Cmd + K でコマンドパレットを開き（Esc で閉じる）、「新規ファイル」や「保存」を検索してみてください。",
+      "LAST_EXECUTED": "直前の実行：",
+      "NOT_EXECUTED": "（未実行）",
+      "GROUP_ACTIONS": "操作",
+      "NEW_FILE": "新規ファイル",
+      "SAVE": "保存",
+      "OPEN_ANGULAR": "Angular 公式サイトを開く"
+    },
+    "CONTAINER": {
+      "TITLE": "パネル / タブ例",
+      "TAB_1": "タブ 1",
+      "TAB_2": "タブ 2",
+      "TAB_3": "タブ 3",
+      "TAB_1_CONTENT": "最初のタブの内容です。",
+      "TAB_2_CONTENT": "2 番目のタブの内容です。",
+      "TAB_3_CONTENT": "3 番目のタブの内容です。"
+    },
+    "CONTEXT_MENU": {
+      "TITLE": "コンテキストメニュー例",
+      "HINT": "この領域内で右クリックしてください",
+      "COPY": "コピー",
+      "PASTE": "貼り付け"
+    },
+    "DATATABLE": {
+      "TITLE": "データテーブル例",
+      "COL_NAME": "氏名",
+      "COL_ROLE": "役割",
+      "COL_AGE": "年齢"
+    },
+    "DIALOGS": {
+      "TITLE": "ダイアログ例",
+      "OPEN_ALERT": "アラートを開く",
+      "OPEN_CONFIRM": "確認ダイアログを開く",
+      "LAST_RESULT": "直前の結果：",
+      "ALERT_TITLE": "お知らせ",
+      "ALERT_MESSAGE": "これはアラートダイアログの例です。",
+      "ALERT_CLOSED": "アラートが閉じられました",
+      "CONFIRM_TITLE": "確認",
+      "CONFIRM_MESSAGE": "この操作を実行してもよろしいですか？",
+      "CONFIRMED": "ユーザーが確認をクリックしました",
+      "CANCELLED": "ユーザーがキャンセルしました"
+    },
+    "DOCK_LAYOUT": {
+      "TITLE": "ドックレイアウト例",
+      "PANEL_CONTENT": "ドックパネル内容：{{label}}",
+      "LEFT_PANEL": "左パネル",
+      "RIGHT_PANEL": "右パネル"
+    },
+    "FORM": {
+      "TITLE": "動的フォーム例",
+      "LEVEL": "レベル",
+      "LEVEL_LOW": "低",
+      "LEVEL_MEDIUM": "中",
+      "LEVEL_HIGH": "高"
+    },
+    "HIGHLIGHT": {
+      "TITLE": "シンタックスハイライト＆ワンクリックコピー例 (dui-highlight)",
+      "COPY_CODE": "コードをコピー",
+      "COPIED_EXCL": "コピーしました！",
+      "USAGE_CODE": "使用コード"
+    },
+    "LAYOUT": {
+      "TITLE": "分割パネルレイアウト例 (dui-layout / dui-split-area)",
+      "TOGGLE_DIRECTION": "方向を切替（現在：{{direction}}）",
+      "DIR_HORIZONTAL": "水平",
+      "DIR_VERTICAL": "垂直",
+      "LAST_SIZES": "直前のドラッグ比率：",
+      "NAV_AREA": "ナビゲーション領域 (30%)",
+      "NAV_DESC": "中央の仕切りをドラッグして両側のサイズをリアルタイムに調整できます。",
+      "MAIN_AREA": "メインワークスペース (70%)",
+      "MAIN_DESC": "パーセントとピクセルの両モードおよび水平・垂直のネストレイアウトに対応しています。"
+    },
+    "LOADING": {
+      "TITLE": "ローディングインジケータ例 (duiLoading ディレクティブ)",
+      "TRIGGER": "ローディング開始",
+      "RESOLVE": "ローディング完了",
+      "TOGGLE_STYLE": "スタイル切替（現在：{{style}}）",
+      "STYLE_CIRCULAR": "円形",
+      "STYLE_LINEAR": "線形",
+      "CARD_TITLE": "業務データカード",
+      "CARD_DESC": "duiLoadingUntil が false の間はこのコンテナ上にオーバーレイを表示し、true になると自動的に操作可能になります。"
+    },
+    "MENU": {
+      "TITLE": "メニューバー例",
+      "FILE": "ファイル",
+      "NEW": "新規",
+      "OPEN": "開く",
+      "EXIT": "終了",
+      "UNDO": "元に戻す",
+      "REDO": "やり直し"
+    },
+    "PAGING": {
+      "TITLE": "ページングバー例 (dui-paging-bar)",
+      "STATUS": "現在のページ：{{page}} / {{maxPage}}、表示行：{{fromRow}} - {{toRow}}（全 {{total}} 件）"
+    },
+    "SEARCH_BOX": {
+      "TITLE": "検索ボックス例",
+      "PLACEHOLDER": "キーワードを入力して検索...",
+      "CURRENT_QUERY": "現在の検索語：",
+      "EMPTY": "（空）"
+    },
+    "SPEEDDIAL": {
+      "TITLE": "スピードダイヤル例",
+      "SHARE": "共有"
+    },
+    "THEME": {
+      "TITLE": "ランタイムテーマ切替例 (ThemeService / DotosConfigService)",
+      "DESC": "下のボタンをクリックするとスタイルシートを再コンパイルせずに明暗モードや配色を実行時に切り替えられます：",
+      "MODE_LIGHT": "ライトモード",
+      "MODE_DARK": "ダークモード",
+      "MODE_DARKBLUE": "ダークブルーモード",
+      "PALETTE_BLUE_ORANGE": "クラシック青＆オレンジ",
+      "PALETTE_TEAL_AMBER": "ティール＆アンバー",
+      "RESET": "デフォルトテーマに戻す",
+      "CURRENT_MODE": "現在のモード：",
+      "PRIMARY_LABEL": "プライマリ：",
+      "ACCENT_LABEL": "アクセント：",
+      "WARN_LABEL": "警告："
+    },
+    "TOASTR": {
+      "TITLE": "トースト通知例",
+      "SUCCESS": "成功",
+      "SUCCESS_MSG": "操作が正常に完了しました",
+      "ERROR": "エラー",
+      "ERROR_MSG": "エラーが発生しました",
+      "INFO": "情報",
+      "INFO_MSG": "これはお知らせメッセージです",
+      "WARNING": "警告",
+      "WARNING_MSG": "ご注意ください"
+    },
+    "TOPBAR": {
+      "TITLE": "トップバー例",
+      "DEMO_TITLE": "サンプルタイトル",
+      "RIGHT_CONTENT": "右側コンテンツ"
+    },
+    "TRANSLATOR": {
+      "TITLE": "多言語切替例 (TranslationService / TranslatePipe)",
+      "DESC": "TranslationService.use() で言語を動的に切り替えると、テンプレートの | translate パイプが自動的に再評価されます：",
+      "CURRENT_LANG": "現在の言語 (userLang)："
+    },
+    "TREE": {
+      "TITLE": "ツリービュー例"
+    }
   }
 }

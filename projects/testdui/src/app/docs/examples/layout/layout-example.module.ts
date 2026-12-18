@@ -8,6 +8,7 @@ import { Component, NgModule, ChangeDetectionStrategy } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
 import { DuiLayoutModule } from '@dotos1/dui/container/layout';
+import { TranslateModule } from '@dotos1/dui/translator';
 import { HighlightModule } from '@dotos1/dui/ux/highlight';
 
 /**
@@ -17,28 +18,28 @@ import { HighlightModule } from '@dotos1/dui/ux/highlight';
 @Component({
   selector: 'app-layout-example',
   template: `
-    <h2>分割面板布局示例 (dui-layout / dui-split-area)</h2>
+    <h2>{{ 'EXAMPLES.LAYOUT.TITLE' | translate }}</h2>
     <div style="display:flex; gap:12px; align-items:center; margin-bottom:12px;">
       <button mat-stroked-button (click)="toggleDirection()">
-        切换方向（当前：{{ direction === 'horizontal' ? '水平 horizontal' : '垂直 vertical' }}）
+        {{ 'EXAMPLES.LAYOUT.TOGGLE_DIRECTION' | translate:{ direction: ((direction === 'horizontal' ? 'EXAMPLES.LAYOUT.DIR_HORIZONTAL' : 'EXAMPLES.LAYOUT.DIR_VERTICAL') | translate) } }}
       </button>
-      <span>最近拖拽比例：<code>{{ sizesText }}</code></span>
+      <span>{{ 'EXAMPLES.LAYOUT.LAST_SIZES' | translate }}<code>{{ sizesText }}</code></span>
     </div>
 
     <div style="height:240px; border:1px solid rgba(128,128,128,0.25); border-radius:6px; overflow:hidden; margin-bottom:16px;">
       <dui-layout [direction]="direction" (dragEnd)="onDragEnd($event)">
         <dui-split-area [size]="30" style="padding:12px; background:rgba(33,150,243,0.08);">
-          <strong>导航区 (30%)</strong>
-          <p>拖动中间的分隔条可实时调整两侧区域尺寸。</p>
+          <strong>{{ 'EXAMPLES.LAYOUT.NAV_AREA' | translate }}</strong>
+          <p>{{ 'EXAMPLES.LAYOUT.NAV_DESC' | translate }}</p>
         </dui-split-area>
         <dui-split-area [size]="70" style="padding:12px;">
-          <strong>主工作区 (70%)</strong>
-          <p>支持百分比（percent）与像素（pixel）两种模式，以及水平与垂直嵌套布局。</p>
+          <strong>{{ 'EXAMPLES.LAYOUT.MAIN_AREA' | translate }}</strong>
+          <p>{{ 'EXAMPLES.LAYOUT.MAIN_DESC' | translate }}</p>
         </dui-split-area>
       </dui-layout>
     </div>
 
-    <h3>示例代码</h3>
+    <h3>{{ 'EXAMPLES.COMMON.EXAMPLE_CODE' | translate }}</h3>
     <dui-highlight [content]="exampleSource" [codeLang]="'html'" [copyCodeToClipboard]="true"></dui-highlight>
   `,
   standalone: false,
@@ -98,6 +99,6 @@ const routes: Routes = [{ path: '', component: LayoutExampleComponent }];
  */
 @NgModule({
   declarations: [LayoutExampleComponent],
-  imports: [CommonModule, MatButtonModule, DuiLayoutModule, HighlightModule, RouterModule.forChild(routes)],
+  imports: [CommonModule, MatButtonModule, DuiLayoutModule, TranslateModule, HighlightModule, RouterModule.forChild(routes)],
 })
 export class LayoutExampleModule {}

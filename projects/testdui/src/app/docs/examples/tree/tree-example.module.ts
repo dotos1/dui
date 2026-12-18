@@ -17,10 +17,10 @@ import { HighlightModule } from '@dotos1/dui/ux/highlight';
 @Component({
   selector: 'app-tree-example',
   template: `
-    <h2>树形视图示例</h2>
+    <h2>{{ 'EXAMPLES.TREE.TITLE' | translate }}</h2>
     <tree-root style="display:block; height:300px;" [nodes]="nodes"></tree-root>
 
-    <h3>示例代码</h3>
+    <h3>{{ 'EXAMPLES.COMMON.EXAMPLE_CODE' | translate }}</h3>
     <dui-highlight [content]="exampleSource" [codeLang]="'typescript'" [copyCodeToClipboard]="true"></dui-highlight>
   `,
   standalone: false,

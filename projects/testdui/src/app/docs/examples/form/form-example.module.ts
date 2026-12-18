@@ -8,6 +8,7 @@ import { Component, NgModule, ChangeDetectionStrategy } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import { ColorFieldModule, FormModule, FormWrapperModule } from '@dotos1/dui/form';
 import { LoadingModule, LoadingService } from '@dotos1/dui/common/loading';
+import { TranslateModule } from '@dotos1/dui/translator';
 import { HighlightModule } from '@dotos1/dui/ux/highlight';
 
 /**
@@ -17,10 +18,10 @@ import { HighlightModule } from '@dotos1/dui/ux/highlight';
 @Component({
   selector: 'app-form-example',
   template: `
-    <h2>动态表单示例</h2>
+    <h2>{{ 'EXAMPLES.FORM.TITLE' | translate }}</h2>
     <dui-form [config]="formConfig" style="display:block; max-width:480px;"></dui-form>
 
-    <h3>示例代码</h3>
+    <h3>{{ 'EXAMPLES.COMMON.EXAMPLE_CODE' | translate }}</h3>
     <dui-highlight [content]="exampleSource" [codeLang]="'typescript'" [copyCodeToClipboard]="true"></dui-highlight>
   `,
   standalone: false,
@@ -36,19 +37,19 @@ export class FormExampleComponent {
       {
         xtype: 'select-field',
         name: 'level',
-        label: '等级',
+        label: 'EXAMPLES.FORM.LEVEL',
         wrappers: ['form-field'],
         options: [
-          { value: 'low', label: '低' },
-          { value: 'medium', label: '中' },
-          { value: 'high', label: '高' },
+          { value: 'low', label: 'EXAMPLES.FORM.LEVEL_LOW' },
+          { value: 'medium', label: 'EXAMPLES.FORM.LEVEL_MEDIUM' },
+          { value: 'high', label: 'EXAMPLES.FORM.LEVEL_HIGH' },
         ],
         defaultValue: 'medium',
       },
       {
         xtype: 'color-picker-field',
         name: 'color',
-        label: '颜色',
+        label: 'DEMO_COLOR.COLOR',
         colorType: 'sketch',
         wrappers: ['form-field'],
         defaultValue: '#2196F3',
@@ -82,7 +83,7 @@ const routes: Routes = [{ path: '', component: FormExampleComponent }];
  */
 @NgModule({
   declarations: [FormExampleComponent],
-  imports: [CommonModule, FormModule, FormWrapperModule, ColorFieldModule, LoadingModule, HighlightModule, RouterModule.forChild(routes)],
+  imports: [CommonModule, FormModule, FormWrapperModule, ColorFieldModule, LoadingModule, TranslateModule, HighlightModule, RouterModule.forChild(routes)],
   providers: [LoadingService],
 })
 export class FormExampleModule {}

@@ -7,6 +7,7 @@ import { CommonModule } from '@angular/common';
 import { Component, NgModule, ChangeDetectionStrategy } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import { SearchBoxModule } from '@dotos1/dui/common/search-box';
+import { TranslateModule } from '@dotos1/dui/translator';
 import { HighlightModule } from '@dotos1/dui/ux/highlight';
 
 /**
@@ -16,12 +17,12 @@ import { HighlightModule } from '@dotos1/dui/ux/highlight';
 @Component({
   selector: 'app-search-box-example',
   template: `
-    <h2>搜索框示例</h2>
-    <search-box style="display:block; max-width:320px;" placeholder="输入关键字搜索..."
+    <h2>{{ 'EXAMPLES.SEARCH_BOX.TITLE' | translate }}</h2>
+    <search-box style="display:block; max-width:320px;" [placeholder]="'EXAMPLES.SEARCH_BOX.PLACEHOLDER' | translate"
       (onSearch)="lastSearch = $event" (onClear)="lastSearch = ''"></search-box>
-    <p style="margin-top:12px;">当前搜索词：{{ lastSearch || '（空）' }}</p>
+    <p style="margin-top:12px;">{{ 'EXAMPLES.SEARCH_BOX.CURRENT_QUERY' | translate }}{{ lastSearch || ('EXAMPLES.SEARCH_BOX.EMPTY' | translate) }}</p>
 
-    <h3>示例代码</h3>
+    <h3>{{ 'EXAMPLES.COMMON.EXAMPLE_CODE' | translate }}</h3>
     <dui-highlight [content]="exampleSource" [codeLang]="'html'" [copyCodeToClipboard]="true"></dui-highlight>
   `,
   standalone: false,
@@ -54,6 +55,6 @@ const routes: Routes = [{ path: '', component: SearchBoxExampleComponent }];
  */
 @NgModule({
   declarations: [SearchBoxExampleComponent],
-  imports: [CommonModule, SearchBoxModule, HighlightModule, RouterModule.forChild(routes)],
+  imports: [CommonModule, SearchBoxModule, TranslateModule, HighlightModule, RouterModule.forChild(routes)],
 })
 export class SearchBoxExampleModule {}

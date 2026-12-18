@@ -56,9 +56,9 @@ export class ThemeSettingsComponent implements OnInit, OnDestroy {
    * @zh 属性 `themeTypes`（类型：`SelectOption[]`），用于存储或配置主题类型列表。
    */
   readonly themeTypes: SelectOption[] = [
-    { value: 'light', label: '浅色 Light' },
-    { value: 'dark', label: '深色 Dark' },
-    { value: 'darkblue', label: '深蓝 Dark Blue' },
+    { value: 'light', label: 'THEME_SETTINGS.TYPE_LIGHT' },
+    { value: 'dark', label: 'THEME_SETTINGS.TYPE_DARK' },
+    { value: 'darkblue', label: 'THEME_SETTINGS.TYPE_DARKBLUE' },
   ];
 
   /**
@@ -66,8 +66,8 @@ export class ThemeSettingsComponent implements OnInit, OnDestroy {
    * @zh 属性 `formTypes`（类型：`SelectOption[]`），用于存储或配置表单类型列表。
    */
   readonly formTypes: SelectOption[] = [
-    { value: 'fill', label: '填充 Fill' },
-    { value: 'outline', label: '描边 Outline' },
+    { value: 'fill', label: 'THEME_SETTINGS.FORM_FILL' },
+    { value: 'outline', label: 'THEME_SETTINGS.FORM_OUTLINE' },
   ];
 
   /**

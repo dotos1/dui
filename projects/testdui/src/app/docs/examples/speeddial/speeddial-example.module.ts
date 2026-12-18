@@ -7,6 +7,7 @@ import { CommonModule } from '@angular/common';
 import { Component, NgModule, ChangeDetectionStrategy } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import { SpeedDialModule } from '@dotos1/dui/ui/speeddial';
+import { TranslateModule } from '@dotos1/dui/translator';
 import { HighlightModule } from '@dotos1/dui/ux/highlight';
 
 /**
@@ -16,13 +17,13 @@ import { HighlightModule } from '@dotos1/dui/ux/highlight';
 @Component({
   selector: 'app-speeddial-example',
   template: `
-    <h2>速度拨号按钮示例</h2>
+    <h2>{{ 'EXAMPLES.SPEEDDIAL.TITLE' | translate }}</h2>
     <div style="position:relative; height:220px;">
       <speeddial icon="add" direction="up" [items]="items"></speeddial>
     </div>
-    <p>最近选择：{{ lastAction || '（尚未点击）' }}</p>
+    <p>{{ 'EXAMPLES.COMMON.LAST_SELECTED' | translate }}{{ (lastAction || 'EXAMPLES.COMMON.NOT_CLICKED') | translate }}</p>
 
-    <h3>示例代码</h3>
+    <h3>{{ 'EXAMPLES.COMMON.EXAMPLE_CODE' | translate }}</h3>
     <dui-highlight [content]="exampleSource" [codeLang]="'typescript'" [copyCodeToClipboard]="true"></dui-highlight>
   `,
   standalone: false,
@@ -39,9 +40,9 @@ export class SpeeddialExampleComponent {
    * @zh 属性 `items`（类型：`any[]`），用于存储或配置条目列表。
    */
   items = [
-    { icon: 'edit', title: '编辑', handler: () => (this.lastAction = '编辑') },
-    { icon: 'share', title: '分享', handler: () => (this.lastAction = '分享') },
-    { icon: 'delete', title: '删除', handler: () => (this.lastAction = '删除') },
+    { icon: 'edit', title: 'EXAMPLES.COMMON.EDIT', handler: () => (this.lastAction = 'EXAMPLES.COMMON.EDIT') },
+    { icon: 'share', title: 'EXAMPLES.SPEEDDIAL.SHARE', handler: () => (this.lastAction = 'EXAMPLES.SPEEDDIAL.SHARE') },
+    { icon: 'delete', title: 'EXAMPLES.COMMON.DELETE', handler: () => (this.lastAction = 'EXAMPLES.COMMON.DELETE') },
   ];
 
   /**
@@ -69,6 +70,6 @@ const routes: Routes = [{ path: '', component: SpeeddialExampleComponent }];
  */
 @NgModule({
   declarations: [SpeeddialExampleComponent],
-  imports: [CommonModule, SpeedDialModule, HighlightModule, RouterModule.forChild(routes)],
+  imports: [CommonModule, SpeedDialModule, TranslateModule, HighlightModule, RouterModule.forChild(routes)],
 })
 export class SpeeddialExampleModule {}

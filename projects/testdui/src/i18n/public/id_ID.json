@@ -93,5 +93,394 @@
     "STEP5_P2": "Selalu bersihkan langganan Observable yang berumur panjang di ngOnDestroy dengan takeUntil(this.destroy$) untuk mencegah kebocoran memori, dan utamakan ChangeDetectionStrategy.OnPush untuk komponen berfrekuensi tinggi:",
     "STEP5_H3": "JSDoc Dwibahasa (@zh) & Pembuatan Dokumen Otomatis",
     "STEP5_P3": "Dokumentasikan semua kelas, antarmuka, enum, fungsi, dan anggota publik yang diekspor dengan JSDoc berbahasa Inggris plus tag @zh berbahasa Tionghoa, lalu jalankan npm run docs:generate untuk memperbarui portal dokumentasi:"
+  },
+  "THEME_SETTINGS": {
+    "TITLE": "Pengaturan tema",
+    "CLOSE": "Tutup pengaturan tema",
+    "APPEARANCE": "Mode tampilan",
+    "PRIMARY": "Warna utama",
+    "ACCENT": "Warna aksen",
+    "WARN": "Warna peringatan",
+    "FORM_STYLE": "Gaya formulir",
+    "RESET": "Kembalikan ke bawaan",
+    "TYPE_LIGHT": "Terang",
+    "TYPE_DARK": "Gelap",
+    "TYPE_DARKBLUE": "Biru tua",
+    "FORM_FILL": "Isian",
+    "FORM_OUTLINE": "Garis tepi"
+  },
+  "DEMO_COLOR": {
+    "COLOR": "Warna"
+  },
+  "DOCS": {
+    "CATEGORY_TAGLINE": {
+      "BASE": "Infrastruktur runtime tingkat dasar pustaka komponen yang menyediakan event, kelas dasar, dan utilitas DOM.",
+      "COMMON": "Kumpulan terbesar komponen kecil yang dapat digunakan ulang, mencakup notifikasi, dialog, seret-lepas, dan pemilih warna.",
+      "CONTAINER": "Komponen kontainer untuk membangun kerangka tata letak aplikasi, mulai dari panel tab hingga sistem dock kelas IDE.",
+      "CORE": "Infrastruktur kerangka inti untuk inisialisasi aplikasi, mencakup autentikasi, konfigurasi, penyimpanan, dan integrasi reaktif.",
+      "DATA": "Komponen tampilan berbasis data yang berpusat pada tabel data berkinerja tinggi dan kaya fitur.",
+      "FORM": "Mesin formulir dinamis berbasis konfigurasi JSON untuk menghasilkan formulir lengkap secara deklaratif tanpa templat manual.",
+      "I18N": "Direktori aset terjemahan bawaan yang disertakan bersama pustaka untuk dimuat sesuai kebutuhan oleh translator.",
+      "NET": "Infrastruktur permintaan HTTP yang menyediakan indikator pemuatan global dan manajemen status permintaan.",
+      "THEME": "Layanan tema runtime berbasis JSS untuk mengganti warna utama, aksen, dan mode terang/gelap secara dinamis.",
+      "THEMING": "Kumpulan fragmen gaya Sass statis yang dapat diimpor sesuai kebutuhan untuk tema waktu kompilasi.",
+      "TRANSLATOR": "Runtime internasionalisasi yang menyediakan layanan terjemahan, direktif, pipe, dan pengelolaan banyak folder aset.",
+      "TREE": "Komponen tampilan pohon reaktif berbasis MobX yang mendukung virtual scrolling dan pengurutan seret-lepas.",
+      "UI": "Kontrol tampilan kecil yang sering dipakai ulang seperti tombol, bilah alat, menu, dan speed dial.",
+      "UTIL": "Kumpulan fungsi utilitas, pipe, dan codec biner yang tidak bergantung pada framework.",
+      "UX": "Komponen besar berfitur lengkap seperti editor teks kaya, editor kode, dan emulator terminal."
+    },
+    "NAV": {
+      "SEARCH_PLACEHOLDER": "Cari kategori atau modul...",
+      "OVERVIEW": "Ringkasan komponen",
+      "NO_IMPORTABLE_MODULE": "(Tidak ada modul yang dapat diimpor, hanya dokumentasi)",
+      "EXAMPLE_BADGE": "Contoh",
+      "NO_MATCH": "Tidak ditemukan kategori atau modul yang cocok dengan \"{{query}}\".",
+      "NOT_GENERATED": "Data dokumentasi belum dibuat. Silakan jalankan {{cmd}}."
+    },
+    "HOME": {
+      "TITLE": "Pusat Dokumentasi Komponen & Arsitektur Enterprise DUI",
+      "LEAD": "@dotos/dui adalah pustaka komponen Angular untuk workbench cloud-native dan kembaran digital industri, terbagi dalam 15 domain inti dan 102 modul titik masuk sekunder yang dapat diimpor mandiri, lengkap dengan referensi API dwibahasa dan Interactive Studio.",
+      "SUBMODULES_COUNT": "{{count}} submodul · 100% interaktif"
+    },
+    "CATEGORY": {
+      "MODULE_LIST": "Daftar modul",
+      "HAS_INTERACTIVE_EXAMPLES": "Contoh interaktif"
+    },
+    "MODULE": {
+      "ENTRY_POINT_EYEBROW": "TITIK MASUK MODUL · Titik masuk sekunder",
+      "EXPORTED_SYMBOLS": "{{count}} simbol diekspor",
+      "TAB_OVERVIEW": "Ringkasan",
+      "TAB_API": "Referensi API ({{count}})",
+      "TAB_EXAMPLES": "Contoh interaktif",
+      "NO_DESCRIPTION": "Belum ada deskripsi",
+      "USAGE_EXAMPLE": "Contoh penggunaan",
+      "NOT_GENERATED": "Data dokumentasi untuk modul ini belum dibuat. Silakan jalankan {{cmd}}.",
+      "SELECTOR": "Selektor: ",
+      "PIPE_NAME": "Nama pipe: ",
+      "COL_NAME": "Nama",
+      "COL_TYPE": "Tipe",
+      "COL_DEFAULT": "Nilai bawaan",
+      "COL_DESCRIPTION": "Deskripsi",
+      "COL_PARAMS": "Parameter",
+      "COL_RETURN_TYPE": "Nilai kembalian",
+      "SECTION_METHODS": "Metode",
+      "SECTION_PROPERTIES": "Properti",
+      "SOURCE_FILE": "Berkas sumber: ",
+      "PAGE_NAV": "Di halaman ini"
+    }
+  },
+  "STUDIO": {
+    "EDITOR": {
+      "CURSOR": "Br {{line}}, Kl {{col}}",
+      "COMPILE_MS": "Dikompilasi {{ms}} ms",
+      "COPIED": "Disalin",
+      "COPY": "Salin",
+      "RUN": "▶ Jalankan"
+    },
+    "SANDBOX": {
+      "ERR_ROOT_OBJECT": "Akar data status harus berupa objek JSON, misalnya { \"title\": \"...\" }",
+      "ERR_STATE_PARSE": "Gagal mengurai JSON status: {{error}}",
+      "ERR_COMPILE": "Kompilasi templat gagal: {{error}}",
+      "ERR_RENDER": "Perenderan templat gagal: {{error}}",
+      "ERR_RENDER_ROLLBACK": "Perenderan gagal setelah pembaruan status (dikembalikan): {{error}}"
+    },
+    "HERO": {
+      "STATUS_PILL": "STUDIO INTERAKTIF LANGSUNG",
+      "COPIED": "Disalin!",
+      "CLICK_TO_COPY": "Klik untuk menyalin",
+      "METRIC_TOTAL": "Total simbol diekspor",
+      "METRIC_UI": "Komponen / Direktif / Modul",
+      "METRIC_LOGIC": "Layanan / Pipe / Kelas",
+      "METRIC_TYPES": "Antarmuka / Konstanta / Enum",
+      "QUICK_ACTIONS": "Preset cepat:"
+    },
+    "STAGE": {
+      "TITLE": "Kanvas Pratinjau Interaktif",
+      "LIVE_TOGGLE": "⚡ Sandbox Kode Langsung",
+      "THEME_BLUEPRINT": "Grid cetak biru",
+      "THEME_LIGHT": "Kanvas terang",
+      "THEME_DARK": "Kanvas gelap"
+    },
+    "DEMO": {
+      "COLOR_PRIMARY_PREVIEW": "Pratinjau tombol utama",
+      "COLOR_DESC": "Warna terpilih: {{color}} · Ruang: {{space}} · Papan catur: {{checkerboard}}",
+      "STATE_ON": "Aktif",
+      "STATE_OFF": "Nonaktif",
+      "DURATION": "Durasi: {{ms}}ms",
+      "LOOP_STATE": "Perulangan: {{state}}",
+      "REPLAY_ANIMATION": "Putar ulang animasi ({{option}})",
+      "CAROUSEL_METRIC": "{{metric}} · Jeda {{ms}}ms",
+      "CAROUSEL_OVERRIDE_TITLE": "Judul timpa saat ini: {{title}}",
+      "OVERLAY_META": "Posisi/Mode: {{option}} · Nilai: {{value}}",
+      "OVERLAY_PREVIEW_TITLE": "Pratinjau overlay & notifikasi langsung ({{moduleId}})",
+      "OVERLAY_SWITCH_STATE": "Status sakelar saat ini: {{state}}",
+      "OVERLAY_OPEN": "Aktif / Terbuka",
+      "OVERLAY_CLOSED": "Tertutup / Diam",
+      "OVERLAY_POPOVER_EXPANDED": "Overlay / Popover dibuka (perataan: {{option}})",
+      "DND_SELECTED": "Kartu terpilih: ",
+      "DND_SIZE": "Ukuran/Langkah: ",
+      "DND_STRATEGY": "Strategi: ",
+      "DND_ZONE_SOURCE": "Zona sumber",
+      "DND_ZONE_TARGET": "Zona tujuan",
+      "DND_TRANSFER": "Pindahkan zona",
+      "COPY_OR_RUN": "Salin / Jalankan",
+      "CURRENT_STRATEGY": "Strategi saat ini: ",
+      "PARAM_THRESHOLD": "Ambang batas: ",
+      "STATE_SWITCH": "Sakelar status: ",
+      "CORE_TITLE": "Tabel status runtime & sandbox pipeline ({{importPath}})",
+      "BASE64_DIGEST": "Ringkasan Base64: ",
+      "WRITE_STATE_ENTRY": "Tulis entri status",
+      "COL_KEY": "Kunci / Kanal",
+      "COL_PAYLOAD": "Nilai saat ini",
+      "COL_TTL": "Siklus hidup / Kebijakan",
+      "COL_ACTIONS": "Aksi",
+      "REMOVE": "Hapus",
+      "ACTIVE_FORMAT": "Format / segmen aktif: {{option}}",
+      "RANGE_LOWER": "Batas bawah: ",
+      "RANGE_UPPER": "Nilai saat ini / Batas atas: ",
+      "SAVE": "Simpan",
+      "CALIBRATE": "Kalibrasi",
+      "SPACING": "Jarak {{px}}px",
+      "PIPE_BYTES": "Pipe konversi ukuran bytes",
+      "PIPE_KEBAB": "Pipe tanda hubung camelCaseToDash",
+      "PIPE_BASE64": "Pratinjau codec Base64 / kualitas gambar",
+      "UX_META": "Mode: {{option}} · Ukuran/Offset: {{value}}",
+      "ADD_RULE": "Tambah aturan kondisi"
+    },
+    "CONTROLS": {
+      "TITLE": "Dek Parameter Langsung",
+      "CURRENT_SYMBOL": "Simbol ekspor yang diperiksa ({{count}}):"
+    },
+    "CONSOLE": {
+      "TITLE": "Inspektor Event & Status Langsung",
+      "CLEAR": "Bersihkan"
+    },
+    "CODE": {
+      "TITLE": "Editor Kode Langsung (kompilasi instan saat diedit, Ctrl/Cmd + Enter untuk jalankan)",
+      "SUBTITLE": "Gunakan state (dari JSON status) dan log(label, payload?) (mengalir ke Inspektor Event) langsung di templat · Simbol: {{symbol}} · Jalur impor: {{importPath}}",
+      "RESET": "Atur ulang kode bawaan",
+      "OPEN_STACKBLITZ": "Buka di StackBlitz",
+      "TAB_HTML": "Edit templat HTML",
+      "TAB_JSON": "Edit data status JSON",
+      "TAB_TS": "Contoh integrasi TypeScript lengkap (hanya baca)",
+      "USAGE_CHEATSHEET": "Panduan cepat simbol yang diperiksa (sinkron dengan kontrol)",
+      "DIAG_STATE_ERR": "Kesalahan JSON status",
+      "DIAG_COMPILE_ERR": "Kesalahan kompilasi templat",
+      "DIAG_RENDER_ERR": "Kesalahan render",
+      "DIAG_KEPT_PREV": " · Tampilan sebelumnya dipertahankan",
+      "DIAG_RECOMPILED": "Templat dikompilasi ulang instan · {{ms}} ms",
+      "DIAG_PATCHED": "Status diperbarui instan (tanpa kompilasi ulang) · {{ms}} ms"
+    },
+    "LOG": {
+      "MOUNTED": "Studio interaktif terpasang untuk {{importPath}}",
+      "SELECT_EXPORT": "Simbol yang diperiksa diganti: {{name}}",
+      "SET_CANVAS_THEME": "Latar kanvas pratinjau diganti",
+      "UPDATE_PARAM": "Parameter diperbarui [{{label}}]",
+      "ADJUST_NUMERIC": "Nilai numerik disesuaikan [{{label}}]",
+      "SELECT_OPTION": "Opsi diganti [{{label}}]",
+      "TOGGLE_SWITCH": "Sakelar diubah [{{label}}]",
+      "RUN_ACTION": "Aksi dipicu: {{label}}",
+      "COLOR_CHANGE": "Event ColorChange dipancarkan",
+      "CAROUSEL_SWITCH": "Karusel beralih ke slide #{{index}}",
+      "CAROUSEL_JUMP": "Melompat ke slide #{{index}} melalui indikator",
+      "DND_TRANSFER": "dndDrop memindahkan kartu [{{id}}]",
+      "DND_TOGGLE": "Status pilihan diubah [{{id}}]",
+      "COPIED_CHARS": "Menyalin {{count}} karakter ke papan klip",
+      "REMOVE_KEY": "Kunci penyimpanan dihapus: {{key}}",
+      "REMOVE_RULE": "Aturan kueri #{{index}} dihapus",
+      "LIVE_ON": "Sandbox Kode Langsung diaktifkan",
+      "LIVE_OFF": "Sandbox Kode Langsung dinonaktifkan",
+      "RESET_CODE": "Diatur ulang ke kode bawaan",
+      "HOT_COMPILED": "Templat dikompilasi ulang instan",
+      "SANDBOX_PREFIX": "[Kotak pasir] {{label}}",
+      "CLEARED": "Inspektor event dibersihkan"
+    },
+    "STACKBLITZ": {
+      "TITLE": "Contoh Langsung @dotos/dui · {{moduleId}}",
+      "DESC": "{{title}} (diekspor dari Sandbox Kode Langsung testdui, modul sumber {{importPath}})"
+    }
+  },
+  "EXAMPLES": {
+    "COMMON": {
+      "EXAMPLE_CODE": "Kode contoh",
+      "LAST_CLICKED": "Terakhir diklik: ",
+      "LAST_SELECTED": "Terakhir dipilih: ",
+      "NOT_CLICKED": "(Belum diklik)",
+      "NOT_OPERATED": "(Belum ada aksi)",
+      "EDIT": "Ubah",
+      "DELETE": "Hapus"
+    },
+    "BREADCRUMBS": {
+      "TITLE": "Contoh breadcrumb navigasi (dui-breadcrumbs)",
+      "SEP_DEFAULT": "Panah bawaan (chevron_right)",
+      "SEP_NEXT": "Panah berikutnya (navigate_next)",
+      "SEP_DOUBLE": "Panah tipis (arrow_forward_ios)",
+      "ACTIVE_NODE": "Simpul jalur yang diklik: "
+    },
+    "BUTTON": {
+      "TITLE": "Contoh tombol",
+      "PRIMARY": "Tombol utama",
+      "TEXT": "Tombol teks",
+      "ICON": "Tombol ikon"
+    },
+    "CARDVIEW": {
+      "TITLE": "Contoh tampilan kartu properti (dui-card-view)",
+      "ALLOW_INLINE_EDIT": "Izinkan penyuntingan sebaris (editable = {{editable}})",
+      "APP_NAME": "Nama aplikasi",
+      "MODULE": "Modul",
+      "ENABLE_AUDIT": "Aktifkan log audit"
+    },
+    "COLLAPSIBLE": {
+      "TITLE": "Contoh panel lipat",
+      "DESC": "Klik ikon panah di bilah judul untuk membuka atau menutup konten:",
+      "TOGGLE_TITLE": "Klik di sini untuk buka/tutup",
+      "CONTENT": "Ini adalah area konten yang dapat dilipat."
+    },
+    "COMMAND_PALETTE": {
+      "TITLE": "Contoh palet perintah",
+      "HINT": "Tekan Ctrl/Cmd + K untuk membuka palet perintah (Esc untuk menutup), lalu coba cari \"Berkas baru\" atau \"Simpan\".",
+      "LAST_EXECUTED": "Terakhir dijalankan: ",
+      "NOT_EXECUTED": "(Belum dijalankan)",
+      "GROUP_ACTIONS": "Tindakan",
+      "NEW_FILE": "Berkas baru",
+      "SAVE": "Simpan",
+      "OPEN_ANGULAR": "Buka situs web Angular"
+    },
+    "CONTAINER": {
+      "TITLE": "Contoh panel / tab",
+      "TAB_1": "Tab 1 (Pertama)",
+      "TAB_2": "Tab 2 (Kedua)",
+      "TAB_3": "Tab 3 (Ketiga)",
+      "TAB_1_CONTENT": "Konten tab pertama.",
+      "TAB_2_CONTENT": "Konten tab kedua.",
+      "TAB_3_CONTENT": "Konten tab ketiga."
+    },
+    "CONTEXT_MENU": {
+      "TITLE": "Contoh menu konteks",
+      "HINT": "Klik kanan di dalam area ini",
+      "COPY": "Salin",
+      "PASTE": "Tempel"
+    },
+    "DATATABLE": {
+      "TITLE": "Contoh tabel data",
+      "COL_NAME": "Nama lengkap",
+      "COL_ROLE": "Peran",
+      "COL_AGE": "Usia"
+    },
+    "DIALOGS": {
+      "TITLE": "Contoh dialog",
+      "OPEN_ALERT": "Buka dialog peringatan",
+      "OPEN_CONFIRM": "Buka dialog konfirmasi",
+      "LAST_RESULT": "Hasil terakhir: ",
+      "ALERT_TITLE": "Pemberitahuan",
+      "ALERT_MESSAGE": "Ini adalah contoh dialog peringatan.",
+      "ALERT_CLOSED": "Dialog peringatan ditutup",
+      "CONFIRM_TITLE": "Konfirmasi",
+      "CONFIRM_MESSAGE": "Apakah Anda yakin ingin menjalankan tindakan ini?",
+      "CONFIRMED": "Pengguna mengonfirmasi",
+      "CANCELLED": "Pengguna membatalkan"
+    },
+    "DOCK_LAYOUT": {
+      "TITLE": "Contoh tata letak dock",
+      "PANEL_CONTENT": "Konten panel dock: {{label}}",
+      "LEFT_PANEL": "Panel kiri",
+      "RIGHT_PANEL": "Panel kanan"
+    },
+    "FORM": {
+      "TITLE": "Contoh formulir dinamis",
+      "LEVEL": "Tingkat",
+      "LEVEL_LOW": "Rendah",
+      "LEVEL_MEDIUM": "Sedang",
+      "LEVEL_HIGH": "Tinggi"
+    },
+    "HIGHLIGHT": {
+      "TITLE": "Contoh sorotan sintaks & salin cepat (dui-highlight)",
+      "COPY_CODE": "Salin kode",
+      "COPIED_EXCL": "Disalin!",
+      "USAGE_CODE": "Kode penggunaan"
+    },
+    "LAYOUT": {
+      "TITLE": "Contoh tata letak terbagi (dui-layout / dui-split-area)",
+      "TOGGLE_DIRECTION": "Ubah arah (saat ini: {{direction}})",
+      "DIR_HORIZONTAL": "Mendatar",
+      "DIR_VERTICAL": "Tegak",
+      "LAST_SIZES": "Rasio seret terakhir: ",
+      "NAV_AREA": "Area navigasi (30%)",
+      "NAV_DESC": "Seret pembatas tengah untuk mengubah ukuran kedua area secara langsung.",
+      "MAIN_AREA": "Area kerja utama (70%)",
+      "MAIN_DESC": "Mendukung mode persentase dan piksel, serta tata letak bersarang mendatar dan tegak."
+    },
+    "LOADING": {
+      "TITLE": "Contoh indikator pemuatan (direktif duiLoading)",
+      "TRIGGER": "Mulai memuat",
+      "RESOLVE": "Selesaikan pemuatan",
+      "TOGGLE_STYLE": "Ganti gaya (saat ini: {{style}})",
+      "STYLE_CIRCULAR": "Melingkar",
+      "STYLE_LINEAR": "Garis lurus",
+      "CARD_TITLE": "Kartu data bisnis",
+      "CARD_DESC": "Saat duiLoadingUntil bernilai false, animasi overlay pemuatan ditampilkan di atas kontainer; interaksi pulih otomatis saat menjadi true."
+    },
+    "MENU": {
+      "TITLE": "Contoh bilah menu",
+      "FILE": "Berkas",
+      "NEW": "Baru",
+      "OPEN": "Buka",
+      "EXIT": "Keluar",
+      "UNDO": "Urungkan",
+      "REDO": "Ulangi"
+    },
+    "PAGING": {
+      "TITLE": "Contoh bilah paginasi (dui-paging-bar)",
+      "STATUS": "Halaman saat ini: {{page}} / {{maxPage}}, baris ditampilkan: {{fromRow}} - {{toRow}} (total {{total}})"
+    },
+    "SEARCH_BOX": {
+      "TITLE": "Contoh kotak pencarian",
+      "PLACEHOLDER": "Masukkan kata kunci pencarian...",
+      "CURRENT_QUERY": "Kata pencarian saat ini: ",
+      "EMPTY": "(Kosong)"
+    },
+    "SPEEDDIAL": {
+      "TITLE": "Contoh tombol speed dial",
+      "SHARE": "Bagikan"
+    },
+    "THEME": {
+      "TITLE": "Contoh pergantian tema runtime (ThemeService / DotosConfigService)",
+      "DESC": "Klik tombol di bawah untuk mengganti mode terang/gelap dan palet warna secara runtime (tanpa kompilasi ulang CSS):",
+      "MODE_LIGHT": "Mode terang",
+      "MODE_DARK": "Mode gelap",
+      "MODE_DARKBLUE": "Mode biru tua",
+      "PALETTE_BLUE_ORANGE": "Biru & Jingga Klasik",
+      "PALETTE_TEAL_AMBER": "Teal & Kuning Tua",
+      "RESET": "Atur ulang tema bawaan",
+      "CURRENT_MODE": "Mode saat ini:",
+      "PRIMARY_LABEL": "Utama:",
+      "ACCENT_LABEL": "Aksen:",
+      "WARN_LABEL": "Peringatan:"
+    },
+    "TOASTR": {
+      "TITLE": "Contoh notifikasi toast",
+      "SUCCESS": "Berhasil",
+      "SUCCESS_MSG": "Operasi berhasil",
+      "ERROR": "Kesalahan",
+      "ERROR_MSG": "Terjadi kesalahan",
+      "INFO": "Informasi",
+      "INFO_MSG": "Ini adalah pesan informasi",
+      "WARNING": "Peringatan",
+      "WARNING_MSG": "Harap diperhatikan"
+    },
+    "TOPBAR": {
+      "TITLE": "Contoh bilah atas",
+      "DEMO_TITLE": "Judul contoh",
+      "RIGHT_CONTENT": "Konten kanan"
+    },
+    "TRANSLATOR": {
+      "TITLE": "Contoh internasionalisasi multibahasa (TranslationService / TranslatePipe)",
+      "DESC": "Ganti bahasa secara dinamis melalui TranslationService.use(); pipe | translate pada templat otomatis dievaluasi ulang:",
+      "CURRENT_LANG": "Bahasa saat ini (userLang):"
+    },
+    "TREE": {
+      "TITLE": "Contoh tampilan pohon"
+    }
   }
 }

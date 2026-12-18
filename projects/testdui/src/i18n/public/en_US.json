@@ -93,5 +93,394 @@
     "STEP5_P2": "Always clean up long-lived Observable subscriptions in ngOnDestroy using takeUntil(this.destroy$) to prevent memory leaks, and prefer ChangeDetectionStrategy.OnPush for high-frequency components:",
     "STEP5_H3": "Bilingual JSDoc (@zh) & Automated Docs Generation",
     "STEP5_P3": "Document all exported classes, interfaces, enums, functions, and public members with English JSDoc plus an @zh Chinese tag, then run npm run docs:generate to update the documentation portal:"
+  },
+  "THEME_SETTINGS": {
+    "TITLE": "Theme settings",
+    "CLOSE": "Close theme settings",
+    "APPEARANCE": "Appearance mode",
+    "PRIMARY": "Primary color",
+    "ACCENT": "Accent color",
+    "WARN": "Warning color",
+    "FORM_STYLE": "Form style",
+    "RESET": "Reset to defaults",
+    "TYPE_LIGHT": "Light",
+    "TYPE_DARK": "Dark",
+    "TYPE_DARKBLUE": "Dark Blue",
+    "FORM_FILL": "Fill",
+    "FORM_OUTLINE": "Outline"
+  },
+  "DEMO_COLOR": {
+    "COLOR": "Color"
+  },
+  "DOCS": {
+    "CATEGORY_TAGLINE": {
+      "BASE": "Lowest-level runtime foundation of the component library, providing events, base classes, and DOM helpers.",
+      "COMMON": "Largest collection of reusable building blocks covering toasts, dialogs, drag-and-drop, color pickers, and more.",
+      "CONTAINER": "Container components for building application layout skeletons, from tabbed panels to IDE-grade dock layouts.",
+      "CORE": "Framework-level bootstrap infrastructure covering authentication, configuration, storage, and reactive integrations.",
+      "DATA": "Data-driven presentation components centered around a full-featured, high-performance data table.",
+      "FORM": "JSON-driven dynamic form engine that declaratively generates complete forms without hand-written templates.",
+      "I18N": "Built-in multilingual translation asset folders shipped with the library for on-demand loading by translator.",
+      "NET": "HTTP request infrastructure providing global loading indicators and request state management.",
+      "THEME": "JSS-based runtime theming service for dynamically switching primary, accent, and light/dark modes.",
+      "THEMING": "A set of static Sass style partials imported on demand when compile-time theming is needed.",
+      "TRANSLATOR": "Internationalization runtime providing translation services, directives, pipes, and multi-folder asset loading.",
+      "TREE": "MobX-powered reactive tree view component supporting virtual scrolling and drag-and-drop reordering.",
+      "UI": "Small, frequently reused UI controls such as buttons, toolbars, menus, and speed dials.",
+      "UTIL": "Framework-agnostic utility functions, pipes, and binary codecs.",
+      "UX": "Larger, full-featured heavyweight widgets such as rich text editors, code editors, and terminal emulators."
+    },
+    "NAV": {
+      "SEARCH_PLACEHOLDER": "Search categories or modules...",
+      "OVERVIEW": "Components overview",
+      "NO_IMPORTABLE_MODULE": "(No importable module, documentation only)",
+      "EXAMPLE_BADGE": "Demo",
+      "NO_MATCH": "No categories or modules matched \"{{query}}\".",
+      "NOT_GENERATED": "Documentation data has not been generated yet. Please run {{cmd}}."
+    },
+    "HOME": {
+      "TITLE": "DUI Enterprise Component & Architecture Docs",
+      "LEAD": "@dotos/dui is an Angular component library built for cloud-native and industrial digital-twin workbenches, organized into 15 core domains and 102 independently importable secondary entry-point modules. All 102 modules come with complete bilingual API references and a live Interactive Studio.",
+      "SUBMODULES_COUNT": "{{count}} submodules · 100% interactive"
+    },
+    "CATEGORY": {
+      "MODULE_LIST": "Modules",
+      "HAS_INTERACTIVE_EXAMPLES": "Interactive examples"
+    },
+    "MODULE": {
+      "ENTRY_POINT_EYEBROW": "MODULE ENTRY POINT · Secondary entry point",
+      "EXPORTED_SYMBOLS": "{{count}} exported symbols",
+      "TAB_OVERVIEW": "Overview",
+      "TAB_API": "API Reference ({{count}})",
+      "TAB_EXAMPLES": "Examples",
+      "NO_DESCRIPTION": "No description",
+      "USAGE_EXAMPLE": "Usage example",
+      "NOT_GENERATED": "Documentation data for this module has not been generated yet. Please run {{cmd}}.",
+      "SELECTOR": "Selector: ",
+      "PIPE_NAME": "Pipe name: ",
+      "COL_NAME": "Name",
+      "COL_TYPE": "Type",
+      "COL_DEFAULT": "Default",
+      "COL_DESCRIPTION": "Description",
+      "COL_PARAMS": "Parameters",
+      "COL_RETURN_TYPE": "Return value",
+      "SECTION_METHODS": "Methods",
+      "SECTION_PROPERTIES": "Properties",
+      "SOURCE_FILE": "Source file: ",
+      "PAGE_NAV": "On this page"
+    }
+  },
+  "STUDIO": {
+    "EDITOR": {
+      "CURSOR": "Ln {{line}}, Col {{col}}",
+      "COMPILE_MS": "Compiled in {{ms}} ms",
+      "COPIED": "Copied",
+      "COPY": "Copy",
+      "RUN": "▶ Run"
+    },
+    "SANDBOX": {
+      "ERR_ROOT_OBJECT": "State data root must be a JSON object, e.g. { \"title\": \"...\" }",
+      "ERR_STATE_PARSE": "Failed to parse state JSON: {{error}}",
+      "ERR_COMPILE": "Template compilation failed: {{error}}",
+      "ERR_RENDER": "Template rendering failed: {{error}}",
+      "ERR_RENDER_ROLLBACK": "Rendering failed after state update (rolled back): {{error}}"
+    },
+    "HERO": {
+      "STATUS_PILL": "LIVE INTERACTIVE STUDIO",
+      "COPIED": "Copied!",
+      "CLICK_TO_COPY": "Click to copy",
+      "METRIC_TOTAL": "Total exports",
+      "METRIC_UI": "Components / Directives / Modules",
+      "METRIC_LOGIC": "Services / Pipes / Classes",
+      "METRIC_TYPES": "Interfaces / Constants / Enums",
+      "QUICK_ACTIONS": "Quick presets:"
+    },
+    "STAGE": {
+      "TITLE": "Interactive Stage",
+      "LIVE_TOGGLE": "⚡ Live Code Sandbox",
+      "THEME_BLUEPRINT": "Blueprint grid",
+      "THEME_LIGHT": "Light canvas",
+      "THEME_DARK": "Dark canvas"
+    },
+    "DEMO": {
+      "COLOR_PRIMARY_PREVIEW": "Primary button preview",
+      "COLOR_DESC": "Selected color: {{color}} · Space: {{space}} · Checkerboard: {{checkerboard}}",
+      "STATE_ON": "On",
+      "STATE_OFF": "Off",
+      "DURATION": "Duration: {{ms}}ms",
+      "LOOP_STATE": "Loop: {{state}}",
+      "REPLAY_ANIMATION": "Replay animation ({{option}})",
+      "CAROUSEL_METRIC": "{{metric}} · Interval {{ms}}ms",
+      "CAROUSEL_OVERRIDE_TITLE": "Current override title: {{title}}",
+      "OVERLAY_META": "Placement/Mode: {{option}} · Value: {{value}}",
+      "OVERLAY_PREVIEW_TITLE": "Live overlay & notification preview ({{moduleId}})",
+      "OVERLAY_SWITCH_STATE": "Current toggle state: {{state}}",
+      "OVERLAY_OPEN": "Active / Open",
+      "OVERLAY_CLOSED": "Closed / Idle",
+      "OVERLAY_POPOVER_EXPANDED": "Overlay / Popover expanded (alignment: {{option}})",
+      "DND_SELECTED": "Selected cards: ",
+      "DND_SIZE": "Size/Step: ",
+      "DND_STRATEGY": "Strategy: ",
+      "DND_ZONE_SOURCE": "Source zone",
+      "DND_ZONE_TARGET": "Target zone",
+      "DND_TRANSFER": "Transfer zone",
+      "COPY_OR_RUN": "Copy / Run",
+      "CURRENT_STRATEGY": "Current strategy: ",
+      "PARAM_THRESHOLD": "Threshold: ",
+      "STATE_SWITCH": "Toggle state: ",
+      "CORE_TITLE": "Runtime state table & pipeline sandbox ({{importPath}})",
+      "BASE64_DIGEST": "Base64 digest: ",
+      "WRITE_STATE_ENTRY": "Write state entry",
+      "COL_KEY": "Key / Channel",
+      "COL_PAYLOAD": "Payload",
+      "COL_TTL": "Lifecycle / Policy",
+      "COL_ACTIONS": "Action",
+      "REMOVE": "Remove",
+      "ACTIVE_FORMAT": "Active format / segment: {{option}}",
+      "RANGE_LOWER": "Lower bound: ",
+      "RANGE_UPPER": "Current / Upper bound: ",
+      "SAVE": "Save",
+      "CALIBRATE": "Calibrate",
+      "SPACING": "Spacing {{px}}px",
+      "PIPE_BYTES": "bytes size conversion pipe",
+      "PIPE_KEBAB": "camelCaseToDash hyphenation pipe",
+      "PIPE_BASE64": "Base64 / Image quality codec preview",
+      "UX_META": "Mode: {{option}} · Size/Offset: {{value}}",
+      "ADD_RULE": "Add condition rule"
+    },
+    "CONTROLS": {
+      "TITLE": "Live Parameter Deck",
+      "CURRENT_SYMBOL": "Inspected exported symbol ({{count}}):"
+    },
+    "CONSOLE": {
+      "TITLE": "Event Inspector",
+      "CLEAR": "Clear"
+    },
+    "CODE": {
+      "TITLE": "Live Code Editor (hot compiles on edit; Ctrl/Cmd + Enter to run immediately)",
+      "SUBTITLE": "Use state (from state JSON) and log(label, payload?) (streams to the Event Inspector) directly in templates · Target symbol: {{symbol}} · Import path: {{importPath}}",
+      "RESET": "Reset default code",
+      "OPEN_STACKBLITZ": "Open in StackBlitz",
+      "TAB_HTML": "Edit HTML template",
+      "TAB_JSON": "Edit state JSON",
+      "TAB_TS": "Full TypeScript integration (read-only)",
+      "USAGE_CHEATSHEET": "Inspected symbol usage cheatsheet (synced with controls)",
+      "DIAG_STATE_ERR": "State JSON error",
+      "DIAG_COMPILE_ERR": "Template compile error",
+      "DIAG_RENDER_ERR": "Render error",
+      "DIAG_KEPT_PREV": " · Previous frame preserved",
+      "DIAG_RECOMPILED": "Template hot-compiled in place · {{ms}} ms",
+      "DIAG_PATCHED": "State hot-patched (no recompile) · {{ms}} ms"
+    },
+    "LOG": {
+      "MOUNTED": "Mounted interactive studio for {{importPath}}",
+      "SELECT_EXPORT": "Switched inspected symbol: {{name}}",
+      "SET_CANVAS_THEME": "Switched stage canvas theme",
+      "UPDATE_PARAM": "Updated parameter [{{label}}]",
+      "ADJUST_NUMERIC": "Adjusted numeric value [{{label}}]",
+      "SELECT_OPTION": "Switched option [{{label}}]",
+      "TOGGLE_SWITCH": "Toggled switch [{{label}}]",
+      "RUN_ACTION": "Triggered action: {{label}}",
+      "COLOR_CHANGE": "ColorChange event emitted",
+      "CAROUSEL_SWITCH": "Carousel switched to slide #{{index}}",
+      "CAROUSEL_JUMP": "Jumped to slide #{{index}} via indicator",
+      "DND_TRANSFER": "dndDrop transferred card [{{id}}]",
+      "DND_TOGGLE": "Toggled selection [{{id}}]",
+      "COPIED_CHARS": "Copied {{count}} characters to clipboard",
+      "REMOVE_KEY": "Removed storage key: {{key}}",
+      "REMOVE_RULE": "Removed query rule #{{index}}",
+      "LIVE_ON": "Live Code Sandbox enabled",
+      "LIVE_OFF": "Live Code Sandbox disabled",
+      "RESET_CODE": "Reset to default code",
+      "HOT_COMPILED": "Template hot-compiled in place",
+      "SANDBOX_PREFIX": "[Sandbox] {{label}}",
+      "CLEARED": "Cleared event inspector"
+    },
+    "STACKBLITZ": {
+      "TITLE": "@dotos/dui Live Example · {{moduleId}}",
+      "DESC": "{{title}} (exported from testdui Live Code Sandbox, source module {{importPath}})"
+    }
+  },
+  "EXAMPLES": {
+    "COMMON": {
+      "EXAMPLE_CODE": "Example code",
+      "LAST_CLICKED": "Last clicked: ",
+      "LAST_SELECTED": "Last selected: ",
+      "NOT_CLICKED": "(Not clicked yet)",
+      "NOT_OPERATED": "(No action yet)",
+      "EDIT": "Edit",
+      "DELETE": "Delete"
+    },
+    "BREADCRUMBS": {
+      "TITLE": "Breadcrumbs example (dui-breadcrumbs)",
+      "SEP_DEFAULT": "Default arrow (chevron_right)",
+      "SEP_NEXT": "Next arrow (navigate_next)",
+      "SEP_DOUBLE": "Thin arrow (arrow_forward_ios)",
+      "ACTIVE_NODE": "Clicked path node: "
+    },
+    "BUTTON": {
+      "TITLE": "Button example",
+      "PRIMARY": "Primary button",
+      "TEXT": "Text button",
+      "ICON": "Icon button"
+    },
+    "CARDVIEW": {
+      "TITLE": "Card view example (dui-card-view)",
+      "ALLOW_INLINE_EDIT": "Allow inline editing (editable = {{editable}})",
+      "APP_NAME": "Application name",
+      "MODULE": "Module",
+      "ENABLE_AUDIT": "Enable audit log"
+    },
+    "COLLAPSIBLE": {
+      "TITLE": "Collapsible panel example",
+      "DESC": "Click the arrow icon on the header to expand or collapse content:",
+      "TOGGLE_TITLE": "Click here to expand/collapse",
+      "CONTENT": "This is the collapsible content area."
+    },
+    "COMMAND_PALETTE": {
+      "TITLE": "Command palette example",
+      "HINT": "Press Ctrl/Cmd + K to open the command palette (Esc to close) and try searching for \"New file\" or \"Save\".",
+      "LAST_EXECUTED": "Last executed: ",
+      "NOT_EXECUTED": "(Not executed yet)",
+      "GROUP_ACTIONS": "Actions",
+      "NEW_FILE": "New file",
+      "SAVE": "Save",
+      "OPEN_ANGULAR": "Open Angular website"
+    },
+    "CONTAINER": {
+      "TITLE": "Panel / Tabs example",
+      "TAB_1": "Tab 1",
+      "TAB_2": "Tab 2",
+      "TAB_3": "Tab 3",
+      "TAB_1_CONTENT": "Content of the first tab.",
+      "TAB_2_CONTENT": "Content of the second tab.",
+      "TAB_3_CONTENT": "Content of the third tab."
+    },
+    "CONTEXT_MENU": {
+      "TITLE": "Context menu example",
+      "HINT": "Right-click inside this area",
+      "COPY": "Copy",
+      "PASTE": "Paste"
+    },
+    "DATATABLE": {
+      "TITLE": "Data table example",
+      "COL_NAME": "Full name",
+      "COL_ROLE": "Role",
+      "COL_AGE": "Age"
+    },
+    "DIALOGS": {
+      "TITLE": "Dialogs example",
+      "OPEN_ALERT": "Open alert dialog",
+      "OPEN_CONFIRM": "Open confirm dialog",
+      "LAST_RESULT": "Last result: ",
+      "ALERT_TITLE": "Notice",
+      "ALERT_MESSAGE": "This is an alert dialog example.",
+      "ALERT_CLOSED": "Alert dialog closed",
+      "CONFIRM_TITLE": "Confirm",
+      "CONFIRM_MESSAGE": "Are you sure you want to perform this action?",
+      "CONFIRMED": "User confirmed",
+      "CANCELLED": "User cancelled"
+    },
+    "DOCK_LAYOUT": {
+      "TITLE": "Dock layout example",
+      "PANEL_CONTENT": "Dock panel content: {{label}}",
+      "LEFT_PANEL": "Left panel",
+      "RIGHT_PANEL": "Right panel"
+    },
+    "FORM": {
+      "TITLE": "Dynamic form example",
+      "LEVEL": "Level",
+      "LEVEL_LOW": "Low",
+      "LEVEL_MEDIUM": "Medium",
+      "LEVEL_HIGH": "High"
+    },
+    "HIGHLIGHT": {
+      "TITLE": "Syntax highlighting & one-click copy example (dui-highlight)",
+      "COPY_CODE": "Copy code",
+      "COPIED_EXCL": "Copied!",
+      "USAGE_CODE": "Usage code"
+    },
+    "LAYOUT": {
+      "TITLE": "Split layout example (dui-layout / dui-split-area)",
+      "TOGGLE_DIRECTION": "Toggle direction (current: {{direction}})",
+      "DIR_HORIZONTAL": "Horizontal",
+      "DIR_VERTICAL": "Vertical",
+      "LAST_SIZES": "Last dragged ratio: ",
+      "NAV_AREA": "Navigation area (30%)",
+      "NAV_DESC": "Drag the center divider to resize both areas in real time.",
+      "MAIN_AREA": "Main workspace (70%)",
+      "MAIN_DESC": "Supports both percent and pixel sizing modes, as well as nested horizontal and vertical layouts."
+    },
+    "LOADING": {
+      "TITLE": "Loading indicator example (duiLoading directive)",
+      "TRIGGER": "Start loading",
+      "RESOLVE": "Finish loading",
+      "TOGGLE_STYLE": "Switch style (current: {{style}})",
+      "STYLE_CIRCULAR": "Circular",
+      "STYLE_LINEAR": "Linear",
+      "CARD_TITLE": "Business data card",
+      "CARD_DESC": "When duiLoadingUntil is false, a loading overlay is rendered over this container; interaction resumes automatically once it becomes true."
+    },
+    "MENU": {
+      "TITLE": "Menu bar example",
+      "FILE": "File",
+      "NEW": "New",
+      "OPEN": "Open",
+      "EXIT": "Exit",
+      "UNDO": "Undo",
+      "REDO": "Redo"
+    },
+    "PAGING": {
+      "TITLE": "Paging bar example (dui-paging-bar)",
+      "STATUS": "Current page: {{page}} / {{maxPage}}, showing rows {{fromRow}} - {{toRow}} (total {{total}})"
+    },
+    "SEARCH_BOX": {
+      "TITLE": "Search box example",
+      "PLACEHOLDER": "Type keywords to search...",
+      "CURRENT_QUERY": "Current query: ",
+      "EMPTY": "(Empty)"
+    },
+    "SPEEDDIAL": {
+      "TITLE": "Speed dial button example",
+      "SHARE": "Share"
+    },
+    "THEME": {
+      "TITLE": "Runtime theme switching example (ThemeService / DotosConfigService)",
+      "DESC": "Click the buttons below to switch light/dark modes and color palettes at runtime (no stylesheet recompilation required):",
+      "MODE_LIGHT": "Light mode",
+      "MODE_DARK": "Dark mode",
+      "MODE_DARKBLUE": "Dark Blue mode",
+      "PALETTE_BLUE_ORANGE": "Classic Blue & Orange",
+      "PALETTE_TEAL_AMBER": "Teal & Amber",
+      "RESET": "Reset default theme",
+      "CURRENT_MODE": "Current mode:",
+      "PRIMARY_LABEL": "Primary:",
+      "ACCENT_LABEL": "Accent:",
+      "WARN_LABEL": "Warn:"
+    },
+    "TOASTR": {
+      "TITLE": "Toast notification example",
+      "SUCCESS": "Success",
+      "SUCCESS_MSG": "Operation succeeded",
+      "ERROR": "Error",
+      "ERROR_MSG": "An error occurred",
+      "INFO": "Info",
+      "INFO_MSG": "This is an informational message",
+      "WARNING": "Warning",
+      "WARNING_MSG": "Please pay attention"
+    },
+    "TOPBAR": {
+      "TITLE": "Topbar example",
+      "DEMO_TITLE": "Sample title",
+      "RIGHT_CONTENT": "Right content"
+    },
+    "TRANSLATOR": {
+      "TITLE": "Internationalization example (TranslationService / TranslatePipe)",
+      "DESC": "Switch languages dynamically with TranslationService.use(); the | translate pipe in templates re-evaluates automatically:",
+      "CURRENT_LANG": "Current language (userLang):"
+    },
+    "TREE": {
+      "TITLE": "Tree view example"
+    }
   }
 }

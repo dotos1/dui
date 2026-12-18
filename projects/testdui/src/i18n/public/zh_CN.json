@@ -1,11 +1,11 @@
 {
   "Assets": {
-    "FONT":{
+    "FONT": {
       "default": "默认",
       "environmental": "环境",
-      "geology":"地理",
-      "oil-gas":"油气",
-      "public":"公共"
+      "geology": "地理",
+      "oil-gas": "油气",
+      "public": "公共"
     }
   },
   "NAV": {
@@ -24,7 +24,6 @@
     "STAT_CATEGORIES_LABEL": "个功能分类",
     "STAT_DOCS_LABEL": "成员级中英双语 API 文档",
     "STAT_EXAMPLES_LABEL": "个可交互示例",
-
     "ECOSYSTEM_TITLE": "DUI 在 Dotos 生态中的定位",
     "ECOSYSTEM_LEAD": "DUI 并非孤立的开源组件库，而是 Dotos 低代码架构平台的前端基石。Dotos 由北京商典信息科技有限公司推出，帮助企业快速完成软件开发、数据治理、数据集成与 AI 智能应用搭建；DUI 提供这一切背后的基础 UI 能力，Duix 则在 DUI 之上做了更高层的封装，服务于低代码搭建场景。",
     "DOTOS_TITLE": "Dotos",
@@ -36,10 +35,8 @@
     "DUIX_TITLE": "Duix",
     "DUIX_SUBTITLE": "上层业务封装",
     "DUIX_DESC": "在 DUI 之上进一步封装，面向低代码搭建场景提供更高层的业务组件与页面级能力，是 Dotos 低代码引擎的前端呈现层。",
-
     "FEATURES_TAB": "核心特点",
     "REASONS_TAB": "为什么选择 DUI",
-
     "FEATURE_1_TITLE": "覆盖全面的组件体系",
     "FEATURE_1_DESC": "96 个可独立引入的二级入口模块，涵盖表单、数据表格、树形控件、拖拽排序、对话框、终端、富文本、代码编辑器等企业级场景，按 15 个分类组织，按需引入。",
     "FEATURE_2_TITLE": "完整的中英双语文档",
@@ -52,7 +49,6 @@
     "FEATURE_5_DESC": "所有示例代码与用法片段均通过 dui-highlight 组件渲染，支持语法高亮与一键复制，阅读体验与 material.angular.dev 一致。",
     "FEATURE_6_TITLE": "TypeScript 优先",
     "FEATURE_6_DESC": "严格模式下开发，配合 Angular CLI 多入口打包，编辑器可获得完整的类型提示与自动补全。",
-
     "REASON_1_TITLE": "开箱即用，减少重复造轮子",
     "REASON_1_DESC": "从表单校验、颜色选择器到 Monaco/终端/流程图等重型组件一应俱全，省去自行选型、拼装第三方库的成本。",
     "REASON_2_TITLE": "文档即代码，长期可维护",
@@ -65,7 +61,6 @@
     "REASON_5_DESC": "DUI 是 Dotos 低代码平台的底层技术栈，若未来需要更高层的搭建能力，可直接升级到 Duix 或接入 Dotos 低代码引擎，无需推倒重来。",
     "REASON_6_TITLE": "生产级验证，持续维护",
     "REASON_6_DESC": "作为 Dotos 平台底层技术栈的一部分，DUI 在真实企业项目中持续验证与打磨，版本迭代稳定，长期有人维护。",
-
     "QUICKSTART_TITLE": "一分钟上手",
     "QUICKSTART_LINK": "查看完整安装与快速开始指南"
   },
@@ -77,31 +72,415 @@
     "TAB3": "3. 使用组件",
     "TAB4": "4. 国际化 & 主题",
     "TAB5": "5. 开发规范与架构指南",
-
     "STEP1_H1": "安装依赖包",
     "STEP1_H2": "安装 peer dependencies",
     "STEP1_P2": "DUI 基于 Angular Material 与 CDK 构建，请确保项目中已安装以下依赖：",
-
     "STEP2_H1": "根模块基础配置",
     "STEP2_P1": "在 AppModule 中引入动画模块、国际化模块与主题配置模块：",
     "STEP2_H2": "按需引入功能模块",
     "STEP2_P2": "每个组件都是独立的二级入口，在使用到的 Feature Module 中单独引入：",
-
     "STEP3_H1": "在模板中使用",
     "STEP3_P1_PREFIX": "更多组件的完整 Inputs / Outputs / 方法说明，请前往",
     "STEP3_LINK": "组件文档",
     "STEP3_P1_SUFFIX": "查阅对应模块的 API 参考；带有\"含可交互示例\"标记的模块还提供可直接运行的 Examples 页面。",
-
     "STEP4_H1": "切换语言",
     "STEP4_P1": "DUI 内置基于 TranslationService 的多语言框架，默认提供 zh_CN / en_US 两种语言：",
     "STEP4_H2": "运行时切换主题",
     "STEP4_P2": "通过 ThemeService 可以在运行时动态修改主色、辅助色、警示色与明暗模式，无需重新构建：",
-
     "STEP5_H1": "二级入口（Secondary Entry-Point）架构规范",
     "STEP5_P1": "DUI 采用 ng-packagr 多二级入口架构，每个功能子目录均包含独立的 ng-package.json、index.ts 与 public-api.ts。跨模块依赖必须通过 @dotos1/dui/<category>/<module> 引入，严禁跨入口使用相对路径：",
     "STEP5_H2": "RxJS 订阅生命周期与 OnPush 性能规范",
     "STEP5_P2": "所有长生命周期 Observable 订阅必须在 ngOnDestroy 中通过 takeUntil(this.destroy$) 清理，防止内存泄漏；高频渲染组件推荐开启 ChangeDetectionStrategy.OnPush：",
     "STEP5_H3": "中英双语 JSDoc (@zh) 与文档自动生成",
     "STEP5_P3": "所有导出的类、接口、枚举、函数及公共成员均须编写英文主注释与 @zh 中文标签，修改后运行 npm run docs:generate 即可同步更新文档站数据："
+  },
+  "THEME_SETTINGS": {
+    "TITLE": "主题设置",
+    "CLOSE": "关闭主题设置",
+    "APPEARANCE": "外观模式",
+    "PRIMARY": "主色 Primary",
+    "ACCENT": "辅助色 Accent",
+    "WARN": "警示色 Warn",
+    "FORM_STYLE": "表单风格",
+    "RESET": "恢复默认",
+    "TYPE_LIGHT": "浅色 Light",
+    "TYPE_DARK": "深色 Dark",
+    "TYPE_DARKBLUE": "深蓝 Dark Blue",
+    "FORM_FILL": "填充 Fill",
+    "FORM_OUTLINE": "描边 Outline"
+  },
+  "DEMO_COLOR": {
+    "COLOR": "颜色"
+  },
+  "DOCS": {
+    "CATEGORY_TAGLINE": {
+      "BASE": "组件库的最底层运行时基础设施，提供事件、基类与 DOM 操作等公共能力。",
+      "COMMON": "数量最多的可复用小型构建块集合，涵盖提示、对话框、拖拽、颜色选择等高频场景。",
+      "CONTAINER": "搭建应用布局骨架的容器型组件，从面板标签页到 IDE 级窗口停靠系统。",
+      "CORE": "应用启动阶段必备的框架级基础设施，涵盖鉴权、配置、存储与响应式集成。",
+      "DATA": "数据驱动的展示型组件，核心是功能完整的高性能数据表格。",
+      "FORM": "JSON 配置驱动的动态表单引擎，声明式生成完整表单，无需手写模板。",
+      "I18N": "随库发布的中英文翻译资源目录，供 translator 运行时按需加载。",
+      "NET": "HTTP 请求相关的基础设施，提供全局加载指示与请求状态管理。",
+      "THEME": "基于 JSS 的运行时主题服务，动态切换主色、强调色与明暗模式。",
+      "THEMING": "一组静态 Sass 样式片段，供需要编译期主题能力的场景按需引入。",
+      "TRANSLATOR": "国际化运行时，提供翻译服务、指令与管道及多资源目录管理能力。",
+      "TREE": "基于 MobX 的响应式树形视图组件，支持虚拟滚动与拖拽排序。",
+      "UI": "小型高频复用的展示型控件，如按钮、工具栏、菜单与速度拨号。",
+      "UTIL": "框架无关的工具函数、管道与二进制编解码器集合。",
+      "UX": "体量更大、功能更完整的重型组件，如富文本、代码编辑器与终端模拟器。"
+    },
+    "NAV": {
+      "SEARCH_PLACEHOLDER": "搜索分类或模块...",
+      "OVERVIEW": "组件总览",
+      "NO_IMPORTABLE_MODULE": "（无可导入模块，仅说明文档）",
+      "EXAMPLE_BADGE": "示例",
+      "NO_MATCH": "未找到与 {{query}} 匹配的分类或模块。",
+      "NOT_GENERATED": "尚未生成文档数据。请运行 {{cmd}}。"
+    },
+    "HOME": {
+      "TITLE": "DUI 企业级组件与架构文档中心",
+      "LEAD": "@dotos/dui 是面向云原生与工业数字孪生工作台的 Angular 组件库，按职责划分为 15 个核心领域分类、102 个可独立按需引入的二级入口模块。全部 102 个模块均配备完整的双语 API 参考与实时可交互示例演练台 (Interactive Studio)。",
+      "SUBMODULES_COUNT": "{{count}} 个子模块 · 100% 可交互"
+    },
+    "CATEGORY": {
+      "MODULE_LIST": "模块列表",
+      "HAS_INTERACTIVE_EXAMPLES": "含可交互示例"
+    },
+    "MODULE": {
+      "ENTRY_POINT_EYEBROW": "MODULE ENTRY POINT · 二级模块入口",
+      "EXPORTED_SYMBOLS": "{{count}} 个导出符号",
+      "TAB_OVERVIEW": "概览 (Overview)",
+      "TAB_API": "API 参考 ({{count}})",
+      "TAB_EXAMPLES": "可交互示例 (Examples)",
+      "NO_DESCRIPTION": "暂无描述",
+      "USAGE_EXAMPLE": "用法示例",
+      "NOT_GENERATED": "该模块的文档数据尚未生成，请运行 {{cmd}}。",
+      "SELECTOR": "选择器：",
+      "PIPE_NAME": "管道名：",
+      "COL_NAME": "名称",
+      "COL_TYPE": "类型",
+      "COL_DEFAULT": "默认值",
+      "COL_DESCRIPTION": "说明",
+      "COL_PARAMS": "参数",
+      "COL_RETURN_TYPE": "返回值",
+      "SECTION_METHODS": "方法",
+      "SECTION_PROPERTIES": "属性",
+      "SOURCE_FILE": "源文件：",
+      "PAGE_NAV": "本页导航"
+    }
+  },
+  "STUDIO": {
+    "EDITOR": {
+      "CURSOR": "行 {{line}}，列 {{col}}",
+      "COMPILE_MS": "编译 {{ms}} ms",
+      "COPIED": "已复制",
+      "COPY": "复制",
+      "RUN": "▶ 运行"
+    },
+    "SANDBOX": {
+      "ERR_ROOT_OBJECT": "状态数据的根节点必须是 JSON 对象，例如 { \"title\": \"...\" }",
+      "ERR_STATE_PARSE": "状态 JSON 解析失败：{{error}}",
+      "ERR_COMPILE": "模板编译失败：{{error}}",
+      "ERR_RENDER": "模板渲染失败：{{error}}",
+      "ERR_RENDER_ROLLBACK": "状态更新后渲染失败（已回滚）：{{error}}"
+    },
+    "HERO": {
+      "STATUS_PILL": "LIVE INTERACTIVE STUDIO · 实时可交互演练台",
+      "COPIED": "已复制!",
+      "CLICK_TO_COPY": "点击复制",
+      "METRIC_TOTAL": "导出符号总数",
+      "METRIC_UI": "组件 / 指令 / 模块",
+      "METRIC_LOGIC": "服务 / 管道 / 类",
+      "METRIC_TYPES": "接口 / 常量 / 枚举",
+      "QUICK_ACTIONS": "快捷交互预设："
+    },
+    "STAGE": {
+      "TITLE": "实时交互预览画布 (Interactive Stage)",
+      "LIVE_TOGGLE": "⚡ 在线代码实时沙箱",
+      "THEME_BLUEPRINT": "蓝图网格",
+      "THEME_LIGHT": "浅色画布",
+      "THEME_DARK": "深色沉浸"
+    },
+    "DEMO": {
+      "COLOR_PRIMARY_PREVIEW": "主色按钮预览",
+      "COLOR_DESC": "当前选中色值：{{color}} · 空间：{{space}} · 棋盘格对比：{{checkerboard}}",
+      "STATE_ON": "开启",
+      "STATE_OFF": "关闭",
+      "DURATION": "时长: {{ms}}ms",
+      "LOOP_STATE": "循环态: {{state}}",
+      "REPLAY_ANIMATION": "立即重播动画 ({{option}})",
+      "CAROUSEL_METRIC": "{{metric}} · 间隔 {{ms}}ms",
+      "CAROUSEL_OVERRIDE_TITLE": "当前覆盖标题：{{title}}",
+      "OVERLAY_META": "方位/模式：{{option}} · 参数值：{{value}}",
+      "OVERLAY_PREVIEW_TITLE": "实时浮层与通知反馈预览 ({{moduleId}})",
+      "OVERLAY_SWITCH_STATE": "当前开关状态：{{state}}",
+      "OVERLAY_OPEN": "已激活 (Active / Open)",
+      "OVERLAY_CLOSED": "已收起 (Closed / Idle)",
+      "OVERLAY_POPOVER_EXPANDED": "浮动层 / 气泡卡片已展开 (对齐策略: {{option}})",
+      "DND_SELECTED": "已选中卡片: ",
+      "DND_SIZE": "尺寸/步长参数: ",
+      "DND_STRATEGY": "策略: ",
+      "DND_ZONE_SOURCE": "源拖放区",
+      "DND_ZONE_TARGET": "目标区",
+      "DND_TRANSFER": "跨区投递",
+      "COPY_OR_RUN": "复制/执行",
+      "CURRENT_STRATEGY": "当前策略: ",
+      "PARAM_THRESHOLD": "参数阈值: ",
+      "STATE_SWITCH": "状态开关: ",
+      "CORE_TITLE": "运行时状态表与管道沙箱 ({{importPath}})",
+      "BASE64_DIGEST": "Base64 摘要: ",
+      "WRITE_STATE_ENTRY": "写入状态条目",
+      "COL_KEY": "键名 / 通道 (Key)",
+      "COL_PAYLOAD": "当前值 (Payload)",
+      "COL_TTL": "生命周期 / 策略",
+      "COL_ACTIONS": "操作",
+      "REMOVE": "移除",
+      "ACTIVE_FORMAT": "激活格式 / 分段：{{option}}",
+      "RANGE_LOWER": "区间下界: ",
+      "RANGE_UPPER": "当前主值 / 上界: ",
+      "SAVE": "保存",
+      "CALIBRATE": "校准",
+      "SPACING": "间距 {{px}}px",
+      "PIPE_BYTES": "bytes 容量换算管道",
+      "PIPE_KEBAB": "camelCaseToDash 连字符管道",
+      "PIPE_BASE64": "Base64 / 图像质量编码预览",
+      "UX_META": "模式：{{option}} · 尺寸/偏移：{{value}}",
+      "ADD_RULE": "新增条件规则"
+    },
+    "CONTROLS": {
+      "TITLE": "实时参数控制台 (Live Parameter Deck)",
+      "CURRENT_SYMBOL": "当前检视导出符号 ({{count}} 个)："
+    },
+    "CONSOLE": {
+      "TITLE": "实时事件与状态流 (Event Inspector)",
+      "CLEAR": "清空"
+    },
+    "CODE": {
+      "TITLE": "在线代码编辑器（编辑即原位热编译，Ctrl/Cmd + Enter 立即运行）",
+      "SUBTITLE": "模板中可直接使用 state（来自状态 JSON）与 log(label, payload?)（回流到右侧事件控制台） · 当前目标符号：{{symbol}} · 导入路径：{{importPath}}",
+      "RESET": "重置默认代码",
+      "OPEN_STACKBLITZ": "在 StackBlitz 中打开",
+      "TAB_HTML": "在线编辑 HTML 模板",
+      "TAB_JSON": "在线编辑状态数据 JSON",
+      "TAB_TS": "完整 TypeScript 集成示例（只读）",
+      "USAGE_CHEATSHEET": "当前检视符号用法速查（随右侧参数动态同步）",
+      "DIAG_STATE_ERR": "状态 JSON 错误",
+      "DIAG_COMPILE_ERR": "模板编译错误",
+      "DIAG_RENDER_ERR": "渲染错误",
+      "DIAG_KEPT_PREV": " · 已保留上一帧视图",
+      "DIAG_RECOMPILED": "模板已原位热编译 · {{ms}} ms",
+      "DIAG_PATCHED": "状态已热替换（未重编译） · {{ms}} ms"
+    },
+    "LOG": {
+      "MOUNTED": "已挂载 {{importPath}} 可交互演练台",
+      "SELECT_EXPORT": "切换检视符号: {{name}}",
+      "SET_CANVAS_THEME": "切换预览舞台画布背景",
+      "UPDATE_PARAM": "更新参数 [{{label}}]",
+      "ADJUST_NUMERIC": "调整数值 [{{label}}]",
+      "SELECT_OPTION": "切换选项 [{{label}}]",
+      "TOGGLE_SWITCH": "切换开关 [{{label}}]",
+      "RUN_ACTION": "触发动作: {{label}}",
+      "COLOR_CHANGE": "ColorChange 事件触发",
+      "CAROUSEL_SWITCH": "轮播切换至第 {{index}} 帧",
+      "CAROUSEL_JUMP": "点击指示器跳转至第 {{index}} 帧",
+      "DND_TRANSFER": "dndDrop 跨区转移卡片 [{{id}}]",
+      "DND_TOGGLE": "切换框选状态 [{{id}}]",
+      "COPIED_CHARS": "已复制 {{count}} 个字符到系统剪贴板",
+      "REMOVE_KEY": "移除存储键: {{key}}",
+      "REMOVE_RULE": "删除查询条件 #{{index}}",
+      "LIVE_ON": "已开启在线代码实时沙箱",
+      "LIVE_OFF": "已关闭在线代码实时沙箱",
+      "RESET_CODE": "已重置为默认代码",
+      "HOT_COMPILED": "模板已原位热编译",
+      "SANDBOX_PREFIX": "[沙箱] {{label}}",
+      "CLEARED": "已清空事件监控台"
+    },
+    "STACKBLITZ": {
+      "TITLE": "@dotos/dui 在线示例 · {{moduleId}}",
+      "DESC": "{{title}}（由 testdui 在线代码实时沙箱导出，源模块 {{importPath}}）"
+    }
+  },
+  "EXAMPLES": {
+    "COMMON": {
+      "EXAMPLE_CODE": "示例代码",
+      "LAST_CLICKED": "最近点击：",
+      "LAST_SELECTED": "最近选择：",
+      "NOT_CLICKED": "（尚未点击）",
+      "NOT_OPERATED": "（尚未操作）",
+      "EDIT": "编辑",
+      "DELETE": "删除"
+    },
+    "BREADCRUMBS": {
+      "TITLE": "面包屑导航示例 (dui-breadcrumbs)",
+      "SEP_DEFAULT": "默认箭头 (chevron_right)",
+      "SEP_NEXT": "斜杠箭头 (navigate_next)",
+      "SEP_DOUBLE": "双箭头 (arrow_forward_ios)",
+      "ACTIVE_NODE": "当前点击路径节点："
+    },
+    "BUTTON": {
+      "TITLE": "按钮示例",
+      "PRIMARY": "主要按钮",
+      "TEXT": "文本按钮",
+      "ICON": "图标按钮"
+    },
+    "CARDVIEW": {
+      "TITLE": "属性卡片视图示例 (dui-card-view)",
+      "ALLOW_INLINE_EDIT": "允许行内编辑 (editable = {{editable}})",
+      "APP_NAME": "应用名称",
+      "MODULE": "所属模块",
+      "ENABLE_AUDIT": "启用审计日志"
+    },
+    "COLLAPSIBLE": {
+      "TITLE": "折叠面板示例",
+      "DESC": "点击标题右侧的箭头图标展开/收起内容：",
+      "TOGGLE_TITLE": "点击这里展开/收起",
+      "CONTENT": "这里是可折叠的内容区域。"
+    },
+    "COMMAND_PALETTE": {
+      "TITLE": "命令面板示例",
+      "HINT": "按 Ctrl/Cmd + K 打开命令面板（Esc 关闭），试试搜索\"新建文件\"或\"保存\"。",
+      "LAST_EXECUTED": "最近执行：",
+      "NOT_EXECUTED": "（尚未执行）",
+      "GROUP_ACTIONS": "操作",
+      "NEW_FILE": "新建文件",
+      "SAVE": "保存",
+      "OPEN_ANGULAR": "打开 Angular 官网"
+    },
+    "CONTAINER": {
+      "TITLE": "面板 / 标签页示例",
+      "TAB_1": "标签一",
+      "TAB_2": "标签二",
+      "TAB_3": "标签三",
+      "TAB_1_CONTENT": "第一个标签页的内容。",
+      "TAB_2_CONTENT": "第二个标签页的内容。",
+      "TAB_3_CONTENT": "第三个标签页的内容。"
+    },
+    "CONTEXT_MENU": {
+      "TITLE": "右键菜单示例",
+      "HINT": "在此区域内点击鼠标右键",
+      "COPY": "复制",
+      "PASTE": "粘贴"
+    },
+    "DATATABLE": {
+      "TITLE": "数据表格示例",
+      "COL_NAME": "姓名",
+      "COL_ROLE": "角色",
+      "COL_AGE": "年龄"
+    },
+    "DIALOGS": {
+      "TITLE": "对话框示例",
+      "OPEN_ALERT": "打开提示框",
+      "OPEN_CONFIRM": "打开确认框",
+      "LAST_RESULT": "最近结果：",
+      "ALERT_TITLE": "提示",
+      "ALERT_MESSAGE": "这是一个提示框示例。",
+      "ALERT_CLOSED": "提示框已关闭",
+      "CONFIRM_TITLE": "确认",
+      "CONFIRM_MESSAGE": "确定要执行此操作吗？",
+      "CONFIRMED": "用户点击了确认",
+      "CANCELLED": "用户取消了"
+    },
+    "DOCK_LAYOUT": {
+      "TITLE": "停靠布局示例",
+      "PANEL_CONTENT": "停靠面板内容：{{label}}",
+      "LEFT_PANEL": "左侧面板",
+      "RIGHT_PANEL": "右侧面板"
+    },
+    "FORM": {
+      "TITLE": "动态表单示例",
+      "LEVEL": "等级",
+      "LEVEL_LOW": "低",
+      "LEVEL_MEDIUM": "中",
+      "LEVEL_HIGH": "高"
+    },
+    "HIGHLIGHT": {
+      "TITLE": "代码语法高亮与一键复制示例 (dui-highlight)",
+      "COPY_CODE": "复制代码",
+      "COPIED_EXCL": "已复制！",
+      "USAGE_CODE": "用法代码"
+    },
+    "LAYOUT": {
+      "TITLE": "分割面板布局示例 (dui-layout / dui-split-area)",
+      "TOGGLE_DIRECTION": "切换方向（当前：{{direction}}）",
+      "DIR_HORIZONTAL": "水平 horizontal",
+      "DIR_VERTICAL": "垂直 vertical",
+      "LAST_SIZES": "最近拖拽比例：",
+      "NAV_AREA": "导航区 (30%)",
+      "NAV_DESC": "拖动中间的分隔条可实时调整两侧区域尺寸。",
+      "MAIN_AREA": "主工作区 (70%)",
+      "MAIN_DESC": "支持百分比（percent）与像素（pixel）两种模式，以及水平与垂直嵌套布局。"
+    },
+    "LOADING": {
+      "TITLE": "加载指示器示例 (duiLoading 指令)",
+      "TRIGGER": "触发加载态 (Loading)",
+      "RESOLVE": "完成加载 (Resolve)",
+      "TOGGLE_STYLE": "切换样式（当前：{{style}}）",
+      "STYLE_CIRCULAR": "圆形 Circular",
+      "STYLE_LINEAR": "线性 Linear",
+      "CARD_TITLE": "业务数据卡片",
+      "CARD_DESC": "当 duiLoadingUntil 为 false 时，会在当前容器上方渲染遮罩加载动画；变为 true 后自动恢复交互。"
+    },
+    "MENU": {
+      "TITLE": "菜单栏示例",
+      "FILE": "文件",
+      "NEW": "新建",
+      "OPEN": "打开",
+      "EXIT": "退出",
+      "UNDO": "撤销",
+      "REDO": "重做"
+    },
+    "PAGING": {
+      "TITLE": "分页工具栏示例 (dui-paging-bar)",
+      "STATUS": "当前页码：{{page}} / {{maxPage}}，显示行范围：{{fromRow}} - {{toRow}}（共 {{total}} 条）"
+    },
+    "SEARCH_BOX": {
+      "TITLE": "搜索框示例",
+      "PLACEHOLDER": "输入关键字搜索...",
+      "CURRENT_QUERY": "当前搜索词：",
+      "EMPTY": "（空）"
+    },
+    "SPEEDDIAL": {
+      "TITLE": "速度拨号按钮示例",
+      "SHARE": "分享"
+    },
+    "THEME": {
+      "TITLE": "运行时主题切换示例 (ThemeService / DotosConfigService)",
+      "DESC": "点击下方按钮即可在运行时切换明暗模式与主题色板（无需重新编译样式表）：",
+      "MODE_LIGHT": "浅色模式 (Light)",
+      "MODE_DARK": "深色模式 (Dark)",
+      "MODE_DARKBLUE": "深蓝模式 (Dark Blue)",
+      "PALETTE_BLUE_ORANGE": "经典蓝橙",
+      "PALETTE_TEAL_AMBER": "青色琥珀",
+      "RESET": "重置默认主题",
+      "CURRENT_MODE": "当前模式：",
+      "PRIMARY_LABEL": "主色 (Primary)：",
+      "ACCENT_LABEL": "辅助色 (Accent)：",
+      "WARN_LABEL": "警示色 (Warn)："
+    },
+    "TOASTR": {
+      "TITLE": "消息通知示例",
+      "SUCCESS": "成功",
+      "SUCCESS_MSG": "操作已成功",
+      "ERROR": "错误",
+      "ERROR_MSG": "发生了一个错误",
+      "INFO": "提示",
+      "INFO_MSG": "这是一条提示信息",
+      "WARNING": "警告",
+      "WARNING_MSG": "请注意"
+    },
+    "TOPBAR": {
+      "TITLE": "顶部工具栏示例",
+      "DEMO_TITLE": "示例标题",
+      "RIGHT_CONTENT": "右侧内容"
+    },
+    "TRANSLATOR": {
+      "TITLE": "国际化多语言切换示例 (TranslationService / TranslatePipe)",
+      "DESC": "通过 TranslationService.use() 动态切换语言，模板中的 | translate 管道会自动重新求值：",
+      "CURRENT_LANG": "当前语言 (userLang)："
+    },
+    "TREE": {
+      "TITLE": "树形视图示例"
+    }
   }
 }

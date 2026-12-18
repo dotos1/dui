@@ -93,5 +93,394 @@
     "STEP5_P2": "所有長生命週期 Observable 訂閱必須在 ngOnDestroy 中通過 takeUntil(this.destroy$) 清理，防止內存洩漏；高頻算繪元件推薦開啟 ChangeDetectionStrategy.OnPush：",
     "STEP5_H3": "中英雙語 JSDoc (@zh) 與檔件自動生成",
     "STEP5_P3": "所有匯出的類、介面、列舉、函數及公共成員均須編寫英檔主注釋與 @zh 中檔標籤，修改後執行 npm run docs:generate 即可同步更新檔件站資料："
+  },
+  "THEME_SETTINGS": {
+    "TITLE": "佈景主題設定",
+    "CLOSE": "關閉佈景主題設定",
+    "APPEARANCE": "外觀模式",
+    "PRIMARY": "主色 Primary",
+    "ACCENT": "輔助色 Accent",
+    "WARN": "警示色 Warn",
+    "FORM_STYLE": "表單風格",
+    "RESET": "恢復預設",
+    "TYPE_LIGHT": "淺色 Light",
+    "TYPE_DARK": "深色 Dark",
+    "TYPE_DARKBLUE": "深藍 Dark Blue",
+    "FORM_FILL": "填充 Fill",
+    "FORM_OUTLINE": "描邊 Outline"
+  },
+  "DEMO_COLOR": {
+    "COLOR": "顏色"
+  },
+  "DOCS": {
+    "CATEGORY_TAGLINE": {
+      "BASE": "元件庫的最底層執行時基礎設施，提供事件、基底類別與 DOM 操作等公共能力。",
+      "COMMON": "數量最多的可重複使用小型構建塊集合，涵蓋提示、對話方塊、拖曳、顏色選擇等高頻場景。",
+      "CONTAINER": "搭建應用版面骨架的容器型元件，從面板分頁到 IDE 級視窗停靠系統。",
+      "CORE": "應用啟動階段必備的框架級基礎設施，涵蓋驗證、設定、儲存與響應式整合。",
+      "DATA": "資料驅動的展示型元件，核心是功能完整的高效能資料表格。",
+      "FORM": "JSON 設定驅動的動態表單引擎，宣告式產生完整表單，無需手寫範本。",
+      "I18N": "隨程式庫發佈的中英文翻譯資源目錄，供 translator 執行時按需載入。",
+      "NET": "HTTP 請求相關的基礎設施，提供全域載入指示與請求狀態管理。",
+      "THEME": "基於 JSS 的執行時佈景主題服務，動態切換主色、強調色與明暗模式。",
+      "THEMING": "一組靜態 Sass 樣式片段，供需要編譯期佈景主題能力的場景按需引入。",
+      "TRANSLATOR": "國際化執行時，提供翻譯服務、指令與管道及多資源目錄管理能力。",
+      "TREE": "基於 MobX 的響應式樹狀檢視元件，支援虛擬捲動與拖曳排序。",
+      "UI": "小型高頻重複使用的展示型控制項，如按鈕、工具列、選單與快速撥號。",
+      "UTIL": "框架無關的工具函式、管道與二進位編解碼器集合。",
+      "UX": "體量更大、功能更完整的重型元件，如富文本、程式碼編輯器與終端機模擬器。"
+    },
+    "NAV": {
+      "SEARCH_PLACEHOLDER": "搜尋分類或模組...",
+      "OVERVIEW": "元件總覽",
+      "NO_IMPORTABLE_MODULE": "（無可匯入模組，僅說明文件）",
+      "EXAMPLE_BADGE": "範例",
+      "NO_MATCH": "未找到與 {{query}} 相符的分類或模組。",
+      "NOT_GENERATED": "尚未產生文件資料。請執行 {{cmd}}。"
+    },
+    "HOME": {
+      "TITLE": "DUI 企業級元件與架構文件中心",
+      "LEAD": "@dotos/dui 是面向雲原生與工業數位雙生工作台的 Angular 元件庫，按職責劃分為 15 個核心領域分類、102 個可獨立按需引入的二級入口模組。全部 102 個模組均配備完整的雙語 API 參考與即時可互動範例演練台 (Interactive Studio)。",
+      "SUBMODULES_COUNT": "{{count}} 個子模組 · 100% 可互動"
+    },
+    "CATEGORY": {
+      "MODULE_LIST": "模組清單",
+      "HAS_INTERACTIVE_EXAMPLES": "含可互動範例"
+    },
+    "MODULE": {
+      "ENTRY_POINT_EYEBROW": "MODULE ENTRY POINT · 二級模組入口",
+      "EXPORTED_SYMBOLS": "{{count}} 個匯出符號",
+      "TAB_OVERVIEW": "概覽 (Overview)",
+      "TAB_API": "API 參考 ({{count}})",
+      "TAB_EXAMPLES": "可互動範例 (Examples)",
+      "NO_DESCRIPTION": "暫無描述",
+      "USAGE_EXAMPLE": "用法範例",
+      "NOT_GENERATED": "該模組的文件資料尚未產生，請執行 {{cmd}}。",
+      "SELECTOR": "選擇器：",
+      "PIPE_NAME": "管道名稱：",
+      "COL_NAME": "名稱",
+      "COL_TYPE": "類型",
+      "COL_DEFAULT": "預設值",
+      "COL_DESCRIPTION": "說明",
+      "COL_PARAMS": "參數",
+      "COL_RETURN_TYPE": "傳回值",
+      "SECTION_METHODS": "方法",
+      "SECTION_PROPERTIES": "屬性",
+      "SOURCE_FILE": "原始檔：",
+      "PAGE_NAV": "本頁導覽"
+    }
+  },
+  "STUDIO": {
+    "EDITOR": {
+      "CURSOR": "行 {{line}}，欄 {{col}}",
+      "COMPILE_MS": "編譯 {{ms}} ms",
+      "COPIED": "已複製",
+      "COPY": "複製",
+      "RUN": "▶ 執行"
+    },
+    "SANDBOX": {
+      "ERR_ROOT_OBJECT": "狀態資料的根節點必須是 JSON 物件，例如 { \"title\": \"...\" }",
+      "ERR_STATE_PARSE": "狀態 JSON 解析失敗：{{error}}",
+      "ERR_COMPILE": "範本編譯失敗：{{error}}",
+      "ERR_RENDER": "範本算繪失敗：{{error}}",
+      "ERR_RENDER_ROLLBACK": "狀態更新後算繪失敗（已復原）：{{error}}"
+    },
+    "HERO": {
+      "STATUS_PILL": "LIVE INTERACTIVE STUDIO · 即時可互動演練台",
+      "COPIED": "已複製!",
+      "CLICK_TO_COPY": "點擊複製",
+      "METRIC_TOTAL": "匯出符號總數",
+      "METRIC_UI": "元件 / 指令 / 模組",
+      "METRIC_LOGIC": "服務 / 管道 / 類別",
+      "METRIC_TYPES": "介面 / 常數 / 列舉",
+      "QUICK_ACTIONS": "快速互動預設："
+    },
+    "STAGE": {
+      "TITLE": "即時互動預覽畫布 (Interactive Stage)",
+      "LIVE_TOGGLE": "⚡ 線上程式碼即時沙箱",
+      "THEME_BLUEPRINT": "藍圖網格",
+      "THEME_LIGHT": "淺色畫布",
+      "THEME_DARK": "深色沉浸"
+    },
+    "DEMO": {
+      "COLOR_PRIMARY_PREVIEW": "主色按鈕預覽",
+      "COLOR_DESC": "目前選取色值：{{color}} · 空間：{{space}} · 棋盤格對比：{{checkerboard}}",
+      "STATE_ON": "開啟",
+      "STATE_OFF": "關閉",
+      "DURATION": "時長: {{ms}}ms",
+      "LOOP_STATE": "循環態: {{state}}",
+      "REPLAY_ANIMATION": "立即重播動畫 ({{option}})",
+      "CAROUSEL_METRIC": "{{metric}} · 間隔 {{ms}}ms",
+      "CAROUSEL_OVERRIDE_TITLE": "目前覆蓋標題：{{title}}",
+      "OVERLAY_META": "方位/模式：{{option}} · 參數值：{{value}}",
+      "OVERLAY_PREVIEW_TITLE": "即時浮層與通知回饋預覽 ({{moduleId}})",
+      "OVERLAY_SWITCH_STATE": "目前開關狀態：{{state}}",
+      "OVERLAY_OPEN": "已啟用 (Active / Open)",
+      "OVERLAY_CLOSED": "已收合 (Closed / Idle)",
+      "OVERLAY_POPOVER_EXPANDED": "浮動層 / 氣泡卡片已展開 (對齊策略: {{option}})",
+      "DND_SELECTED": "已選取卡片: ",
+      "DND_SIZE": "尺寸/步長參數: ",
+      "DND_STRATEGY": "策略: ",
+      "DND_ZONE_SOURCE": "來源拖放區",
+      "DND_ZONE_TARGET": "目標區",
+      "DND_TRANSFER": "跨區投遞",
+      "COPY_OR_RUN": "複製/執行",
+      "CURRENT_STRATEGY": "目前策略: ",
+      "PARAM_THRESHOLD": "參數閾值: ",
+      "STATE_SWITCH": "狀態開關: ",
+      "CORE_TITLE": "執行時狀態表與管道沙箱 ({{importPath}})",
+      "BASE64_DIGEST": "Base64 摘要: ",
+      "WRITE_STATE_ENTRY": "寫入狀態項目",
+      "COL_KEY": "鍵名 / 通道 (Key)",
+      "COL_PAYLOAD": "目前值 (Payload)",
+      "COL_TTL": "生命週期 / 策略",
+      "COL_ACTIONS": "操作",
+      "REMOVE": "移除",
+      "ACTIVE_FORMAT": "啟用格式 / 分段：{{option}}",
+      "RANGE_LOWER": "區間下界: ",
+      "RANGE_UPPER": "目前主值 / 上界: ",
+      "SAVE": "儲存",
+      "CALIBRATE": "校準",
+      "SPACING": "間距 {{px}}px",
+      "PIPE_BYTES": "bytes 容量換算管道",
+      "PIPE_KEBAB": "camelCaseToDash 連字號管道",
+      "PIPE_BASE64": "Base64 / 影像品質編碼預覽",
+      "UX_META": "模式：{{option}} · 尺寸/偏移：{{value}}",
+      "ADD_RULE": "新增條件規則"
+    },
+    "CONTROLS": {
+      "TITLE": "即時參數控制台 (Live Parameter Deck)",
+      "CURRENT_SYMBOL": "目前檢視匯出符號 ({{count}} 個)："
+    },
+    "CONSOLE": {
+      "TITLE": "即時事件與狀態流 (Event Inspector)",
+      "CLEAR": "清空"
+    },
+    "CODE": {
+      "TITLE": "線上程式碼編輯器（編輯即原位熱編譯，Ctrl/Cmd + Enter 立即執行）",
+      "SUBTITLE": "範本中可直接使用 state（來自狀態 JSON）與 log(label, payload?)（回流到右側事件控制台） · 目前目標符號：{{symbol}} · 匯入路徑：{{importPath}}",
+      "RESET": "重設預設程式碼",
+      "OPEN_STACKBLITZ": "在 StackBlitz 中開啟",
+      "TAB_HTML": "線上編輯 HTML 範本",
+      "TAB_JSON": "線上編輯狀態資料 JSON",
+      "TAB_TS": "完整 TypeScript 整合範例（唯讀）",
+      "USAGE_CHEATSHEET": "目前檢視符號用法速查（隨右側參數動態同步）",
+      "DIAG_STATE_ERR": "狀態 JSON 錯誤",
+      "DIAG_COMPILE_ERR": "範本編譯錯誤",
+      "DIAG_RENDER_ERR": "算繪錯誤",
+      "DIAG_KEPT_PREV": " · 已保留上一影格檢視",
+      "DIAG_RECOMPILED": "範本已原位熱編譯 · {{ms}} ms",
+      "DIAG_PATCHED": "狀態已熱替換（未重編譯） · {{ms}} ms"
+    },
+    "LOG": {
+      "MOUNTED": "已掛載 {{importPath}} 可互動演練台",
+      "SELECT_EXPORT": "切換檢視符號: {{name}}",
+      "SET_CANVAS_THEME": "切換預覽舞台畫布背景",
+      "UPDATE_PARAM": "更新參數 [{{label}}]",
+      "ADJUST_NUMERIC": "調整數值 [{{label}}]",
+      "SELECT_OPTION": "切換選項 [{{label}}]",
+      "TOGGLE_SWITCH": "切換開關 [{{label}}]",
+      "RUN_ACTION": "觸發動作: {{label}}",
+      "COLOR_CHANGE": "ColorChange 事件觸發",
+      "CAROUSEL_SWITCH": "輪播切換至第 {{index}} 影格",
+      "CAROUSEL_JUMP": "點擊指示器跳轉至第 {{index}} 影格",
+      "DND_TRANSFER": "dndDrop 跨區轉移卡片 [{{id}}]",
+      "DND_TOGGLE": "切換框選狀態 [{{id}}]",
+      "COPIED_CHARS": "已複製 {{count}} 個字元到系統剪貼簿",
+      "REMOVE_KEY": "移除儲存鍵: {{key}}",
+      "REMOVE_RULE": "刪除查詢條件 #{{index}}",
+      "LIVE_ON": "已開啟線上程式碼即時沙箱",
+      "LIVE_OFF": "已關閉線上程式碼即時沙箱",
+      "RESET_CODE": "已重設為預設程式碼",
+      "HOT_COMPILED": "範本已原位熱編譯",
+      "SANDBOX_PREFIX": "[沙箱] {{label}}",
+      "CLEARED": "已清空事件監控台"
+    },
+    "STACKBLITZ": {
+      "TITLE": "@dotos/dui 線上範例 · {{moduleId}}",
+      "DESC": "{{title}}（由 testdui 線上程式碼即時沙箱匯出，來源模組 {{importPath}}）"
+    }
+  },
+  "EXAMPLES": {
+    "COMMON": {
+      "EXAMPLE_CODE": "範例程式碼",
+      "LAST_CLICKED": "最近點擊：",
+      "LAST_SELECTED": "最近選擇：",
+      "NOT_CLICKED": "（尚未點擊）",
+      "NOT_OPERATED": "（尚未操作）",
+      "EDIT": "編輯",
+      "DELETE": "刪除"
+    },
+    "BREADCRUMBS": {
+      "TITLE": "麵包屑導覽範例 (dui-breadcrumbs)",
+      "SEP_DEFAULT": "預設箭頭 (chevron_right)",
+      "SEP_NEXT": "斜線箭頭 (navigate_next)",
+      "SEP_DOUBLE": "雙箭頭 (arrow_forward_ios)",
+      "ACTIVE_NODE": "目前點擊路徑節點："
+    },
+    "BUTTON": {
+      "TITLE": "按鈕範例",
+      "PRIMARY": "主要按鈕",
+      "TEXT": "文字按鈕",
+      "ICON": "圖示按鈕"
+    },
+    "CARDVIEW": {
+      "TITLE": "屬性卡片檢視範例 (dui-card-view)",
+      "ALLOW_INLINE_EDIT": "允許行內編輯 (editable = {{editable}})",
+      "APP_NAME": "應用名稱",
+      "MODULE": "所屬模組",
+      "ENABLE_AUDIT": "啟用稽核日誌"
+    },
+    "COLLAPSIBLE": {
+      "TITLE": "摺疊面板範例",
+      "DESC": "點擊標題右側的箭頭圖示展開/收合內容：",
+      "TOGGLE_TITLE": "點擊這裡展開/收合",
+      "CONTENT": "這裡是可摺疊的內容區域。"
+    },
+    "COMMAND_PALETTE": {
+      "TITLE": "命令面板範例",
+      "HINT": "按 Ctrl/Cmd + K 開啟命令面板（Esc 關閉），試試搜尋「新增檔案」或「儲存」。",
+      "LAST_EXECUTED": "最近執行：",
+      "NOT_EXECUTED": "（尚未執行）",
+      "GROUP_ACTIONS": "操作",
+      "NEW_FILE": "新增檔案",
+      "SAVE": "儲存",
+      "OPEN_ANGULAR": "開啟 Angular 官網"
+    },
+    "CONTAINER": {
+      "TITLE": "面板 / 分頁範例",
+      "TAB_1": "分頁一",
+      "TAB_2": "分頁二",
+      "TAB_3": "分頁三",
+      "TAB_1_CONTENT": "第一個分頁的內容。",
+      "TAB_2_CONTENT": "第二個分頁的內容。",
+      "TAB_3_CONTENT": "第三個分頁的內容。"
+    },
+    "CONTEXT_MENU": {
+      "TITLE": "右鍵選單範例",
+      "HINT": "在此區域內點擊滑鼠右鍵",
+      "COPY": "複製",
+      "PASTE": "貼上"
+    },
+    "DATATABLE": {
+      "TITLE": "資料表格範例",
+      "COL_NAME": "姓名",
+      "COL_ROLE": "角色",
+      "COL_AGE": "年齡"
+    },
+    "DIALOGS": {
+      "TITLE": "對話方塊範例",
+      "OPEN_ALERT": "開啟提示框",
+      "OPEN_CONFIRM": "開啟確認框",
+      "LAST_RESULT": "最近結果：",
+      "ALERT_TITLE": "提示",
+      "ALERT_MESSAGE": "這是一個提示框範例。",
+      "ALERT_CLOSED": "提示框已關閉",
+      "CONFIRM_TITLE": "確認",
+      "CONFIRM_MESSAGE": "確定要執行此操作嗎？",
+      "CONFIRMED": "使用者點擊了確認",
+      "CANCELLED": "使用者取消了"
+    },
+    "DOCK_LAYOUT": {
+      "TITLE": "停靠版面範例",
+      "PANEL_CONTENT": "停靠面板內容：{{label}}",
+      "LEFT_PANEL": "左側面板",
+      "RIGHT_PANEL": "右側面板"
+    },
+    "FORM": {
+      "TITLE": "動態表單範例",
+      "LEVEL": "等級",
+      "LEVEL_LOW": "低",
+      "LEVEL_MEDIUM": "中",
+      "LEVEL_HIGH": "高"
+    },
+    "HIGHLIGHT": {
+      "TITLE": "程式碼語法高亮度與一鍵複製範例 (dui-highlight)",
+      "COPY_CODE": "複製程式碼",
+      "COPIED_EXCL": "已複製！",
+      "USAGE_CODE": "用法程式碼"
+    },
+    "LAYOUT": {
+      "TITLE": "分割面板版面範例 (dui-layout / dui-split-area)",
+      "TOGGLE_DIRECTION": "切換方向（目前：{{direction}}）",
+      "DIR_HORIZONTAL": "水平 horizontal",
+      "DIR_VERTICAL": "垂直 vertical",
+      "LAST_SIZES": "最近拖曳比例：",
+      "NAV_AREA": "導覽區 (30%)",
+      "NAV_DESC": "拖動中間的分隔條可即時調整兩側區域尺寸。",
+      "MAIN_AREA": "主工作區 (70%)",
+      "MAIN_DESC": "支援百分比（percent）與像素（pixel）兩種模式，以及水平與垂直巢狀版面。"
+    },
+    "LOADING": {
+      "TITLE": "載入指示器範例 (duiLoading 指令)",
+      "TRIGGER": "觸發載入態 (Loading)",
+      "RESOLVE": "完成載入 (Resolve)",
+      "TOGGLE_STYLE": "切換樣式（目前：{{style}}）",
+      "STYLE_CIRCULAR": "圓形 Circular",
+      "STYLE_LINEAR": "線性 Linear",
+      "CARD_TITLE": "業務資料卡片",
+      "CARD_DESC": "當 duiLoadingUntil 為 false 時，會在目前容器上方算繪遮罩載入動畫；變為 true 後自動恢復互動。"
+    },
+    "MENU": {
+      "TITLE": "選單列範例",
+      "FILE": "檔案",
+      "NEW": "新增",
+      "OPEN": "開啟",
+      "EXIT": "結束",
+      "UNDO": "復原",
+      "REDO": "重做"
+    },
+    "PAGING": {
+      "TITLE": "分頁工具列範例 (dui-paging-bar)",
+      "STATUS": "目前頁碼：{{page}} / {{maxPage}}，顯示行範圍：{{fromRow}} - {{toRow}}（共 {{total}} 筆）"
+    },
+    "SEARCH_BOX": {
+      "TITLE": "搜尋框範例",
+      "PLACEHOLDER": "輸入關鍵字搜尋...",
+      "CURRENT_QUERY": "目前搜尋詞：",
+      "EMPTY": "（空）"
+    },
+    "SPEEDDIAL": {
+      "TITLE": "快速撥號按鈕範例",
+      "SHARE": "分享"
+    },
+    "THEME": {
+      "TITLE": "執行時佈景主題切換範例 (ThemeService / DotosConfigService)",
+      "DESC": "點擊下方按鈕即可在執行時切換明暗模式與主題色板（無需重新編譯樣式表）：",
+      "MODE_LIGHT": "淺色模式 (Light)",
+      "MODE_DARK": "深色模式 (Dark)",
+      "MODE_DARKBLUE": "深藍模式 (Dark Blue)",
+      "PALETTE_BLUE_ORANGE": "經典藍橙",
+      "PALETTE_TEAL_AMBER": "青色琥珀",
+      "RESET": "重設預設佈景主題",
+      "CURRENT_MODE": "目前模式：",
+      "PRIMARY_LABEL": "主色 (Primary)：",
+      "ACCENT_LABEL": "輔助色 (Accent)：",
+      "WARN_LABEL": "警示色 (Warn)："
+    },
+    "TOASTR": {
+      "TITLE": "訊息通知範例",
+      "SUCCESS": "成功",
+      "SUCCESS_MSG": "操作已成功",
+      "ERROR": "錯誤",
+      "ERROR_MSG": "發生了一個錯誤",
+      "INFO": "提示",
+      "INFO_MSG": "這是一條提示訊息",
+      "WARNING": "警告",
+      "WARNING_MSG": "請注意"
+    },
+    "TOPBAR": {
+      "TITLE": "頂部工具列範例",
+      "DEMO_TITLE": "範例標題",
+      "RIGHT_CONTENT": "右側內容"
+    },
+    "TRANSLATOR": {
+      "TITLE": "國際化多語言切換範例 (TranslationService / TranslatePipe)",
+      "DESC": "透過 TranslationService.use() 動態切換語言，範本中的 | translate 管道會自動重新求值：",
+      "CURRENT_LANG": "目前語言 (userLang)："
+    },
+    "TREE": {
+      "TITLE": "樹狀檢視範例"
+    }
   }
 }

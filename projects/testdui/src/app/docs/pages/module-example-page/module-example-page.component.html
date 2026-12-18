@@ -5,7 +5,7 @@
     <div class="studio__hero-top">
       <div class="studio__status-pill">
         <span class="studio__status-dot"></span>
-        <span>LIVE INTERACTIVE STUDIO · 实时可交互演练台</span>
+        <span>{{ 'STUDIO.HERO.STATUS_PILL' | translate }}</span>
       </div>
       <div class="studio__mode-badge">
         <mat-icon class="studio__mode-icon">auto_awesome</mat-icon>
@@ -20,32 +20,32 @@
       <div class="studio__import-pill" (click)="copyTextToClipboard('import { ... } from \'' + (api?.importPath || ('@dotos1/dui/' + categoryId + '/' + moduleId)) + '\';')">
         <mat-icon class="studio__import-icon">terminal</mat-icon>
         <code>import &#123; {{ selectedExport?.name || '...' }} &#125; from '{{ api?.importPath || ('@dotos1/dui/' + categoryId + '/' + moduleId) }}';</code>
-        <span class="studio__copy-tag">{{ copiedBanner ? '已复制!' : '点击复制' }}</span>
+        <span class="studio__copy-tag">{{ (copiedBanner ? 'STUDIO.HERO.COPIED' : 'STUDIO.HERO.CLICK_TO_COPY') | translate }}</span>
       </div>
 
       <div class="studio__metrics" *ngIf="api">
         <div class="studio__metric">
           <span class="studio__metric-val">{{ api.exports.length }}</span>
-          <span class="studio__metric-lbl">导出符号总数</span>
+          <span class="studio__metric-lbl">{{ 'STUDIO.HERO.METRIC_TOTAL' | translate }}</span>
         </div>
         <div class="studio__metric">
           <span class="studio__metric-val">{{ countExportsByGroup('ui') }}</span>
-          <span class="studio__metric-lbl">组件 / 指令 / 模块</span>
+          <span class="studio__metric-lbl">{{ 'STUDIO.HERO.METRIC_UI' | translate }}</span>
         </div>
         <div class="studio__metric">
           <span class="studio__metric-val">{{ countExportsByGroup('logic') }}</span>
-          <span class="studio__metric-lbl">服务 / 管道 / 类</span>
+          <span class="studio__metric-lbl">{{ 'STUDIO.HERO.METRIC_LOGIC' | translate }}</span>
         </div>
         <div class="studio__metric">
           <span class="studio__metric-val">{{ countExportsByGroup('types') }}</span>
-          <span class="studio__metric-lbl">接口 / 常量 / 枚举</span>
+          <span class="studio__metric-lbl">{{ 'STUDIO.HERO.METRIC_TYPES' | translate }}</span>
         </div>
       </div>
     </div>
 
     <!-- Quick Action Preset Bar -->
     <div class="studio__quick-actions" *ngIf="preset.actions.length">
-      <span class="studio__quick-label">快捷交互预设：</span>
+      <span class="studio__quick-label">{{ 'STUDIO.HERO.QUICK_ACTIONS' | translate }}</span>
       <button
         type="button"
         class="studio__action-btn"
@@ -66,7 +66,7 @@
           <span class="studio__dot studio__dot--red"></span>
           <span class="studio__dot studio__dot--amber"></span>
           <span class="studio__dot studio__dot--green"></span>
-          <span class="studio__stage-title">实时交互预览画布 (Interactive Stage)</span>
+          <span class="studio__stage-title">{{ 'STUDIO.STAGE.TITLE' | translate }}</span>
         </div>
         <div class="studio__canvas-switcher">
           <button
@@ -75,28 +75,28 @@
             data-testid="live-toggle"
             [class.studio__live-toggle--on]="liveMode"
             (click)="toggleLiveMode()">
-            ⚡ 在线代码实时沙箱
+            {{ 'STUDIO.STAGE.LIVE_TOGGLE' | translate }}
           </button>
           <button
             type="button"
             class="studio__canvas-btn"
             [class.studio__canvas-btn--active]="canvasTheme === 'blueprint'"
             (click)="setCanvasTheme('blueprint')">
-            蓝图网格
+            {{ 'STUDIO.STAGE.THEME_BLUEPRINT' | translate }}
           </button>
           <button
             type="button"
             class="studio__canvas-btn"
             [class.studio__canvas-btn--active]="canvasTheme === 'light'"
             (click)="setCanvasTheme('light')">
-            浅色画布
+            {{ 'STUDIO.STAGE.THEME_LIGHT' | translate }}
           </button>
           <button
             type="button"
             class="studio__canvas-btn"
             [class.studio__canvas-btn--active]="canvasTheme === 'dark'"
             (click)="setCanvasTheme('dark')">
-            深色沉浸
+            {{ 'STUDIO.STAGE.THEME_DARK' | translate }}
           </button>
         </div>
       </div>
@@ -133,14 +133,14 @@
             <div class="demo-color__details">
               <div class="demo-color__badge-row">
                 <span class="demo-color__chip" [style.background]="selectedColor" style="color:#fff">
-                  主色按钮预览
+                  {{ 'STUDIO.DEMO.COLOR_PRIMARY_PREVIEW' | translate }}
                 </span>
                 <span class="demo-color__chip demo-color__chip--outline" [style.border-color]="selectedColor" [style.color]="selectedColor">
                   {{ selectedOption }}
                 </span>
               </div>
               <p class="demo-color__desc">
-                当前选中色值：<code>{{ selectedColor }}</code> · 空间：<code>{{ selectedOption }}</code> · 棋盘格对比：<code>{{ booleanToggle ? '开启' : '关闭' }}</code>
+                {{ 'STUDIO.DEMO.COLOR_DESC' | translate:{ color: selectedColor, space: selectedOption, checkerboard: ((booleanToggle ? 'STUDIO.DEMO.STATE_ON' : 'STUDIO.DEMO.STATE_OFF') | translate) } }}
               </p>
               <div class="demo-color__swatches">
                 <button
@@ -168,14 +168,14 @@
             <div class="demo-anim__name">{{ selectedOption }}</div>
             <div class="demo-anim__text">{{ primaryText }}</div>
             <div class="demo-anim__meta">
-              <span>时长: {{ numericValue }}ms</span>
+              <span>{{ 'STUDIO.DEMO.DURATION' | translate:{ ms: numericValue } }}</span>
               <span>·</span>
-              <span>循环态: {{ booleanToggle ? 'Active' : 'Single' }}</span>
+              <span>{{ 'STUDIO.DEMO.LOOP_STATE' | translate:{ state: (booleanToggle ? 'Active' : 'Single') } }}</span>
             </div>
           </div>
           <button type="button" class="demo-anim__trigger-btn" (click)="triggerAnimationPulse()">
             <mat-icon>play_circle</mat-icon>
-            <span>立即重播动画 ({{ selectedOption }})</span>
+            <span>{{ 'STUDIO.DEMO.REPLAY_ANIMATION' | translate:{ option: selectedOption } }}</span>
           </button>
         </div>
 
@@ -186,11 +186,11 @@
             [style.background]="carouselSlides[carouselIndex].gradient">
             <div class="demo-carousel__badge">
               <mat-icon>{{ carouselSlides[carouselIndex].icon }}</mat-icon>
-              <span>{{ carouselSlides[carouselIndex].metric }} · 间隔 {{ numericValue }}ms</span>
+              <span>{{ 'STUDIO.DEMO.CAROUSEL_METRIC' | translate:{ metric: carouselSlides[carouselIndex].metric, ms: numericValue } }}</span>
             </div>
             <h3 class="demo-carousel__title">{{ carouselSlides[carouselIndex].title }}</h3>
             <p class="demo-carousel__sub">{{ carouselSlides[carouselIndex].subtitle }}</p>
-            <div class="demo-carousel__custom-note">当前覆盖标题：{{ primaryText }}</div>
+            <div class="demo-carousel__custom-note">{{ 'STUDIO.DEMO.CAROUSEL_OVERRIDE_TITLE' | translate:{ title: primaryText } }}</div>
             <div class="demo-carousel__controls">
               <button type="button" class="demo-carousel__nav" (click)="prevSlide()">
                 <mat-icon>chevron_left</mat-icon>
@@ -223,15 +223,15 @@
               </div>
               <div class="demo-overlay__heading">
                 <strong>{{ primaryText }}</strong>
-                <span>方位/模式：{{ selectedOption }} · 参数值：{{ numericValue }}</span>
+                <span>{{ 'STUDIO.DEMO.OVERLAY_META' | translate:{ option: selectedOption, value: numericValue } }}</span>
               </div>
             </div>
 
             <div class="demo-overlay__banner" [attr.data-severity]="selectedOption">
               <mat-icon>info</mat-icon>
               <div>
-                <div><strong>实时浮层与通知反馈预览 ({{ moduleId }})</strong></div>
-                <div>当前开关状态：{{ booleanToggle ? '已激活 (Active / Open)' : '已收起 (Closed / Idle)' }}</div>
+                <div><strong>{{ 'STUDIO.DEMO.OVERLAY_PREVIEW_TITLE' | translate:{ moduleId: moduleId } }}</strong></div>
+                <div>{{ 'STUDIO.DEMO.OVERLAY_SWITCH_STATE' | translate:{ state: ((booleanToggle ? 'STUDIO.DEMO.OVERLAY_OPEN' : 'STUDIO.DEMO.OVERLAY_CLOSED') | translate) } }}</div>
               </div>
             </div>
 
@@ -239,7 +239,7 @@
               <div class="demo-overlay__popover-arrow"></div>
               <div class="demo-overlay__popover-content">
                 <mat-icon>tips_and_updates</mat-icon>
-                <span>浮动层 / 气泡卡片已展开 (对齐策略: {{ selectedOption }})</span>
+                <span>{{ 'STUDIO.DEMO.OVERLAY_POPOVER_EXPANDED' | translate:{ option: selectedOption } }}</span>
               </div>
             </div>
           </div>
@@ -248,9 +248,9 @@
         <!-- MODE 5: DND / DRAGSELECT / RESIZE / SCROLLBAR / POSITION -->
         <div *ngSwitchCase="'dnd-layout'" class="demo-dnd">
           <div class="demo-dnd__hud">
-            <span>已选中卡片: <strong>{{ selectedGridCount() }} / {{ gridItems.length }}</strong></span>
-            <span>尺寸/步长参数: <strong>{{ numericValue }}px</strong></span>
-            <span>策略: <strong>{{ selectedOption }}</strong></span>
+            <span>{{ 'STUDIO.DEMO.DND_SELECTED' | translate }}<strong>{{ selectedGridCount() }} / {{ gridItems.length }}</strong></span>
+            <span>{{ 'STUDIO.DEMO.DND_SIZE' | translate }}<strong>{{ numericValue }}px</strong></span>
+            <span>{{ 'STUDIO.DEMO.DND_STRATEGY' | translate }}<strong>{{ selectedOption }}</strong></span>
           </div>
           <div class="demo-dnd__grid" [style.max-width.px]="numericValue > 220 ? numericValue + 160 : 520">
             <div
@@ -261,7 +261,7 @@
               (click)="toggleGridItem(item, false)">
               <div class="demo-dnd__card-head">
                 <span class="demo-dnd__card-id">{{ item.id }}</span>
-                <span class="demo-dnd__zone-tag">{{ item.zone === 'source' ? '源拖放区' : '目标区' }}</span>
+                <span class="demo-dnd__zone-tag">{{ (item.zone === 'source' ? 'STUDIO.DEMO.DND_ZONE_SOURCE' : 'STUDIO.DEMO.DND_ZONE_TARGET') | translate }}</span>
               </div>
               <div class="demo-dnd__card-name">{{ item.name }}</div>
               <button
@@ -269,7 +269,7 @@
                 class="demo-dnd__transfer-btn"
                 (click)="$event.stopPropagation(); toggleGridItem(item, true)">
                 <mat-icon>swap_horiz</mat-icon>
-                <span>跨区投递</span>
+                <span>{{ 'STUDIO.DEMO.DND_TRANSFER' | translate }}</span>
               </button>
             </div>
           </div>
@@ -333,7 +333,7 @@
                 class="demo-util-input__btn"
                 (click)="copyTextToClipboard(primaryText)">
                 <mat-icon>{{ copiedBanner ? 'check' : 'content_copy' }}</mat-icon>
-                <span>{{ copiedBanner ? '已复制' : '复制/执行' }}</span>
+                <span>{{ (copiedBanner ? 'STUDIO.EDITOR.COPIED' : 'STUDIO.DEMO.COPY_OR_RUN') | translate }}</span>
               </button>
             </div>
 
@@ -347,9 +347,9 @@
             </div>
 
             <div class="demo-util-input__meta">
-              <span>当前策略: <code>{{ selectedOption }}</code></span>
-              <span>参数阈值: <code>{{ numericValue }}</code></span>
-              <span>状态开关: <code>{{ booleanToggle ? 'Enabled' : 'Disabled' }}</code></span>
+              <span>{{ 'STUDIO.DEMO.CURRENT_STRATEGY' | translate }}<code>{{ selectedOption }}</code></span>
+              <span>{{ 'STUDIO.DEMO.PARAM_THRESHOLD' | translate }}<code>{{ numericValue }}</code></span>
+              <span>{{ 'STUDIO.DEMO.STATE_SWITCH' | translate }}<code>{{ booleanToggle ? 'Enabled' : 'Disabled' }}</code></span>
             </div>
           </div>
         </div>
@@ -358,21 +358,21 @@
         <div *ngSwitchCase="'core-service'" class="demo-core">
           <div class="demo-core__header">
             <div>
-              <strong>运行时状态表与管道沙箱 ({{ api?.importPath }})</strong>
-              <div class="demo-core__sub">Base64 摘要: <code>{{ toBase64Preview(primaryText).slice(0, 28) }}...</code></div>
+              <strong>{{ 'STUDIO.DEMO.CORE_TITLE' | translate:{ importPath: api?.importPath || '' } }}</strong>
+              <div class="demo-core__sub">{{ 'STUDIO.DEMO.BASE64_DIGEST' | translate }}<code>{{ toBase64Preview(primaryText).slice(0, 28) }}...</code></div>
             </div>
             <button type="button" class="demo-core__add-btn" (click)="upsertKvEntry()">
               <mat-icon>add_circle</mat-icon>
-              <span>写入状态条目</span>
+              <span>{{ 'STUDIO.DEMO.WRITE_STATE_ENTRY' | translate }}</span>
             </button>
           </div>
           <table class="demo-core__table">
             <thead>
               <tr>
-                <th>键名 / 通道 (Key)</th>
-                <th>当前值 (Payload)</th>
-                <th>生命周期 / 策略</th>
-                <th>操作</th>
+                <th>{{ 'STUDIO.DEMO.COL_KEY' | translate }}</th>
+                <th>{{ 'STUDIO.DEMO.COL_PAYLOAD' | translate }}</th>
+                <th>{{ 'STUDIO.DEMO.COL_TTL' | translate }}</th>
+                <th>{{ 'STUDIO.DEMO.COL_ACTIONS' | translate }}</th>
               </tr>
             </thead>
             <tbody>
@@ -381,7 +381,7 @@
                 <td><code>{{ row.value }}</code></td>
                 <td>{{ row.ttl }}</td>
                 <td>
-                  <button type="button" class="demo-core__del-btn" (click)="removeKvEntry(row.key)">移除</button>
+                  <button type="button" class="demo-core__del-btn" (click)="removeKvEntry(row.key)">{{ 'STUDIO.DEMO.REMOVE' | translate }}</button>
                 </td>
               </tr>
             </tbody>
@@ -395,7 +395,7 @@
               <mat-icon>dynamic_form</mat-icon>
               <div>
                 <div class="demo-form__card-title">{{ primaryText }}</div>
-                <div class="demo-form__card-sub">激活格式 / 分段：{{ selectedOption }}</div>
+                <div class="demo-form__card-sub">{{ 'STUDIO.DEMO.ACTIVE_FORMAT' | translate:{ option: selectedOption } }}</div>
               </div>
             </div>
 
@@ -412,8 +412,8 @@
 
             <div class="demo-form__range-bar">
               <div class="demo-form__range-labels">
-                <span>区间下界: <strong>{{ rangeBegin }}</strong></span>
-                <span>当前主值 / 上界: <strong>{{ numericValue }}</strong></span>
+                <span>{{ 'STUDIO.DEMO.RANGE_LOWER' | translate }}<strong>{{ rangeBegin }}</strong></span>
+                <span>{{ 'STUDIO.DEMO.RANGE_UPPER' | translate }}<strong>{{ numericValue }}</strong></span>
               </div>
               <div class="demo-form__track">
                 <div
@@ -431,16 +431,16 @@
             <mat-icon class="demo-toolbar__logo">construction</mat-icon>
             <strong class="demo-toolbar__title">{{ primaryText }}</strong>
             <span class="demo-toolbar__divider"></span>
-            <button type="button" class="demo-toolbar__btn" (click)="runScenarioAction(preset.actions[0] || {id:'t1',label:'保存',payload:'save'})">
+            <button type="button" class="demo-toolbar__btn" (click)="runScenarioAction(preset.actions[0] || {id:'t1',label:('STUDIO.DEMO.SAVE' | translate),payload:'save'})">
               <mat-icon>save</mat-icon>
-              <span>保存</span>
+              <span>{{ 'STUDIO.DEMO.SAVE' | translate }}</span>
             </button>
             <button type="button" class="demo-toolbar__btn" (click)="toggleBoolean()">
               <mat-icon>tune</mat-icon>
-              <span>校准</span>
+              <span>{{ 'STUDIO.DEMO.CALIBRATE' | translate }}</span>
             </button>
             <span class="demo-toolbar__fill" *ngIf="booleanToggle"></span>
-            <span class="demo-toolbar__tag">间距 {{ numericValue }}px</span>
+            <span class="demo-toolbar__tag">{{ 'STUDIO.DEMO.SPACING' | translate:{ px: numericValue } }}</span>
           </div>
         </div>
 
@@ -448,17 +448,17 @@
         <div *ngSwitchCase="'pipe-codec'" class="demo-pipes">
           <div class="demo-pipes__grid">
             <div class="demo-pipes__card">
-              <span class="demo-pipes__name">bytes 容量换算管道</span>
+              <span class="demo-pipes__name">{{ 'STUDIO.DEMO.PIPE_BYTES' | translate }}</span>
               <code class="demo-pipes__in">{{ numericValue }} | bytes</code>
               <strong class="demo-pipes__out">{{ formatBytes(numericValue) }}</strong>
             </div>
             <div class="demo-pipes__card">
-              <span class="demo-pipes__name">camelCaseToDash 连字符管道</span>
+              <span class="demo-pipes__name">{{ 'STUDIO.DEMO.PIPE_KEBAB' | translate }}</span>
               <code class="demo-pipes__in">'{{ primaryText.slice(0, 24) }}' | camelCaseToDash</code>
               <strong class="demo-pipes__out">{{ toKebabCase(primaryText) }}</strong>
             </div>
             <div class="demo-pipes__card">
-              <span class="demo-pipes__name">Base64 / 图像质量编码预览</span>
+              <span class="demo-pipes__name">{{ 'STUDIO.DEMO.PIPE_BASE64' | translate }}</span>
               <code class="demo-pipes__in">Quality: {{ numericValue }} · Mode: {{ selectedOption }}</code>
               <strong class="demo-pipes__out">{{ toBase64Preview(primaryText).slice(0, 24) }}...</strong>
             </div>
@@ -478,11 +478,11 @@
             </div>
             <div class="demo-ux__info">
               <div class="demo-ux__title">{{ primaryText }}</div>
-              <div class="demo-ux__meta">模式：{{ selectedOption }} · 尺寸/偏移：{{ numericValue }}</div>
+              <div class="demo-ux__meta">{{ 'STUDIO.DEMO.UX_META' | translate:{ option: selectedOption, value: numericValue } }}</div>
             </div>
             <button type="button" class="demo-ux__add-btn" (click)="addQueryRule()">
               <mat-icon>add</mat-icon>
-              <span>新增条件规则</span>
+              <span>{{ 'STUDIO.DEMO.ADD_RULE' | translate }}</span>
             </button>
           </div>
 
@@ -507,12 +507,12 @@
     <div class="studio__controls-card">
       <div class="studio__panel-title">
         <mat-icon>tune</mat-icon>
-        <span>实时参数控制台 (Live Parameter Deck)</span>
+        <span>{{ 'STUDIO.CONTROLS.TITLE' | translate }}</span>
       </div>
 
       <!-- Exported Symbol Switcher -->
       <div class="studio__control-group" *ngIf="api && api.exports.length">
-        <label class="studio__label">当前检视导出符号 ({{ api.exports.length }} 个)：</label>
+        <label class="studio__label">{{ 'STUDIO.CONTROLS.CURRENT_SYMBOL' | translate:{ count: api.exports.length } }}</label>
         <div class="studio__symbol-chips">
           <button
             type="button"
@@ -584,9 +584,9 @@
         <div class="studio__console-head">
           <span>
             <mat-icon class="studio__console-icon">terminal</mat-icon>
-            实时事件与状态流 (Event Inspector)
+            {{ 'STUDIO.CONSOLE.TITLE' | translate }}
           </span>
-          <button type="button" class="studio__console-clear" (click)="clearLogs()">清空</button>
+          <button type="button" class="studio__console-clear" (click)="clearLogs()">{{ 'STUDIO.CONSOLE.CLEAR' | translate }}</button>
         </div>
         <div class="studio__console-body">
           <div class="studio__log-row" *ngFor="let log of eventLogs">
@@ -606,26 +606,26 @@
       <div>
         <h3 class="studio__code-title">
           <mat-icon>code</mat-icon>
-          <span>在线代码编辑器（编辑即原位热编译，Ctrl/Cmd + Enter 立即运行）</span>
+          <span>{{ 'STUDIO.CODE.TITLE' | translate }}</span>
         </h3>
         <p class="studio__code-sub">
-          模板中可直接使用 <code>state</code>（来自状态 JSON）与 <code>log(label, payload?)</code>（回流到右侧事件控制台） · 当前目标符号：<code>{{ selectedExport?.name || moduleId }}</code> · 导入路径：<code>{{ api?.importPath }}</code>
+          {{ 'STUDIO.CODE.SUBTITLE' | translate:{ symbol: (selectedExport?.name || moduleId), importPath: (api?.importPath || '') } }}
         </p>
       </div>
       <div class="studio__code-actions">
         <button type="button" class="studio__code-btn" data-testid="live-reset" (click)="resetLiveCode()">
           <mat-icon>restart_alt</mat-icon>
-          <span>重置默认代码</span>
+          <span>{{ 'STUDIO.CODE.RESET' | translate }}</span>
         </button>
         <button type="button" class="studio__code-btn studio__code-btn--primary" data-testid="live-stackblitz" (click)="openInStackblitz()">
           <mat-icon>open_in_new</mat-icon>
-          <span>在 StackBlitz 中打开</span>
+          <span>{{ 'STUDIO.CODE.OPEN_STACKBLITZ' | translate }}</span>
         </button>
       </div>
     </div>
 
     <mat-tab-group class="studio__code-tabs" animationDuration="0ms" [(selectedIndex)]="liveCodeTab">
-      <mat-tab label="在线编辑 HTML 模板">
+      <mat-tab [label]="'STUDIO.CODE.TAB_HTML' | translate">
         <app-live-code-editor
           data-testid="live-editor-html"
           label="template.html"
@@ -636,7 +636,7 @@
           (run)="runLiveNow()">
         </app-live-code-editor>
       </mat-tab>
-      <mat-tab label="在线编辑状态数据 JSON">
+      <mat-tab [label]="'STUDIO.CODE.TAB_JSON' | translate">
         <app-live-code-editor
           data-testid="live-editor-json"
           label="state.json"
@@ -647,13 +647,13 @@
           (run)="runLiveNow()">
         </app-live-code-editor>
       </mat-tab>
-      <mat-tab label="完整 TypeScript 集成示例（只读）">
+      <mat-tab [label]="'STUDIO.CODE.TAB_TS' | translate">
         <dui-highlight
           [content]="liveTypescriptCode"
           [codeLang]="'typescript'"
           [copyCodeToClipboard]="true">
         </dui-highlight>
-        <h4 class="studio__code-subtitle">当前检视符号用法速查（随右侧参数动态同步）</h4>
+        <h4 class="studio__code-subtitle">{{ 'STUDIO.CODE.USAGE_CHEATSHEET' | translate }}</h4>
         <dui-highlight
           [content]="dynamicUsageCode"
           [codeLang]="'typescript'"
@@ -665,14 +665,14 @@
     <div class="studio__diag" data-testid="live-diagnostic" *ngIf="liveStatus && !liveStatus.ok" role="alert">
       <mat-icon>error_outline</mat-icon>
       <div>
-        <strong>{{ liveStatus.phase === 'state' ? '状态 JSON 错误' : liveStatus.phase === 'compile' ? '模板编译错误' : '渲染错误' }}</strong>
-        <span> · 已保留上一帧视图</span>
+        <strong>{{ (liveStatus.phase === 'state' ? 'STUDIO.CODE.DIAG_STATE_ERR' : liveStatus.phase === 'compile' ? 'STUDIO.CODE.DIAG_COMPILE_ERR' : 'STUDIO.CODE.DIAG_RENDER_ERR') | translate }}</strong>
+        <span>{{ 'STUDIO.CODE.DIAG_KEPT_PREV' | translate }}</span>
         <pre class="studio__diag-msg">{{ liveStatus.message }}</pre>
       </div>
     </div>
     <div class="studio__diag studio__diag--ok" *ngIf="liveStatus?.ok && liveMode">
       <mat-icon>bolt</mat-icon>
-      <span>{{ liveStatus?.recompiled ? '模板已原位热编译' : '状态已热替换（未重编译）' }} · {{ liveStatus?.durationMs }} ms</span>
+      <span>{{ (liveStatus?.recompiled ? 'STUDIO.CODE.DIAG_RECOMPILED' : 'STUDIO.CODE.DIAG_PATCHED') | translate:{ ms: liveStatus?.durationMs } }}</span>
     </div>
   </section>
 </div>

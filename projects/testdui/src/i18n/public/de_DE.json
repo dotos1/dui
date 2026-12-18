@@ -93,5 +93,394 @@
     "STEP5_P2": "Räumen Sie langlebige Observable-Abonnements in ngOnDestroy immer mit takeUntil(this.destroy$) auf, um Speicherlecks zu vermeiden, und bevorzugen Sie ChangeDetectionStrategy.OnPush für häufig aktualisierte Komponenten:",
     "STEP5_H3": "Zweisprachiges JSDoc (@zh) & automatische Doku-Generierung",
     "STEP5_P3": "Dokumentieren Sie alle exportierten Klassen, Interfaces, Enums, Funktionen und öffentlichen Member mit englischem JSDoc plus einem chinesischen @zh-Tag und führen Sie dann npm run docs:generate aus, um das Dokumentationsportal zu aktualisieren:"
+  },
+  "THEME_SETTINGS": {
+    "TITLE": "Design-Einstellungen",
+    "CLOSE": "Design-Einstellungen schließen",
+    "APPEARANCE": "Darstellungsmodus",
+    "PRIMARY": "Primärfarbe",
+    "ACCENT": "Akzentfarbe",
+    "WARN": "Warnfarbe",
+    "FORM_STYLE": "Formularstil",
+    "RESET": "Auf Standard zurücksetzen",
+    "TYPE_LIGHT": "Hell",
+    "TYPE_DARK": "Dunkel",
+    "TYPE_DARKBLUE": "Dunkelblau",
+    "FORM_FILL": "Ausgefüllt",
+    "FORM_OUTLINE": "Umriss"
+  },
+  "DEMO_COLOR": {
+    "COLOR": "Farbe"
+  },
+  "DOCS": {
+    "CATEGORY_TAGLINE": {
+      "BASE": "Grundlegende Laufzeitinfrastruktur der Komponentenbibliothek mit Ereignissen, Basisklassen und DOM-Hilfsfunktionen.",
+      "COMMON": "Größte Sammlung wiederverwendbarer Bausteine für Hinweise, Dialoge, Drag-and-Drop, Farbauswahl und mehr.",
+      "CONTAINER": "Container-Komponenten für Anwendungslayouts – von Registerkarten-Panels bis hin zu IDE-Dock-Systemen.",
+      "CORE": "Framework-Infrastruktur für den Anwendungsstart mit Authentifizierung, Konfiguration, Speicher und reaktiver Integration.",
+      "DATA": "Datengesteuerte Präsentationskomponenten rund um eine funktionsreiche, leistungsstarke Datentabelle.",
+      "FORM": "JSON-gesteuerte dynamische Formular-Engine zur deklarativen Erstellung vollständiger Formulare ohne manuelle Vorlagen.",
+      "I18N": "Mitgelieferte Übersetzungsressourcen-Verzeichnisse, die vom Translator zur Laufzeit bei Bedarf geladen werden.",
+      "NET": "HTTP-Anfrage-Infrastruktur mit globalen Ladeindikatoren und Verwaltung des Anfragestatus.",
+      "THEME": "JSS-basierter Laufzeit-Design-Dienst zum dynamischen Wechseln von Primär-, Akzentfarben und Hell-/Dunkelmodus.",
+      "THEMING": "Sammlung statischer Sass-Style-Fragmente für Szenarien mit Theming zur Kompilierzeit.",
+      "TRANSLATOR": "Internationalisierungs-Laufzeit mit Übersetzungsdiensten, Direktiven, Pipes und Verwaltung mehrerer Ressourcenordner.",
+      "TREE": "Reaktive Baumansicht auf MobX-Basis mit virtuellem Scrollen und Drag-and-Drop-Sortierung.",
+      "UI": "Kleine, häufig genutzte UI-Steuerelemente wie Schaltflächen, Symbolleisten, Menüs und Speed-Dials.",
+      "UTIL": "Framework-unabhängige Hilfsfunktionen, Pipes und binäre Codecs.",
+      "UX": "Größere, funktionsreiche Komponenten wie Rich-Text-Editoren, Code-Editoren und Terminalemulatoren."
+    },
+    "NAV": {
+      "SEARCH_PLACEHOLDER": "Kategorien oder Module suchen...",
+      "OVERVIEW": "Komponentenübersicht",
+      "NO_IMPORTABLE_MODULE": "(Kein importierbares Modul, nur Dokumentation)",
+      "EXAMPLE_BADGE": "Beispiel",
+      "NO_MATCH": "Keine Kategorien oder Module passend zu „{{query}}“ gefunden.",
+      "NOT_GENERATED": "Dokumentationsdaten wurden noch nicht erzeugt. Bitte führen Sie {{cmd}} aus."
+    },
+    "HOME": {
+      "TITLE": "DUI Enterprise-Komponenten- und Architekturdokumentation",
+      "LEAD": "@dotos/dui ist eine Angular-Komponentenbibliothek für Cloud-native und industrielle Digital-Twin-Arbeitsbereiche, gegliedert in 15 Kernbereiche und 102 unabhängig importierbare Sekundär-Einstiegspunkte – alle mit zweisprachiger API-Referenz und Interactive Studio.",
+      "SUBMODULES_COUNT": "{{count}} Untermodule · 100 % interaktiv"
+    },
+    "CATEGORY": {
+      "MODULE_LIST": "Modulliste",
+      "HAS_INTERACTIVE_EXAMPLES": "Interaktive Beispiele"
+    },
+    "MODULE": {
+      "ENTRY_POINT_EYEBROW": "MODUL-EINSTIEGSPUNKT · Sekundärer Einstiegspunkt",
+      "EXPORTED_SYMBOLS": "{{count}} exportierte Symbole",
+      "TAB_OVERVIEW": "Übersicht",
+      "TAB_API": "API-Referenz ({{count}})",
+      "TAB_EXAMPLES": "Beispiele",
+      "NO_DESCRIPTION": "Keine Beschreibung",
+      "USAGE_EXAMPLE": "Verwendungsbeispiel",
+      "NOT_GENERATED": "Für dieses Modul wurden noch keine Dokumentationsdaten erzeugt. Bitte führen Sie {{cmd}} aus.",
+      "SELECTOR": "Selektor: ",
+      "PIPE_NAME": "Pipe-Name: ",
+      "COL_NAME": "Bezeichnung",
+      "COL_TYPE": "Typ",
+      "COL_DEFAULT": "Standardwert",
+      "COL_DESCRIPTION": "Beschreibung",
+      "COL_PARAMS": "Parameter",
+      "COL_RETURN_TYPE": "Rückgabewert",
+      "SECTION_METHODS": "Methoden",
+      "SECTION_PROPERTIES": "Eigenschaften",
+      "SOURCE_FILE": "Quelldatei: ",
+      "PAGE_NAV": "Auf dieser Seite"
+    }
+  },
+  "STUDIO": {
+    "EDITOR": {
+      "CURSOR": "Z {{line}}, Sp {{col}}",
+      "COMPILE_MS": "Kompiliert in {{ms}} ms",
+      "COPIED": "Kopiert",
+      "COPY": "Kopieren",
+      "RUN": "▶ Ausführen"
+    },
+    "SANDBOX": {
+      "ERR_ROOT_OBJECT": "Der Stamm der Zustandsdaten muss ein JSON-Objekt sein, z. B. { \"title\": \"...\" }",
+      "ERR_STATE_PARSE": "Fehler beim Parsen des Zustands-JSON: {{error}}",
+      "ERR_COMPILE": "Vorlagenkompilierung fehlgeschlagen: {{error}}",
+      "ERR_RENDER": "Vorlagen-Rendering fehlgeschlagen: {{error}}",
+      "ERR_RENDER_ROLLBACK": "Rendering nach Zustandsaktualisierung fehlgeschlagen (zurückgesetzt): {{error}}"
+    },
+    "HERO": {
+      "STATUS_PILL": "LIVE INTERACTIVE STUDIO · Interaktive Vorschau",
+      "COPIED": "Kopiert!",
+      "CLICK_TO_COPY": "Zum Kopieren klicken",
+      "METRIC_TOTAL": "Exportierte Symbole",
+      "METRIC_UI": "Komponenten / Direktiven / Module",
+      "METRIC_LOGIC": "Dienste / Pipes / Klassen",
+      "METRIC_TYPES": "Schnittstellen / Konstanten / Enums",
+      "QUICK_ACTIONS": "Schnellaktionen:"
+    },
+    "STAGE": {
+      "TITLE": "Interaktive Vorschaufläche",
+      "LIVE_TOGGLE": "⚡ Live-Code-Sandbox",
+      "THEME_BLUEPRINT": "Blaupausenraster",
+      "THEME_LIGHT": "Helle Fläche",
+      "THEME_DARK": "Dunkle Fläche"
+    },
+    "DEMO": {
+      "COLOR_PRIMARY_PREVIEW": "Vorschau Primärschaltfläche",
+      "COLOR_DESC": "Gewählte Farbe: {{color}} · Farbraum: {{space}} · Schachbrett: {{checkerboard}}",
+      "STATE_ON": "Ein",
+      "STATE_OFF": "Aus",
+      "DURATION": "Dauer: {{ms}} ms",
+      "LOOP_STATE": "Schleife: {{state}}",
+      "REPLAY_ANIMATION": "Animation wiederholen ({{option}})",
+      "CAROUSEL_METRIC": "{{metric}} · Intervall {{ms}} ms",
+      "CAROUSEL_OVERRIDE_TITLE": "Aktueller Überschreibungstitel: {{title}}",
+      "OVERLAY_META": "Position/Modus: {{option}} · Wert: {{value}}",
+      "OVERLAY_PREVIEW_TITLE": "Live-Vorschau für Overlay & Benachrichtigung ({{moduleId}})",
+      "OVERLAY_SWITCH_STATE": "Aktueller Schalterstatus: {{state}}",
+      "OVERLAY_OPEN": "Aktiv / Geöffnet",
+      "OVERLAY_CLOSED": "Geschlossen / Inaktiv",
+      "OVERLAY_POPOVER_EXPANDED": "Overlay / Popover geöffnet (Ausrichtung: {{option}})",
+      "DND_SELECTED": "Ausgewählte Karten: ",
+      "DND_SIZE": "Größe/Schritt: ",
+      "DND_STRATEGY": "Strategie: ",
+      "DND_ZONE_SOURCE": "Quellbereich",
+      "DND_ZONE_TARGET": "Zielbereich",
+      "DND_TRANSFER": "Bereich wechseln",
+      "COPY_OR_RUN": "Kopieren / Ausführen",
+      "CURRENT_STRATEGY": "Aktuelle Strategie: ",
+      "PARAM_THRESHOLD": "Schwellenwert: ",
+      "STATE_SWITCH": "Schalter: ",
+      "CORE_TITLE": "Laufzeit-Statustabelle & Pipeline-Sandbox ({{importPath}})",
+      "BASE64_DIGEST": "Base64-Auszug: ",
+      "WRITE_STATE_ENTRY": "Zustandseintrag schreiben",
+      "COL_KEY": "Schlüssel / Kanal",
+      "COL_PAYLOAD": "Aktueller Wert",
+      "COL_TTL": "Lebensdauer / Richtlinie",
+      "COL_ACTIONS": "Aktion",
+      "REMOVE": "Entfernen",
+      "ACTIVE_FORMAT": "Aktives Format / Segment: {{option}}",
+      "RANGE_LOWER": "Untergrenze: ",
+      "RANGE_UPPER": "Aktueller Wert / Obergrenze: ",
+      "SAVE": "Speichern",
+      "CALIBRATE": "Kalibrieren",
+      "SPACING": "Abstand {{px}} px",
+      "PIPE_BYTES": "bytes-Größenumrechnungs-Pipe",
+      "PIPE_KEBAB": "camelCaseToDash-Bindestrich-Pipe",
+      "PIPE_BASE64": "Base64- / Bildqualitäts-Codec-Vorschau",
+      "UX_META": "Modus: {{option}} · Größe/Versatz: {{value}}",
+      "ADD_RULE": "Bedingungsregel hinzufügen"
+    },
+    "CONTROLS": {
+      "TITLE": "Live-Parameter-Steuerpult",
+      "CURRENT_SYMBOL": "Aktuell geprüftes Exportsymbol ({{count}}):"
+    },
+    "CONSOLE": {
+      "TITLE": "Ereignis- und Statusinspektor",
+      "CLEAR": "Leeren"
+    },
+    "CODE": {
+      "TITLE": "Live-Code-Editor (Hot-Kompilierung beim Bearbeiten, Ctrl/Cmd + Enter zum sofortigen Ausführen)",
+      "SUBTITLE": "Verwenden Sie state (aus Zustands-JSON) und log(label, payload?) (fließt in den Ereignisinspektor) direkt in Vorlagen · Zielsymbol: {{symbol}} · Importpfad: {{importPath}}",
+      "RESET": "Standardcode zurücksetzen",
+      "OPEN_STACKBLITZ": "In StackBlitz öffnen",
+      "TAB_HTML": "HTML-Vorlage bearbeiten",
+      "TAB_JSON": "Zustands-JSON bearbeiten",
+      "TAB_TS": "Vollständige TypeScript-Integration (schreibgeschützt)",
+      "USAGE_CHEATSHEET": "Verwendungs-Kurzübersicht des geprüften Symbols (live synchronisiert)",
+      "DIAG_STATE_ERR": "Zustands-JSON-Fehler",
+      "DIAG_COMPILE_ERR": "Vorlagen-Kompilierungsfehler",
+      "DIAG_RENDER_ERR": "Renderfehler",
+      "DIAG_KEPT_PREV": " · Vorherige Ansicht beibehalten",
+      "DIAG_RECOMPILED": "Vorlage direkt heiß kompiliert · {{ms}} ms",
+      "DIAG_PATCHED": "Zustand direkt aktualisiert (ohne Neukompilierung) · {{ms}} ms"
+    },
+    "LOG": {
+      "MOUNTED": "Interaktives Studio für {{importPath}} geladen",
+      "SELECT_EXPORT": "Geprüftes Symbol gewechselt: {{name}}",
+      "SET_CANVAS_THEME": "Hintergrund der Vorschaufläche gewechselt",
+      "UPDATE_PARAM": "Parameter aktualisiert [{{label}}]",
+      "ADJUST_NUMERIC": "Zahlenwert angepasst [{{label}}]",
+      "SELECT_OPTION": "Option gewechselt [{{label}}]",
+      "TOGGLE_SWITCH": "Schalter umgeschaltet [{{label}}]",
+      "RUN_ACTION": "Aktion ausgelöst: {{label}}",
+      "COLOR_CHANGE": "ColorChange-Ereignis ausgelöst",
+      "CAROUSEL_SWITCH": "Karussell auf Folie #{{index}} gewechselt",
+      "CAROUSEL_JUMP": "Über Indikator zu Folie #{{index}} gesprungen",
+      "DND_TRANSFER": "dndDrop hat Karte [{{id}}] verschoben",
+      "DND_TOGGLE": "Auswahl umgeschaltet [{{id}}]",
+      "COPIED_CHARS": "{{count}} Zeichen in die Zwischenablage kopiert",
+      "REMOVE_KEY": "Speicherschlüssel entfernt: {{key}}",
+      "REMOVE_RULE": "Abfragebedingung #{{index}} entfernt",
+      "LIVE_ON": "Live-Code-Sandbox aktiviert",
+      "LIVE_OFF": "Live-Code-Sandbox deaktiviert",
+      "RESET_CODE": "Auf Standardcode zurückgesetzt",
+      "HOT_COMPILED": "Vorlage direkt heiß kompiliert",
+      "SANDBOX_PREFIX": "[Testumgebung] {{label}}",
+      "CLEARED": "Ereignisinspektor geleert"
+    },
+    "STACKBLITZ": {
+      "TITLE": "@dotos/dui Live-Beispiel · {{moduleId}}",
+      "DESC": "{{title}} (exportiert aus der testdui Live-Code-Sandbox, Quellmodul {{importPath}})"
+    }
+  },
+  "EXAMPLES": {
+    "COMMON": {
+      "EXAMPLE_CODE": "Beispielcode",
+      "LAST_CLICKED": "Zuletzt geklickt: ",
+      "LAST_SELECTED": "Zuletzt ausgewählt: ",
+      "NOT_CLICKED": "(Noch nicht geklickt)",
+      "NOT_OPERATED": "(Noch keine Aktion)",
+      "EDIT": "Bearbeiten",
+      "DELETE": "Löschen"
+    },
+    "BREADCRUMBS": {
+      "TITLE": "Breadcrumb-Navigation Beispiel (dui-breadcrumbs)",
+      "SEP_DEFAULT": "Standardpfeil (chevron_right)",
+      "SEP_NEXT": "Weiter-Pfeil (navigate_next)",
+      "SEP_DOUBLE": "Schmaler Pfeil (arrow_forward_ios)",
+      "ACTIVE_NODE": "Geklickter Pfadknoten: "
+    },
+    "BUTTON": {
+      "TITLE": "Schaltflächen-Beispiel",
+      "PRIMARY": "Primäre Schaltfläche",
+      "TEXT": "Textschaltfläche",
+      "ICON": "Symbolschaltfläche"
+    },
+    "CARDVIEW": {
+      "TITLE": "Eigenschaftskarten-Beispiel (dui-card-view)",
+      "ALLOW_INLINE_EDIT": "Inline-Bearbeitung erlauben (editable = {{editable}})",
+      "APP_NAME": "Anwendungsname",
+      "MODULE": "Modul",
+      "ENABLE_AUDIT": "Audit-Protokoll aktivieren"
+    },
+    "COLLAPSIBLE": {
+      "TITLE": "Einklappbares Panel Beispiel",
+      "DESC": "Klicken Sie auf das Pfeilsymbol in der Kopfzeile, um den Inhalt ein- oder auszuklappen:",
+      "TOGGLE_TITLE": "Hier klicken zum Ein-/Ausklappen",
+      "CONTENT": "Dies ist der einklappbare Inhaltsbereich."
+    },
+    "COMMAND_PALETTE": {
+      "TITLE": "Befehlspalette Beispiel",
+      "HINT": "Drücken Sie Strg/Cmd + K zum Öffnen der Befehlspalette (Esc zum Schließen) und suchen Sie nach „Neue Datei“ oder „Speichern“.",
+      "LAST_EXECUTED": "Zuletzt ausgeführt: ",
+      "NOT_EXECUTED": "(Noch nicht ausgeführt)",
+      "GROUP_ACTIONS": "Aktionen",
+      "NEW_FILE": "Neue Datei",
+      "SAVE": "Speichern",
+      "OPEN_ANGULAR": "Angular-Website öffnen"
+    },
+    "CONTAINER": {
+      "TITLE": "Panel- / Registerkarten-Beispiel",
+      "TAB_1": "Reiter 1",
+      "TAB_2": "Reiter 2",
+      "TAB_3": "Reiter 3",
+      "TAB_1_CONTENT": "Inhalt des ersten Reiters.",
+      "TAB_2_CONTENT": "Inhalt des zweiten Reiters.",
+      "TAB_3_CONTENT": "Inhalt des dritten Reiters."
+    },
+    "CONTEXT_MENU": {
+      "TITLE": "Kontextmenü-Beispiel",
+      "HINT": "In diesem Bereich rechtsklicken",
+      "COPY": "Kopieren",
+      "PASTE": "Einfügen"
+    },
+    "DATATABLE": {
+      "TITLE": "Datentabellen-Beispiel",
+      "COL_NAME": "Vollständiger Name",
+      "COL_ROLE": "Rolle",
+      "COL_AGE": "Alter"
+    },
+    "DIALOGS": {
+      "TITLE": "Dialog-Beispiel",
+      "OPEN_ALERT": "Hinweisdialog öffnen",
+      "OPEN_CONFIRM": "Bestätigungsdialog öffnen",
+      "LAST_RESULT": "Letztes Ergebnis: ",
+      "ALERT_TITLE": "Hinweis",
+      "ALERT_MESSAGE": "Dies ist ein Beispiel für einen Hinweisdialog.",
+      "ALERT_CLOSED": "Hinweisdialog geschlossen",
+      "CONFIRM_TITLE": "Bestätigen",
+      "CONFIRM_MESSAGE": "Möchten Sie diese Aktion wirklich ausführen?",
+      "CONFIRMED": "Benutzer hat bestätigt",
+      "CANCELLED": "Benutzer hat abgebrochen"
+    },
+    "DOCK_LAYOUT": {
+      "TITLE": "Dock-Layout-Beispiel",
+      "PANEL_CONTENT": "Dock-Panel-Inhalt: {{label}}",
+      "LEFT_PANEL": "Linkes Panel",
+      "RIGHT_PANEL": "Rechtes Panel"
+    },
+    "FORM": {
+      "TITLE": "Dynamisches Formular Beispiel",
+      "LEVEL": "Stufe",
+      "LEVEL_LOW": "Niedrig",
+      "LEVEL_MEDIUM": "Mittel",
+      "LEVEL_HIGH": "Hoch"
+    },
+    "HIGHLIGHT": {
+      "TITLE": "Syntaxhervorhebung & Kopieren Beispiel (dui-highlight)",
+      "COPY_CODE": "Code kopieren",
+      "COPIED_EXCL": "Kopiert!",
+      "USAGE_CODE": "Verwendungscode"
+    },
+    "LAYOUT": {
+      "TITLE": "Split-Layout-Beispiel (dui-layout / dui-split-area)",
+      "TOGGLE_DIRECTION": "Richtung wechseln (aktuell: {{direction}})",
+      "DIR_HORIZONTAL": "Waagerecht",
+      "DIR_VERTICAL": "Senkrecht",
+      "LAST_SIZES": "Letztes Verhältnis: ",
+      "NAV_AREA": "Navigationsbereich (30 %)",
+      "NAV_DESC": "Ziehen Sie die Trennlinie in der Mitte, um beide Bereiche in Echtzeit anzupassen.",
+      "MAIN_AREA": "Hauptarbeitsbereich (70 %)",
+      "MAIN_DESC": "Unterstützt Prozent- und Pixelmodus sowie verschachtelte horizontale und vertikale Layouts."
+    },
+    "LOADING": {
+      "TITLE": "Ladeindikator-Beispiel (duiLoading-Direktive)",
+      "TRIGGER": "Laden starten",
+      "RESOLVE": "Laden abschließen",
+      "TOGGLE_STYLE": "Stil wechseln (aktuell: {{style}})",
+      "STYLE_CIRCULAR": "Kreisförmig",
+      "STYLE_LINEAR": "Geradlinig",
+      "CARD_TITLE": "Geschäftsdatenkarte",
+      "CARD_DESC": "Wenn duiLoadingUntil false ist, wird ein Lade-Overlay über diesem Container angezeigt; bei true wird die Interaktion automatisch wiederhergestellt."
+    },
+    "MENU": {
+      "TITLE": "Menüleisten-Beispiel",
+      "FILE": "Datei",
+      "NEW": "Neu",
+      "OPEN": "Öffnen",
+      "EXIT": "Beenden",
+      "UNDO": "Rückgängig",
+      "REDO": "Wiederholen"
+    },
+    "PAGING": {
+      "TITLE": "Seitennummerierungs-Beispiel (dui-paging-bar)",
+      "STATUS": "Aktuelle Seite: {{page}} / {{maxPage}}, angezeigte Zeilen: {{fromRow}} - {{toRow}} (gesamt {{total}})"
+    },
+    "SEARCH_BOX": {
+      "TITLE": "Suchfeld-Beispiel",
+      "PLACEHOLDER": "Suchbegriffe eingeben...",
+      "CURRENT_QUERY": "Aktuelle Suchanfrage: ",
+      "EMPTY": "(Leer)"
+    },
+    "SPEEDDIAL": {
+      "TITLE": "Speed-Dial-Schaltflächen-Beispiel",
+      "SHARE": "Teilen"
+    },
+    "THEME": {
+      "TITLE": "Laufzeit-Designwechsel Beispiel (ThemeService / DotosConfigService)",
+      "DESC": "Klicken Sie auf die Schaltflächen unten, um Hell-/Dunkelmodus und Farbpaletten zur Laufzeit zu wechseln (ohne Neukompilierung):",
+      "MODE_LIGHT": "Heller Modus",
+      "MODE_DARK": "Dunkler Modus",
+      "MODE_DARKBLUE": "Dunkelblau-Modus",
+      "PALETTE_BLUE_ORANGE": "Klassisch Blau & Orange",
+      "PALETTE_TEAL_AMBER": "Petrol & Bernstein",
+      "RESET": "Standarddesign zurücksetzen",
+      "CURRENT_MODE": "Aktueller Modus:",
+      "PRIMARY_LABEL": "Primärfarbe:",
+      "ACCENT_LABEL": "Akzentfarbe:",
+      "WARN_LABEL": "Warnfarbe:"
+    },
+    "TOASTR": {
+      "TITLE": "Toast-Benachrichtigungs-Beispiel",
+      "SUCCESS": "Erfolg",
+      "SUCCESS_MSG": "Vorgang erfolgreich",
+      "ERROR": "Fehler",
+      "ERROR_MSG": "Ein Fehler ist aufgetreten",
+      "INFO": "Hinweis",
+      "INFO_MSG": "Dies ist eine Informationsmeldung",
+      "WARNING": "Warnung",
+      "WARNING_MSG": "Bitte beachten Sie"
+    },
+    "TOPBAR": {
+      "TITLE": "Kopfzeilen-Beispiel",
+      "DEMO_TITLE": "Beispieltitel",
+      "RIGHT_CONTENT": "Rechter Inhalt"
+    },
+    "TRANSLATOR": {
+      "TITLE": "Internationalisierungs-Beispiel (TranslationService / TranslatePipe)",
+      "DESC": "Wechseln Sie die Sprache dynamisch über TranslationService.use(); die | translate-Pipe wird automatisch neu ausgewertet:",
+      "CURRENT_LANG": "Aktuelle Sprache (userLang):"
+    },
+    "TREE": {
+      "TITLE": "Baumansicht-Beispiel"
+    }
   }
 }
