@@ -165,7 +165,7 @@ export class SplitComponent {
   /**
    * Executes `getCSS` to handle get css.
    * @zh 执行 `getCSS`，用于获取CSS样式。
-   * @param state - state parameter (`"disabled" | "row" | "column"`) / 状态参数（`"disabled" | "row" | "column"`）
+   * @param state - state parameter (`"row" | "disabled" | "column"`) / 状态参数（`"row" | "disabled" | "column"`）
    * @returns Result of type `string` / 类型为 `string` 的返回值
    */
   private getCSS(state: 'disabled' | 'row' | 'column'): string {
@@ -181,7 +181,7 @@ export class SplitComponent {
   /**
    * Executes `getCursor` to handle get cursor.
    * @zh 执行 `getCursor`，用于获取光标。
-   * @param state - state parameter (`"disabled" | "row" | "column"`) / 状态参数（`"disabled" | "row" | "column"`）
+   * @param state - state parameter (`"row" | "disabled" | "column"`) / 状态参数（`"row" | "disabled" | "column"`）
    * @returns Result of type `string` / 类型为 `string` 的返回值
    */
   private getCursor(state: 'disabled' | 'row' | 'column'): string {

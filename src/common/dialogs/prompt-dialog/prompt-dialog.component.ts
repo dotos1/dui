@@ -211,7 +211,8 @@ export class PromptDialogComponent implements AfterViewInit, OnDestroy {
       fromEvent<KeyboardEvent>(this._closeBtn.nativeElement, 'keydown')
         .pipe(takeUntil(this._destroy$))
         .subscribe((event) => {
-          if (event.keyCode === RIGHT_ARROW) {
+          const isRtl = typeof document !== 'undefined' && document.documentElement.dir === 'rtl';
+          if (event.keyCode === (isRtl ? LEFT_ARROW : RIGHT_ARROW)) {
             this._acceptBtn.nativeElement.focus();
           }
         });
@@ -219,7 +220,8 @@ export class PromptDialogComponent implements AfterViewInit, OnDestroy {
       fromEvent<KeyboardEvent>(this._acceptBtn.nativeElement, 'keydown')
         .pipe(takeUntil(this._destroy$))
         .subscribe((event) => {
-          if (event.keyCode === LEFT_ARROW) {
+          const isRtl = typeof document !== 'undefined' && document.documentElement.dir === 'rtl';
+          if (event.keyCode === (isRtl ? RIGHT_ARROW : LEFT_ARROW)) {
             this._closeBtn.nativeElement.focus();
           }
         });

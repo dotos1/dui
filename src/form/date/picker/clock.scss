@@ -25,6 +25,7 @@ $mat-clock-cell-size: 14.1666% !default;
 .mat-datetimepicker-clock-center {
   position: absolute;
   top: 50%;
+  /* rtl-keep: 圆形钟表采用物理顺时针极坐标系，表盘圆心保持物理居中 */
   left: 50%;
   width: 2%;
   height: 2%;

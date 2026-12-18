@@ -7,7 +7,7 @@
      [class.node-wrapper-active]="node.isActive"[class.node-wrapper-focused]="node.isFocused" 
      matTooltip={{node.toolTip}}   
      matTooltipPosition='below' 
-     [style.padding-left]="node.getNodePadding()">
+     [style.padding-inline-start]="node.getNodePadding()">
      
   <tree-node-expander *ngIf="!node.options.expanderAlign||node.options.expanderAlign==='left'" [node]="node">
   </tree-node-expander>

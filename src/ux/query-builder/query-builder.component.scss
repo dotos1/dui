@@ -8,7 +8,7 @@
   }
 
   .q-arrow-icon-button {
-    float: inline-start;
+    float: left; float: inline-start;
     margin-block: 4px;
     margin-inline: 0 6px;
     transform: rotate(90deg);
@@ -27,7 +27,7 @@
   }
 
   .q-right-align {
-    float: inline-end;
+    float: right; float: inline-end;
   }
 
   .q-button {
@@ -62,7 +62,7 @@
   }
 
   .q-switch-label, .q-button {
-    float: inline-start;
+    float: left; float: inline-start;
     margin-bottom: 0;
     font-size: 14px;
     line-height: 30px;

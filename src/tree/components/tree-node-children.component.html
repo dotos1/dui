@@ -13,7 +13,7 @@
       [treeModel]="node.treeModel">
     </tree-node-collection>
     <tree-loading-component
-      [style.padding-left]="node.getNodePadding()"
+      [style.padding-inline-start]="node.getNodePadding()"
       class="tree-node-loading"
       *ngIf="!node.children"
       [template]="templates.loadingTemplate"

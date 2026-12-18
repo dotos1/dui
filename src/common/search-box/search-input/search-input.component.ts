@@ -199,7 +199,7 @@ export class SearchInputComponent
     if (this._dir) {
       return this._dir.dir === 'rtl';
     }
-    return false;
+    return typeof document !== 'undefined' && document.documentElement.dir === 'rtl';
   }
 
   /**

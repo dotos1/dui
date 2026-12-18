@@ -267,6 +267,11 @@ export class ResizableComponent implements OnInit, OnChanges, AfterViewInit, OnD
     if (e.touches) {
       e = e.touches[0];
     }
+    const isRtl = typeof document !== 'undefined' && document.documentElement.dir === 'rtl';
+    const physicalDir: string =
+      isRtl && typeof dir === 'string'
+        ? dir.replace(/left|right/g, (m) => (m === 'left' ? 'right' : 'left'))
+        : dir;
     this._bindDocumentListeners();
     this.emitAction(MOUSE_DOWN, {
       x: e.clientX,
@@ -277,7 +282,7 @@ export class ResizableComponent implements OnInit, OnChanges, AfterViewInit, OnD
     }, {
       width: this._el.nativeElement.offsetWidth,
       height: this._el.nativeElement.offsetHeight
-    }, dir);
+    }, physicalDir);
     this.emitEvent(this.resizeStart);
   }
 

@@ -26,7 +26,7 @@ dock-layout-host{
 }
 
 .lm_row > .lm_item {
-  float: inline-start;
+  float: left; float: inline-start;
 }
 
 .lm_content {
@@ -69,7 +69,7 @@ dock-layout-host{
   }
 
   &.lm_horizontal {
-    float: inline-start;
+    float: left; float: inline-start;
     height: $height0;
 
     .lm_drag_handle {
@@ -105,7 +105,7 @@ dock-layout-host{
 
     > * {
       cursor: pointer;
-      float: inline-start;
+      float: left; float: inline-start;
       width: $width4;
       height: $height5;
       text-align: center;
@@ -121,7 +121,7 @@ dock-layout-host{
   /* Single Tab container. A single Tab is set for each pane, a group of Tabs are contained in ".lm_header"*/
   .lm_tab {
     cursor: pointer;
-    float: inline-start;
+    float: left; float: inline-start;
     height: $height2;
     margin-top: 1px;
     padding: 0px 10px 5px;
@@ -218,7 +218,7 @@ dock-layout-host{
   &.lm_dragProxy {
     .lm_header,
     .lm_items {
-      float: inline-start;
+      float: left; float: inline-start;
     }
   }
 
@@ -263,7 +263,7 @@ dock-layout-host{
 }
 
 .lm_dragProxy.lm_right .lm_content {
-  float: inline-start;
+  float: left; float: inline-start;
 }
 
 .lm_dragProxy.lm_right,
@@ -307,7 +307,7 @@ dock-layout-host{
 }
 
 .lm_drop_tab_placeholder {
-  float: inline-start;
+  float: left; float: inline-start;
   width: $width2;
   visibility: hidden;
 }

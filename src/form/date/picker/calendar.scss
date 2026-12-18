@@ -150,6 +150,13 @@ $mat-calendar-next-icon-transform: translateX(-2px) rotate(45deg);
   }
 }
 
+[dir='rtl'] {
+  .mat-datetimepicker-calendar-previous-button svg,
+  .mat-datetimepicker-calendar-next-button svg {
+    transform: scaleX(-1);
+  }
+}
+
 .mat-datetimepicker-calendar-table {
   border-spacing: 0;
   border-collapse: collapse;

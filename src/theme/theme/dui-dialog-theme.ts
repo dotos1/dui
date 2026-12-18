@@ -41,18 +41,10 @@ export function duiDialogTheme(theme: Theme): Object {
      */
     '.dui-dialog-actions': {
       'margin-top': px16 + " !important",
-      'margin-left': px16 + " !important",
-      " [dir='rtl'] &": {
-        'margin-right': px16 + " !important",
-        'margin-left': '0 !important'
-      },
+      'margin-inline-start': px16 + " !important",
       ' button': {
-        'margin-left': px8 + " !important",
-        "[dir='rtl'] &": {
-          'margin-right': px8 + " !important",
-        },
-        'padding-left': px8 + " !important",
-        'padding-right': px8 + " !important",
+        'margin-inline-start': px8 + " !important",
+        'padding-inline': px8 + " !important",
         'min-width': px64 + " !important"
       }
     },

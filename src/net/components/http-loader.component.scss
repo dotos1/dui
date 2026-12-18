@@ -6,6 +6,7 @@ $spinkit-position: relative !default;
 
 #spinner {
     top: 50% ;
+    /* rtl-keep: 与 translate(-50%, -50%) 耦合实现水平居中，LTR/RTL 下均居中对称 */
     left: 50%;
     transform: translate(-50%, -50%);
     position: fixed;

@@ -25,7 +25,7 @@ let config=theme.typography;
 
   return {
     '.dui-image-input': {
-      'margin-left': px10
+      'margin-inline-start': px10
     },
     '.drop-zone': {
       'font-family': matFontFamily(config, 'body-2'),
@@ -35,10 +35,7 @@ let config=theme.typography;
     '.file-upload-cancel': {
       'height': px24 + " !important",
       'width': px24 + " !important",
-      'left': "-" + px12 + " !important",
-      " [dir='rtl'] &": {
-        'left': -px12 + " !important"
-      }
+      'inset-inline-start': "-" + px12 + " !important",
     },
     '.file-upload-cancel  mat-icon': {
       'border-radius': px12 + " !important"

@@ -242,8 +242,13 @@ export function shouldPositionPlaceholderBeforeElement( event:DragEvent, element
   // If the pointer is in the upper half of the list item element,
   // we position the placeholder before the list item, otherwise after it.
   if( horizontal ) {
-
-    return (event.clientX < bounds.left + bounds.width / 2);
+    const isRtl =
+      typeof getComputedStyle === 'function'
+        ? getComputedStyle(element).direction === 'rtl'
+        : (typeof document !== 'undefined' && document.documentElement.dir === 'rtl');
+    return isRtl
+      ? (event.clientX > bounds.left + bounds.width / 2)
+      : (event.clientX < bounds.left + bounds.width / 2);
   }
 
   return (event.clientY < bounds.top + bounds.height / 2);

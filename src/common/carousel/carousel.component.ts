@@ -195,7 +195,10 @@ export class MatCarouselComponent
    * @zh 轮播组件的文字/布局方向：`'ltr'` 或 `'rtl'`。
    */
   public get orientation(): Orientation {
-    return this._orientation;
+    if (this._orientation) {
+      return this._orientation;
+    }
+    return typeof document !== 'undefined' && document.documentElement.dir === 'rtl' ? 'rtl' : 'ltr';
   }
   /**
    * The carousel's text/layout direction: `'ltr'` or `'rtl'`.
@@ -205,6 +208,16 @@ export class MatCarouselComponent
   public set orientation(value: Orientation) {
     this.orientation$.next(value);
     this._orientation = value;
+  }
+
+  /**
+   * Resolves flex-direction relative to the document direction so RTL documents do not double-reverse.
+   * @zh 结合文档方向计算 flex-direction，避免 RTL 文档下出现双重反转。
+   */
+  public get flexDirection(): 'row' | 'row-reverse' {
+    const docDir: Orientation =
+      typeof document !== 'undefined' && document.documentElement.dir === 'rtl' ? 'rtl' : 'ltr';
+    return this.orientation === docDir ? 'row' : 'row-reverse';
   }
 
   /**
@@ -310,7 +323,7 @@ export class MatCarouselComponent
    * Property `_orientation` (`Orientation`) storing orientation (default: `'ltr'`).
    * @zh 属性 `_orientation`（类型：`Orientation`），用于存储或配置方向（默认值：`'ltr'`）。
    */
-  private _orientation: Orientation = 'ltr';
+  private _orientation?: Orientation;
   /**
    * Property `orientation$` (`Subject<Orientation>`) storing orientation (default: `new Subject<Orientation>()`).
    * @zh 属性 `orientation$`（类型：`Subject<Orientation>`），用于存储或配置方向（默认值：`new Subject<Orientation>()`）。
@@ -359,7 +372,7 @@ export class MatCarouselComponent
   public ngAfterContentInit(): void {
     this.listKeyManager = new ListKeyManager(this.slidesList)
       .withVerticalOrientation(false)
-      .withHorizontalOrientation(this._orientation)
+      .withHorizontalOrientation(this.orientation)
       .withWrap(this._loop);
 
     this.listKeyManager.updateActiveItem(0);
@@ -621,7 +634,8 @@ export class MatCarouselComponent
       !this.isOutOfBounds() &&
       Math.abs(event.deltaX) > this.getWidth() * 0.25
     ) {
-      if (event.deltaX <= 0) {
+      const isNext = this.orientation === 'rtl' ? event.deltaX > 0 : event.deltaX <= 0;
+      if (isNext) {
         this.next();
         return;
       }

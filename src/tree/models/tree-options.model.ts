@@ -271,7 +271,11 @@ export class TreeOptions {
       }
     }
 
-    if (options.rtl) {
+    const isRtl =
+      options.rtl !== undefined
+        ? Boolean(options.rtl)
+        : (typeof document !== 'undefined' && document.documentElement.dir === 'rtl');
+    if (isRtl) {
       this.actionMapping.keys[KEYS.RIGHT] = <IActionHandler>get(options, ['actionMapping', 'keys', KEYS.RIGHT]) || TREE_ACTIONS.DRILL_UP;
       this.actionMapping.keys[KEYS.LEFT] = <IActionHandler>get(options, ['actionMapping', 'keys', KEYS.LEFT]) || TREE_ACTIONS.DRILL_DOWN;
     }

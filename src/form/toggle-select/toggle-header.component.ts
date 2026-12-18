@@ -601,9 +601,11 @@ export class ToggleHeaderComponent extends _ToggleBase implements OnInit, AfterV
       const isLast = index === this.options.length - 1;
       const isFirst = index === 0;
       const viewLength = this.toggleGroupContainer.nativeElement.offsetWidth;
+      const totalWidth = this.toggleGroup.nativeElement.scrollWidth;
+      const isRtl = typeof document !== 'undefined' && document.documentElement.dir === 'rtl';
       const {offsetLeft, offsetWidth} = (selectedToggleButton._buttonElement.nativeElement.offsetParent as HTMLElement);
-      const labelBeforePos = isFirst ? 0 : offsetLeft;
-      const labelAfterPos = isLast ? this.toggleGroup.nativeElement.scrollWidth : labelBeforePos + offsetWidth;
+      const labelBeforePos = isFirst ? 0 : (isRtl ? totalWidth - offsetLeft - offsetWidth : offsetLeft);
+      const labelAfterPos = isLast ? totalWidth : labelBeforePos + offsetWidth;
       const beforeVisiblePos = this.scrollDistance;
       const afterVisiblePos = this.scrollDistance + viewLength;
       if (labelBeforePos < beforeVisiblePos) {
@@ -698,7 +700,8 @@ export class ToggleHeaderComponent extends _ToggleBase implements OnInit, AfterV
   private updateToggleHeaderScrollPosition() {
     if (this.toggleGroupContainer) {
       const scrollDistance = this.scrollDistance;
-      const translateX = -scrollDistance;
+      const isRtl = typeof document !== 'undefined' && document.documentElement.dir === 'rtl';
+      const translateX = isRtl ? scrollDistance : -scrollDistance;
       this.toggleGroup.nativeElement.style.transform = `translateX(${Math.round(translateX)}px)`;
       if (this.platform.TRIDENT || this.platform.EDGE) {
         this.toggleGroupContainer.nativeElement.scrollLeft = 0;

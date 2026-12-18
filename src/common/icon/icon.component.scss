@@ -27,3 +27,9 @@
   }
 }
 
+
+// 方向图标 RTL 自动翻转的关闭开关：在 dui-icon 或任一祖先上加 dui-icon-no-rtl-mirror
+[dir='rtl'] .dui-icon-no-rtl-mirror .mat-icon-rtl-mirror,
+[dir='rtl'] .dui-icon-no-rtl-mirror.mat-icon-rtl-mirror {
+  transform: none;
+}

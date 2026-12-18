@@ -96,19 +96,15 @@ $input-height: 3rem !default;
 
   &.openscenter {
     &:before {
-      left: 0;
-      right: 0;
+      inset-inline: 0;
       width: 0;
-      margin-left: auto;
-      margin-right: auto;
+      margin-inline: auto;
     }
 
     &:after {
-      left: 0;
-      right: 0;
+      inset-inline: 0;
       width: 0;
-      margin-left: auto;
-      margin-right: auto;
+      margin-inline: auto;
     }
   }
 
@@ -310,11 +306,17 @@ $input-height: 3rem !default;
     }
 
     &.start-date {
-      border-radius: 2em 0 0 2em;
+      border-start-start-radius: 2em;
+      border-start-end-radius: 0;
+      border-end-end-radius: 0;
+      border-end-start-radius: 2em;
     }
 
     &.end-date {
-      border-radius: 0 2em 2em 0;
+      border-start-start-radius: 0;
+      border-start-end-radius: 2em;
+      border-end-end-radius: 2em;
+      border-end-start-radius: 0;
     }
 
     &.start-date.end-date {
@@ -388,7 +390,7 @@ $input-height: 3rem !default;
         opacity: 0;
         position: absolute; 
         top: 0; 
-        left: 0; 
+        inset-inline-start: 0; 
         margin: 0;
         padding: 0;
       }
@@ -413,7 +415,8 @@ $input-height: 3rem !default;
         position: relative;
         font-family: inherit;
         background-color: transparent;
-        padding: 10px 10px 10px 0;
+        padding-block: 10px;
+        padding-inline: 0 10px;
         font-size: 18px;
         border-radius: 0;
         border: none;
@@ -422,14 +425,13 @@ $input-height: 3rem !default;
         &:after {
           position: absolute;
           top: 18px;
-          right: 10px;
+          inset-inline-end: 10px;
           /* Styling the down arrow */
           width: 0;
           height: 0;
           padding: 0;
           content: '';
-          border-left: 6px solid transparent;
-          border-right: 6px solid transparent;
+          border-inline: 6px solid transparent;
           border-top: 6px solid rgba(0, 0, 0, 0.12);
           pointer-events: none;
         }
@@ -442,7 +444,7 @@ $input-height: 3rem !default;
           font-weight: normal;
           position: absolute;
           pointer-events: none;
-          left: 0;
+          inset-inline-start: 0;
           top: 10px;
           transition: 0.2s ease all;
         }
@@ -464,7 +466,8 @@ $input-height: 3rem !default;
     display: block;
     vertical-align: middle;
     margin: 0 auto 5px auto;
-    padding: 0 0 0 28px;
+    padding-block: 0;
+    padding-inline: 28px 0;
     width: 100%;
 
     &.active {
@@ -475,34 +478,41 @@ $input-height: 3rem !default;
 
   .md-drppicker_input {
     position: relative;
-    padding: 0 30px 0 0;
+    padding-block: 0;
+    padding-inline: 0 30px;
 
     i, svg {
       position: absolute;
-      left: 8px;
+      inset-inline-start: 8px;
       top: 8px;
     }
   }
   &.rtl {
     .label-input {
-      padding-right: 28px;
-      padding-left: 6px;
+      padding-inline: 28px 6px;
     }
-    .md-drppicker_input i,  .md-drppicker_input svg{
-      left: auto;
-      right: 8px;
+    .dropdowns {
+      background-position-x: left;
+    }
+    td.available, th.available {
+      &.prev, &.prev:hover {
+        transform: rotate(180deg);
+      }
+      &.next, &.next:hover {
+        transform: none;
+      }
     }
   }
   /* ranges */
   .show-ranges {
     .drp-calendar.left {
-      border-left: 1px solid #ddd;
+      border-inline-start: 1px solid #ddd;
     }
   }
 
   .ranges {
     float: none;
-    text-align: left;
+    text-align: start;
     margin: 0;
     ul {
       list-style: none;
@@ -516,7 +526,7 @@ $input-height: 3rem !default;
           width: 100%;
           background: none;
           border: none;
-          text-align: left;
+          text-align: start;
           cursor: pointer;
           &.active {
             background-color: #3f51b5;
@@ -548,8 +558,9 @@ $input-height: 3rem !default;
 
   /* button */
   .buttons {
-    text-align: right;
-    margin: 0 5px 5px 0;
+    text-align: end;
+    margin-block: 0 5px;
+    margin-inline: 0 5px;
   }
   .btn {
     position: relative;
@@ -581,6 +592,7 @@ $input-height: 3rem !default;
       content: "";
       position: absolute;
       top: 50%;
+      /* rtl-keep: 与 translate(-50%, -50%) 耦合实现按钮波纹居中，LTR/RTL 下均居中对称 */
       left: 50%;
 
       display: block;
@@ -631,82 +643,51 @@ $input-height: 3rem !default;
 
     &.ltr {
       direction: ltr;
-      text-align: left;
-      .calendar{
-        &.left {
-          clear: left;
-          /*margin-right: 1.5em;*/
-
-          .calendar-table {
-            border-right: none;
-            border-top-right-radius: 0;
-            border-bottom-right-radius: 0;
-          }
-        }
-
-        &.right {
-          margin-left: 0;
-
-          .calendar-table {
-            border-left: none;
-            border-top-left-radius: 0;
-            border-bottom-left-radius: 0;
-          }
-        }
-      }
-
       .left .md-drppicker_input {
-        padding-right: 35px;
+        padding-inline-end: 35px;
       }
       .right .md-drppicker_input {
-        padding-right: 35px;
-      }
-
-      .calendar.left .calendar-table {
-        padding-right: 12px;
-      }
-
-      .ranges, .calendar {
-        float: left;
+        padding-inline-end: 35px;
       }
     }
     &.rtl {
       direction: rtl;
-      text-align: right;
-      .calendar{
+      .calendar.left {
+        margin-inline-end: 0;
+      }
+      .left .md-drppicker_input {
+        padding-inline-end: 12px;
+      }
+    }
+    &.ltr,
+    &.rtl {
+      text-align: start;
+      .calendar {
         &.left {
-          clear: right;
-          margin-left: 0;
+          clear: inline-start;
+          /*margin-right: 1.5em;*/
 
           .calendar-table {
-            border-left: none;
-            border-top-left-radius: 0;
-            border-bottom-left-radius: 0;
+            border-inline-end: none;
+            border-start-end-radius: 0;
+            border-end-end-radius: 0;
+            padding-inline-end: 12px;
           }
         }
 
         &.right {
-          margin-right: 0;
+          margin-inline-start: 0;
 
           .calendar-table {
-            border-right: none;
-            border-top-right-radius: 0;
-            border-bottom-right-radius: 0;
+            border-inline-start: none;
+            border-start-start-radius: 0;
+            border-end-start-radius: 0;
           }
         }
       }
 
-      .left .md-drppicker_input {
-        padding-left: 12px;
-      }
-
-      .calendar.left .calendar-table {
-        padding-left: 12px;
-      }
-
       .ranges, .calendar {
-        text-align: right;
-        float: right;
+        float: left; float: inline-start;
       }
     }
   }
@@ -736,14 +717,10 @@ $input-height: 3rem !default;
     .ranges {
       width: auto;
     }
-    &.ltr {
-      .ranges {
-        float: left;
-      }
-    }
+    &.ltr,
     &.rtl {
       .ranges {
-        float: right;
+        float: left; float: inline-start;
       }
     }
 

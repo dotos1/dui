@@ -66,7 +66,7 @@ export function duiTreeTheme(theme: Theme): Object {
       "font-size": matFontSize(config, 'body-2')
     },
     "tree-root .angular-tree-component-rtl .tree-children": {
-      "padding-right": px20 + " !important",
+      "padding-inline-start": px20 + " !important",
     },
 
 
@@ -83,7 +83,7 @@ export function duiTreeTheme(theme: Theme): Object {
       "width": px24 + " !important"
     },
     ".node-content-title": {
-      "padding-left": px10 + " !important"
+      "padding-inline-start": px10 + " !important"
     },
     ".empty-tree-drop-slot .node-drop-slot": {
       "height": px40 + " !important",

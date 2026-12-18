@@ -148,7 +148,8 @@ export class ResizeableDirective implements OnDestroy, AfterViewInit {
    * @param mouseDownScreenX - mouse down screen x parameter (`number`) / 鼠标向下屏幕X坐标参数（`number`）
    */
   move(event: MouseEvent, initialWidth: number, mouseDownScreenX: number): void {
-    const movementX = event.screenX - mouseDownScreenX;
+    const isRtl = typeof document !== 'undefined' && document.documentElement.dir === 'rtl';
+    const movementX = isRtl ? mouseDownScreenX - event.screenX : event.screenX - mouseDownScreenX;
     const newWidth = initialWidth + movementX;
 
     const overMinWidth = !this.minWidth || newWidth >= this.minWidth;

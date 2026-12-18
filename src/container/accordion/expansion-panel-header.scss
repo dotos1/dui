@@ -32,12 +32,7 @@
 .expansion-panel-header-description {
   display: flex;
   flex-grow: 1;
-  margin-right: 16px;
-
-  [dir='rtl'] & {
-    margin-right: 0;
-    margin-left: 16px;
-  }
+  margin-inline-end: 16px;
 }
 
 .expansion-panel-header-description {

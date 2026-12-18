@@ -19,6 +19,7 @@ import { FontLoaderService } from './font-loader.service';
   template: `
     <dui-icon id="a" value="home" style="color: red; margin: 2px"></dui-icon>
     <dui-icon id="b" value="home" [iconStyle]="{ color: 'blue' }"></dui-icon>
+    <dui-icon id="c" value="arrow_back"></dui-icon>
   `,
   standalone: false,
 })
@@ -50,5 +51,14 @@ describe('IconComponent(b8c5e5c 复核)', () => {
     expect(b.style.color).toBe('blue');
     const a: HTMLElement = fixture.nativeElement.querySelector('#a');
     expect(a.style.color).toBe('red');
+  });
+
+  it('有方向含义的图标加 mat-icon-rtl-mirror（只在 RTL 下生效），无方向图标不加', () => {
+    const fixture = TestBed.createComponent(HostComponent);
+    fixture.detectChanges();
+    const back: HTMLElement = fixture.nativeElement.querySelector('#c mat-icon');
+    const home: HTMLElement = fixture.nativeElement.querySelector('#b mat-icon');
+    expect(back.classList.contains('mat-icon-rtl-mirror')).toBe(true);
+    expect(home.classList.contains('mat-icon-rtl-mirror')).toBe(false);
   });
 });

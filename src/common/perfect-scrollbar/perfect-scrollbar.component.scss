@@ -94,9 +94,8 @@ perfect-scrollbar > .ps textarea {
 perfect-scrollbar > .ps > .ps-overlay {
     position: absolute;
     top: 0;
-    right: 0;
+    inset-inline: 0;
     bottom: 0;
-    left: 0;
 
     display: block;
     overflow: hidden;
@@ -117,7 +116,7 @@ perfect-scrollbar > .ps > .ps-overlay .ps-indicator-bottom {
 
 perfect-scrollbar > .ps > .ps-overlay .ps-indicator-top,
 perfect-scrollbar > .ps > .ps-overlay .ps-indicator-bottom {
-    left: 0;
+    inset-inline-start: 0;
 
     min-width: 100%;
     min-height: 24px;
@@ -136,10 +135,12 @@ perfect-scrollbar > .ps > .ps-overlay .ps-indicator-top {
 }
 
 perfect-scrollbar > .ps > .ps-overlay .ps-indicator-left {
+    /* rtl-keep: 物理左边缘渐变指示条，与 linear-gradient(to right) 及 ps-at-left 绑定 */
     left: 0;
 }
 
 perfect-scrollbar > .ps > .ps-overlay .ps-indicator-right {
+    /* rtl-keep: 物理右边缘渐变指示条，与 linear-gradient(to left) 及 ps-at-right 绑定 */
     right: 0;
 }
 
@@ -149,7 +150,9 @@ perfect-scrollbar > .ps > .ps-overlay .ps-indicator-bottom {
 
 perfect-scrollbar > .ps.ps--active-y > .ps__rail-y {
     top: 0 !important;
+    /* rtl-keep: 第三方 perfect-scrollbar 运行时读取并操控物理 right/left 定位 */
     right: 0 !important;
+    /* rtl-keep: 第三方 perfect-scrollbar 运行时读取并操控物理 right/left 定位 */
     left: auto !important;
 
     width: 10px;
@@ -167,6 +170,7 @@ perfect-scrollbar > .ps.ps--active-y > .ps__rail-y.ps--clicking {
 perfect-scrollbar > .ps.ps--active-x > .ps__rail-x {
     top: auto !important;
     bottom: 0 !important;
+    /* rtl-keep: 第三方 perfect-scrollbar 运行时以物理 left 定位横向轨道 */
     left: 0 !important;
 
     height: 10px;

@@ -17,6 +17,17 @@ import { MatIconRegistry } from '@angular/material/icon';
 import { DomSanitizer } from '@angular/platform-browser';
 import { FontLoaderService } from './font-loader.service';
 
+/**
+ * Material ligature names that carry a horizontal direction and are mirrored in RTL documents.
+ * @zh 有水平方向含义的 Material 图标名：文档为从右到左时水平翻转（LTR 下不生效）。
+ */
+const RTL_MIRROR_ICON_NAMES: ReadonlySet<string> = new Set<string>([
+  'arrow_back', 'arrow_forward', 'arrow_back_ios', 'arrow_back_ios_new', 'arrow_forward_ios',
+  'chevron_left', 'chevron_right', 'navigate_before', 'navigate_next',
+  'first_page', 'last_page', 'keyboard_arrow_left', 'keyboard_arrow_right',
+  'arrow_left', 'arrow_right', 'keyboard_double_arrow_left', 'keyboard_double_arrow_right'
+]);
+
 
 /**
  * Renders an icon from any of several sources based on a single prefixed `value` string:
@@ -123,6 +134,18 @@ export class IconComponent {
    * @zh 属性 `_style`（类型：`any`），用于存储或配置样式。
    */
   _style;
+
+  /**
+   * Whether the icon is a directional Material ligature that should be mirrored in RTL
+   * (adds `mat-icon-rtl-mirror`, which only applies under `[dir="rtl"]`; opt out with
+   * the `dui-icon-no-rtl-mirror` class on the icon or any ancestor).
+   * @zh 是否为有方向含义、RTL 下需水平翻转的 Material 图标（加 `mat-icon-rtl-mirror`，只在 `[dir="rtl"]` 下生效；
+   * 在图标或任一祖先元素上加 `dui-icon-no-rtl-mirror` 类可关闭）。
+   * @returns Result of type `boolean` / 类型为 `boolean` 的返回值
+   */
+  get rtlMirror(): boolean {
+    return this.iconType === 'FONT' && RTL_MIRROR_ICON_NAMES.has(this._value);
+  }
 
   /**
    * The resolved icon name/id/glyph used for rendering (with source prefix stripped).

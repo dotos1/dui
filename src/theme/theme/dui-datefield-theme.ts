@@ -50,27 +50,24 @@ export function duiDateFieldTheme(theme: Theme): Object {
       "min-width": px175,
     },
     ".dui-datepicker-trigger": {
-      "padding": px18 + " 0 " + px4 + " " + px48
+      "padding-block": px18 + " " + px4,
+      "padding-inline": px48 + " 0"
     },
     ".dui-datepicker-input": {
       "height": px30,
       "min-width": px168,
       "line-height": px22,
-      "padding-right": px20,
+      "padding-inline-end": px20,
     },
     ".dui-datepicker-placeholder": {
-      "right": px18,
+      "inset-inline-end": px18,
       "transform": "translate3d(0, " + px26 + ", 0) scale(1)",
       "&.dui-floating-placeholder": {
         "transform": "translate3d(0, " + px6 + ", 0) scale(0.75)"
-      },
-      "[dir='rtl'] &": {
-        'left': px18
       }
     },
     ".dui-datepicker-arrow": {
-      "border-left": px5 + "solid transparent",
-      "border-right": px5 + " solid transparent",
+      "border-inline": px5 + " solid transparent",
       "border-top": px5 + " solid",
       "margin": " 0 " + px4
     },
@@ -88,7 +85,8 @@ export function duiDateFieldTheme(theme: Theme): Object {
     },
     ".dui-datepicker-actions .dui-button": {
       "min-width": px64,
-      "margin": px4 + " " + px8 + " " + px8 + " 0",
+      "margin-block": px4 + " " + px8,
+      "margin-inline": "0 " + px8,
       "padding": "0 " + px12,
       "font-size": matFontSize(config, 'body-1'),
       "line-height": matLineHeight(config, 'body-1')
@@ -126,7 +124,7 @@ export function duiDateFieldTheme(theme: Theme): Object {
     ".dui-clock-hand": {
       "&::before": {
         "top": "-" + px4,
-        "left": "-" + px4,
+        "inset-inline-start": "-" + px4,
         "width": px8,
         "height": px8
       }
@@ -144,7 +142,7 @@ export function duiDateFieldTheme(theme: Theme): Object {
       "line-height": matLineHeight(config, 'headline')
     },
     ".dui-calendar-header-time": {
-      "padding-left": px8
+      "padding-inline-start": px8
     },
     ".dui-calendar-content": {
       "padding": " 0 " + px8 + " " + px8 + " " + px8,

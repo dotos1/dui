@@ -607,7 +607,7 @@ export class PanelComponent extends AbstractPanel implements ILayoutTogglable,On
   private drag(start: IPoint, end: IPoint, areaA: IArea, areaB: IArea): void {
 
     let offsetPixel = (this.fxLayout === 'row') ? (start.x - end.x) : (start.y - end.y);
-    if (this.dir === 'rtl') {
+    if (this.dir === 'rtl' && this.fxLayout === 'row') {
       offsetPixel = -offsetPixel;
     }
 
