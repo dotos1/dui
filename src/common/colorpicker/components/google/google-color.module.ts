@@ -4,12 +4,13 @@
  */
 
 import { CommonModule } from '@angular/common';
-import { NgModule } from '@angular/core';
+import { NgModule, Optional } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 
 import {  EditableInputModule,  RaisedModule,  SwatchModule,} from '@dotos1/dui/common/colorpicker/common';
 import { Dui } from '@dotos1/dui/core';
+import { TranslateModule, TranslationService } from '@dotos1/dui/translator';
 import { GoogColorComponent } from './google-color.component';
 
 import { GoogColorPickerComponent } from './google.component';
@@ -25,7 +26,7 @@ import { GoogleColorService } from './google-color.services';
     GoogColorComponent
   ],
   exports: [GoogColorPickerComponent, GoogColorComponent],
-  imports: [CommonModule, MatButtonModule, MatIconModule, EditableInputModule, SwatchModule, RaisedModule],
+  imports: [CommonModule, MatButtonModule, MatIconModule, EditableInputModule, SwatchModule, RaisedModule, TranslateModule],
   providers: [
     GoogleColorService
   ]
@@ -41,9 +42,10 @@ export class GoogColorModule {
   /**
    * Creates an instance of `GoogColorModule` and initializes its dependencies and internal state.
    * @zh 创建 `GoogColorModule` 实例，并初始化其依赖项与内部状态。
-   * @param componentFactoryResolver - Injected or initial component factory resolver (`ComponentFactoryResolver`) / 注入或传入的组件工厂解析器（`ComponentFactoryResolver`）
+   * @param translateService - Optional injected translation service (`TranslationService`) / 可选注入的翻译服务（`TranslationService`）
    */
-  constructor() {
+  constructor(@Optional() translateService?: TranslationService) {
+    translateService?.addTranslationFolder('dui', 'i18n');
     Dui.registerComponentFactory(this.entryComponents);
   }
  }
