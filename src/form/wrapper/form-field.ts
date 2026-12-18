@@ -206,7 +206,7 @@ export class WrapperFormField extends FieldWrapper<MatFieldConfig> implements On
 
   public get paddingStyle(){
     return {
-      'padding-left':this.field.prefix ? '32px' : '8px'
+      'padding-inline-start':this.field.prefix ? '32px' : '8px'
     }
   }
 

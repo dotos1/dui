@@ -748,19 +748,26 @@ export class DaterangepickerDirective implements OnInit, OnChanges, DoCheck, OnD
     } else {
       containerTop = 'auto';
     }
-    if (this.opens === 'left') {
+    const isRtl =
+      this.picker?.locale?.direction === 'rtl' ||
+      (typeof document !== 'undefined' && document.documentElement.dir === 'rtl');
+    const effectiveOpens =
+      isRtl && (this.opens === 'left' || this.opens === 'right')
+        ? (this.opens === 'left' ? 'right' : 'left')
+        : this.opens;
+    if (effectiveOpens === 'left') {
       style = {
         top: containerTop,
         left: element.offsetLeft - container.clientWidth + element.clientWidth + 'px',
         right: 'auto'
       };
-    } else if (this.opens === 'center') {
+    } else if (effectiveOpens === 'center') {
       style = {
         top: containerTop,
         left: element.offsetLeft + element.clientWidth / 2 - container.clientWidth / 2 + 'px',
         right: 'auto'
       };
-    } else if (this.opens === 'right') {
+    } else if (effectiveOpens === 'right') {
       style = {
         top: containerTop,
         left: element.offsetLeft + 'px',

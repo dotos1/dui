@@ -19,15 +19,20 @@ export class LocaleService {
    */
   constructor(@Inject(LOCALE_CONFIG) private configHolder: LocaleConfig) {}
 
+  private get _defaultDirection(): string {
+    return typeof document !== 'undefined' && document.documentElement.dir === 'rtl' ? 'rtl' : 'ltr';
+  }
+
   /**
    * Gets the current config (`config: any`).
    * @zh 获取当前配置（`config: any`）。
    */
   get config() {
+    const baseConfig = { ...DefaultLocaleConfig, direction: this._defaultDirection };
     if (!this.configHolder) {
-      return DefaultLocaleConfig;
+      return baseConfig;
     }
-    return { ...DefaultLocaleConfig, ...this.configHolder };
+    return { ...baseConfig, ...this.configHolder };
   }
 
   /**
@@ -36,11 +41,12 @@ export class LocaleService {
    * @param locale - locale parameter (`any`) / 语言区域参数（`any`）
    */
   configWithLocale(locale) {
+    const baseConfig = { ...DefaultLocaleConfig, direction: this._defaultDirection };
     if (!this.configHolder && !locale) {
-      return DefaultLocaleConfig;
+      return baseConfig;
     }
     return {
-      ...DefaultLocaleConfig,
+      ...baseConfig,
       ...{ daysOfWeek: locale.weekdaysMin, monthNames: locale.monthsShort, firstDay: locale.weekStart },
       ...this.configHolder
     };

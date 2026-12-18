@@ -783,13 +783,14 @@ export class MatDatetimepickerCalendar<D> implements AfterContentInit, OnDestroy
    * @zh 执行 `_handleCalendarBodyKeydownInMonthView`，用于连接手柄日历主体按键按下在月视图。
    */
   private _handleCalendarBodyKeydownInMonthView(event: KeyboardEvent): void {
+    const step = this._isRtl() ? -1 : 1;
     // tslint:disable-next-line:deprecation
     switch (event.keyCode) {
       case LEFT_ARROW:
-        this._activeDate = this._adapter.addCalendarDays(this._activeDate, -1);
+        this._activeDate = this._adapter.addCalendarDays(this._activeDate, -step);
         break;
       case RIGHT_ARROW:
-        this._activeDate = this._adapter.addCalendarDays(this._activeDate, 1);
+        this._activeDate = this._adapter.addCalendarDays(this._activeDate, step);
         break;
       case UP_ARROW:
         this._activeDate = this._adapter.addCalendarDays(this._activeDate, -7);
@@ -837,13 +838,14 @@ export class MatDatetimepickerCalendar<D> implements AfterContentInit, OnDestroy
    * @zh 执行 `_handleCalendarBodyKeydownInYearView`，用于连接手柄日历主体按键按下在年视图。
    */
   private _handleCalendarBodyKeydownInYearView(event: KeyboardEvent): void {
+    const step = this._isRtl() ? -1 : 1;
     // tslint:disable-next-line:deprecation
     switch (event.keyCode) {
       case LEFT_ARROW:
-        this._activeDate = this._adapter.addCalendarMonths(this._activeDate, -1);
+        this._activeDate = this._adapter.addCalendarMonths(this._activeDate, -step);
         break;
       case RIGHT_ARROW:
-        this._activeDate = this._adapter.addCalendarMonths(this._activeDate, 1);
+        this._activeDate = this._adapter.addCalendarMonths(this._activeDate, step);
         break;
       case UP_ARROW:
         this._activeDate = this._prevMonthInSameCol(this._activeDate);
@@ -884,13 +886,14 @@ export class MatDatetimepickerCalendar<D> implements AfterContentInit, OnDestroy
    * @zh 执行 `_handleCalendarBodyKeydownInMultiYearView`，用于连接手柄日历主体按键按下在多年视图。
    */
   private _handleCalendarBodyKeydownInMultiYearView(event: KeyboardEvent): void {
+    const step = this._isRtl() ? -1 : 1;
     // tslint:disable-next-line:deprecation
     switch (event.keyCode) {
       case LEFT_ARROW:
-        this._activeDate = this._adapter.addCalendarYears(this._activeDate, -1);
+        this._activeDate = this._adapter.addCalendarYears(this._activeDate, -step);
         break;
       case RIGHT_ARROW:
-        this._activeDate = this._adapter.addCalendarYears(this._activeDate, 1);
+        this._activeDate = this._adapter.addCalendarYears(this._activeDate, step);
         break;
       case UP_ARROW:
         this._activeDate = this._adapter.addCalendarYears(this._activeDate, -yearsPerRow);
@@ -988,7 +991,15 @@ export class MatDatetimepickerCalendar<D> implements AfterContentInit, OnDestroy
    * @zh 执行 `calendarState`，用于日历状态。
    * @param direction - direction parameter (`string`) / 方向参数（`string`）
    */
+  private _isRtl(): boolean {
+    return typeof document !== 'undefined' && document.documentElement.dir === 'rtl';
+  }
+
   private calendarState(direction: string): void {
+    if (this._isRtl() && (direction === 'left' || direction === 'right')) {
+      this._calendarState = direction === 'left' ? 'right' : 'left';
+      return;
+    }
     this._calendarState = direction;
   }
 
