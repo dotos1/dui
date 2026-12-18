@@ -216,7 +216,11 @@ export class SpeedDialActionsComponent implements AfterContentInit {
   private getTranslateFunction(value: string): string {
     const dir = this._parent.direction;
     const translateFn = (dir === 'up' || dir === 'down') ? 'translateY' : 'translateX';
-    const sign = (dir === 'down' || dir === 'right') ? '-' : '';
+    const isRtl = typeof document !== 'undefined' && document.documentElement.dir === 'rtl';
+    let sign = (dir === 'down' || dir === 'right') ? '-' : '';
+    if (isRtl && (dir === 'left' || dir === 'right')) {
+      sign = sign === '-' ? '' : '-';
+    }
     return translateFn + '(' + sign + value + ')';
   }
 

@@ -9,7 +9,7 @@
     #carouselList
     class="carousel-list"
     role="listbox"
-    [style.flex-direction]="orientation === 'rtl' ? 'row-reverse' : 'row'"
+    [style.flex-direction]="flexDirection"
     [style.height]="!maintainAspectRatio ? '100%' : 'auto'"
   >
     <li
@@ -68,7 +68,7 @@
     *ngIf="!hideIndicators"
     class="carousel-indicators"
     tabindex="-1"
-    [style.flex-direction]="orientation === 'rtl' ? 'row-reverse' : 'row'"
+    [style.flex-direction]="flexDirection"
   >
     <button
       *ngFor="let slide of slidesList; let i = index"

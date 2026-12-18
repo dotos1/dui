@@ -154,7 +154,7 @@ speed-dial {
             }
 
             & speed-dial-actions {
-                @include speed-dial-actions(horizontal, normal, row-reverse, 2, 1, right);
+                @include speed-dial-actions(horizontal, normal, row-reverse, 2, 1, inline-end);
             }
         }
     }
@@ -170,7 +170,7 @@ speed-dial {
                 @include speed-dial-box-order(2, 1);
             }
             & speed-dial-actions {
-                @include speed-dial-actions(horizontal, normal, row, 3, 2, left);
+                @include speed-dial-actions(horizontal, normal, row, 3, 2, inline-start);
             }
         }
     }
@@ -218,7 +218,7 @@ speed-dial {
                 @include speed-dial-box-order(3, 2);
             }
             & speed-dial-actions {
-                @include speed-dial-actions(horizontal, normal, row-reverse, 2, 1, right);
+                @include speed-dial-actions(horizontal, normal, row-reverse, 2, 1, inline-end);
             }
         }
     }
@@ -234,7 +234,7 @@ speed-dial {
                 @include speed-dial-box-order(2, 1);
             }
             & speed-dial-actions {
-                @include speed-dial-actions(horizontal, normal, row, 3, 2, left);
+                @include speed-dial-actions(horizontal, normal, row, 3, 2, inline-start);
             }
         }
     }
