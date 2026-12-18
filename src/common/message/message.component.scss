@@ -16,9 +16,5 @@
   }
 }
 .dui-message-icon {
-  margin-right: 16px;
-  ::ng-deep [dir='rtl'] & {
-    margin-left: 16px;
-    margin-right: 0;
-  }
+  margin-inline-end: 16px;
 }

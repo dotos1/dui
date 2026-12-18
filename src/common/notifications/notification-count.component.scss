@@ -24,10 +24,8 @@ $dui-notification-content-size: 40px !default;
   z-index: 1;
 
   &.dui-notification-center-x {
-    margin-left: auto;
-    margin-right: auto;
-    left: 0;
-    right: 0;
+    margin-inline: auto;
+    inset-inline: 0;
   }
 
   &.dui-notification-center-y {
@@ -46,11 +44,11 @@ $dui-notification-content-size: 40px !default;
   }
 
   &.dui-notification-before {
-    left: 0;
+    inset-inline-start: 0;
   }
 
   &.dui-notification-after {
-    right: 0;
+    inset-inline-end: 0;
   }
 
   &.dui-notification-no-count {
@@ -66,35 +64,11 @@ $dui-notification-content-size: 40px !default;
     }
 
     &.dui-notification-before {
-      left: 8px;
+      inset-inline-start: 8px;
     }
 
     &.dui-notification-after {
-      right: 8px;
-    }
-  }
-
-  ::ng-deep [dir='rtl'] & {
-    &.dui-notification-before {
-      right: 0;
-      left: auto;
-    }
-
-    &.dui-notification-after {
-      left: 0;
-      right: auto;
-    }
-
-    &.dui-notification-no-count {
-      &.dui-notification-before {
-        right: 8px;
-        left: auto;
-      }
-
-      &.dui-notification-after {
-        left: 8px;
-        right: auto;
-      }
+      inset-inline-end: 8px;
     }
   }
 }

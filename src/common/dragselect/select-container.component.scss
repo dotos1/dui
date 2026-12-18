@@ -12,6 +12,7 @@
   transform: translateZ(0);
   box-sizing: border-box;
   position: absolute;
+  /* rtl-keep: 框选矩形由 TS 按视口/容器物理坐标写入 style.left，需保持物理左基准 */
   left: 0;
   top: 0;
   width: 0;
