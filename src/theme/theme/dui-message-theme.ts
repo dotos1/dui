@@ -56,7 +56,7 @@ export function duiMessageTheme(theme: Theme): Object {
       'min-height': px52 + " !important"
     },
     '.dui-message-icon': {
-      'margin-right': px16 + " !important",
+      'margin-inline-end': px16 + " !important",
     }
   }
 }

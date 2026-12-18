@@ -47,10 +47,7 @@ export function duiExpansionPanelTheme(theme: Theme): Object {
       "padding": " 0 " + px24 + " !important"
     },
     ".expansion-panel-header-title,.expansion-panel-header-description": {
-      "margin-right": px16 + " !important",
-      "[dir='rtl'] &": {
-        " margin-left": px16 + " !important",
-      }
+      "margin-inline-end": px16 + " !important",
     },
     ".expansion-panel-body": {
       "padding": " 0 " + px24 + " " + px16 + " !important"
@@ -59,19 +56,14 @@ export function duiExpansionPanelTheme(theme: Theme): Object {
       "margin": px16 + " 0" + " !important"
     },
     ".dui-action-row": {
-      "padding": px16 + " " + px8 + " " + px16 + " " + px24 + " !important",
+      "padding-block": px16 + " !important",
+      "padding-inline": px24 + " " + px8 + " !important",
       "button.dui-button": {
-        "margin-left": px8 + " !important",
-        "[dir='rtl'] &": {
-          "margin-right": px8 + " !important"
-        }
+        "margin-inline-start": px8 + " !important",
       }
     },
     ".dui-action-row  button.dui-button": {
-      "margin-left": px8 + " !important",
-      "[dir='rtl'] &": {
-        "margin-right": px8 + " !important"
-      }
+      "margin-inline-start": px8 + " !important",
     }
   };
 }

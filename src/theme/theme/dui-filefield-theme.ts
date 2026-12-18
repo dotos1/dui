@@ -23,22 +23,17 @@ export function duiFileFieldTheme(theme: Theme): Object {
 
   return {
     '.dui-file-input': {
-      'margin-left': px10 + " !important",
-      'padding-left': px8 + " !important",
-      'padding-right': px8 + " !important",
+      'margin-inline-start': px10 + " !important",
+      'padding-inline': px8 + " !important",
     },
     '.dui-file-upload': {
-      'padding-left': px8 + " !important",
-      'padding-right': px8 + " !important",
+      'padding-inline': px8 + " !important",
     },
     '.dui-file-upload-cancel': {
       'height': px24 + " !important",
       "width": px24 + " !important",
       "top": px24 + " !important",
-      "left": "-" + px12 + " !important",
-      " [dir='rtl'] &": {
-        "right": "-" + px12 + " !important"
-      },
+      "inset-inline-start": "-" + px12 + " !important",
       "mat-icon": {
         "border-radius": px12 + " !important"
       }

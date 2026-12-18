@@ -24,11 +24,11 @@ export function duiToolbarTheme(theme: Theme): Object {
     },
     ".dui-separator": {
       "border-inline-start": "1px solid "+ matColor(theme.foreground, 'divider'),
-      "border-left-color": matColor(theme.foreground, 'divider'),
+      "border-inline-start-color": matColor(theme.foreground, 'divider'),
     },
     "divider": {
-      " border-inline-start":" 1px solid "+matColor(theme.foreground, 'divider'),
-      " border-left-color":matColor(theme.foreground, 'divider'),
+      "border-inline-start": "1px solid "+matColor(theme.foreground, 'divider'),
+      "border-inline-start-color": matColor(theme.foreground, 'divider'),
     }
   }
 }

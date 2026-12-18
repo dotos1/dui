@@ -518,7 +518,7 @@ export function matCardTheme(theme: Theme): Record<string, unknown> {
     '.mat-mdc-card-header': {
       'padding-top': padOffset,
       'padding-bottom': padOffset,
-      'padding-left': padOffset,
+      'padding-inline-start': padOffset,
     },
     '.mat-mdc-card-header-text': {
       width: '100%',
