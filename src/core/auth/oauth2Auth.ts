@@ -810,10 +810,13 @@ export class Oauth2Auth  {
     const currentRefreshToken = this.authentications.oauth2.refreshToken || this.storage.get('refresh_token');
     if (!currentRefreshToken) {
         clearInterval(this.refreshTokenIntervalPolling);
-        if (this.getAccessToken()) {
+        // 仍在有效期内的访问令牌照常放行；已过期的不能当作刷新成功返回，清掉并判失败。
+        if (this.isValidAccessToken()) {
             return Promise.resolve({ access_token: this.getAccessToken() });
         }
-        return Promise.reject(new Error('No refresh token available'));
+        const noRefreshError = new Error('No refresh token available');
+        this.failRefresh();
+        return Promise.reject(noRefreshError);
     }
 
     let oauth2 = this.config.getSettings('oauth2');
@@ -838,26 +841,33 @@ export class Oauth2Auth  {
             { headers: headers }
         ).toPromise().then(
             (data: { access_token?: string; expires_in?: number; refresh_token?: string }) => {
+                if (!data || !data.access_token) {
+                    this.failRefresh();
+                    reject(new Error('Refresh response has no access_token'));
+                    return;
+                }
                 this.setToken(data.access_token, data.refresh_token);
 
                 this.storeAccessToken(data.access_token, data.expires_in, data.refresh_token);
                 resolve(data);
             },
             (error) => {
-                if (error && (error.status === 401 || error.status === 400)) {
-                    // When auth server has non-rotating refresh_token (reuse-refresh-tokens=true)
-                    // with a shorter TTL (e.g. 20m) than the user's active session (lockScreenMinutes=480m),
-                    // refresh_token eventually returns 400 invalid_grant. Stop polling refresh_token,
-                    // but DO NOT call logOut() or wipe access_token while the user has an active session!
+                const rejected = error && (error.status === 401 || error.status === 400);
+                if (rejected) {
+                    // refresh_token 已失效（如 reuse-refresh-tokens 下比会话短的 TTL）：停止轮询并丢弃它。
                     clearInterval(this.refreshTokenIntervalPolling);
                     this.storage.remove('refresh_token');
                     this.authentications.oauth2.refreshToken = null;
-                    if (this.getAccessToken()) {
+                    if (this.isValidAccessToken()) {
+                        // 访问令牌仍在有效期内，用户会话继续，不登出。
                         resolve({ access_token: this.getAccessToken() });
                         return;
                     }
-                    this.logOut();
-                    this.subject.next('unauthorized');
+                }
+                // 访问令牌已过期：不把过期旧令牌当成功返回，清掉本地令牌。
+                // 网络抖动 / 5xx 且令牌仍有效时保留，交给轮询重试。
+                if (rejected || !this.isValidAccessToken()) {
+                    this.failRefresh();
                 }
                 reject(error);
             });
@@ -867,6 +877,14 @@ export class Oauth2Auth  {
     });
     return this.refreshTokenPromise;
 }
+
+  /**
+   * 刷新失败收尾：清除本地 access_token / refresh_token / 过期时间等（沿用 logOut），并通知 unauthorized。
+   */
+  private failRefresh() {
+    this.logOut();
+    this.subject.next('unauthorized');
+  }
 
     /**
      * Executes `universalBtoa` to handle universal btoa.
