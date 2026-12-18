@@ -278,7 +278,10 @@ export class LayoutComponent
    * @zh 获取当前目录（`dir: 'ltr' | 'rtl'`）。
    */
   get dir(): 'ltr' | 'rtl' {
-    return this._dir;
+    if (this._dir) {
+      return this._dir;
+    }
+    return typeof document !== 'undefined' && document.documentElement.dir === 'rtl' ? 'rtl' : 'ltr';
   }
 
   /**
@@ -374,7 +377,7 @@ export class LayoutComponent
    * Property `_dir` (`"ltr" | "rtl"`) storing dir (default: `'ltr'`).
    * @zh 属性 `_dir`（类型：`"ltr" | "rtl"`），用于存储或配置目录（默认值：`'ltr'`）。
    */
-  private _dir: 'ltr' | 'rtl' = 'ltr';
+  private _dir?: 'ltr' | 'rtl';
 
   /**
    * Property `_gutterDblClickDuration` (`number`) storing gutter dbl click duration (default: `0`).
