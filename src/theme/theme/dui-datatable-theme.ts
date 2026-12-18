@@ -123,7 +123,7 @@ export function duiDataTableTheme(theme: Theme): Object {
       'background': borderColor
     },
     '.dui-datatable .datatable-header .resize-handle': {
-      'border-inline-end': 'solid 1px ' + borderColor
+      'border-inline-end': 'solid 1px' + borderColor
     },
     '.dui-datatable .datatable-body .datatable-row-detail': {
       'background': panelBackgroundColor

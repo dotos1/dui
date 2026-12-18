@@ -987,14 +987,19 @@ export class MatDatetimepickerCalendar<D> implements AfterContentInit, OnDestroy
   }
 
   /**
-   * Executes `calendarState` to handle calendar state.
-   * @zh 执行 `calendarState`，用于日历状态。
-   * @param direction - direction parameter (`string`) / 方向参数（`string`）
+   * Whether the document is laid out right-to-left (`<html dir="rtl">`).
+   * @zh 文档是否为从右到左布局（`<html dir="rtl">`）。
+   * @returns Result of type `boolean` / 类型为 `boolean` 的返回值
    */
   private _isRtl(): boolean {
     return typeof document !== 'undefined' && document.documentElement.dir === 'rtl';
   }
 
+  /**
+   * Executes `calendarState` to handle calendar state.
+   * @zh 执行 `calendarState`，用于日历状态。
+   * @param direction - direction parameter (`string`) / 方向参数（`string`）
+   */
   private calendarState(direction: string): void {
     if (this._isRtl() && (direction === 'left' || direction === 'right')) {
       this._calendarState = direction === 'left' ? 'right' : 'left';
