@@ -12,6 +12,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatSelectModule } from '@angular/material/select';
 
 import { ColorPickerModule } from '@dotos1/dui/common/matcolorpicker';
+import { TranslateModule } from '@dotos1/dui/translator';
 
 import { ThemeSettingsComponent } from './theme-settings.component';
 
@@ -29,6 +30,7 @@ import { ThemeSettingsComponent } from './theme-settings.component';
     MatIconModule,
     MatSelectModule,
     ColorPickerModule,
+    TranslateModule,
   ],
   exports: [ThemeSettingsComponent],
 })

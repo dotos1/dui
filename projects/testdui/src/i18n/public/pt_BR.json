@@ -93,5 +93,23 @@
     "STEP5_P2": "Sempre limpe assinaturas Observable de longa duração no ngOnDestroy usando takeUntil(this.destroy$) para evitar vazamentos de memória, e prefira ChangeDetectionStrategy.OnPush para componentes de alta frequência:",
     "STEP5_H3": "JSDoc bilíngue (@zh) e geração automática de documentação",
     "STEP5_P3": "Documente todas as classes, interfaces, enums, funções e membros públicos exportados com JSDoc em inglês mais uma tag @zh em chinês e depois execute npm run docs:generate para atualizar o portal de documentação:"
+  },
+  "THEME_SETTINGS": {
+    "TITLE": "Configurações de tema",
+    "CLOSE": "Fechar configurações de tema",
+    "APPEARANCE": "Modo de aparência",
+    "PRIMARY": "Cor primária",
+    "ACCENT": "Cor de destaque",
+    "WARN": "Cor de alerta",
+    "FORM_STYLE": "Estilo de formulário",
+    "RESET": "Restaurar padrões",
+    "TYPE_LIGHT": "Claro",
+    "TYPE_DARK": "Escuro",
+    "TYPE_DARKBLUE": "Azul escuro",
+    "FORM_FILL": "Preenchido",
+    "FORM_OUTLINE": "Contorno"
+  },
+  "DEMO_COLOR": {
+    "COLOR": "Cor"
   }
 }

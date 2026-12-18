@@ -43,7 +43,7 @@
         </svg>
       </a>
 
-      <button mat-icon-button (click)="themeSidenav.toggle()" aria-label="主题设置" matTooltip="主题设置">
+      <button mat-icon-button (click)="themeSidenav.toggle()" [attr.aria-label]="'THEME_SETTINGS.TITLE' | translate" [matTooltip]="'THEME_SETTINGS.TITLE' | translate">
         <mat-icon>tune</mat-icon>
       </button>
     </mat-toolbar>

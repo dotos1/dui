@@ -93,5 +93,23 @@
     "STEP5_P2": "長期間の Observable 購読は ngOnDestroy で takeUntil(this.destroy$) を使って必ず解除し、メモリリークを防いでください。更新頻度の高いコンポーネントには ChangeDetectionStrategy.OnPush を推奨します：",
     "STEP5_H3": "バイリンガル JSDoc（@zh）とドキュメントの自動生成",
     "STEP5_P3": "エクスポートするすべてのクラス、インターフェース、列挙型、関数、公開メンバーに英語の JSDoc と中国語の @zh タグを書き、npm run docs:generate を実行してドキュメントポータルを更新してください："
+  },
+  "THEME_SETTINGS": {
+    "TITLE": "テーマ設定",
+    "CLOSE": "テーマ設定を閉じる",
+    "APPEARANCE": "外観モード",
+    "PRIMARY": "プライマリカラー",
+    "ACCENT": "アクセントカラー",
+    "WARN": "警告カラー",
+    "FORM_STYLE": "フォームスタイル",
+    "RESET": "デフォルトに戻す",
+    "TYPE_LIGHT": "ライト",
+    "TYPE_DARK": "ダーク",
+    "TYPE_DARKBLUE": "ダークブルー",
+    "FORM_FILL": "塗りつぶし",
+    "FORM_OUTLINE": "アウトライン"
+  },
+  "DEMO_COLOR": {
+    "COLOR": "色"
   }
 }

@@ -93,5 +93,23 @@
     "STEP5_P2": "메모리 누수를 막으려면 수명이 긴 Observable 구독을 ngOnDestroy에서 takeUntil(this.destroy$)로 항상 정리하고, 갱신이 잦은 컴포넌트에는 ChangeDetectionStrategy.OnPush를 사용하세요:",
     "STEP5_H3": "이중 언어 JSDoc(@zh)과 문서 자동 생성",
     "STEP5_P3": "내보내는 모든 클래스, 인터페이스, 열거형, 함수, 공개 멤버에 영어 JSDoc과 중국어 @zh 태그를 작성한 뒤 npm run docs:generate를 실행해 문서 포털을 갱신하세요:"
+  },
+  "THEME_SETTINGS": {
+    "TITLE": "테마 설정",
+    "CLOSE": "테마 설정 닫기",
+    "APPEARANCE": "외관 모드",
+    "PRIMARY": "기본 색상 (Primary)",
+    "ACCENT": "보조 색상 (Accent)",
+    "WARN": "경고 색상 (Warn)",
+    "FORM_STYLE": "양식 스타일",
+    "RESET": "기본값 복원",
+    "TYPE_LIGHT": "라이트 (Light)",
+    "TYPE_DARK": "다크 (Dark)",
+    "TYPE_DARKBLUE": "다크 블루 (Dark Blue)",
+    "FORM_FILL": "채우기 (Fill)",
+    "FORM_OUTLINE": "외곽선 (Outline)"
+  },
+  "DEMO_COLOR": {
+    "COLOR": "색상"
   }
 }

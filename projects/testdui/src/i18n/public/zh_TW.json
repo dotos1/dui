@@ -93,5 +93,23 @@
     "STEP5_P2": "所有長生命週期 Observable 訂閱必須在 ngOnDestroy 中通過 takeUntil(this.destroy$) 清理，防止內存洩漏；高頻算繪元件推薦開啟 ChangeDetectionStrategy.OnPush：",
     "STEP5_H3": "中英雙語 JSDoc (@zh) 與檔件自動生成",
     "STEP5_P3": "所有匯出的類、介面、列舉、函數及公共成員均須編寫英檔主注釋與 @zh 中檔標籤，修改後執行 npm run docs:generate 即可同步更新檔件站資料："
+  },
+  "THEME_SETTINGS": {
+    "TITLE": "佈景主題設定",
+    "CLOSE": "關閉佈景主題設定",
+    "APPEARANCE": "外觀模式",
+    "PRIMARY": "主色 Primary",
+    "ACCENT": "輔助色 Accent",
+    "WARN": "警示色 Warn",
+    "FORM_STYLE": "表單風格",
+    "RESET": "恢復預設",
+    "TYPE_LIGHT": "淺色 Light",
+    "TYPE_DARK": "深色 Dark",
+    "TYPE_DARKBLUE": "深藍 Dark Blue",
+    "FORM_FILL": "填充 Fill",
+    "FORM_OUTLINE": "描邊 Outline"
+  },
+  "DEMO_COLOR": {
+    "COLOR": "顏色"
   }
 }

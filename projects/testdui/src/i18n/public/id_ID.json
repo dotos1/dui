@@ -93,5 +93,23 @@
     "STEP5_P2": "Selalu bersihkan langganan Observable yang berumur panjang di ngOnDestroy dengan takeUntil(this.destroy$) untuk mencegah kebocoran memori, dan utamakan ChangeDetectionStrategy.OnPush untuk komponen berfrekuensi tinggi:",
     "STEP5_H3": "JSDoc Dwibahasa (@zh) & Pembuatan Dokumen Otomatis",
     "STEP5_P3": "Dokumentasikan semua kelas, antarmuka, enum, fungsi, dan anggota publik yang diekspor dengan JSDoc berbahasa Inggris plus tag @zh berbahasa Tionghoa, lalu jalankan npm run docs:generate untuk memperbarui portal dokumentasi:"
+  },
+  "THEME_SETTINGS": {
+    "TITLE": "Pengaturan tema",
+    "CLOSE": "Tutup pengaturan tema",
+    "APPEARANCE": "Mode tampilan",
+    "PRIMARY": "Warna utama",
+    "ACCENT": "Warna aksen",
+    "WARN": "Warna peringatan",
+    "FORM_STYLE": "Gaya formulir",
+    "RESET": "Kembalikan ke bawaan",
+    "TYPE_LIGHT": "Terang",
+    "TYPE_DARK": "Gelap",
+    "TYPE_DARKBLUE": "Biru tua",
+    "FORM_FILL": "Isian",
+    "FORM_OUTLINE": "Garis tepi"
+  },
+  "DEMO_COLOR": {
+    "COLOR": "Warna"
   }
 }

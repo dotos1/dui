@@ -93,5 +93,23 @@
     "STEP5_P2": "Räumen Sie langlebige Observable-Abonnements in ngOnDestroy immer mit takeUntil(this.destroy$) auf, um Speicherlecks zu vermeiden, und bevorzugen Sie ChangeDetectionStrategy.OnPush für häufig aktualisierte Komponenten:",
     "STEP5_H3": "Zweisprachiges JSDoc (@zh) & automatische Doku-Generierung",
     "STEP5_P3": "Dokumentieren Sie alle exportierten Klassen, Interfaces, Enums, Funktionen und öffentlichen Member mit englischem JSDoc plus einem chinesischen @zh-Tag und führen Sie dann npm run docs:generate aus, um das Dokumentationsportal zu aktualisieren:"
+  },
+  "THEME_SETTINGS": {
+    "TITLE": "Design-Einstellungen",
+    "CLOSE": "Design-Einstellungen schließen",
+    "APPEARANCE": "Darstellungsmodus",
+    "PRIMARY": "Primärfarbe",
+    "ACCENT": "Akzentfarbe",
+    "WARN": "Warnfarbe",
+    "FORM_STYLE": "Formularstil",
+    "RESET": "Auf Standard zurücksetzen",
+    "TYPE_LIGHT": "Hell",
+    "TYPE_DARK": "Dunkel",
+    "TYPE_DARKBLUE": "Dunkelblau",
+    "FORM_FILL": "Ausgefüllt",
+    "FORM_OUTLINE": "Umriss"
+  },
+  "DEMO_COLOR": {
+    "COLOR": "Farbe"
   }
 }

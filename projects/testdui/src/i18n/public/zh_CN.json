@@ -1,11 +1,11 @@
 {
   "Assets": {
-    "FONT":{
+    "FONT": {
       "default": "默认",
       "environmental": "环境",
-      "geology":"地理",
-      "oil-gas":"油气",
-      "public":"公共"
+      "geology": "地理",
+      "oil-gas": "油气",
+      "public": "公共"
     }
   },
   "NAV": {
@@ -24,7 +24,6 @@
     "STAT_CATEGORIES_LABEL": "个功能分类",
     "STAT_DOCS_LABEL": "成员级中英双语 API 文档",
     "STAT_EXAMPLES_LABEL": "个可交互示例",
-
     "ECOSYSTEM_TITLE": "DUI 在 Dotos 生态中的定位",
     "ECOSYSTEM_LEAD": "DUI 并非孤立的开源组件库，而是 Dotos 低代码架构平台的前端基石。Dotos 由北京商典信息科技有限公司推出，帮助企业快速完成软件开发、数据治理、数据集成与 AI 智能应用搭建；DUI 提供这一切背后的基础 UI 能力，Duix 则在 DUI 之上做了更高层的封装，服务于低代码搭建场景。",
     "DOTOS_TITLE": "Dotos",
@@ -36,10 +35,8 @@
     "DUIX_TITLE": "Duix",
     "DUIX_SUBTITLE": "上层业务封装",
     "DUIX_DESC": "在 DUI 之上进一步封装，面向低代码搭建场景提供更高层的业务组件与页面级能力，是 Dotos 低代码引擎的前端呈现层。",
-
     "FEATURES_TAB": "核心特点",
     "REASONS_TAB": "为什么选择 DUI",
-
     "FEATURE_1_TITLE": "覆盖全面的组件体系",
     "FEATURE_1_DESC": "96 个可独立引入的二级入口模块，涵盖表单、数据表格、树形控件、拖拽排序、对话框、终端、富文本、代码编辑器等企业级场景，按 15 个分类组织，按需引入。",
     "FEATURE_2_TITLE": "完整的中英双语文档",
@@ -52,7 +49,6 @@
     "FEATURE_5_DESC": "所有示例代码与用法片段均通过 dui-highlight 组件渲染，支持语法高亮与一键复制，阅读体验与 material.angular.dev 一致。",
     "FEATURE_6_TITLE": "TypeScript 优先",
     "FEATURE_6_DESC": "严格模式下开发，配合 Angular CLI 多入口打包，编辑器可获得完整的类型提示与自动补全。",
-
     "REASON_1_TITLE": "开箱即用，减少重复造轮子",
     "REASON_1_DESC": "从表单校验、颜色选择器到 Monaco/终端/流程图等重型组件一应俱全，省去自行选型、拼装第三方库的成本。",
     "REASON_2_TITLE": "文档即代码，长期可维护",
@@ -65,7 +61,6 @@
     "REASON_5_DESC": "DUI 是 Dotos 低代码平台的底层技术栈，若未来需要更高层的搭建能力，可直接升级到 Duix 或接入 Dotos 低代码引擎，无需推倒重来。",
     "REASON_6_TITLE": "生产级验证，持续维护",
     "REASON_6_DESC": "作为 Dotos 平台底层技术栈的一部分，DUI 在真实企业项目中持续验证与打磨，版本迭代稳定，长期有人维护。",
-
     "QUICKSTART_TITLE": "一分钟上手",
     "QUICKSTART_LINK": "查看完整安装与快速开始指南"
   },
@@ -77,31 +72,44 @@
     "TAB3": "3. 使用组件",
     "TAB4": "4. 国际化 & 主题",
     "TAB5": "5. 开发规范与架构指南",
-
     "STEP1_H1": "安装依赖包",
     "STEP1_H2": "安装 peer dependencies",
     "STEP1_P2": "DUI 基于 Angular Material 与 CDK 构建，请确保项目中已安装以下依赖：",
-
     "STEP2_H1": "根模块基础配置",
     "STEP2_P1": "在 AppModule 中引入动画模块、国际化模块与主题配置模块：",
     "STEP2_H2": "按需引入功能模块",
     "STEP2_P2": "每个组件都是独立的二级入口，在使用到的 Feature Module 中单独引入：",
-
     "STEP3_H1": "在模板中使用",
     "STEP3_P1_PREFIX": "更多组件的完整 Inputs / Outputs / 方法说明，请前往",
     "STEP3_LINK": "组件文档",
     "STEP3_P1_SUFFIX": "查阅对应模块的 API 参考；带有\"含可交互示例\"标记的模块还提供可直接运行的 Examples 页面。",
-
     "STEP4_H1": "切换语言",
     "STEP4_P1": "DUI 内置基于 TranslationService 的多语言框架，默认提供 zh_CN / en_US 两种语言：",
     "STEP4_H2": "运行时切换主题",
     "STEP4_P2": "通过 ThemeService 可以在运行时动态修改主色、辅助色、警示色与明暗模式，无需重新构建：",
-
     "STEP5_H1": "二级入口（Secondary Entry-Point）架构规范",
     "STEP5_P1": "DUI 采用 ng-packagr 多二级入口架构，每个功能子目录均包含独立的 ng-package.json、index.ts 与 public-api.ts。跨模块依赖必须通过 @dotos1/dui/<category>/<module> 引入，严禁跨入口使用相对路径：",
     "STEP5_H2": "RxJS 订阅生命周期与 OnPush 性能规范",
     "STEP5_P2": "所有长生命周期 Observable 订阅必须在 ngOnDestroy 中通过 takeUntil(this.destroy$) 清理，防止内存泄漏；高频渲染组件推荐开启 ChangeDetectionStrategy.OnPush：",
     "STEP5_H3": "中英双语 JSDoc (@zh) 与文档自动生成",
     "STEP5_P3": "所有导出的类、接口、枚举、函数及公共成员均须编写英文主注释与 @zh 中文标签，修改后运行 npm run docs:generate 即可同步更新文档站数据："
+  },
+  "THEME_SETTINGS": {
+    "TITLE": "主题设置",
+    "CLOSE": "关闭主题设置",
+    "APPEARANCE": "外观模式",
+    "PRIMARY": "主色 Primary",
+    "ACCENT": "辅助色 Accent",
+    "WARN": "警示色 Warn",
+    "FORM_STYLE": "表单风格",
+    "RESET": "恢复默认",
+    "TYPE_LIGHT": "浅色 Light",
+    "TYPE_DARK": "深色 Dark",
+    "TYPE_DARKBLUE": "深蓝 Dark Blue",
+    "FORM_FILL": "填充 Fill",
+    "FORM_OUTLINE": "描边 Outline"
+  },
+  "DEMO_COLOR": {
+    "COLOR": "颜色"
   }
 }

@@ -93,5 +93,23 @@
     "STEP5_P2": "نظّف دائمًا اشتراكات Observable طويلة العمر في ngOnDestroy باستخدام takeUntil(this.destroy$)‎ لتجنب تسرب الذاكرة، وفضّل ChangeDetectionStrategy.OnPush للمكونات عالية التحديث:",
     "STEP5_H3": "JSDoc ثنائي اللغة (@zh) وتوليد المستندات تلقائيًا",
     "STEP5_P3": "وثّق جميع الأصناف والواجهات والتعدادات والدوال والأعضاء العامة المصدَّرة بـ JSDoc إنجليزي مع وسم ‎@zh‎ صيني، ثم شغّل npm run docs:generate لتحديث بوابة المستندات:"
+  },
+  "THEME_SETTINGS": {
+    "TITLE": "إعدادات السمة",
+    "CLOSE": "إغلاق إعدادات السمة",
+    "APPEARANCE": "وضع المظهر",
+    "PRIMARY": "اللون الأساسي (Primary)",
+    "ACCENT": "اللون التكميلي (Accent)",
+    "WARN": "لون التحذير (Warn)",
+    "FORM_STYLE": "نمط النموذج",
+    "RESET": "استعادة الافتراضي",
+    "TYPE_LIGHT": "فاتح (Light)",
+    "TYPE_DARK": "داكن (Dark)",
+    "TYPE_DARKBLUE": "أزرق داكن (Dark Blue)",
+    "FORM_FILL": "تعبئة (Fill)",
+    "FORM_OUTLINE": "إطار خارجي (Outline)"
+  },
+  "DEMO_COLOR": {
+    "COLOR": "اللون"
   }
 }
