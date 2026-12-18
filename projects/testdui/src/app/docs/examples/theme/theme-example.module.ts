@@ -11,6 +11,7 @@ import { MatCardModule } from '@angular/material/card';
 import { Subject } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
 import { DotosConfigService, ThemeService } from '@dotos1/dui/theme';
+import { TranslateModule } from '@dotos1/dui/translator';
 import { HighlightModule } from '@dotos1/dui/ux/highlight';
 
 /**
@@ -20,28 +21,28 @@ import { HighlightModule } from '@dotos1/dui/ux/highlight';
 @Component({
   selector: 'app-theme-example',
   template: `
-    <h2>运行时主题切换示例 (ThemeService / DotosConfigService)</h2>
-    <p>点击下方按钮即可在运行时切换明暗模式与主题色板（无需重新编译样式表）：</p>
+    <h2>{{ 'EXAMPLES.THEME.TITLE' | translate }}</h2>
+    <p>{{ 'EXAMPLES.THEME.DESC' | translate }}</p>
 
     <div style="display:flex; flex-wrap:wrap; gap:12px; margin-bottom:16px;">
-      <button mat-raised-button (click)="setMode('light')">浅色模式 (Light)</button>
-      <button mat-raised-button (click)="setMode('dark')">深色模式 (Dark)</button>
-      <button mat-raised-button (click)="setMode('darkblue')">深蓝模式 (Dark Blue)</button>
-      <button mat-stroked-button color="primary" (click)="setPalette('blue-500', 'orange-500')">经典蓝橙</button>
-      <button mat-stroked-button color="accent" (click)="setPalette('teal-500', 'amber-500')">青色琥珀</button>
-      <button mat-stroked-button color="warn" (click)="resetTheme()">重置默认主题</button>
+      <button mat-raised-button (click)="setMode('light')">{{ 'EXAMPLES.THEME.MODE_LIGHT' | translate }}</button>
+      <button mat-raised-button (click)="setMode('dark')">{{ 'EXAMPLES.THEME.MODE_DARK' | translate }}</button>
+      <button mat-raised-button (click)="setMode('darkblue')">{{ 'EXAMPLES.THEME.MODE_DARKBLUE' | translate }}</button>
+      <button mat-stroked-button color="primary" (click)="setPalette('blue-500', 'orange-500')">{{ 'EXAMPLES.THEME.PALETTE_BLUE_ORANGE' | translate }}</button>
+      <button mat-stroked-button color="accent" (click)="setPalette('teal-500', 'amber-500')">{{ 'EXAMPLES.THEME.PALETTE_TEAL_AMBER' | translate }}</button>
+      <button mat-stroked-button color="warn" (click)="resetTheme()">{{ 'EXAMPLES.THEME.RESET' | translate }}</button>
     </div>
 
     <mat-card style="margin-bottom:16px; max-width:520px;">
       <mat-card-content>
-        <div><strong>当前模式：</strong> <code>{{ currentTheme?.type }}</code></div>
-        <div><strong>主色 (Primary)：</strong> <code>{{ currentTheme?.primary }}</code></div>
-        <div><strong>辅助色 (Accent)：</strong> <code>{{ currentTheme?.accent }}</code></div>
-        <div><strong>警示色 (Warn)：</strong> <code>{{ currentTheme?.warn }}</code></div>
+        <div><strong>{{ 'EXAMPLES.THEME.CURRENT_MODE' | translate }}</strong> <code>{{ currentTheme?.type }}</code></div>
+        <div><strong>{{ 'EXAMPLES.THEME.PRIMARY_LABEL' | translate }}</strong> <code>{{ currentTheme?.primary }}</code></div>
+        <div><strong>{{ 'EXAMPLES.THEME.ACCENT_LABEL' | translate }}</strong> <code>{{ currentTheme?.accent }}</code></div>
+        <div><strong>{{ 'EXAMPLES.THEME.WARN_LABEL' | translate }}</strong> <code>{{ currentTheme?.warn }}</code></div>
       </mat-card-content>
     </mat-card>
 
-    <h3>示例代码</h3>
+    <h3>{{ 'EXAMPLES.COMMON.EXAMPLE_CODE' | translate }}</h3>
     <dui-highlight [content]="exampleSource" [codeLang]="'typescript'" [copyCodeToClipboard]="true"></dui-highlight>
   `,
   standalone: false,
@@ -155,6 +156,6 @@ const routes: Routes = [{ path: '', component: ThemeExampleComponent }];
  */
 @NgModule({
   declarations: [ThemeExampleComponent],
-  imports: [CommonModule, MatButtonModule, MatCardModule, HighlightModule, RouterModule.forChild(routes)],
+  imports: [CommonModule, MatButtonModule, MatCardModule, TranslateModule, HighlightModule, RouterModule.forChild(routes)],
 })
 export class ThemeExampleModule {}

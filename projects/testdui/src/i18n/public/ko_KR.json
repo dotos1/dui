@@ -300,5 +300,187 @@
       "TITLE": "@dotos/dui 라이브 예제 · {{moduleId}}",
       "DESC": "{{title}} (testdui 라이브 코드 샌드박스에서 내보냄, 원본 모듈 {{importPath}})"
     }
+  },
+  "EXAMPLES": {
+    "COMMON": {
+      "EXAMPLE_CODE": "예제 코드",
+      "LAST_CLICKED": "최근 클릭: ",
+      "LAST_SELECTED": "최근 선택: ",
+      "NOT_CLICKED": "(아직 클릭하지 않음)",
+      "NOT_OPERATED": "(아직 작업 없음)",
+      "EDIT": "편집",
+      "DELETE": "삭제"
+    },
+    "BREADCRUMBS": {
+      "TITLE": "브레드크럼 탐색 예제 (dui-breadcrumbs)",
+      "SEP_DEFAULT": "기본 화살표 (chevron_right)",
+      "SEP_NEXT": "다음 화살표 (navigate_next)",
+      "SEP_DOUBLE": "가는 화살표 (arrow_forward_ios)",
+      "ACTIVE_NODE": "현재 클릭한 경로 노드: "
+    },
+    "BUTTON": {
+      "TITLE": "버튼 예제",
+      "PRIMARY": "기본 버튼",
+      "TEXT": "텍스트 버튼",
+      "ICON": "아이콘 버튼"
+    },
+    "CARDVIEW": {
+      "TITLE": "카드 뷰 예제 (dui-card-view)",
+      "ALLOW_INLINE_EDIT": "인라인 편집 허용 (editable = {{editable}})",
+      "APP_NAME": "애플리케이션 이름",
+      "MODULE": "소속 모듈",
+      "ENABLE_AUDIT": "감사 로그 활성화"
+    },
+    "COLLAPSIBLE": {
+      "TITLE": "접이식 패널 예제",
+      "DESC": "제목 옆의 화살표 아이콘을 클릭하여 내용을 펼치거나 접습니다:",
+      "TOGGLE_TITLE": "여기를 클릭하여 펼치기/접기",
+      "CONTENT": "접고 펼칠 수 있는 콘텐츠 영역입니다."
+    },
+    "COMMAND_PALETTE": {
+      "TITLE": "명령 팔레트 예제",
+      "HINT": "Ctrl/Cmd + K를 눌러 명령 팔레트를 열고(Esc로 닫기) \"새 파일\" 또는 \"저장\"을 검색해 보세요.",
+      "LAST_EXECUTED": "최근 실행: ",
+      "NOT_EXECUTED": "(아직 실행되지 않음)",
+      "GROUP_ACTIONS": "작업",
+      "NEW_FILE": "새 파일",
+      "SAVE": "저장",
+      "OPEN_ANGULAR": "Angular 공식 사이트 열기"
+    },
+    "CONTAINER": {
+      "TITLE": "패널 / 탭 예제",
+      "TAB_1": "탭 1",
+      "TAB_2": "탭 2",
+      "TAB_3": "탭 3",
+      "TAB_1_CONTENT": "첫 번째 탭의 내용입니다.",
+      "TAB_2_CONTENT": "두 번째 탭의 내용입니다.",
+      "TAB_3_CONTENT": "세 번째 탭의 내용입니다."
+    },
+    "CONTEXT_MENU": {
+      "TITLE": "컨텍스트 메뉴 예제",
+      "HINT": "이 영역 안에서 마우스 오른쪽 버튼을 클릭하세요",
+      "COPY": "복사",
+      "PASTE": "붙여넣기"
+    },
+    "DATATABLE": {
+      "TITLE": "데이터 테이블 예제",
+      "COL_NAME": "이름",
+      "COL_ROLE": "역할",
+      "COL_AGE": "나이"
+    },
+    "DIALOGS": {
+      "TITLE": "대화상자 예제",
+      "OPEN_ALERT": "알림 대화상자 열기",
+      "OPEN_CONFIRM": "확인 대화상자 열기",
+      "LAST_RESULT": "최근 결과: ",
+      "ALERT_TITLE": "알림",
+      "ALERT_MESSAGE": "알림 대화상자 예제입니다.",
+      "ALERT_CLOSED": "알림 대화상자가 닫혔습니다",
+      "CONFIRM_TITLE": "확인",
+      "CONFIRM_MESSAGE": "이 작업을 실행하시겠습니까?",
+      "CONFIRMED": "사용자가 확인을 클릭했습니다",
+      "CANCELLED": "사용자가 취소했습니다"
+    },
+    "DOCK_LAYOUT": {
+      "TITLE": "도킹 레이아웃 예제",
+      "PANEL_CONTENT": "도킹 패널 내용: {{label}}",
+      "LEFT_PANEL": "왼쪽 패널",
+      "RIGHT_PANEL": "오른쪽 패널"
+    },
+    "FORM": {
+      "TITLE": "동적 폼 예제",
+      "LEVEL": "등급",
+      "LEVEL_LOW": "낮음",
+      "LEVEL_MEDIUM": "중간",
+      "LEVEL_HIGH": "높음"
+    },
+    "HIGHLIGHT": {
+      "TITLE": "구문 강조 및 원클릭 복사 예제 (dui-highlight)",
+      "COPY_CODE": "코드 복사",
+      "COPIED_EXCL": "복사되었습니다!",
+      "USAGE_CODE": "사용 코드"
+    },
+    "LAYOUT": {
+      "TITLE": "분할 패널 레이아웃 예제 (dui-layout / dui-split-area)",
+      "TOGGLE_DIRECTION": "방향 전환 (현재: {{direction}})",
+      "DIR_HORIZONTAL": "가로",
+      "DIR_VERTICAL": "세로",
+      "LAST_SIZES": "최근 드래그 비율: ",
+      "NAV_AREA": "내비게이션 영역 (30%)",
+      "NAV_DESC": "가운데 구분선을 드래그하여 양쪽 영역의 크기를 실시간으로 조정할 수 있습니다.",
+      "MAIN_AREA": "주 작업 영역 (70%)",
+      "MAIN_DESC": "백분율(percent)과 픽셀(pixel) 모드 및 가로/세로 중첩 레이아웃을 모두 지원합니다."
+    },
+    "LOADING": {
+      "TITLE": "로딩 표시기 예제 (duiLoading 디렉티브)",
+      "TRIGGER": "로딩 시작",
+      "RESOLVE": "로딩 완료",
+      "TOGGLE_STYLE": "스타일 전환 (현재: {{style}})",
+      "STYLE_CIRCULAR": "원형",
+      "STYLE_LINEAR": "선형",
+      "CARD_TITLE": "비즈니스 데이터 카드",
+      "CARD_DESC": "duiLoadingUntil이 false이면 컨테이너 위에 로딩 오버레이가 표시되고, true가 되면 상호작용이 자동으로 복구됩니다."
+    },
+    "MENU": {
+      "TITLE": "메뉴 바 예제",
+      "FILE": "파일",
+      "NEW": "새로 만들기",
+      "OPEN": "열기",
+      "EXIT": "종료",
+      "UNDO": "실행 취소",
+      "REDO": "다시 실행"
+    },
+    "PAGING": {
+      "TITLE": "페이징 바 예제 (dui-paging-bar)",
+      "STATUS": "현재 페이지: {{page}} / {{maxPage}}, 표시 행 범위: {{fromRow}} - {{toRow}} (총 {{total}}건)"
+    },
+    "SEARCH_BOX": {
+      "TITLE": "검색 상자 예제",
+      "PLACEHOLDER": "검색할 키워드를 입력하세요...",
+      "CURRENT_QUERY": "현재 검색어: ",
+      "EMPTY": "(비어 있음)"
+    },
+    "SPEEDDIAL": {
+      "TITLE": "스피드 다이얼 버튼 예제",
+      "SHARE": "공유"
+    },
+    "THEME": {
+      "TITLE": "런타임 테마 전환 예제 (ThemeService / DotosConfigService)",
+      "DESC": "아래 버튼을 클릭하면 스타일시트를 다시 컴파일하지 않고 런타임에 명암 모드와 색상 팔레트를 전환할 수 있습니다:",
+      "MODE_LIGHT": "라이트 모드",
+      "MODE_DARK": "다크 모드",
+      "MODE_DARKBLUE": "다크 블루 모드",
+      "PALETTE_BLUE_ORANGE": "클래식 블루 & 오렌지",
+      "PALETTE_TEAL_AMBER": "틸 & 앰버",
+      "RESET": "기본 테마 재설정",
+      "CURRENT_MODE": "현재 모드:",
+      "PRIMARY_LABEL": "기본 색상:",
+      "ACCENT_LABEL": "보조 색상:",
+      "WARN_LABEL": "경고 색상:"
+    },
+    "TOASTR": {
+      "TITLE": "토스트 알림 예제",
+      "SUCCESS": "성공",
+      "SUCCESS_MSG": "작업이 성공적으로 완료되었습니다",
+      "ERROR": "오류",
+      "ERROR_MSG": "오류가 발생했습니다",
+      "INFO": "정보",
+      "INFO_MSG": "안내 메시지입니다",
+      "WARNING": "경고",
+      "WARNING_MSG": "주의해 주세요"
+    },
+    "TOPBAR": {
+      "TITLE": "상단 바 예제",
+      "DEMO_TITLE": "예제 제목",
+      "RIGHT_CONTENT": "오른쪽 콘텐츠"
+    },
+    "TRANSLATOR": {
+      "TITLE": "다국어 전환 예제 (TranslationService / TranslatePipe)",
+      "DESC": "TranslationService.use()로 언어를 동적으로 전환하면 템플릿의 | translate 파이프가 자동으로 다시 계산됩니다:",
+      "CURRENT_LANG": "현재 언어 (userLang):"
+    },
+    "TREE": {
+      "TITLE": "트리 뷰 예제"
+    }
   }
 }

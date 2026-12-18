@@ -7,6 +7,7 @@ import { CommonModule } from '@angular/common';
 import { Component, NgModule, ChangeDetectionStrategy } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import { DuiPagingModule, IPageChangeEvent } from '@dotos1/dui/data/paging';
+import { TranslateModule } from '@dotos1/dui/translator';
 import { HighlightModule } from '@dotos1/dui/ux/highlight';
 
 /**
@@ -16,7 +17,7 @@ import { HighlightModule } from '@dotos1/dui/ux/highlight';
 @Component({
   selector: 'app-paging-example',
   template: `
-    <h2>分页工具栏示例 (dui-paging-bar)</h2>
+    <h2>{{ 'EXAMPLES.PAGING.TITLE' | translate }}</h2>
     <div style="padding:12px 16px; border:1px solid rgba(128,128,128,0.25); border-radius:6px; margin-bottom:12px;">
       <dui-paging-bar
         [firstLast]="true"
@@ -27,11 +28,10 @@ import { HighlightModule } from '@dotos1/dui/ux/highlight';
       </dui-paging-bar>
     </div>
     <p>
-      当前页码：<strong>{{ currentEvent?.page || 1 }}</strong> / {{ currentEvent?.maxPage || 10 }}，
-      显示行范围：<code>{{ currentEvent?.fromRow || 1 }} - {{ currentEvent?.toRow || pageSize }}</code>（共 {{ total }} 条）
+      {{ 'EXAMPLES.PAGING.STATUS' | translate:{ page: (currentEvent?.page || 1), maxPage: (currentEvent?.maxPage || 10), fromRow: (currentEvent?.fromRow || 1), toRow: (currentEvent?.toRow || pageSize), total: total } }}
     </p>
 
-    <h3>示例代码</h3>
+    <h3>{{ 'EXAMPLES.COMMON.EXAMPLE_CODE' | translate }}</h3>
     <dui-highlight [content]="exampleSource" [codeLang]="'html'" [copyCodeToClipboard]="true"></dui-highlight>
   `,
   standalone: false,
@@ -90,6 +90,6 @@ const routes: Routes = [{ path: '', component: PagingExampleComponent }];
  */
 @NgModule({
   declarations: [PagingExampleComponent],
-  imports: [CommonModule, DuiPagingModule, HighlightModule, RouterModule.forChild(routes)],
+  imports: [CommonModule, DuiPagingModule, TranslateModule, HighlightModule, RouterModule.forChild(routes)],
 })
 export class PagingExampleModule {}

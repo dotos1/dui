@@ -7,6 +7,7 @@ import { CommonModule } from '@angular/common';
 import { Component, NgModule, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import { CommandPaletteModule, CommandPaletteService } from '@dotos1/dui/ux/command-palette';
+import { TranslateModule, TranslationService } from '@dotos1/dui/translator';
 import { HighlightModule } from '@dotos1/dui/ux/highlight';
 
 /**
@@ -16,11 +17,11 @@ import { HighlightModule } from '@dotos1/dui/ux/highlight';
 @Component({
   selector: 'app-command-palette-example',
   template: `
-    <h2>命令面板示例</h2>
-    <p>按 <code>Ctrl/Cmd + K</code> 打开命令面板（Esc 关闭），试试搜索"新建文件"或"保存"。</p>
-    <p style="margin-top:12px;">最近执行：{{ lastAction || '（尚未执行）' }}</p>
+    <h2>{{ 'EXAMPLES.COMMAND_PALETTE.TITLE' | translate }}</h2>
+    <p>{{ 'EXAMPLES.COMMAND_PALETTE.HINT' | translate }}</p>
+    <p style="margin-top:12px;">{{ 'EXAMPLES.COMMAND_PALETTE.LAST_EXECUTED' | translate }}{{ (lastAction || 'EXAMPLES.COMMAND_PALETTE.NOT_EXECUTED') | translate }}</p>
 
-    <h3>示例代码</h3>
+    <h3>{{ 'EXAMPLES.COMMON.EXAMPLE_CODE' | translate }}</h3>
     <dui-highlight [content]="exampleSource" [codeLang]="'typescript'" [copyCodeToClipboard]="true"></dui-highlight>
   `,
   standalone: false,
@@ -57,8 +58,12 @@ ngOnInit(): void {
    * Creates an instance of `CommandPaletteExampleComponent` and initializes its dependencies and internal state.
    * @zh 创建 `CommandPaletteExampleComponent` 实例，并初始化其依赖项与内部状态。
    * @param cmdPalette - Injected or initial cmd palette (`CommandPaletteService`) / 注入或传入的cmd调色板（`CommandPaletteService`）
+   * @param translation - Injected translation service (`TranslationService`) / 注入的翻译服务（`TranslationService`）
    */
-  constructor(private cmdPalette: CommandPaletteService) {}
+  constructor(
+    private cmdPalette: CommandPaletteService,
+    private translation: TranslationService
+  ) {}
 
   /**
    * Angular lifecycle hook invoked once after component or directive inputs are initialized.
@@ -68,11 +73,11 @@ ngOnInit(): void {
     this.cmdPalette.init();
     this.cmdPalette.addGroups([
       {
-        title: '操作',
+        title: this.translation.instant('EXAMPLES.COMMAND_PALETTE.GROUP_ACTIONS'),
         items: [
-          { text: '新建文件', callback: () => (this.lastAction = '新建文件') },
-          { text: '保存', callback: () => (this.lastAction = '保存') },
-          { text: '打开 Angular 官网', href: 'https://angular.dev' },
+          { text: this.translation.instant('EXAMPLES.COMMAND_PALETTE.NEW_FILE'), callback: () => (this.lastAction = 'EXAMPLES.COMMAND_PALETTE.NEW_FILE') },
+          { text: this.translation.instant('EXAMPLES.COMMAND_PALETTE.SAVE'), callback: () => (this.lastAction = 'EXAMPLES.COMMAND_PALETTE.SAVE') },
+          { text: this.translation.instant('EXAMPLES.COMMAND_PALETTE.OPEN_ANGULAR'), href: 'https://angular.dev' },
         ],
       },
     ] as any);
@@ -91,6 +96,6 @@ const routes: Routes = [{ path: '', component: CommandPaletteExampleComponent }]
  */
 @NgModule({
   declarations: [CommandPaletteExampleComponent],
-  imports: [CommonModule, CommandPaletteModule, HighlightModule, RouterModule.forChild(routes)],
+  imports: [CommonModule, CommandPaletteModule, TranslateModule, HighlightModule, RouterModule.forChild(routes)],
 })
 export class CommandPaletteExampleModule {}

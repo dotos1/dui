@@ -7,6 +7,7 @@ import { CommonModule } from '@angular/common';
 import { Component, NgModule, ChangeDetectionStrategy } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import { ContextMenuModule, ContextMenuService } from '@dotos1/dui/ui/context-menu';
+import { TranslateModule } from '@dotos1/dui/translator';
 import { HighlightModule } from '@dotos1/dui/ux/highlight';
 
 /**
@@ -16,15 +17,15 @@ import { HighlightModule } from '@dotos1/dui/ux/highlight';
 @Component({
   selector: 'app-context-menu-example',
   template: `
-    <h2>右键菜单示例</h2>
+    <h2>{{ 'EXAMPLES.CONTEXT_MENU.TITLE' | translate }}</h2>
     <div
       (contextmenu)="onContextMenu($event)"
       style="width:100%; height:160px; border:1px dashed rgba(0,0,0,.3); border-radius:4px; display:flex; align-items:center; justify-content:center;">
-      在此区域内点击鼠标右键
+      {{ 'EXAMPLES.CONTEXT_MENU.HINT' | translate }}
     </div>
-    <p style="margin-top:12px;">最近选择：{{ lastAction || '（尚未操作）' }}</p>
+    <p style="margin-top:12px;">{{ 'EXAMPLES.COMMON.LAST_SELECTED' | translate }}{{ (lastAction || 'EXAMPLES.COMMON.NOT_OPERATED') | translate }}</p>
 
-    <h3>示例代码</h3>
+    <h3>{{ 'EXAMPLES.COMMON.EXAMPLE_CODE' | translate }}</h3>
     <dui-highlight [content]="exampleSource" [codeLang]="'typescript'" [copyCodeToClipboard]="true"></dui-highlight>
   `,
   standalone: false,
@@ -75,10 +76,10 @@ onContextMenu(event: MouseEvent): void {
     this.contextMenuService.open({
       source: event,
       children: [
-        { title: '复制', handler: () => (this.lastAction = '复制') } as any,
-        { title: '粘贴', handler: () => (this.lastAction = '粘贴') } as any,
+        { title: 'EXAMPLES.CONTEXT_MENU.COPY', handler: () => (this.lastAction = 'EXAMPLES.CONTEXT_MENU.COPY') } as any,
+        { title: 'EXAMPLES.CONTEXT_MENU.PASTE', handler: () => (this.lastAction = 'EXAMPLES.CONTEXT_MENU.PASTE') } as any,
         { type: 'divider' } as any,
-        { title: '删除', handler: () => (this.lastAction = '删除') } as any,
+        { title: 'EXAMPLES.COMMON.DELETE', handler: () => (this.lastAction = 'EXAMPLES.COMMON.DELETE') } as any,
       ],
     });
   }
@@ -96,6 +97,6 @@ const routes: Routes = [{ path: '', component: ContextMenuExampleComponent }];
  */
 @NgModule({
   declarations: [ContextMenuExampleComponent],
-  imports: [CommonModule, ContextMenuModule, HighlightModule, RouterModule.forChild(routes)],
+  imports: [CommonModule, ContextMenuModule, TranslateModule, HighlightModule, RouterModule.forChild(routes)],
 })
 export class ContextMenuExampleModule {}

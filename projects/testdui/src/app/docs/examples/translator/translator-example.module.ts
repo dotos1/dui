@@ -18,8 +18,8 @@ import { HighlightModule } from '@dotos1/dui/ux/highlight';
 @Component({
   selector: 'app-translator-example',
   template: `
-    <h2>国际化多语言切换示例 (TranslationService / TranslatePipe)</h2>
-    <p>通过 <code>TranslationService.use()</code> 动态切换语言，模板中的 <code>| translate</code> 管道会自动重新求值：</p>
+    <h2>{{ 'EXAMPLES.TRANSLATOR.TITLE' | translate }}</h2>
+    <p>{{ 'EXAMPLES.TRANSLATOR.DESC' | translate }}</p>
 
     <div style="display:flex; gap:12px; margin-bottom:16px;">
       <button mat-raised-button color="primary" (click)="switchLang('zh_CN')">简体中文 (zh_CN)</button>
@@ -28,14 +28,14 @@ import { HighlightModule } from '@dotos1/dui/ux/highlight';
 
     <mat-card style="margin-bottom:16px; max-width:560px;">
       <mat-card-content>
-        <p><strong>当前语言 (userLang)：</strong> <code>{{ translation.userLang }}</code></p>
+        <p><strong>{{ 'EXAMPLES.TRANSLATOR.CURRENT_LANG' | translate }}</strong> <code>{{ translation.userLang }}</code></p>
         <p><strong>NAV.HOME：</strong> {{ 'NAV.HOME' | translate }}</p>
         <p><strong>NAV.TUTORIAL：</strong> {{ 'NAV.TUTORIAL' | translate }}</p>
         <p><strong>HOME.TAGLINE：</strong> {{ 'HOME.TAGLINE' | translate }}</p>
       </mat-card-content>
     </mat-card>
 
-    <h3>示例代码</h3>
+    <h3>{{ 'EXAMPLES.COMMON.EXAMPLE_CODE' | translate }}</h3>
     <dui-highlight [content]="exampleSource" [codeLang]="'typescript'" [copyCodeToClipboard]="true"></dui-highlight>
   `,
   standalone: false,

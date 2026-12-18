@@ -8,6 +8,7 @@ import { Component, NgModule, ChangeDetectionStrategy } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
 import { BreadcrumbsModule } from '@dotos1/dui/common/breadcrumbs';
+import { TranslateModule } from '@dotos1/dui/translator';
 import { HighlightModule } from '@dotos1/dui/ux/highlight';
 
 /**
@@ -17,11 +18,11 @@ import { HighlightModule } from '@dotos1/dui/ux/highlight';
 @Component({
   selector: 'app-breadcrumbs-example',
   template: `
-    <h2>面包屑导航示例 (dui-breadcrumbs)</h2>
+    <h2>{{ 'EXAMPLES.BREADCRUMBS.TITLE' | translate }}</h2>
     <div style="display:flex; gap:12px; align-items:center; margin-bottom:16px;">
-      <button mat-stroked-button (click)="separator = 'chevron_right'">默认箭头 (chevron_right)</button>
-      <button mat-stroked-button (click)="separator = 'navigate_next'">斜杠箭头 (navigate_next)</button>
-      <button mat-stroked-button (click)="separator = 'arrow_forward_ios'">双箭头 (arrow_forward_ios)</button>
+      <button mat-stroked-button (click)="separator = 'chevron_right'">{{ 'EXAMPLES.BREADCRUMBS.SEP_DEFAULT' | translate }}</button>
+      <button mat-stroked-button (click)="separator = 'navigate_next'">{{ 'EXAMPLES.BREADCRUMBS.SEP_NEXT' | translate }}</button>
+      <button mat-stroked-button (click)="separator = 'arrow_forward_ios'">{{ 'EXAMPLES.BREADCRUMBS.SEP_DOUBLE' | translate }}</button>
     </div>
 
     <div style="padding:12px 16px; border:1px solid rgba(128,128,128,0.25); border-radius:6px; margin-bottom:12px;">
@@ -29,9 +30,9 @@ import { HighlightModule } from '@dotos1/dui/ux/highlight';
         <a dui-breadcrumb *ngFor="let crumb of crumbs" (click)="activeCrumb = crumb">{{ crumb }}</a>
       </dui-breadcrumbs>
     </div>
-    <p>当前点击路径节点：<strong>{{ activeCrumb }}</strong></p>
+    <p>{{ 'EXAMPLES.BREADCRUMBS.ACTIVE_NODE' | translate }}<strong>{{ activeCrumb }}</strong></p>
 
-    <h3>示例代码</h3>
+    <h3>{{ 'EXAMPLES.COMMON.EXAMPLE_CODE' | translate }}</h3>
     <dui-highlight [content]="exampleSource" [codeLang]="'html'" [copyCodeToClipboard]="true"></dui-highlight>
   `,
   standalone: false,
@@ -79,6 +80,6 @@ const routes: Routes = [{ path: '', component: BreadcrumbsExampleComponent }];
  */
 @NgModule({
   declarations: [BreadcrumbsExampleComponent],
-  imports: [CommonModule, MatButtonModule, BreadcrumbsModule, HighlightModule, RouterModule.forChild(routes)],
+  imports: [CommonModule, MatButtonModule, BreadcrumbsModule, TranslateModule, HighlightModule, RouterModule.forChild(routes)],
 })
 export class BreadcrumbsExampleModule {}

@@ -300,5 +300,187 @@
       "TITLE": "مثال مباشر لـ @dotos/dui · {{moduleId}}",
       "DESC": "{{title}} (مُصدَّر من بيئة التشغيل المباشر في testdui، الوحدة المصدرية {{importPath}})"
     }
+  },
+  "EXAMPLES": {
+    "COMMON": {
+      "EXAMPLE_CODE": "مثال الشيفرة",
+      "LAST_CLICKED": "آخر نقرة: ",
+      "LAST_SELECTED": "آخر اختيار: ",
+      "NOT_CLICKED": "(لم يتم النقر بعد)",
+      "NOT_OPERATED": "(لا يوجد إجراء بعد)",
+      "EDIT": "تحرير",
+      "DELETE": "حذف"
+    },
+    "BREADCRUMBS": {
+      "TITLE": "مثال مسار التنقل (dui-breadcrumbs)",
+      "SEP_DEFAULT": "سهم افتراضي (chevron_right)",
+      "SEP_NEXT": "سهم التالي (navigate_next)",
+      "SEP_DOUBLE": "سهم رفيع (arrow_forward_ios)",
+      "ACTIVE_NODE": "عقدة المسار المحددة: "
+    },
+    "BUTTON": {
+      "TITLE": "مثال الأزرار",
+      "PRIMARY": "زر أساسي",
+      "TEXT": "زر نصي",
+      "ICON": "زر أيقونة"
+    },
+    "CARDVIEW": {
+      "TITLE": "مثال عرض بطاقة الخصائص (dui-card-view)",
+      "ALLOW_INLINE_EDIT": "السماح بالتحرير المضمن (editable = {{editable}})",
+      "APP_NAME": "اسم التطبيق",
+      "MODULE": "الوحدة",
+      "ENABLE_AUDIT": "تفعيل سجل التدقيق"
+    },
+    "COLLAPSIBLE": {
+      "TITLE": "مثال اللوحة القابلة للطي",
+      "DESC": "انقر على أيقونة السهم في العنوان لتوسيع أو طي المحتوى:",
+      "TOGGLE_TITLE": "انقر هنا للتوسيع/الطي",
+      "CONTENT": "هذه هي منطقة المحتوى القابلة للطي."
+    },
+    "COMMAND_PALETTE": {
+      "TITLE": "مثال لوحة الأوامر",
+      "HINT": "اضغط Ctrl/Cmd + K لفتح لوحة الأوامر (وEsc للإغلاق)، وجرب البحث عن \"ملف جديد\" أو \"حفظ\".",
+      "LAST_EXECUTED": "آخر أمر منفذ: ",
+      "NOT_EXECUTED": "(لم يتم التنفيذ بعد)",
+      "GROUP_ACTIONS": "الإجراءات",
+      "NEW_FILE": "ملف جديد",
+      "SAVE": "حفظ",
+      "OPEN_ANGULAR": "فتح موقع Angular الرسمي"
+    },
+    "CONTAINER": {
+      "TITLE": "مثال الألواح وعلامات التبويب",
+      "TAB_1": "التبويب 1",
+      "TAB_2": "التبويب 2",
+      "TAB_3": "التبويب 3",
+      "TAB_1_CONTENT": "محتوى التبويب الأول.",
+      "TAB_2_CONTENT": "محتوى التبويب الثاني.",
+      "TAB_3_CONTENT": "محتوى التبويب الثالث."
+    },
+    "CONTEXT_MENU": {
+      "TITLE": "مثال القائمة السياقية",
+      "HINT": "انقر بزر الفأرة الأيمن داخل هذه المنطقة",
+      "COPY": "نسخ",
+      "PASTE": "لصق"
+    },
+    "DATATABLE": {
+      "TITLE": "مثال جدول البيانات",
+      "COL_NAME": "الاسم",
+      "COL_ROLE": "الدور",
+      "COL_AGE": "العمر"
+    },
+    "DIALOGS": {
+      "TITLE": "مثال مربعات الحوار",
+      "OPEN_ALERT": "فتح مربع تنبيه",
+      "OPEN_CONFIRM": "فتح مربع تأكيد",
+      "LAST_RESULT": "آخر نتيجة: ",
+      "ALERT_TITLE": "تنبيه",
+      "ALERT_MESSAGE": "هذا مثال لمربع حوار تنبيه.",
+      "ALERT_CLOSED": "تم إغلاق مربع التنبيه",
+      "CONFIRM_TITLE": "تأكيد",
+      "CONFIRM_MESSAGE": "هل أنت متأكد من رغبتك في تنفيذ هذا الإجراء؟",
+      "CONFIRMED": "قام المستخدم بالتأكيد",
+      "CANCELLED": "قام المستخدم بالإلغاء"
+    },
+    "DOCK_LAYOUT": {
+      "TITLE": "مثال تخطيط الإرساء",
+      "PANEL_CONTENT": "محتوى لوحة الإرساء: {{label}}",
+      "LEFT_PANEL": "اللوحة اليسرى",
+      "RIGHT_PANEL": "اللوحة اليمنى"
+    },
+    "FORM": {
+      "TITLE": "مثال النموذج الديناميكي",
+      "LEVEL": "المستوى",
+      "LEVEL_LOW": "منخفض",
+      "LEVEL_MEDIUM": "متوسط",
+      "LEVEL_HIGH": "مرتفع"
+    },
+    "HIGHLIGHT": {
+      "TITLE": "مثال تمييز الصياغة والنسخ بنقرة واحدة (dui-highlight)",
+      "COPY_CODE": "نسخ الشيفرة",
+      "COPIED_EXCL": "تم النسخ!",
+      "USAGE_CODE": "شيفرة الاستخدام"
+    },
+    "LAYOUT": {
+      "TITLE": "مثال التخطيط المقسم (dui-layout / dui-split-area)",
+      "TOGGLE_DIRECTION": "تبديل الاتجاه (الحالي: {{direction}})",
+      "DIR_HORIZONTAL": "أفقي",
+      "DIR_VERTICAL": "عمودي",
+      "LAST_SIZES": "آخر نسبة سحب: ",
+      "NAV_AREA": "منطقة التنقل (30%)",
+      "NAV_DESC": "اسحب الفاصل الأوسط لتغيير حجم المنطقتين في الوقت الفعلي.",
+      "MAIN_AREA": "مساحة العمل الرئيسية (70%)",
+      "MAIN_DESC": "يدعم وضعي النسبة المئوية والبكسل، بالإضافة إلى التخطيطات الأفقية والعمودية المتداخلة."
+    },
+    "LOADING": {
+      "TITLE": "مثال مؤشر التحميل (توجيه duiLoading)",
+      "TRIGGER": "بدء التحميل",
+      "RESOLVE": "إنهاء التحميل",
+      "TOGGLE_STYLE": "تبديل النمط (الحالي: {{style}})",
+      "STYLE_CIRCULAR": "دائري",
+      "STYLE_LINEAR": "خطي",
+      "CARD_TITLE": "بطاقة بيانات الأعمال",
+      "CARD_DESC": "عندما تكون قيمة duiLoadingUntil هي false يتم عرض طبقة تحميل فوق الحاوية، وتُستأنف التفاعلية تلقائيًا عند تحولها إلى true."
+    },
+    "MENU": {
+      "TITLE": "مثال شريط القوائم",
+      "FILE": "ملف",
+      "NEW": "جديد",
+      "OPEN": "فتح",
+      "EXIT": "خروج",
+      "UNDO": "تراجع",
+      "REDO": "إعادة"
+    },
+    "PAGING": {
+      "TITLE": "مثال شريط الترقيم (dui-paging-bar)",
+      "STATUS": "الصفحة الحالية: {{page}} / {{maxPage}}، الصفوف المعروضة: {{fromRow}} - {{toRow}} (الإجمالي {{total}})"
+    },
+    "SEARCH_BOX": {
+      "TITLE": "مثال مربع البحث",
+      "PLACEHOLDER": "أدخل كلمات مفتاحية للبحث...",
+      "CURRENT_QUERY": "عبارة البحث الحالية: ",
+      "EMPTY": "(فارغ)"
+    },
+    "SPEEDDIAL": {
+      "TITLE": "مثال زر الاتصال السريع",
+      "SHARE": "مشاركة"
+    },
+    "THEME": {
+      "TITLE": "مثال تبديل السمة في وقت التشغيل (ThemeService / DotosConfigService)",
+      "DESC": "انقر على الأزرار أدناه لتبديل الوضعين الفاتح والداكن ولوحات الألوان في وقت التشغيل (دون إعادة تجميع الأنماط):",
+      "MODE_LIGHT": "الوضع الفاتح",
+      "MODE_DARK": "الوضع الداكن",
+      "MODE_DARKBLUE": "الوضع الأزرق الداكن",
+      "PALETTE_BLUE_ORANGE": "أزرق وبرتقالي كلاسيكي",
+      "PALETTE_TEAL_AMBER": "أخضر مزرق وعنبري",
+      "RESET": "إعادة تعيين السمة الافتراضية",
+      "CURRENT_MODE": "الوضع الحالي:",
+      "PRIMARY_LABEL": "اللون الأساسي:",
+      "ACCENT_LABEL": "اللون التكميلي:",
+      "WARN_LABEL": "لون التحذير:"
+    },
+    "TOASTR": {
+      "TITLE": "مثال إشعارات التوست",
+      "SUCCESS": "نجاح",
+      "SUCCESS_MSG": "تمت العملية بنجاح",
+      "ERROR": "خطأ",
+      "ERROR_MSG": "حدث خطأ ما",
+      "INFO": "معلومة",
+      "INFO_MSG": "هذه رسالة إعلامية",
+      "WARNING": "تحذير",
+      "WARNING_MSG": "يرجى الانتباه"
+    },
+    "TOPBAR": {
+      "TITLE": "مثال الشريط العلوي",
+      "DEMO_TITLE": "عنوان تجريبي",
+      "RIGHT_CONTENT": "المحتوى الجانبي"
+    },
+    "TRANSLATOR": {
+      "TITLE": "مثال تعدد اللغات (TranslationService / TranslatePipe)",
+      "DESC": "بدّل اللغة ديناميكيًا عبر TranslationService.use() وسيعيد أنبوب | translate تقييم النصوص تلقائيًا:",
+      "CURRENT_LANG": "اللغة الحالية (userLang):"
+    },
+    "TREE": {
+      "TITLE": "مثال العرض الشجري"
+    }
   }
 }

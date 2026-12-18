@@ -300,5 +300,187 @@
       "TITLE": "@dotos/dui 線上範例 · {{moduleId}}",
       "DESC": "{{title}}（由 testdui 線上程式碼即時沙箱匯出，來源模組 {{importPath}}）"
     }
+  },
+  "EXAMPLES": {
+    "COMMON": {
+      "EXAMPLE_CODE": "範例程式碼",
+      "LAST_CLICKED": "最近點擊：",
+      "LAST_SELECTED": "最近選擇：",
+      "NOT_CLICKED": "（尚未點擊）",
+      "NOT_OPERATED": "（尚未操作）",
+      "EDIT": "編輯",
+      "DELETE": "刪除"
+    },
+    "BREADCRUMBS": {
+      "TITLE": "麵包屑導覽範例 (dui-breadcrumbs)",
+      "SEP_DEFAULT": "預設箭頭 (chevron_right)",
+      "SEP_NEXT": "斜線箭頭 (navigate_next)",
+      "SEP_DOUBLE": "雙箭頭 (arrow_forward_ios)",
+      "ACTIVE_NODE": "目前點擊路徑節點："
+    },
+    "BUTTON": {
+      "TITLE": "按鈕範例",
+      "PRIMARY": "主要按鈕",
+      "TEXT": "文字按鈕",
+      "ICON": "圖示按鈕"
+    },
+    "CARDVIEW": {
+      "TITLE": "屬性卡片檢視範例 (dui-card-view)",
+      "ALLOW_INLINE_EDIT": "允許行內編輯 (editable = {{editable}})",
+      "APP_NAME": "應用名稱",
+      "MODULE": "所屬模組",
+      "ENABLE_AUDIT": "啟用稽核日誌"
+    },
+    "COLLAPSIBLE": {
+      "TITLE": "摺疊面板範例",
+      "DESC": "點擊標題右側的箭頭圖示展開/收合內容：",
+      "TOGGLE_TITLE": "點擊這裡展開/收合",
+      "CONTENT": "這裡是可摺疊的內容區域。"
+    },
+    "COMMAND_PALETTE": {
+      "TITLE": "命令面板範例",
+      "HINT": "按 Ctrl/Cmd + K 開啟命令面板（Esc 關閉），試試搜尋「新增檔案」或「儲存」。",
+      "LAST_EXECUTED": "最近執行：",
+      "NOT_EXECUTED": "（尚未執行）",
+      "GROUP_ACTIONS": "操作",
+      "NEW_FILE": "新增檔案",
+      "SAVE": "儲存",
+      "OPEN_ANGULAR": "開啟 Angular 官網"
+    },
+    "CONTAINER": {
+      "TITLE": "面板 / 分頁範例",
+      "TAB_1": "分頁一",
+      "TAB_2": "分頁二",
+      "TAB_3": "分頁三",
+      "TAB_1_CONTENT": "第一個分頁的內容。",
+      "TAB_2_CONTENT": "第二個分頁的內容。",
+      "TAB_3_CONTENT": "第三個分頁的內容。"
+    },
+    "CONTEXT_MENU": {
+      "TITLE": "右鍵選單範例",
+      "HINT": "在此區域內點擊滑鼠右鍵",
+      "COPY": "複製",
+      "PASTE": "貼上"
+    },
+    "DATATABLE": {
+      "TITLE": "資料表格範例",
+      "COL_NAME": "姓名",
+      "COL_ROLE": "角色",
+      "COL_AGE": "年齡"
+    },
+    "DIALOGS": {
+      "TITLE": "對話方塊範例",
+      "OPEN_ALERT": "開啟提示框",
+      "OPEN_CONFIRM": "開啟確認框",
+      "LAST_RESULT": "最近結果：",
+      "ALERT_TITLE": "提示",
+      "ALERT_MESSAGE": "這是一個提示框範例。",
+      "ALERT_CLOSED": "提示框已關閉",
+      "CONFIRM_TITLE": "確認",
+      "CONFIRM_MESSAGE": "確定要執行此操作嗎？",
+      "CONFIRMED": "使用者點擊了確認",
+      "CANCELLED": "使用者取消了"
+    },
+    "DOCK_LAYOUT": {
+      "TITLE": "停靠版面範例",
+      "PANEL_CONTENT": "停靠面板內容：{{label}}",
+      "LEFT_PANEL": "左側面板",
+      "RIGHT_PANEL": "右側面板"
+    },
+    "FORM": {
+      "TITLE": "動態表單範例",
+      "LEVEL": "等級",
+      "LEVEL_LOW": "低",
+      "LEVEL_MEDIUM": "中",
+      "LEVEL_HIGH": "高"
+    },
+    "HIGHLIGHT": {
+      "TITLE": "程式碼語法高亮度與一鍵複製範例 (dui-highlight)",
+      "COPY_CODE": "複製程式碼",
+      "COPIED_EXCL": "已複製！",
+      "USAGE_CODE": "用法程式碼"
+    },
+    "LAYOUT": {
+      "TITLE": "分割面板版面範例 (dui-layout / dui-split-area)",
+      "TOGGLE_DIRECTION": "切換方向（目前：{{direction}}）",
+      "DIR_HORIZONTAL": "水平 horizontal",
+      "DIR_VERTICAL": "垂直 vertical",
+      "LAST_SIZES": "最近拖曳比例：",
+      "NAV_AREA": "導覽區 (30%)",
+      "NAV_DESC": "拖動中間的分隔條可即時調整兩側區域尺寸。",
+      "MAIN_AREA": "主工作區 (70%)",
+      "MAIN_DESC": "支援百分比（percent）與像素（pixel）兩種模式，以及水平與垂直巢狀版面。"
+    },
+    "LOADING": {
+      "TITLE": "載入指示器範例 (duiLoading 指令)",
+      "TRIGGER": "觸發載入態 (Loading)",
+      "RESOLVE": "完成載入 (Resolve)",
+      "TOGGLE_STYLE": "切換樣式（目前：{{style}}）",
+      "STYLE_CIRCULAR": "圓形 Circular",
+      "STYLE_LINEAR": "線性 Linear",
+      "CARD_TITLE": "業務資料卡片",
+      "CARD_DESC": "當 duiLoadingUntil 為 false 時，會在目前容器上方算繪遮罩載入動畫；變為 true 後自動恢復互動。"
+    },
+    "MENU": {
+      "TITLE": "選單列範例",
+      "FILE": "檔案",
+      "NEW": "新增",
+      "OPEN": "開啟",
+      "EXIT": "結束",
+      "UNDO": "復原",
+      "REDO": "重做"
+    },
+    "PAGING": {
+      "TITLE": "分頁工具列範例 (dui-paging-bar)",
+      "STATUS": "目前頁碼：{{page}} / {{maxPage}}，顯示行範圍：{{fromRow}} - {{toRow}}（共 {{total}} 筆）"
+    },
+    "SEARCH_BOX": {
+      "TITLE": "搜尋框範例",
+      "PLACEHOLDER": "輸入關鍵字搜尋...",
+      "CURRENT_QUERY": "目前搜尋詞：",
+      "EMPTY": "（空）"
+    },
+    "SPEEDDIAL": {
+      "TITLE": "快速撥號按鈕範例",
+      "SHARE": "分享"
+    },
+    "THEME": {
+      "TITLE": "執行時佈景主題切換範例 (ThemeService / DotosConfigService)",
+      "DESC": "點擊下方按鈕即可在執行時切換明暗模式與主題色板（無需重新編譯樣式表）：",
+      "MODE_LIGHT": "淺色模式 (Light)",
+      "MODE_DARK": "深色模式 (Dark)",
+      "MODE_DARKBLUE": "深藍模式 (Dark Blue)",
+      "PALETTE_BLUE_ORANGE": "經典藍橙",
+      "PALETTE_TEAL_AMBER": "青色琥珀",
+      "RESET": "重設預設佈景主題",
+      "CURRENT_MODE": "目前模式：",
+      "PRIMARY_LABEL": "主色 (Primary)：",
+      "ACCENT_LABEL": "輔助色 (Accent)：",
+      "WARN_LABEL": "警示色 (Warn)："
+    },
+    "TOASTR": {
+      "TITLE": "訊息通知範例",
+      "SUCCESS": "成功",
+      "SUCCESS_MSG": "操作已成功",
+      "ERROR": "錯誤",
+      "ERROR_MSG": "發生了一個錯誤",
+      "INFO": "提示",
+      "INFO_MSG": "這是一條提示訊息",
+      "WARNING": "警告",
+      "WARNING_MSG": "請注意"
+    },
+    "TOPBAR": {
+      "TITLE": "頂部工具列範例",
+      "DEMO_TITLE": "範例標題",
+      "RIGHT_CONTENT": "右側內容"
+    },
+    "TRANSLATOR": {
+      "TITLE": "國際化多語言切換範例 (TranslationService / TranslatePipe)",
+      "DESC": "透過 TranslationService.use() 動態切換語言，範本中的 | translate 管道會自動重新求值：",
+      "CURRENT_LANG": "目前語言 (userLang)："
+    },
+    "TREE": {
+      "TITLE": "樹狀檢視範例"
+    }
   }
 }

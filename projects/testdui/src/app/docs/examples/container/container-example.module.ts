@@ -7,6 +7,7 @@ import { CommonModule } from '@angular/common';
 import { Component, NgModule, ChangeDetectionStrategy } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import { PanelModule, DuiTabsModule } from '@dotos1/dui/container';
+import { TranslateModule, TranslationService } from '@dotos1/dui/translator';
 import { HighlightModule } from '@dotos1/dui/ux/highlight';
 
 /**
@@ -16,10 +17,10 @@ import { HighlightModule } from '@dotos1/dui/ux/highlight';
 @Component({
   selector: 'app-container-example',
   template: `
-    <h2>面板 / 标签页示例</h2>
+    <h2>{{ 'EXAMPLES.CONTAINER.TITLE' | translate }}</h2>
     <tabpanel style="display:block; height:280px;" [config]="config"></tabpanel>
 
-    <h3>示例代码</h3>
+    <h3>{{ 'EXAMPLES.COMMON.EXAMPLE_CODE' | translate }}</h3>
     <dui-highlight [content]="exampleSource" [codeLang]="'typescript'" [copyCodeToClipboard]="true"></dui-highlight>
   `,
   standalone: false,
@@ -30,13 +31,22 @@ export class ContainerExampleComponent {
    * Property `config` (`any`) storing config.
    * @zh 属性 `config`（类型：`any`），用于存储或配置配置。
    */
-  config = {
-    items: [
-      { xtype: 'panel', titile: '标签一', html: '<p style="padding:12px;">第一个标签页的内容。</p>' },
-      { xtype: 'panel', titile: '标签二', html: '<p style="padding:12px;">第二个标签页的内容。</p>' },
-      { xtype: 'panel', titile: '标签三', html: '<p style="padding:12px;">第三个标签页的内容。</p>' },
-    ],
-  };
+  config: { items: Array<{ xtype: string; titile: string; html: string }> };
+
+  /**
+   * Creates an instance of `ContainerExampleComponent` and initializes its dependencies and internal state.
+   * @zh 创建 `ContainerExampleComponent` 实例，并初始化其依赖项与内部状态。
+   * @param translation - Injected translation service (`TranslationService`) / 注入的翻译服务（`TranslationService`）
+   */
+  constructor(private translation: TranslationService) {
+    this.config = {
+      items: [
+        { xtype: 'panel', titile: 'EXAMPLES.CONTAINER.TAB_1', html: `<p style="padding:12px;">${this.translation.instant('EXAMPLES.CONTAINER.TAB_1_CONTENT')}</p>` },
+        { xtype: 'panel', titile: 'EXAMPLES.CONTAINER.TAB_2', html: `<p style="padding:12px;">${this.translation.instant('EXAMPLES.CONTAINER.TAB_2_CONTENT')}</p>` },
+        { xtype: 'panel', titile: 'EXAMPLES.CONTAINER.TAB_3', html: `<p style="padding:12px;">${this.translation.instant('EXAMPLES.CONTAINER.TAB_3_CONTENT')}</p>` },
+      ],
+    };
+  }
 
   /**
    * Property `exampleSource` (`string`) storing example source.
@@ -64,6 +74,6 @@ const routes: Routes = [{ path: '', component: ContainerExampleComponent }];
  */
 @NgModule({
   declarations: [ContainerExampleComponent],
-  imports: [CommonModule, PanelModule, DuiTabsModule, HighlightModule, RouterModule.forChild(routes)],
+  imports: [CommonModule, PanelModule, DuiTabsModule, TranslateModule, HighlightModule, RouterModule.forChild(routes)],
 })
 export class ContainerExampleModule {}

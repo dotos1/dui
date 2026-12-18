@@ -13,6 +13,7 @@ import {
   CardViewModule,
   CardViewTextItemModel,
 } from '@dotos1/dui/data/cardview';
+import { TranslateModule } from '@dotos1/dui/translator';
 import { HighlightModule } from '@dotos1/dui/ux/highlight';
 
 /**
@@ -22,10 +23,10 @@ import { HighlightModule } from '@dotos1/dui/ux/highlight';
 @Component({
   selector: 'app-cardview-example',
   template: `
-    <h2>属性卡片视图示例 (dui-card-view)</h2>
+    <h2>{{ 'EXAMPLES.CARDVIEW.TITLE' | translate }}</h2>
     <div style="margin-bottom:16px;">
       <mat-slide-toggle [checked]="editable" (change)="editable = $event.checked">
-        允许行内编辑 (editable = {{ editable }})
+        {{ 'EXAMPLES.CARDVIEW.ALLOW_INLINE_EDIT' | translate:{ editable: editable } }}
       </mat-slide-toggle>
     </div>
 
@@ -33,7 +34,7 @@ import { HighlightModule } from '@dotos1/dui/ux/highlight';
       <dui-card-view [properties]="properties" [editable]="editable" [copyToClipboardAction]="true"></dui-card-view>
     </div>
 
-    <h3>示例代码</h3>
+    <h3>{{ 'EXAMPLES.COMMON.EXAMPLE_CODE' | translate }}</h3>
     <dui-highlight [content]="exampleSource" [codeLang]="'typescript'" [copyCodeToClipboard]="true"></dui-highlight>
   `,
   standalone: false,
@@ -52,21 +53,21 @@ export class CardviewExampleComponent {
    */
   properties: CardViewItem[] = [
     new CardViewTextItemModel({
-      label: '应用名称',
+      label: 'EXAMPLES.CARDVIEW.APP_NAME',
       value: 'Dotos ERP 企业智能底座',
       key: 'appName',
       editable: true,
       icon: 'apps',
     }),
     new CardViewTextItemModel({
-      label: '所属模块',
+      label: 'EXAMPLES.CARDVIEW.MODULE',
       value: '@dotos1/dui/data/cardview',
       key: 'modulePath',
       editable: false,
       icon: 'folder',
     }),
     new CardViewBoolItemModel({
-      label: '启用审计日志',
+      label: 'EXAMPLES.CARDVIEW.ENABLE_AUDIT',
       value: true,
       key: 'auditEnabled',
       editable: true,
@@ -100,6 +101,6 @@ const routes: Routes = [{ path: '', component: CardviewExampleComponent }];
  */
 @NgModule({
   declarations: [CardviewExampleComponent],
-  imports: [CommonModule, MatSlideToggleModule, CardViewModule, HighlightModule, RouterModule.forChild(routes)],
+  imports: [CommonModule, MatSlideToggleModule, CardViewModule, TranslateModule, HighlightModule, RouterModule.forChild(routes)],
 })
 export class CardviewExampleModule {}

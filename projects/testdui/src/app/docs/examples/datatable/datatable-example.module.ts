@@ -7,6 +7,7 @@ import { CommonModule } from '@angular/common';
 import { Component, NgModule, ChangeDetectionStrategy } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import { DatatableModule } from '@dotos1/dui/data/datatable';
+import { TranslateModule } from '@dotos1/dui/translator';
 import { HighlightModule } from '@dotos1/dui/ux/highlight';
 
 /**
@@ -16,10 +17,10 @@ import { HighlightModule } from '@dotos1/dui/ux/highlight';
 @Component({
   selector: 'app-datatable-example',
   template: `
-    <h2>数据表格示例</h2>
+    <h2>{{ 'EXAMPLES.DATATABLE.TITLE' | translate }}</h2>
     <dui-datatable style="display:block; height:300px;" [rows]="rows" [columns]="columns"></dui-datatable>
 
-    <h3>示例代码</h3>
+    <h3>{{ 'EXAMPLES.COMMON.EXAMPLE_CODE' | translate }}</h3>
     <dui-highlight [content]="exampleSource" [codeLang]="'typescript'" [copyCodeToClipboard]="true"></dui-highlight>
   `,
   standalone: false,
@@ -31,9 +32,9 @@ export class DatatableExampleComponent {
    * @zh 属性 `columns`（类型：`any[]`），用于存储或配置列集合。
    */
   columns = [
-    { prop: 'name', name: '姓名' },
-    { prop: 'role', name: '角色' },
-    { prop: 'age', name: '年龄' },
+    { prop: 'name', name: 'EXAMPLES.DATATABLE.COL_NAME' },
+    { prop: 'role', name: 'EXAMPLES.DATATABLE.COL_ROLE' },
+    { prop: 'age', name: 'EXAMPLES.DATATABLE.COL_AGE' },
   ];
   /**
    * Property `rows` (`any[]`) storing rows.
@@ -72,6 +73,6 @@ const routes: Routes = [{ path: '', component: DatatableExampleComponent }];
  */
 @NgModule({
   declarations: [DatatableExampleComponent],
-  imports: [CommonModule, DatatableModule, HighlightModule, RouterModule.forChild(routes)],
+  imports: [CommonModule, DatatableModule, TranslateModule, HighlightModule, RouterModule.forChild(routes)],
 })
 export class DatatableExampleModule {}

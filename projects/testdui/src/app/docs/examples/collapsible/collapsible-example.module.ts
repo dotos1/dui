@@ -7,6 +7,7 @@ import { CommonModule } from '@angular/common';
 import { Component, NgModule, ChangeDetectionStrategy } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import { CollapsibleModule } from '@dotos1/dui/common/collapsible';
+import { TranslateModule } from '@dotos1/dui/translator';
 import { HighlightModule } from '@dotos1/dui/ux/highlight';
 
 /**
@@ -16,13 +17,13 @@ import { HighlightModule } from '@dotos1/dui/ux/highlight';
 @Component({
   selector: 'app-collapsible-example',
   template: `
-    <h2>折叠面板示例</h2>
-    <p>点击标题右侧的箭头图标展开/收起内容：</p>
-    <dui-collapsible title="点击这里展开/收起" style="display:block; border:1px solid rgba(0,0,0,.1); border-radius:4px;">
-      <div style="padding: 12px;">这里是可折叠的内容区域。</div>
+    <h2>{{ 'EXAMPLES.COLLAPSIBLE.TITLE' | translate }}</h2>
+    <p>{{ 'EXAMPLES.COLLAPSIBLE.DESC' | translate }}</p>
+    <dui-collapsible [title]="'EXAMPLES.COLLAPSIBLE.TOGGLE_TITLE' | translate" style="display:block; border:1px solid rgba(0,0,0,.1); border-radius:4px;">
+      <div style="padding: 12px;">{{ 'EXAMPLES.COLLAPSIBLE.CONTENT' | translate }}</div>
     </dui-collapsible>
 
-    <h3>示例代码</h3>
+    <h3>{{ 'EXAMPLES.COMMON.EXAMPLE_CODE' | translate }}</h3>
     <dui-highlight [content]="exampleSource" [codeLang]="'html'" [copyCodeToClipboard]="true"></dui-highlight>
   `,
   standalone: false,
@@ -50,6 +51,6 @@ const routes: Routes = [{ path: '', component: CollapsibleExampleComponent }];
  */
 @NgModule({
   declarations: [CollapsibleExampleComponent],
-  imports: [CommonModule, CollapsibleModule, HighlightModule, RouterModule.forChild(routes)],
+  imports: [CommonModule, CollapsibleModule, TranslateModule, HighlightModule, RouterModule.forChild(routes)],
 })
 export class CollapsibleExampleModule {}

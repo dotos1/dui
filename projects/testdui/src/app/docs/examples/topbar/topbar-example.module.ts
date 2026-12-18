@@ -7,6 +7,7 @@ import { CommonModule } from '@angular/common';
 import { Component, NgModule, ChangeDetectionStrategy } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import { TopbarModule } from '@dotos1/dui/ui/topbar';
+import { TranslateModule } from '@dotos1/dui/translator';
 import { HighlightModule } from '@dotos1/dui/ux/highlight';
 
 /**
@@ -16,13 +17,13 @@ import { HighlightModule } from '@dotos1/dui/ux/highlight';
 @Component({
   selector: 'app-topbar-example',
   template: `
-    <h2>顶部工具栏示例</h2>
-    <dui-topbar title="示例标题" color="primary" style="display:block; border-radius:4px; overflow:hidden;">
+    <h2>{{ 'EXAMPLES.TOPBAR.TITLE' | translate }}</h2>
+    <dui-topbar [title]="'EXAMPLES.TOPBAR.DEMO_TITLE' | translate" color="primary" style="display:block; border-radius:4px; overflow:hidden;">
       <span style="flex:1 1 auto"></span>
-      <span>右侧内容</span>
+      <span>{{ 'EXAMPLES.TOPBAR.RIGHT_CONTENT' | translate }}</span>
     </dui-topbar>
 
-    <h3>示例代码</h3>
+    <h3>{{ 'EXAMPLES.COMMON.EXAMPLE_CODE' | translate }}</h3>
     <dui-highlight [content]="exampleSource" [codeLang]="'html'" [copyCodeToClipboard]="true"></dui-highlight>
   `,
   standalone: false,
@@ -51,6 +52,6 @@ const routes: Routes = [{ path: '', component: TopbarExampleComponent }];
  */
 @NgModule({
   declarations: [TopbarExampleComponent],
-  imports: [CommonModule, TopbarModule, HighlightModule, RouterModule.forChild(routes)],
+  imports: [CommonModule, TopbarModule, TranslateModule, HighlightModule, RouterModule.forChild(routes)],
 })
 export class TopbarExampleModule {}

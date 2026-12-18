@@ -7,6 +7,7 @@ import { CommonModule } from '@angular/common';
 import { Component, NgModule, ChangeDetectionStrategy } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import { ButtonModule } from '@dotos1/dui/ui/button';
+import { TranslateModule } from '@dotos1/dui/translator';
 import { HighlightModule } from '@dotos1/dui/ux/highlight';
 
 /**
@@ -16,15 +17,15 @@ import { HighlightModule } from '@dotos1/dui/ux/highlight';
 @Component({
   selector: 'app-button-example',
   template: `
-    <h2>按钮示例</h2>
+    <h2>{{ 'EXAMPLES.BUTTON.TITLE' | translate }}</h2>
     <div style="display:flex; gap:16px; align-items:center; margin-bottom:16px;">
-      <dui-button type="mat-raised-button" color="primary" text="主要按钮" (click)="log('主要按钮')"></dui-button>
-      <dui-button type="mat-button" text="文本按钮" (click)="log('文本按钮')"></dui-button>
-      <dui-button type="mat-icon-button" icon="favorite" (click)="log('图标按钮')"></dui-button>
+      <dui-button type="mat-raised-button" color="primary" [text]="'EXAMPLES.BUTTON.PRIMARY' | translate" (click)="log('EXAMPLES.BUTTON.PRIMARY')"></dui-button>
+      <dui-button type="mat-button" [text]="'EXAMPLES.BUTTON.TEXT' | translate" (click)="log('EXAMPLES.BUTTON.TEXT')"></dui-button>
+      <dui-button type="mat-icon-button" icon="favorite" (click)="log('EXAMPLES.BUTTON.ICON')"></dui-button>
     </div>
-    <p>最近点击：{{ lastClicked || '（尚未点击）' }}</p>
+    <p>{{ 'EXAMPLES.COMMON.LAST_CLICKED' | translate }}{{ (lastClicked || 'EXAMPLES.COMMON.NOT_CLICKED') | translate }}</p>
 
-    <h3>示例代码</h3>
+    <h3>{{ 'EXAMPLES.COMMON.EXAMPLE_CODE' | translate }}</h3>
     <dui-highlight [content]="exampleSource" [codeLang]="'html'" [copyCodeToClipboard]="true"></dui-highlight>
   `,
   standalone: false,
@@ -67,6 +68,6 @@ const routes: Routes = [{ path: '', component: ButtonExampleComponent }];
  */
 @NgModule({
   declarations: [ButtonExampleComponent],
-  imports: [CommonModule, ButtonModule, HighlightModule, RouterModule.forChild(routes)],
+  imports: [CommonModule, ButtonModule, TranslateModule, HighlightModule, RouterModule.forChild(routes)],
 })
 export class ButtonExampleModule {}

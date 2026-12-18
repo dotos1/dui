@@ -7,6 +7,7 @@ import { CommonModule } from '@angular/common';
 import { Component, NgModule, ChangeDetectionStrategy } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
+import { TranslateModule } from '@dotos1/dui/translator';
 import { HighlightModule } from '@dotos1/dui/ux/highlight';
 
 /**
@@ -16,7 +17,7 @@ import { HighlightModule } from '@dotos1/dui/ux/highlight';
 @Component({
   selector: 'app-highlight-example',
   template: `
-    <h2>代码语法高亮与一键复制示例 (dui-highlight)</h2>
+    <h2>{{ 'EXAMPLES.HIGHLIGHT.TITLE' | translate }}</h2>
     <div style="display:flex; gap:12px; margin-bottom:16px;">
       <button mat-stroked-button [color]="activeLang === 'typescript' ? 'primary' : undefined" (click)="selectSnippet('typescript')">
         TypeScript
@@ -33,10 +34,10 @@ import { HighlightModule } from '@dotos1/dui/ux/highlight';
       [content]="snippets[activeLang]"
       [codeLang]="activeLang"
       [copyCodeToClipboard]="true"
-      [copyCodeTooltips]="{ copy: '复制代码', copied: '已复制！' }">
+      [copyCodeTooltips]="{ copy: ('EXAMPLES.HIGHLIGHT.COPY_CODE' | translate), copied: ('EXAMPLES.HIGHLIGHT.COPIED_EXCL' | translate) }">
     </dui-highlight>
 
-    <h3>用法代码</h3>
+    <h3>{{ 'EXAMPLES.HIGHLIGHT.USAGE_CODE' | translate }}</h3>
     <dui-highlight [content]="usageSource" [codeLang]="'html'" [copyCodeToClipboard]="true"></dui-highlight>
   `,
   standalone: false,
@@ -106,6 +107,6 @@ const routes: Routes = [{ path: '', component: HighlightExampleComponent }];
  */
 @NgModule({
   declarations: [HighlightExampleComponent],
-  imports: [CommonModule, MatButtonModule, HighlightModule, RouterModule.forChild(routes)],
+  imports: [CommonModule, MatButtonModule, TranslateModule, HighlightModule, RouterModule.forChild(routes)],
 })
 export class HighlightExampleModule {}

@@ -300,5 +300,187 @@
       "TITLE": "Contoh Langsung @dotos/dui · {{moduleId}}",
       "DESC": "{{title}} (diekspor dari Sandbox Kode Langsung testdui, modul sumber {{importPath}})"
     }
+  },
+  "EXAMPLES": {
+    "COMMON": {
+      "EXAMPLE_CODE": "Kode contoh",
+      "LAST_CLICKED": "Terakhir diklik: ",
+      "LAST_SELECTED": "Terakhir dipilih: ",
+      "NOT_CLICKED": "(Belum diklik)",
+      "NOT_OPERATED": "(Belum ada aksi)",
+      "EDIT": "Ubah",
+      "DELETE": "Hapus"
+    },
+    "BREADCRUMBS": {
+      "TITLE": "Contoh breadcrumb navigasi (dui-breadcrumbs)",
+      "SEP_DEFAULT": "Panah bawaan (chevron_right)",
+      "SEP_NEXT": "Panah berikutnya (navigate_next)",
+      "SEP_DOUBLE": "Panah tipis (arrow_forward_ios)",
+      "ACTIVE_NODE": "Simpul jalur yang diklik: "
+    },
+    "BUTTON": {
+      "TITLE": "Contoh tombol",
+      "PRIMARY": "Tombol utama",
+      "TEXT": "Tombol teks",
+      "ICON": "Tombol ikon"
+    },
+    "CARDVIEW": {
+      "TITLE": "Contoh tampilan kartu properti (dui-card-view)",
+      "ALLOW_INLINE_EDIT": "Izinkan penyuntingan sebaris (editable = {{editable}})",
+      "APP_NAME": "Nama aplikasi",
+      "MODULE": "Modul",
+      "ENABLE_AUDIT": "Aktifkan log audit"
+    },
+    "COLLAPSIBLE": {
+      "TITLE": "Contoh panel lipat",
+      "DESC": "Klik ikon panah di bilah judul untuk membuka atau menutup konten:",
+      "TOGGLE_TITLE": "Klik di sini untuk buka/tutup",
+      "CONTENT": "Ini adalah area konten yang dapat dilipat."
+    },
+    "COMMAND_PALETTE": {
+      "TITLE": "Contoh palet perintah",
+      "HINT": "Tekan Ctrl/Cmd + K untuk membuka palet perintah (Esc untuk menutup), lalu coba cari \"Berkas baru\" atau \"Simpan\".",
+      "LAST_EXECUTED": "Terakhir dijalankan: ",
+      "NOT_EXECUTED": "(Belum dijalankan)",
+      "GROUP_ACTIONS": "Tindakan",
+      "NEW_FILE": "Berkas baru",
+      "SAVE": "Simpan",
+      "OPEN_ANGULAR": "Buka situs web Angular"
+    },
+    "CONTAINER": {
+      "TITLE": "Contoh panel / tab",
+      "TAB_1": "Tab 1 (Pertama)",
+      "TAB_2": "Tab 2 (Kedua)",
+      "TAB_3": "Tab 3 (Ketiga)",
+      "TAB_1_CONTENT": "Konten tab pertama.",
+      "TAB_2_CONTENT": "Konten tab kedua.",
+      "TAB_3_CONTENT": "Konten tab ketiga."
+    },
+    "CONTEXT_MENU": {
+      "TITLE": "Contoh menu konteks",
+      "HINT": "Klik kanan di dalam area ini",
+      "COPY": "Salin",
+      "PASTE": "Tempel"
+    },
+    "DATATABLE": {
+      "TITLE": "Contoh tabel data",
+      "COL_NAME": "Nama lengkap",
+      "COL_ROLE": "Peran",
+      "COL_AGE": "Usia"
+    },
+    "DIALOGS": {
+      "TITLE": "Contoh dialog",
+      "OPEN_ALERT": "Buka dialog peringatan",
+      "OPEN_CONFIRM": "Buka dialog konfirmasi",
+      "LAST_RESULT": "Hasil terakhir: ",
+      "ALERT_TITLE": "Pemberitahuan",
+      "ALERT_MESSAGE": "Ini adalah contoh dialog peringatan.",
+      "ALERT_CLOSED": "Dialog peringatan ditutup",
+      "CONFIRM_TITLE": "Konfirmasi",
+      "CONFIRM_MESSAGE": "Apakah Anda yakin ingin menjalankan tindakan ini?",
+      "CONFIRMED": "Pengguna mengonfirmasi",
+      "CANCELLED": "Pengguna membatalkan"
+    },
+    "DOCK_LAYOUT": {
+      "TITLE": "Contoh tata letak dock",
+      "PANEL_CONTENT": "Konten panel dock: {{label}}",
+      "LEFT_PANEL": "Panel kiri",
+      "RIGHT_PANEL": "Panel kanan"
+    },
+    "FORM": {
+      "TITLE": "Contoh formulir dinamis",
+      "LEVEL": "Tingkat",
+      "LEVEL_LOW": "Rendah",
+      "LEVEL_MEDIUM": "Sedang",
+      "LEVEL_HIGH": "Tinggi"
+    },
+    "HIGHLIGHT": {
+      "TITLE": "Contoh sorotan sintaks & salin cepat (dui-highlight)",
+      "COPY_CODE": "Salin kode",
+      "COPIED_EXCL": "Disalin!",
+      "USAGE_CODE": "Kode penggunaan"
+    },
+    "LAYOUT": {
+      "TITLE": "Contoh tata letak terbagi (dui-layout / dui-split-area)",
+      "TOGGLE_DIRECTION": "Ubah arah (saat ini: {{direction}})",
+      "DIR_HORIZONTAL": "Mendatar",
+      "DIR_VERTICAL": "Tegak",
+      "LAST_SIZES": "Rasio seret terakhir: ",
+      "NAV_AREA": "Area navigasi (30%)",
+      "NAV_DESC": "Seret pembatas tengah untuk mengubah ukuran kedua area secara langsung.",
+      "MAIN_AREA": "Area kerja utama (70%)",
+      "MAIN_DESC": "Mendukung mode persentase dan piksel, serta tata letak bersarang mendatar dan tegak."
+    },
+    "LOADING": {
+      "TITLE": "Contoh indikator pemuatan (direktif duiLoading)",
+      "TRIGGER": "Mulai memuat",
+      "RESOLVE": "Selesaikan pemuatan",
+      "TOGGLE_STYLE": "Ganti gaya (saat ini: {{style}})",
+      "STYLE_CIRCULAR": "Melingkar",
+      "STYLE_LINEAR": "Garis lurus",
+      "CARD_TITLE": "Kartu data bisnis",
+      "CARD_DESC": "Saat duiLoadingUntil bernilai false, animasi overlay pemuatan ditampilkan di atas kontainer; interaksi pulih otomatis saat menjadi true."
+    },
+    "MENU": {
+      "TITLE": "Contoh bilah menu",
+      "FILE": "Berkas",
+      "NEW": "Baru",
+      "OPEN": "Buka",
+      "EXIT": "Keluar",
+      "UNDO": "Urungkan",
+      "REDO": "Ulangi"
+    },
+    "PAGING": {
+      "TITLE": "Contoh bilah paginasi (dui-paging-bar)",
+      "STATUS": "Halaman saat ini: {{page}} / {{maxPage}}, baris ditampilkan: {{fromRow}} - {{toRow}} (total {{total}})"
+    },
+    "SEARCH_BOX": {
+      "TITLE": "Contoh kotak pencarian",
+      "PLACEHOLDER": "Masukkan kata kunci pencarian...",
+      "CURRENT_QUERY": "Kata pencarian saat ini: ",
+      "EMPTY": "(Kosong)"
+    },
+    "SPEEDDIAL": {
+      "TITLE": "Contoh tombol speed dial",
+      "SHARE": "Bagikan"
+    },
+    "THEME": {
+      "TITLE": "Contoh pergantian tema runtime (ThemeService / DotosConfigService)",
+      "DESC": "Klik tombol di bawah untuk mengganti mode terang/gelap dan palet warna secara runtime (tanpa kompilasi ulang CSS):",
+      "MODE_LIGHT": "Mode terang",
+      "MODE_DARK": "Mode gelap",
+      "MODE_DARKBLUE": "Mode biru tua",
+      "PALETTE_BLUE_ORANGE": "Biru & Jingga Klasik",
+      "PALETTE_TEAL_AMBER": "Teal & Kuning Tua",
+      "RESET": "Atur ulang tema bawaan",
+      "CURRENT_MODE": "Mode saat ini:",
+      "PRIMARY_LABEL": "Utama:",
+      "ACCENT_LABEL": "Aksen:",
+      "WARN_LABEL": "Peringatan:"
+    },
+    "TOASTR": {
+      "TITLE": "Contoh notifikasi toast",
+      "SUCCESS": "Berhasil",
+      "SUCCESS_MSG": "Operasi berhasil",
+      "ERROR": "Kesalahan",
+      "ERROR_MSG": "Terjadi kesalahan",
+      "INFO": "Informasi",
+      "INFO_MSG": "Ini adalah pesan informasi",
+      "WARNING": "Peringatan",
+      "WARNING_MSG": "Harap diperhatikan"
+    },
+    "TOPBAR": {
+      "TITLE": "Contoh bilah atas",
+      "DEMO_TITLE": "Judul contoh",
+      "RIGHT_CONTENT": "Konten kanan"
+    },
+    "TRANSLATOR": {
+      "TITLE": "Contoh internasionalisasi multibahasa (TranslationService / TranslatePipe)",
+      "DESC": "Ganti bahasa secara dinamis melalui TranslationService.use(); pipe | translate pada templat otomatis dievaluasi ulang:",
+      "CURRENT_LANG": "Bahasa saat ini (userLang):"
+    },
+    "TREE": {
+      "TITLE": "Contoh tampilan pohon"
+    }
   }
 }

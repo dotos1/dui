@@ -300,5 +300,187 @@
       "TITLE": "@dotos/dui Live Example · {{moduleId}}",
       "DESC": "{{title}} (exported from testdui Live Code Sandbox, source module {{importPath}})"
     }
+  },
+  "EXAMPLES": {
+    "COMMON": {
+      "EXAMPLE_CODE": "Example code",
+      "LAST_CLICKED": "Last clicked: ",
+      "LAST_SELECTED": "Last selected: ",
+      "NOT_CLICKED": "(Not clicked yet)",
+      "NOT_OPERATED": "(No action yet)",
+      "EDIT": "Edit",
+      "DELETE": "Delete"
+    },
+    "BREADCRUMBS": {
+      "TITLE": "Breadcrumbs example (dui-breadcrumbs)",
+      "SEP_DEFAULT": "Default arrow (chevron_right)",
+      "SEP_NEXT": "Next arrow (navigate_next)",
+      "SEP_DOUBLE": "Thin arrow (arrow_forward_ios)",
+      "ACTIVE_NODE": "Clicked path node: "
+    },
+    "BUTTON": {
+      "TITLE": "Button example",
+      "PRIMARY": "Primary button",
+      "TEXT": "Text button",
+      "ICON": "Icon button"
+    },
+    "CARDVIEW": {
+      "TITLE": "Card view example (dui-card-view)",
+      "ALLOW_INLINE_EDIT": "Allow inline editing (editable = {{editable}})",
+      "APP_NAME": "Application name",
+      "MODULE": "Module",
+      "ENABLE_AUDIT": "Enable audit log"
+    },
+    "COLLAPSIBLE": {
+      "TITLE": "Collapsible panel example",
+      "DESC": "Click the arrow icon on the header to expand or collapse content:",
+      "TOGGLE_TITLE": "Click here to expand/collapse",
+      "CONTENT": "This is the collapsible content area."
+    },
+    "COMMAND_PALETTE": {
+      "TITLE": "Command palette example",
+      "HINT": "Press Ctrl/Cmd + K to open the command palette (Esc to close) and try searching for \"New file\" or \"Save\".",
+      "LAST_EXECUTED": "Last executed: ",
+      "NOT_EXECUTED": "(Not executed yet)",
+      "GROUP_ACTIONS": "Actions",
+      "NEW_FILE": "New file",
+      "SAVE": "Save",
+      "OPEN_ANGULAR": "Open Angular website"
+    },
+    "CONTAINER": {
+      "TITLE": "Panel / Tabs example",
+      "TAB_1": "Tab 1",
+      "TAB_2": "Tab 2",
+      "TAB_3": "Tab 3",
+      "TAB_1_CONTENT": "Content of the first tab.",
+      "TAB_2_CONTENT": "Content of the second tab.",
+      "TAB_3_CONTENT": "Content of the third tab."
+    },
+    "CONTEXT_MENU": {
+      "TITLE": "Context menu example",
+      "HINT": "Right-click inside this area",
+      "COPY": "Copy",
+      "PASTE": "Paste"
+    },
+    "DATATABLE": {
+      "TITLE": "Data table example",
+      "COL_NAME": "Full name",
+      "COL_ROLE": "Role",
+      "COL_AGE": "Age"
+    },
+    "DIALOGS": {
+      "TITLE": "Dialogs example",
+      "OPEN_ALERT": "Open alert dialog",
+      "OPEN_CONFIRM": "Open confirm dialog",
+      "LAST_RESULT": "Last result: ",
+      "ALERT_TITLE": "Notice",
+      "ALERT_MESSAGE": "This is an alert dialog example.",
+      "ALERT_CLOSED": "Alert dialog closed",
+      "CONFIRM_TITLE": "Confirm",
+      "CONFIRM_MESSAGE": "Are you sure you want to perform this action?",
+      "CONFIRMED": "User confirmed",
+      "CANCELLED": "User cancelled"
+    },
+    "DOCK_LAYOUT": {
+      "TITLE": "Dock layout example",
+      "PANEL_CONTENT": "Dock panel content: {{label}}",
+      "LEFT_PANEL": "Left panel",
+      "RIGHT_PANEL": "Right panel"
+    },
+    "FORM": {
+      "TITLE": "Dynamic form example",
+      "LEVEL": "Level",
+      "LEVEL_LOW": "Low",
+      "LEVEL_MEDIUM": "Medium",
+      "LEVEL_HIGH": "High"
+    },
+    "HIGHLIGHT": {
+      "TITLE": "Syntax highlighting & one-click copy example (dui-highlight)",
+      "COPY_CODE": "Copy code",
+      "COPIED_EXCL": "Copied!",
+      "USAGE_CODE": "Usage code"
+    },
+    "LAYOUT": {
+      "TITLE": "Split layout example (dui-layout / dui-split-area)",
+      "TOGGLE_DIRECTION": "Toggle direction (current: {{direction}})",
+      "DIR_HORIZONTAL": "Horizontal",
+      "DIR_VERTICAL": "Vertical",
+      "LAST_SIZES": "Last dragged ratio: ",
+      "NAV_AREA": "Navigation area (30%)",
+      "NAV_DESC": "Drag the center divider to resize both areas in real time.",
+      "MAIN_AREA": "Main workspace (70%)",
+      "MAIN_DESC": "Supports both percent and pixel sizing modes, as well as nested horizontal and vertical layouts."
+    },
+    "LOADING": {
+      "TITLE": "Loading indicator example (duiLoading directive)",
+      "TRIGGER": "Start loading",
+      "RESOLVE": "Finish loading",
+      "TOGGLE_STYLE": "Switch style (current: {{style}})",
+      "STYLE_CIRCULAR": "Circular",
+      "STYLE_LINEAR": "Linear",
+      "CARD_TITLE": "Business data card",
+      "CARD_DESC": "When duiLoadingUntil is false, a loading overlay is rendered over this container; interaction resumes automatically once it becomes true."
+    },
+    "MENU": {
+      "TITLE": "Menu bar example",
+      "FILE": "File",
+      "NEW": "New",
+      "OPEN": "Open",
+      "EXIT": "Exit",
+      "UNDO": "Undo",
+      "REDO": "Redo"
+    },
+    "PAGING": {
+      "TITLE": "Paging bar example (dui-paging-bar)",
+      "STATUS": "Current page: {{page}} / {{maxPage}}, showing rows {{fromRow}} - {{toRow}} (total {{total}})"
+    },
+    "SEARCH_BOX": {
+      "TITLE": "Search box example",
+      "PLACEHOLDER": "Type keywords to search...",
+      "CURRENT_QUERY": "Current query: ",
+      "EMPTY": "(Empty)"
+    },
+    "SPEEDDIAL": {
+      "TITLE": "Speed dial button example",
+      "SHARE": "Share"
+    },
+    "THEME": {
+      "TITLE": "Runtime theme switching example (ThemeService / DotosConfigService)",
+      "DESC": "Click the buttons below to switch light/dark modes and color palettes at runtime (no stylesheet recompilation required):",
+      "MODE_LIGHT": "Light mode",
+      "MODE_DARK": "Dark mode",
+      "MODE_DARKBLUE": "Dark Blue mode",
+      "PALETTE_BLUE_ORANGE": "Classic Blue & Orange",
+      "PALETTE_TEAL_AMBER": "Teal & Amber",
+      "RESET": "Reset default theme",
+      "CURRENT_MODE": "Current mode:",
+      "PRIMARY_LABEL": "Primary:",
+      "ACCENT_LABEL": "Accent:",
+      "WARN_LABEL": "Warn:"
+    },
+    "TOASTR": {
+      "TITLE": "Toast notification example",
+      "SUCCESS": "Success",
+      "SUCCESS_MSG": "Operation succeeded",
+      "ERROR": "Error",
+      "ERROR_MSG": "An error occurred",
+      "INFO": "Info",
+      "INFO_MSG": "This is an informational message",
+      "WARNING": "Warning",
+      "WARNING_MSG": "Please pay attention"
+    },
+    "TOPBAR": {
+      "TITLE": "Topbar example",
+      "DEMO_TITLE": "Sample title",
+      "RIGHT_CONTENT": "Right content"
+    },
+    "TRANSLATOR": {
+      "TITLE": "Internationalization example (TranslationService / TranslatePipe)",
+      "DESC": "Switch languages dynamically with TranslationService.use(); the | translate pipe in templates re-evaluates automatically:",
+      "CURRENT_LANG": "Current language (userLang):"
+    },
+    "TREE": {
+      "TITLE": "Tree view example"
+    }
   }
 }

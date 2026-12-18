@@ -300,5 +300,187 @@
       "TITLE": "Ejemplo en vivo de @dotos/dui · {{moduleId}}",
       "DESC": "{{title}} (exportado desde el sandbox en vivo de testdui, módulo fuente {{importPath}})"
     }
+  },
+  "EXAMPLES": {
+    "COMMON": {
+      "EXAMPLE_CODE": "Código de ejemplo",
+      "LAST_CLICKED": "Último clic: ",
+      "LAST_SELECTED": "Última selección: ",
+      "NOT_CLICKED": "(Aún sin clic)",
+      "NOT_OPERATED": "(Aún sin acción)",
+      "EDIT": "Editar",
+      "DELETE": "Eliminar"
+    },
+    "BREADCRUMBS": {
+      "TITLE": "Ejemplo de ruta de navegación (dui-breadcrumbs)",
+      "SEP_DEFAULT": "Flecha predeterminada (chevron_right)",
+      "SEP_NEXT": "Flecha siguiente (navigate_next)",
+      "SEP_DOUBLE": "Flecha fina (arrow_forward_ios)",
+      "ACTIVE_NODE": "Nodo de ruta seleccionado: "
+    },
+    "BUTTON": {
+      "TITLE": "Ejemplo de botón",
+      "PRIMARY": "Botón primario",
+      "TEXT": "Botón de texto",
+      "ICON": "Botón de ícono"
+    },
+    "CARDVIEW": {
+      "TITLE": "Ejemplo de vista de tarjeta (dui-card-view)",
+      "ALLOW_INLINE_EDIT": "Permitir edición en línea (editable = {{editable}})",
+      "APP_NAME": "Nombre de la aplicación",
+      "MODULE": "Módulo",
+      "ENABLE_AUDIT": "Habilitar registro de auditoría"
+    },
+    "COLLAPSIBLE": {
+      "TITLE": "Ejemplo de panel plegable",
+      "DESC": "Haga clic en el ícono de flecha en el encabezado para expandir o contraer el contenido:",
+      "TOGGLE_TITLE": "Haga clic aquí para expandir/contraer",
+      "CONTENT": "Esta es el área de contenido plegable."
+    },
+    "COMMAND_PALETTE": {
+      "TITLE": "Ejemplo de paleta de comandos",
+      "HINT": "Presione Ctrl/Cmd + K para abrir la paleta de comandos (Esc para cerrar) y busque \"Nuevo archivo\" o \"Guardar\".",
+      "LAST_EXECUTED": "Última ejecución: ",
+      "NOT_EXECUTED": "(Aún no ejecutado)",
+      "GROUP_ACTIONS": "Acciones",
+      "NEW_FILE": "Nuevo archivo",
+      "SAVE": "Guardar",
+      "OPEN_ANGULAR": "Abrir sitio web de Angular"
+    },
+    "CONTAINER": {
+      "TITLE": "Ejemplo de panel / pestañas",
+      "TAB_1": "Pestaña 1",
+      "TAB_2": "Pestaña 2",
+      "TAB_3": "Pestaña 3",
+      "TAB_1_CONTENT": "Contenido de la primera pestaña.",
+      "TAB_2_CONTENT": "Contenido de la segunda pestaña.",
+      "TAB_3_CONTENT": "Contenido de la tercera pestaña."
+    },
+    "CONTEXT_MENU": {
+      "TITLE": "Ejemplo de menú contextual",
+      "HINT": "Haga clic derecho dentro de esta área",
+      "COPY": "Copiar",
+      "PASTE": "Pegar"
+    },
+    "DATATABLE": {
+      "TITLE": "Ejemplo de tabla de datos",
+      "COL_NAME": "Nombre completo",
+      "COL_ROLE": "Rol",
+      "COL_AGE": "Edad"
+    },
+    "DIALOGS": {
+      "TITLE": "Ejemplo de diálogos",
+      "OPEN_ALERT": "Abrir alerta",
+      "OPEN_CONFIRM": "Abrir confirmación",
+      "LAST_RESULT": "Último resultado: ",
+      "ALERT_TITLE": "Aviso",
+      "ALERT_MESSAGE": "Este es un ejemplo de cuadro de alerta.",
+      "ALERT_CLOSED": "Cuadro de alerta cerrado",
+      "CONFIRM_TITLE": "Confirmar",
+      "CONFIRM_MESSAGE": "¿Está seguro de que desea realizar esta acción?",
+      "CONFIRMED": "El usuario confirmó",
+      "CANCELLED": "El usuario canceló"
+    },
+    "DOCK_LAYOUT": {
+      "TITLE": "Ejemplo de diseño acoplable",
+      "PANEL_CONTENT": "Contenido del panel acoplado: {{label}}",
+      "LEFT_PANEL": "Panel izquierdo",
+      "RIGHT_PANEL": "Panel derecho"
+    },
+    "FORM": {
+      "TITLE": "Ejemplo de formulario dinámico",
+      "LEVEL": "Nivel",
+      "LEVEL_LOW": "Bajo",
+      "LEVEL_MEDIUM": "Medio",
+      "LEVEL_HIGH": "Alto"
+    },
+    "HIGHLIGHT": {
+      "TITLE": "Ejemplo de resaltado de sintaxis y copia rápida (dui-highlight)",
+      "COPY_CODE": "Copiar código",
+      "COPIED_EXCL": "¡Copiado!",
+      "USAGE_CODE": "Código de uso"
+    },
+    "LAYOUT": {
+      "TITLE": "Ejemplo de diseño dividido (dui-layout / dui-split-area)",
+      "TOGGLE_DIRECTION": "Cambiar dirección (actual: {{direction}})",
+      "DIR_HORIZONTAL": "Horizontal (fila)",
+      "DIR_VERTICAL": "Vertical (columna)",
+      "LAST_SIZES": "Última proporción: ",
+      "NAV_AREA": "Área de navegación (30 %)",
+      "NAV_DESC": "Arrastre el divisor central para ajustar el tamaño de ambas áreas en tiempo real.",
+      "MAIN_AREA": "Área principal (70 %)",
+      "MAIN_DESC": "Admite modos de porcentaje y píxeles, así como diseños horizontales y verticales anidados."
+    },
+    "LOADING": {
+      "TITLE": "Ejemplo de indicador de carga (directiva duiLoading)",
+      "TRIGGER": "Iniciar carga",
+      "RESOLVE": "Finalizar carga",
+      "TOGGLE_STYLE": "Cambiar estilo (actual: {{style}})",
+      "STYLE_CIRCULAR": "Círculo",
+      "STYLE_LINEAR": "Lineal",
+      "CARD_TITLE": "Tarjeta de datos de negocio",
+      "CARD_DESC": "Cuando duiLoadingUntil es false, se muestra una capa de carga sobre el contenedor; la interacción se reanuda automáticamente al volver a true."
+    },
+    "MENU": {
+      "TITLE": "Ejemplo de barra de menú",
+      "FILE": "Archivo",
+      "NEW": "Nuevo",
+      "OPEN": "Abrir",
+      "EXIT": "Salir",
+      "UNDO": "Deshacer",
+      "REDO": "Rehacer"
+    },
+    "PAGING": {
+      "TITLE": "Ejemplo de barra de paginación (dui-paging-bar)",
+      "STATUS": "Página actual: {{page}} / {{maxPage}}, filas mostradas: {{fromRow}} - {{toRow}} (total {{total}})"
+    },
+    "SEARCH_BOX": {
+      "TITLE": "Ejemplo de cuadro de búsqueda",
+      "PLACEHOLDER": "Ingrese palabras clave para buscar...",
+      "CURRENT_QUERY": "Búsqueda actual: ",
+      "EMPTY": "(Vacío)"
+    },
+    "SPEEDDIAL": {
+      "TITLE": "Ejemplo de botón de marcación rápida",
+      "SHARE": "Compartir"
+    },
+    "THEME": {
+      "TITLE": "Ejemplo de cambio de tema en ejecución (ThemeService / DotosConfigService)",
+      "DESC": "Haga clic en los botones de abajo para cambiar el modo claro/oscuro y la paleta en tiempo de ejecución (sin recompilar estilos):",
+      "MODE_LIGHT": "Modo claro",
+      "MODE_DARK": "Modo oscuro",
+      "MODE_DARKBLUE": "Modo azul oscuro",
+      "PALETTE_BLUE_ORANGE": "Azul y naranja clásico",
+      "PALETTE_TEAL_AMBER": "Verde azulado y ámbar",
+      "RESET": "Restablecer tema predeterminado",
+      "CURRENT_MODE": "Modo actual:",
+      "PRIMARY_LABEL": "Primario:",
+      "ACCENT_LABEL": "Acento:",
+      "WARN_LABEL": "Advertencia:"
+    },
+    "TOASTR": {
+      "TITLE": "Ejemplo de notificaciones toast",
+      "SUCCESS": "Éxito",
+      "SUCCESS_MSG": "Operación completada con éxito",
+      "ERROR": "Fallo",
+      "ERROR_MSG": "Se produjo un error",
+      "INFO": "Información",
+      "INFO_MSG": "Este es un mensaje informativo",
+      "WARNING": "Advertencia",
+      "WARNING_MSG": "Por favor, preste atención"
+    },
+    "TOPBAR": {
+      "TITLE": "Ejemplo de barra superior",
+      "DEMO_TITLE": "Título de ejemplo",
+      "RIGHT_CONTENT": "Contenido derecho"
+    },
+    "TRANSLATOR": {
+      "TITLE": "Ejemplo de internacionalización (TranslationService / TranslatePipe)",
+      "DESC": "Cambie el idioma dinámicamente con TranslationService.use(); el pipe | translate en la plantilla se actualiza automáticamente:",
+      "CURRENT_LANG": "Idioma actual (userLang):"
+    },
+    "TREE": {
+      "TITLE": "Ejemplo de vista de árbol"
+    }
   }
 }
