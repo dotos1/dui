@@ -18,12 +18,14 @@ $mat-calendar-body-cell-content-size: 100% - $mat-calendar-body-cell-content-mar
 }
 
 .mat-datetimepicker-calendar-body-label {
-  padding: $mat-calendar-body-cell-padding 0 $mat-calendar-body-cell-padding $mat-calendar-body-cell-padding;
+  padding-block: $mat-calendar-body-cell-padding;
+  padding-inline-start: $mat-calendar-body-cell-padding;
+  padding-inline-end: 0;
   height: 0;
   line-height: 0;
   // color: rgba(black, 0.54);
   transform: translateX($mat-calendar-body-label-translation);
-  text-align: left;
+  text-align: start;
 }
 
 .mat-datetimepicker-calendar-body-cell {
@@ -45,7 +47,7 @@ $mat-calendar-body-cell-content-size: 100% - $mat-calendar-body-cell-content-mar
 .mat-datetimepicker-calendar-body-cell-content {
   position: absolute;
   top: $mat-calendar-body-cell-content-margin;
-  left: $mat-calendar-body-cell-content-margin;
+  inset-inline-start: $mat-calendar-body-cell-content-margin;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -62,8 +64,6 @@ $mat-calendar-body-cell-content-size: 100% - $mat-calendar-body-cell-content-mar
 
 [dir='rtl'] {
   .mat-datetimepicker-calendar-body-label {
-    padding: 0 $mat-calendar-body-cell-padding 0 0;
     transform: translateX(-$mat-calendar-body-label-translation);
-    text-align: right;
   }
 }
