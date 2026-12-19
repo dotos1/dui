@@ -23,7 +23,7 @@
               <dui-icon *ngIf="entry.icon" [value]="entry.icon" style="padding-top: 6px;"></dui-icon>
               <span  style="margin-top: auto;margin-bottom: auto;">{{ entry.title | translate }}</span>
               <span *ngIf="entry.shortcut" style='flex: 1 1 auto;'></span>
-              <span *ngIf="entry.shortcut">{{entry.shortcut| translate}}</span>
+              <span *ngIf="entry.shortcut" dir="ltr">{{entry.shortcut| translate}}</span>
             </button>
           </ng-container>
           <ng-container *ngIf="!entry.hidden&&entry.type==='divider'">

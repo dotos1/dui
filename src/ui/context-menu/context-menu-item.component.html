@@ -28,7 +28,7 @@
         <dui-icon [value]="menuItem.icon"  style="padding-top: 6px;"></dui-icon>
         <span style="margin-top: auto;margin-bottom: auto;">{{ menuItem.title | translate }}</span>
         <span *ngIf="menuItem.shortcut" style='flex: 1 1 auto;'></span>
-        <span *ngIf="menuItem.shortcut">{{menuItem.shortcut| translate}}</span>
+        <span *ngIf="menuItem.shortcut" dir="ltr">{{menuItem.shortcut| translate}}</span>
       </button>
     </ng-container>
   </ng-container>

@@ -37,6 +37,16 @@ $md-font-url: '' !default;
   font-feature-settings: 'liga';
 }
 
+// RTL 页面（<html dir="rtl">）：上面的 `direction: ltr` 来自 Google 官方 Material Icons 样式片段，
+// 本意是让连字名（如 arrow_back）按 LTR 排列；但它同时让图标元素自身的 margin-inline-start/end、
+// padding-inline-* 按 LTR 解析，间距落到错误一侧。连字名全是强 LTR 字符（下划线、数字夹在字母间也解析为 LTR），
+// 在 RTL 段落里也按原序连字，因此这里改为继承父级方向，再用 isolate 把字形与周围文字隔离。
+// 只锚定根元素 dir="rtl"：LTR 页面（含局部 dir="rtl" 的组件，如数值框单位下拉）一律不受影响。
+html[dir='rtl'] .material-icons {
+  direction: inherit;
+  unicode-bidi: isolate;
+}
+
 // Ensure our size prevails over material
 mat-icon.material-icons {
     &,&.mat-icon {
