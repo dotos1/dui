@@ -8,7 +8,7 @@
 <button *ngIf='config.parentType==="menu"&&(config.title&&config.title!=="")&&!hidden' mat-menu-item  [disabled]="config.disabled" [ngStyle]='config.style' [matMenuTriggerFor]="colorMenu"  style="padding-inline-start: 8px;padding-inline-end: 8px;">
   <dui-icon [iconStyle]="iconStyle" [value]="icon"></dui-icon>
   <span *ngIf="config.title&&config.title!==''" class='menu-title'>{{config.title| translate}}</span>
-  <span class="menu-bar-item-menu-item--command">{{ config.shortcut| translate }}</span>
+  <span class="menu-bar-item-menu-item--command" dir="ltr">{{ config.shortcut| translate }}</span>
 </button>
 <mat-menu #colorMenu="matMenu" class="color-picker-menu">
   <goog-color-picker   [color]="state"   (onChange)="changeComplete($event)"></goog-color-picker>
