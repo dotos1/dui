@@ -1,0 +1,1471 @@
+{
+  "PRESETS": {
+    "base/index": {
+      "title": "منصة تجربة الفئات الأساسية لوقت التشغيل وأدوات DOM المساعدة (Base / DOM Helpers)",
+      "subtitle": "اختبر في الوقت الفعلي دورة حياة الفئة الأساسية Base وإضافة فئات DOM وإزالتها (addClass/removeClass) ودوال مساعدة ربط الخصائص.",
+      "primaryLabel": "قائمة فئات (Class) العنصر المستهدف",
+      "numericLabel": "فاصل التقييد (ms)",
+      "optionLabel": "دالة عملية DOM",
+      "toggleLabel": "تفعيل التنظيف التلقائي لارتباطات الأحداث (BoundOptions)",
+      "actions": {
+        "addClass": {
+          "label": "تنفيذ addClass()"
+        },
+        "attrs": {
+          "label": "حقن attributes()"
+        },
+        "emit": {
+          "label": "تشغيل BaseEventArgs"
+        }
+      }
+    },
+    "common/animations": {
+      "title": "ساحة تجربة محفّزات الرسوم المتحركة المدمجة (duiAnimations)",
+      "subtitle": "بدّل في الوقت الفعلي بين محفّزات الدوران والارتداد والتلاشي والطي والاهتزاز، واضبط مدة الرسوم المتحركة ومنحنى التسارع.",
+      "primaryLabel": "نص بطاقة معاينة الرسوم المتحركة",
+      "primaryDefault": "معاينة الانتقال الديناميكي لـ @dotos1/dui/common/animations",
+      "numericLabel": "مدة الرسوم المتحركة (ms)",
+      "optionLabel": "محفّز الرسوم المتحركة (Trigger)",
+      "toggleLabel": "تكرار تشغيل الرسوم المتحركة",
+      "actions": {
+        "play": {
+          "label": "تشغيل الرسوم المتحركة الحالية"
+        },
+        "bounce": {
+          "label": "تشغيل ارتداد Bounce"
+        },
+        "collapse": {
+          "label": "تبديل حالة الطي Collapse"
+        }
+      }
+    },
+    "common/backdrop": {
+      "title": "مثال تفاعلي لطبقة التعتيم النمطية (dui-backdrop)",
+      "subtitle": "اضبط ديناميكيًا شفافية طبقة التعتيم وضبابية الخلفية وسلوك تمرير النقر، وراقب تأثير التغطية وأحداث النقر في الوقت الفعلي.",
+      "primaryLabel": "نص تلميح طبقة التعتيم",
+      "primaryDefault": "انقر على منطقة التعتيم أو زر الإغلاق في الزاوية العلوية للعودة إلى العرض الرئيسي",
+      "numericLabel": "عتامة طبقة التعتيم (%)",
+      "optionLabel": "نمط ألوان طبقة التعتيم",
+      "toggleLabel": "إظهار طبقة التعتيم (visible)",
+      "actions": {
+        "show": {
+          "label": "فتح طبقة التعتيم"
+        },
+        "hide": {
+          "label": "إغلاق طبقة التعتيم"
+        },
+        "click": {
+          "label": "محاكاة النقر على طبقة التعتيم"
+        }
+      }
+    },
+    "common/carousel": {
+      "title": "منصة تجربة الدوّار التفاعلي (mat-carousel / mat-carousel-slide)",
+      "subtitle": "بدّل شرائح الدوّار تفاعليًا، واضبط فاصل التشغيل التلقائي وموضع المؤشر ومنحنى تسارع الانتقال.",
+      "primaryLabel": "عنوان الشريحة الحالية",
+      "primaryDefault": "منصة التصور المرئي للتوأم الرقمي للحقل النفطي الذكي",
+      "numericLabel": "فاصل التشغيل التلقائي (ms)",
+      "optionLabel": "لون سمة الدوّار",
+      "toggleLabel": "تفعيل التشغيل التلقائي (autoplay)",
+      "actions": {
+        "prev": {
+          "label": "السابق (previous)"
+        },
+        "next": {
+          "label": "التالي (next)"
+        },
+        "slide0": {
+          "label": "الانتقال إلى الشريحة الأولى"
+        }
+      }
+    },
+    "common/clickout": {
+      "title": "موجّه اكتشاف النقر الخارجي ([clickOutside])",
+      "subtitle": "انقر داخل الحاوية الخاضعة للتحكم أو خارجها للتحقق في الوقت الفعلي من منطق التقاط الأحداث وتصفيتها في ClickOutsideDirective.",
+      "primaryLabel": "عنوان الطبقة العائمة المحمية",
+      "primaryDefault": "النقر في أي مكان خارج الحاوية يطلق الحدث clickOutside",
+      "numericLabel": "عتبة تأخير الاستماع (ms)",
+      "optionLabel": "نوع الحدث المراقَب",
+      "toggleLabel": "تفعيل الإغلاق عند النقر الخارجي ([attachOutsideOnClick])",
+      "actions": {
+        "inside": {
+          "label": "النقر داخل الحاوية (لا يغلق)"
+        },
+        "outside": {
+          "label": "محاكاة النقر خارج الحاوية (يطلق الحدث)"
+        }
+      }
+    },
+    "common/clipboard": {
+      "title": "مكوّن وموجّه النسخ إلى الحافظة (copy-button / [dui-clipboard] / ClipboardService)",
+      "subtitle": "أدخل أي نص أو مقتطف برمجي وانسخه إلى حافظة النظام بنقرة واحدة عبر ClipboardService مع عرض رسالة التأكيد.",
+      "primaryLabel": "النص المراد نسخه",
+      "numericLabel": "مدة بقاء رسالة النجاح (ms)",
+      "optionLabel": "طريقة تشغيل النسخ",
+      "options": {
+        "0": "مكوّن copy-button",
+        "1": "موجّه [dui-clipboard]"
+      },
+      "toggleLabel": "إظهار تلميح Tooltip بعد النسخ",
+      "actions": {
+        "copy": {
+          "label": "النسخ إلى الحافظة الآن"
+        },
+        "clear": {
+          "label": "مسح مخزن النسخ المؤقت"
+        }
+      }
+    },
+    "common/colorpicker--common": {
+      "title": "نواة منتقي الألوان وعناصر تحكم قناة الشفافية (color-alpha / color-checkboard / Color)",
+      "subtitle": "اضبط قنوات HEX وRGB وAlpha في الوقت الفعلي، وعاين اللون الناتج على خلفية شفافة بنمط رقعة الشطرنج، واطّلع على مخرجات ColorEvent.",
+      "primaryLabel": "اللون المحدد حاليًا (HEX)",
+      "numericLabel": "شفافية Alpha (%)",
+      "optionLabel": "صيغة فضاء الألوان",
+      "toggleLabel": "إظهار نمط رقعة الشطرنج الشفاف (color-checkboard)",
+      "actions": {
+        "sample1": {
+          "label": "تطبيق الأزرق التقني #1976D2"
+        },
+        "sample2": {
+          "label": "تطبيق الأخضر الزمردي #00897B"
+        },
+        "sample3": {
+          "label": "تطبيق البرتقالي الكهرماني #FB8C00"
+        }
+      }
+    },
+    "common/colorpicker--components": {
+      "title": "مجموعة لوحات منتقي الألوان متعددة الأنماط (color-chrome / color-circle / color-sketch)",
+      "subtitle": "بدّل بين أنماط لوحات المنتقي Chrome وCircle وCompact وGithub وSwatches وغيرها، مع ربط لوحة الألوان وحقول الإدخال في الوقت الفعلي.",
+      "primaryLabel": "قيمة اللون الأساسي (HEX)",
+      "numericLabel": "زاوية تدرّج اللون Hue (°)",
+      "optionLabel": "نمط لوحة المنتقي",
+      "toggleLabel": "تعطيل ضبط قناة الشفافية (disableAlpha)",
+      "actions": {
+        "chrome": {
+          "label": "التبديل إلى لوحة Chrome الاحترافية"
+        },
+        "circle": {
+          "label": "التبديل إلى بطاقات ألوان Circle الدائرية"
+        }
+      }
+    },
+    "common/directives": {
+      "title": "موجّه شرط التركيب في DOM ([duiIfOnDom])",
+      "subtitle": "بدّل في الوقت الفعلي حالة تركيب العنصر المضيف في شجرة DOM الفعلية، وراقب كيف يتحكم DuiIfOnDomDirective في دورة حياة عرض القالب.",
+      "primaryLabel": "محتوى العرض الخاضع للتحكم",
+      "primaryDefault": "يعرض [duiIfOnDom] هذه العقدة فقط بعد تركيبها في شجرة DOM الفعلية",
+      "numericLabel": "تأخير استقصاء اكتشاف DOM (ms)",
+      "optionLabel": "استراتيجية حاوية التركيب",
+      "options": {
+        "0": "التركيب مباشرة في الحاوية المضيفة",
+        "1": "التركيب المؤجَّل في Portal",
+        "2": "إلغاء التركيب وتدمير العرض المضمَّن"
+      },
+      "toggleLabel": "العقدة مركّبة في DOM (isOnDom)",
+      "actions": {
+        "mount": {
+          "label": "تركيب العقدة في DOM"
+        },
+        "unmount": {
+          "label": "الإزالة من DOM وتنظيف العرض"
+        }
+      }
+    },
+    "common/dnd": {
+      "title": "مجموعة موجّهات نقل السحب والإفلات ([dndDraggable] / [dndDropzone])",
+      "subtitle": "جرّب تفاعليًا نقل البيانات بين مصادر السحب ومناطق الإفلات، مع dropEffect المسموح (copy/move/link) والتحكم بمقبض السحب.",
+      "primaryLabel": "حمولة نقل السحب (dndData)",
+      "numericLabel": "إزاحة معاينة السحب (px)",
+      "optionLabel": "تأثير الإفلات (EffectAllowed)",
+      "toggleLabel": "السماح بالسحب عبر المقبض فقط ([dndHandle])",
+      "actions": {
+        "dragstart": {
+          "label": "محاكاة بدء السحب dndStart"
+        },
+        "drop": {
+          "label": "تنفيذ dndDrop للإفلات في المنطقة الهدف"
+        }
+      }
+    },
+    "common/dragselect": {
+      "title": "منصة تجربة التحديد المتعدد بالإطار (DragSelect / boxIntersects)",
+      "subtitle": "انقر أو حدّد بالإطار عدة عناصر في شبكة البطاقات لاختبار اكتشاف تصادم المربعات المحيطة (boxIntersects) وعكس التحديد ومسحه بنقرة واحدة.",
+      "primaryLabel": "محدد مرشّح التحديد بالإطار",
+      "numericLabel": "سرعة التمرير التلقائي عند الحافة (px/frame)",
+      "optionLabel": "وضع تراكب التحديد",
+      "options": {
+        "0": "استبدال التحديد (Replace)",
+        "1": "الإضافة إلى التحديد (Shift+Add)",
+        "2": "تبديل (Toggle)"
+      },
+      "toggleLabel": "تفعيل التمرير التلقائي عند الحافة (autoScroll)",
+      "actions": {
+        "selectAll": {
+          "label": "تحديد كل البطاقات بالإطار"
+        },
+        "invert": {
+          "label": "عكس تحديد البطاقات الحالي"
+        },
+        "clear": {
+          "label": "مسح التحديد (clearSelection)"
+        }
+      }
+    },
+    "common/dynamic": {
+      "title": "مضيف المكوّنات الديناميكية (dui-dynamic-component)",
+      "subtitle": "أنشئ مكوّنات فرعية وقت التشغيل بحسب نوع المكوّن أو الاسم المستعار المسجَّل مع حقن خصائص السياق.",
+      "primaryLabel": "عنوان مُدخل المكوّن الديناميكي",
+      "primaryDefault": "بطاقة إضافة أعمال مجمَّعة ديناميكيًا وقت التشغيل",
+      "numericLabel": "عدد مرات تحديث النسخة",
+      "optionLabel": "نوع المكوّن الديناميكي الهدف",
+      "toggleLabel": "الاحتفاظ بلقطة الحالة عند التدمير وإعادة البناء",
+      "actions": {
+        "mount": {
+          "label": "إنشاء المكوّن الديناميكي"
+        },
+        "update": {
+          "label": "تحديث خصائص إدخال المكوّن مباشرةً"
+        }
+      }
+    },
+    "common/fileupload": {
+      "title": "رفع الملفات بالسحب والإفلات وإدارة قائمة الانتظار ([duiFileDrop] / FileUploader / FileItem)",
+      "subtitle": "أضف ملفات محاكاة إلى منطقة الرفع بالسحب، وتابع في الوقت الفعلي تقدم قائمة الرفع والتحقق من حجم الملف واستدعاءات اكتمال الرفع.",
+      "primaryLabel": "عنوان URL لنقطة نهاية خادم الرفع",
+      "numericLabel": "الحد الأقصى لحجم الملف الواحد (MB)",
+      "optionLabel": "مرشّح أنواع MIME المسموحة",
+      "options": {
+        "2": "*/* (جميع أنواع الملفات)"
+      },
+      "toggleLabel": "بدء الرفع تلقائيًا بعد الإفلات (autoUpload)",
+      "actions": {
+        "addFile": {
+          "label": "إضافة ملف محاكاة إلى القائمة"
+        },
+        "uploadAll": {
+          "label": "رفع جميع الملفات في القائمة"
+        },
+        "clearQueue": {
+          "label": "مسح قائمة الرفع"
+        }
+      }
+    },
+    "common/icon": {
+      "title": "مكوّن الأيقونات المتجهة وأيقونات الخطوط (dui-icon / FontLoaderService)",
+      "subtitle": "بدّل في الوقت الفعلي بين أيقونات خطوط Material والأيقونات المتجهة المخصصة، واضبط ديناميكيًا حجم الأيقونة ورمز اللون وزاوية الدوران.",
+      "primaryLabel": "اسم الأيقونة (Icon Name)",
+      "numericLabel": "حجم الأيقونة (px)",
+      "optionLabel": "الأيقونات المختارة المدمجة",
+      "toggleLabel": "التلوين بلون التمييز للسمة",
+      "actions": {
+        "switchIcon": {
+          "label": "التبديل إلى الأيقونة التالية"
+        },
+        "loadFont": {
+          "label": "تشغيل FontLoaderService"
+        }
+      }
+    },
+    "common/icon-sprite": {
+      "title": "أيقونات رموز SVG Sprite (svg-icon-sprite / [svgIconSpriteAttr])",
+      "subtitle": "اعرض أيقونات متجهة من جدول رموز SVG Sprite بحسب symbolId، مع ضبط ديناميكي لـ viewBox والحدود ولون التعبئة.",
+      "numericLabel": "حجم العرض (px)",
+      "optionLabel": "الإعداد المسبق لرمز Sprite",
+      "toggleLabel": "وراثة لون النص عبر currentColor",
+      "actions": {
+        "setPath": {
+          "label": "تحديث إعدادات مسار Sprite"
+        },
+        "render": {
+          "label": "إعادة رسم <svg><use xlink:href=\"...\"></svg>"
+        }
+      }
+    },
+    "common/iframe": {
+      "title": "الإطار المضمَّن المعزول وأنبوب الأمان (dui-iframe / SafePipe)",
+      "subtitle": "استخدم SafePipe لتحويل عنوان URL لمستند خارجي أو محلي إلى رابط مورد آمن عبر DomSanitizer ومعاينته داخل حاوية معزولة.",
+      "primaryLabel": "عنوان URL للمورد المضمَّن",
+      "numericLabel": "ارتفاع إطار العرض (px)",
+      "optionLabel": "مستوى الثقة في SafePipe",
+      "toggleLabel": "إظهار هيكل التحميل وزر ملء الشاشة",
+      "actions": {
+        "sanitize": {
+          "label": "تنفيذ SafePipe.transform()"
+        },
+        "reload": {
+          "label": "إعادة تحميل عرض Iframe"
+        }
+      }
+    },
+    "common/inline-svg": {
+      "title": "موجّه ومكوّن التحميل غير المتزامن لـ SVG المضمَّن ([inlineSVG] / inline-svg)",
+      "subtitle": "اجلب ملف SVG بشكل غير متزامن وأدرجه مضمَّنًا في شجرة DOM، مع إعادة استخدام الذاكرة المؤقتة وتجاوز خصائص SVG وتغليف symbol.",
+      "primaryLabel": "مسار مورد SVG",
+      "numericLabel": "عرض تحجيم SVG (px)",
+      "optionLabel": "استراتيجية الإدراج المضمَّن",
+      "toggleLabel": "تفعيل ذاكرة SVG المؤقتة في الذاكرة (cacheSVG)",
+      "actions": {
+        "inject": {
+          "label": "تنفيذ إدراج SVG المضمَّن"
+        },
+        "symbol": {
+          "label": "استدعاء createSymbolSvg()"
+        }
+      }
+    },
+    "common/keyboard": {
+      "title": "إدارة اختصارات لوحة المفاتيح العامة وربط الأوامر (KeyboardShortcuts)",
+      "subtitle": "اختبر الاستماع إلى تركيبات الاختصارات وقاعدة السماح عند تركيز حقول الإدخال (AllowIn) واكتشاف تعارض الاختصارات.",
+      "primaryLabel": "تركيبة الاختصار المراقَبة حاليًا",
+      "numericLabel": "نافذة تتابع المفاتيح (ms)",
+      "optionLabel": "نطاق AllowIn",
+      "options": {
+        "0": "AllowIn.None (خارج حقول الإدخال فقط)"
+      },
+      "toggleLabel": "منع سلوك اختصارات المتصفح الافتراضي (preventDefault)",
+      "actions": {
+        "ctrlK": {
+          "label": "محاكاة الضغط على Ctrl+Shift+K"
+        },
+        "ctrlS": {
+          "label": "محاكاة الضغط على Ctrl+S للحفظ"
+        },
+        "esc": {
+          "label": "محاكاة الضغط على Escape للإلغاء"
+        }
+      }
+    },
+    "common/matcolorpicker": {
+      "title": "منتقي ألوان مدمج مع نماذج Material (color-picker)",
+      "subtitle": "منتقي ألوان بنمط Material يدعم الربط ثنائي الاتجاه عبر ControlValueAccessor ويندمج بسلاسة في mat-form-field والنماذج الديناميكية.",
+      "primaryLabel": "قيمة اللون المرتبطة بالنموذج",
+      "numericLabel": "عدد أعمدة شبكة الألوان",
+      "optionLabel": "صيغة إخراج قيمة اللون",
+      "toggleLabel": "حالة القراءة فقط/التعطيل لعنصر النموذج",
+      "actions": {
+        "pickPrimary": {
+          "label": "اختيار البنفسجي الداكن #7B1FA2"
+        },
+        "pickCyan": {
+          "label": "اختيار الأزرق السماوي #0097A7"
+        }
+      }
+    },
+    "common/media": {
+      "title": "خدمة وموجّه استعلامات الوسائط المتجاوبة (MediaService / [extMediaToggle])",
+      "subtitle": "حاكِ نقاط توقف مختلفة لعرض إطار العرض (xs / sm / md / lg / xl) وراقب استجابة MediaService و[extMediaToggle] في تبديل الأنماط.",
+      "primaryLabel": "فئة النمط المتجاوب المراد تبديلها",
+      "numericLabel": "عرض إطار العرض المحاكى (px)",
+      "optionLabel": "الإعداد المسبق لنقطة توقف استعلام الوسائط",
+      "toggleLabel": "تطبيق فئة النمط الموسَّع تلقائيًا عند تطابق نقطة التوقف",
+      "actions": {
+        "desktop": {
+          "label": "التبديل إلى إطار عرض سطح المكتب (1440px)"
+        },
+        "mobile": {
+          "label": "التبديل إلى إطار عرض الجوال (375px)"
+        }
+      }
+    },
+    "common/message": {
+      "title": "مكوّن شريط الرسائل المضمَّن (dui-message / [duiMessageContainer])",
+      "subtitle": "بدّل نوع الرسالة والأيقونة والعنوان ونص الوصف ديناميكيًا، واختبر التفاصيل القابلة للطي واستدعاءات الإغلاق.",
+      "primaryLabel": "نص شريط الرسالة",
+      "primaryDefault": "اكتملت مزامنة البيانات: تم تحديث 128 سجلًا لمسارات الآبار، دون أي تعارض.",
+      "numericLabel": "الحشو الداخلي للرسالة (px)",
+      "optionLabel": "مستوى خطورة الرسالة (color / icon)",
+      "options": {
+        "0": "info (معلومة)",
+        "1": "success (نجحت العملية)",
+        "2": "warning (تحذير من مخاطر)",
+        "3": "error (تنبيه خطأ)"
+      },
+      "toggleLabel": "إظهار منطقة أزرار الإجراءات والتفاصيل القابلة للتوسيع",
+      "actions": {
+        "toggle": {
+          "label": "توسيع/طي تفاصيل الرسالة"
+        },
+        "close": {
+          "label": "إغلاق شريط الرسالة الحالي"
+        }
+      }
+    },
+    "common/notifications": {
+      "title": "مكوّن شارة الرسائل غير المقروءة (dui-notification-count)",
+      "subtitle": "زِد عدد الإشعارات أو أنقصه في الوقت الفعلي، واضبط الحد الأقصى (limit) وموضع تثبيت الشارة أفقيًا/عموديًا.",
+      "primaryLabel": "اسم الوحدة المضيفة المرتبطة",
+      "primaryDefault": "مركز التنبيهات المباشرة",
+      "numericLabel": "عدد الإشعارات غير المقروءة حاليًا (count)",
+      "optionLabel": "موضع الشارة (positionX / positionY)",
+      "options": {
+        "0": "after + above (أعلى اليمين)",
+        "1": "before + above (أعلى اليسار)",
+        "2": "after + below (أسفل اليمين)",
+        "3": "before + below (أسفل اليسار)"
+      },
+      "toggleLabel": "إظهار +99 عند تجاوز 99 (DEFAULT_NOTIFICATION_LIMIT)",
+      "actions": {
+        "inc": {
+          "label": "غير المقروء +5"
+        },
+        "overflow": {
+          "label": "ضبط على 120 (لاختبار قص الحد الأقصى)"
+        },
+        "zero": {
+          "label": "تعليم الكل كمقروء (تصفير)"
+        }
+      }
+    },
+    "common/password": {
+      "title": "عنصر تبديل إظهار/إخفاء كلمة المرور (toggle-password)",
+      "subtitle": "اختبر تفاعليًا زر تبديل إظهار/إخفاء كلمة المرور وتقييم قوتها في الوقت الفعلي والعرض المقنَّع.",
+      "primaryLabel": "كلمة المرور المُدخلة حاليًا",
+      "numericLabel": "الحد الأدنى لطول كلمة المرور الآمنة",
+      "optionLabel": "سياسة التحقق من كلمة المرور",
+      "options": {
+        "0": "أمان عالٍ (أحرف كبيرة وصغيرة + أرقام + رموز)",
+        "1": "قياسي (أحرف + أرقام)",
+        "2": "التحقق من الطول فقط"
+      },
+      "toggleLabel": "إظهار كلمة المرور كنص عادي (showPassword)",
+      "actions": {
+        "toggleVis": {
+          "label": "تبديل حالة النص العادي/المقنَّع"
+        },
+        "genStrong": {
+          "label": "توليد كلمة مرور قوية عشوائية"
+        }
+      }
+    },
+    "common/perfect-scrollbar": {
+      "title": "حاوية تمرير مخصصة خفيفة (perfect-scrollbar)",
+      "subtitle": "اختبر حساب هندسة شريط التمرير للقائمة الافتراضية (Geometry) والتمرير السلس إلى الأعلى/الأسفل وموجّه الرجوع إلى التمرير الأصلي.",
+      "primaryLabel": "بادئة عناصر صفوف التمرير",
+      "primaryDefault": "مقطع بيانات عيّنات تسجيل الطبقات رقم #",
+      "numericLabel": "إجمالي الصفوف المعروضة",
+      "optionLabel": "وضع التمرير",
+      "options": {
+        "0": "شريط تمرير مخصص منسَّق",
+        "1": "تمرير أصلي [forceNativeScrolling]",
+        "2": "التمرير العمودي فقط (suppressScrollX)"
+      },
+      "toggleLabel": "إخفاء شريط التمرير تلقائيًا عند الخمول",
+      "actions": {
+        "scrollTop": {
+          "label": "تمرير سلس إلى الأعلى (scrollToTop)"
+        },
+        "scrollBottom": {
+          "label": "تمرير سلس إلى الأسفل (scrollToBottom)"
+        }
+      }
+    },
+    "common/popover": {
+      "title": "مكوّن بطاقة الفقاعة العائمة (popover / [popoverTarget])",
+      "subtitle": "بدّل اتجاه ظهور الفقاعة ووضع التشغيل (click / hover) ومسافة الإزاحة، وعاين محتوى بطاقة الفقاعة في الوقت الفعلي.",
+      "primaryLabel": "عنوان ووصف Popover",
+      "primaryDefault": "سلامة العقدة: المعالج 28% · الذاكرة 4.2GB · زمن الاستجابة 11ms",
+      "numericLabel": "مدة رسوم ظهور الفقاعة (ms)",
+      "optionLabel": "محاذاة الفقاعة",
+      "options": {
+        "0": "below (تظهر أسفل)",
+        "1": "above (تظهر أعلى)",
+        "2": "before (تظهر إلى اليسار)",
+        "3": "after (تظهر إلى اليمين)"
+      },
+      "toggleLabel": "لوحة الفقاعة المفتوحة حاليًا (isOpen)",
+      "actions": {
+        "open": {
+          "label": "فتح Popover"
+        },
+        "close": {
+          "label": "إغلاق Popover"
+        }
+      }
+    },
+    "common/print": {
+      "title": "موجّه وخدمة طباعة منطقة محددة (button[duiPrint] / PrintService)",
+      "subtitle": "اضبط محدد DOM لهدف الطباعة وعنوان رأس الصفحة المطبوعة وأوراق الأنماط الإضافية، وعاين بنية مخرجات الطباعة الجزئية.",
+      "primaryLabel": "عنوان تقرير الطباعة (printTitle)",
+      "primaryDefault": "تقرير ملخص مؤشرات تطوير شبكة آبار الإنتاج لعام 2026",
+      "numericLabel": "هامش صفحة الطباعة (mm)",
+      "optionLabel": "اتجاه الورق ومقاسه",
+      "options": {
+        "0": "A4 طولي (Portrait)",
+        "1": "A4 عرضي (Landscape)",
+        "2": "تقرير عريض بمقاس A3"
+      },
+      "toggleLabel": "إعادة استخدام أوراق الأنماط العامة للمضيف (useExistingCss)",
+      "actions": {
+        "preview": {
+          "label": "إنشاء لقطة معاينة الطباعة"
+        },
+        "exportHtml": {
+          "label": "فحص HTML لمستند الطباعة"
+        }
+      }
+    },
+    "common/resize-element": {
+      "title": "موجّه تغيير حجم العنصر بالسحب ([duiResizable] / [duiResizeHandle])",
+      "subtitle": "اسحب المنزلق أو انقر على مقاس معدّ مسبقًا لضبط عرض الحاوية الخاضعة للتحكم وارتفاعها، وتابع أحداث تغيّر BoundingRectangle وEdges في الوقت الفعلي.",
+      "primaryLabel": "عنوان اللوحة القابلة لتغيير الحجم",
+      "primaryDefault": "اسحب الحواف أو المنزلق لتغيير حجم الحاوية ديناميكيًا",
+      "numericLabel": "عرض اللوحة الحالي (px)",
+      "optionLabel": "حواف تغيير الحجم النشطة (Edges)",
+      "options": {
+        "0": "right + bottom (الزاوية السفلية اليمنى)",
+        "1": "all (الحواف الأربع)",
+        "2": "right only (تمديد أفقي فقط)",
+        "3": "bottom only (تمديد عمودي فقط)"
+      },
+      "toggleLabel": "إظهار خطوط محاذاة الشبكة",
+      "actions": {
+        "compact": {
+          "label": "ضبط المقاس المضغوط (240×140)"
+        },
+        "wide": {
+          "label": "ضبط مقاس الشاشة العريضة (520×220)"
+        }
+      }
+    },
+    "common/screenfull": {
+      "title": "خدمة التحكم بملء شاشة المتصفح (ScreenfullService)",
+      "subtitle": "استدعِ ScreenfullService لإدخال الصفحة أو حاوية مساحة عمل محددة في وضع ملء الشاشة أو إخراجها منه.",
+      "primaryLabel": "محدد حاوية ملء الشاشة الهدف",
+      "numericLabel": "تأخير انتقال ملء الشاشة (ms)",
+      "optionLabel": "إجراء ملء الشاشة",
+      "options": {
+        "0": "toggle() تبديل ملء الشاشة",
+        "1": "request() طلب ملء الشاشة",
+        "2": "exit() الخروج من ملء الشاشة"
+      },
+      "toggleLabel": "محاكاة الوجود في حالة ملء الشاشة الغامرة (isFullscreen)",
+      "actions": {
+        "toggleFs": {
+          "label": "تنفيذ ScreenfullService.toggle()"
+        },
+        "exitFs": {
+          "label": "الخروج من وضع ملء الشاشة"
+        }
+      }
+    },
+    "common/scrollbar": {
+      "title": "مكوّن شريط التمرير الافتراضي والمخصص المتجاوب (ng-scrollbar)",
+      "subtitle": "اضبط مظهر مسار شريط التمرير وسياسة الظهور واكتشاف تغيّر الحجم غير المتزامن (AsyncDetection) والقفز إلى المواضع.",
+      "primaryLabel": "تسمية محتوى إطار العرض",
+      "primaryDefault": "نافذة مراقبة سجلات تدفق البيانات عالية الكثافة",
+      "numericLabel": "سُمك مسار التمرير (px)",
+      "optionLabel": "توقيت ظهور شريط التمرير (visibility)",
+      "options": {
+        "0": "hover (يظهر عند التمرير بالمؤشر)",
+        "1": "always (ظاهر دائمًا)",
+        "2": "native (المظهر الأصلي)"
+      },
+      "toggleLabel": "تفعيل الاكتشاف غير المتزامن لحجم إطار العرض الخارجي ([asyncDetection])",
+      "actions": {
+        "scrollToTop": {
+          "label": "التمرير إلى الصف الأول"
+        },
+        "scrollToEnd": {
+          "label": "التمرير إلى آخر سجل"
+        }
+      }
+    },
+    "common/stop-propagation": {
+      "title": "موجّه اعتراض فقاعات أحداث DOM ([duiStopPropagation] / [duiStopDropPropagation])",
+      "subtitle": "انقر على الزر الداخلي لاختبار اعتراض فقاعات الأحداث، وقارن استجابة الحاوية الأم عند تفعيل [duiStopPropagation] وتعطيله.",
+      "primaryLabel": "نص الزر الداخلي الخاضع للتحكم",
+      "primaryDefault": "انقر عليّ ([duiStopPropagation] مفعَّل)",
+      "numericLabel": "عدد الفقاعات المعترَضة",
+      "optionLabel": "نوع الحدث المعترَض",
+      "toggleLabel": "تفعيل اعتراض فقاعات الأحداث (stopPropagation)",
+      "actions": {
+        "innerClick": {
+          "label": "النقر على الزر الداخلي (اختبار الاعتراض)"
+        },
+        "outerClick": {
+          "label": "النقر على الحاوية الأم الخارجية مباشرة"
+        }
+      }
+    },
+    "common/trigger": {
+      "title": "عقد ربط مُشغِّل النوافذ المنبثقة (TriggerPopup)",
+      "subtitle": "أدِر مزامنة حالة الفتح/الإغلاق وإعادة التركيز بين زر التشغيل ولوحة النافذة المنبثقة الهدف (Popup / Menu / Dialog).",
+      "primaryLabel": "معرّف لوحة النافذة المنبثقة المرتبطة",
+      "numericLabel": "تأخير تخفيف التشغيل (ms)",
+      "optionLabel": "أسلوب تفاعل التشغيل",
+      "options": {
+        "0": "click تبديل بالنقر",
+        "1": "mouseenter فتح عند مرور المؤشر",
+        "2": "focus فتح عند التركيز"
+      },
+      "toggleLabel": "المُشغِّل نشط حاليًا (active)",
+      "actions": {
+        "triggerOpen": {
+          "label": "تشغيل TriggerPopup.open()"
+        },
+        "triggerClose": {
+          "label": "تشغيل TriggerPopup.close()"
+        }
+      }
+    },
+    "core/angular2parse": {
+      "title": "محلل مفردات وصياغة تعبيرات Angular (angular2parse / _ParseAST)",
+      "subtitle": "أدخل أي تعبير ربط ديناميكي لتحليل تدفق رموز المفردات وعقد شجرة AST في الوقت الفعلي وتقييمه على كائن السياق.",
+      "primaryLabel": "التعبير المراد تحليله (Expression)",
+      "primaryDefault": "user.role === \"admin\" && metrics.count > 10 ? \"مصرَّح\" : \"مقيَّد\"",
+      "numericLabel": "متغير السياق metrics.count",
+      "optionLabel": "وضع تحليل AST",
+      "options": {
+        "0": "parseBinding (ربط الخصائص)",
+        "1": "parseAction (إجراء الحدث)",
+        "2": "parseInterpolation (تعبير الاستيفاء)",
+        "3": "lex (التجزئة المعجمية)"
+      },
+      "toggleLabel": "ضبط user.role في السياق على \"admin\"",
+      "actions": {
+        "parse": {
+          "label": "تحليل AST للتعبير"
+        },
+        "eval": {
+          "label": "تقييم التعبير على السياق الحالي"
+        }
+      }
+    },
+    "core/animation": {
+      "title": "ثوابت منحنيات ومدد الرسوم المتحركة القياسية في Material (AnimationCurves / AnimationDurations)",
+      "subtitle": "قارن مسارات الحركة لمنحنيات التسارع القياسية (STANDARD_CURVE / DECELERATION_CURVE / ACCELERATION_CURVE / SHARP_CURVE).",
+      "primaryLabel": "تسمية منزلق الحركة",
+      "primaryDefault": "مقارنة مباشرة لمسارات تسارع AnimationCurves",
+      "numericLabel": "مدة الانتقال (ms)",
+      "optionLabel": "المنحنى المعدّ مسبقًا من AnimationCurves",
+      "toggleLabel": "استخدام مدة الانتقال المعقّد COMPLEX (375ms)",
+      "actions": {
+        "runCurve": {
+          "label": "تشغيل مقارنة مسارات التسارع"
+        }
+      }
+    },
+    "core/auth": {
+      "title": "خدمات المصادقة الموحدة وحرّاس المسارات (AuthService / AuthGuard / AuthBearerInterceptor)",
+      "subtitle": "حاكِ إصدار رمز تسجيل دخول المستخدم والتحقق من صلاحيات الأدوار عبر SSO (AuthGuardSsoRoleService) والحقن التلقائي لترويسة Bearer.",
+      "primaryLabel": "اسم المستخدم / الدور الحالي",
+      "numericLabel": "المدة المتبقية لصلاحية الرمز (بالدقائق)",
+      "optionLabel": "سياسة تحقق حارس المسار",
+      "options": {
+        "0": "AuthenticatedGuard (التحقق من تسجيل الدخول)",
+        "1": "AuthGuardSsoRoleService (التحقق من دور SSO)",
+        "2": "AuthBearerInterceptor (حقن ترويسة Authorization)"
+      },
+      "toggleLabel": "الجلسة الحالية موثَّقة (isAuthenticated)",
+      "actions": {
+        "login": {
+          "label": "إصدار رمز JWT محاكى"
+        },
+        "checkGuard": {
+          "label": "تنفيذ AuthGuard.canActivate()"
+        },
+        "logout": {
+          "label": "إنهاء رمز الجلسة الحالية"
+        }
+      }
+    },
+    "core/auth--lock": {
+      "title": "مكوّن حماية قفل الشاشة عند خمول الجلسة (lock-dialog / LockscreenSaverModule)",
+      "subtitle": "حاكِ القفل التلقائي عند انتهاء مهلة الجلسة وفتح مساحة العمل برمز المرور وانتقالات حالات USER_STATUS_CODES.",
+      "primaryLabel": "رمز مرور فتح القفل",
+      "numericLabel": "عتبة القفل التلقائي عند عدم النشاط (بالثواني)",
+      "optionLabel": "رمز حالة جلسة المستخدم (USER_STATUS_CODES)",
+      "options": {
+        "0": "ACTIVE (متصل)",
+        "1": "IDLE (خامل)",
+        "2": "LOCKED (الشاشة مقفلة)",
+        "3": "EXPIRED (انتهت صلاحية بيانات الاعتماد)"
+      },
+      "toggleLabel": "الشاشة في وضع حماية القفل حاليًا",
+      "actions": {
+        "lockNow": {
+          "label": "قفل مساحة العمل الآن (LockscreenDialog)"
+        },
+        "unlock": {
+          "label": "التحقق من رمز المرور وفتح القفل"
+        }
+      }
+    },
+    "core/behaviors": {
+      "title": "مُركّب Mixin للسلوكيات المشتركة للمكوّنات (mixinDisabled / mixinControlValueAccessor)",
+      "subtitle": "استخدم مصانع Mixin في TypeScript لإضافة حالة التعطيل disabled والتحكم بتأثير التموج disableRipple وقدرة الوصول إلى قيمة النموذج إلى المكوّنات المخصصة بسرعة.",
+      "primaryLabel": "قيمة نسخة المكوّن المدمجة (value)",
+      "numericLabel": "عدد مرات تشغيل اكتشاف التغيير",
+      "optionLabel": "قدرات Mixin المركّبة",
+      "toggleLabel": "تعطيل تفاعل المكوّن (disabled = true)",
+      "actions": {
+        "writeVal": {
+          "label": "استدعاء writeValue()"
+        },
+        "toggleDis": {
+          "label": "تبديل خاصية disabled المدمجة"
+        }
+      }
+    },
+    "core/cache": {
+      "title": "إدارة مجموعات الكائنات في الذاكرة وذاكرة المفتاح والقيمة المؤقتة (Collection / MixedCollection / BaseObject)",
+      "subtitle": "أضف عناصر إلى Collection في الذاكرة وأزلها وعدّلها واستعلم عنها تفاعليًا، واختبر البحث بالفهرس والفرز المخصص وسياسات الإخلاء.",
+      "primaryLabel": "مفتاح / قيمة الذاكرة المؤقتة (Key=Value)",
+      "numericLabel": "الحد الأقصى لسعة المجموعة",
+      "optionLabel": "أسلوب عملية المجموعة",
+      "toggleLabel": "السماح بالكتابة فوق مفاتيح الذاكرة المؤقتة المتطابقة الاسم (allowFunctions)",
+      "actions": {
+        "putCache": {
+          "label": "كتابة عنصر في الذاكرة المؤقتة (add)"
+        },
+        "sortCache": {
+          "label": "ترتيب المجموعة أبجديًا"
+        },
+        "clearCache": {
+          "label": "مسح المجموعة في الذاكرة (clear)"
+        }
+      }
+    },
+    "core/color": {
+      "title": "محرك حسابات الألوان وتحويل الإضاءة (Color / clamp01 / boundAlpha)",
+      "subtitle": "استخدم الفئة Color للتحويل بين RGB/HSL/HSV/HEX وحساب السطوع المُدرَك (getBrightness / isDark) ومزج الألوان.",
+      "primaryLabel": "قيمة اللون المصدر المُدخلة",
+      "numericLabel": "نسبة ضبط الإضاءة (%)",
+      "optionLabel": "خوارزمية تحويل اللون",
+      "options": {
+        "0": "lighten(amount) تفتيح",
+        "1": "darken(amount) تغميق",
+        "2": "saturate(amount) زيادة التشبّع",
+        "3": "spin(deg) تدوير تدرّج اللون",
+        "4": "complement() اللون المتمم"
+      },
+      "toggleLabel": "تطبيع Alpha إلى [0, 1] (boundAlpha)",
+      "actions": {
+        "lighten": {
+          "label": "تنفيذ Color.lighten(15)"
+        },
+        "darken": {
+          "label": "تنفيذ Color.darken(15)"
+        },
+        "complement": {
+          "label": "حساب اللون المتمم (complement)"
+        }
+      }
+    },
+    "core/config": {
+      "title": "خدمة تحميل ودمج إعدادات التطبيق من مصادر متعددة (ConfigService / ConfigMergeLoader)",
+      "subtitle": "عرض الدمج العميق بين الإعدادات الافتراضية الثابتة وإعدادات HTTP البعيدة (ConfigHttpLoader) والقراءة بحسب المسار والتعديل المباشر وقت التشغيل.",
+      "primaryLabel": "مسار استعلام الإعدادات (Key Path)",
+      "numericLabel": "مهلة طلب HTTP (ms)",
+      "optionLabel": "نوع المحمِّل (ConfigLoader)",
+      "options": {
+        "0": "ConfigMergeLoader (دمج مصادر متعددة)",
+        "1": "ConfigHttpLoader (JSON بعيد)",
+        "2": "ConfigStaticLoader (كائن مضمَّن)"
+      },
+      "toggleLabel": "تفعيل التحقق الصارم من الإعدادات لبيئة الإنتاج",
+      "actions": {
+        "getCfg": {
+          "label": "قراءة عنصر الإعدادات getSettings()"
+        },
+        "mergeCfg": {
+          "label": "دمج إعدادات التجاوز وقت التشغيل"
+        }
+      }
+    },
+    "core/cookie": {
+      "title": "إدارة تسلسل وتخزين ملفات تعريف الارتباط في المتصفح (Cookie / CookieStorage / CookieSerializer)",
+      "subtitle": "اضبط مفاتيح وقيم ملفات تعريف الارتباط في المتصفح بمدة انتهاء ونطاق مسار واقرأها وسلسلها وامسحها بصريًا.",
+      "primaryLabel": "زوج مفتاح وقيمة Cookie",
+      "numericLabel": "مدة الانتهاء (expires بالأيام)",
+      "optionLabel": "سياسة الأمان SameSite",
+      "toggleLabel": "تفعيل التسلسل التلقائي بصيغة JSON (CookieSerializer)",
+      "actions": {
+        "setCookie": {
+          "label": "كتابة Cookie.set()"
+        },
+        "getCookie": {
+          "label": "قراءة Cookie.getAll()"
+        },
+        "delCookie": {
+          "label": "حذف Cookie محدد"
+        }
+      }
+    },
+    "core/crypt": {
+      "title": "خدمة الترميز والملخصات المُجزّأة في الواجهة الأمامية (base64 / crypt / encrypt)",
+      "subtitle": "أدخل أي سلسلة نصية عادية لحساب نتيجة ترميز/فك ترميز Base64 وتوقيع ملخص التجزئة MD5/SHA في الوقت الفعلي.",
+      "primaryLabel": "النص العادي المراد ترميزه/تشفيره",
+      "numericLabel": "عدد جولات تكرار المفتاح",
+      "optionLabel": "وضع الخوارزمية",
+      "options": {
+        "1": "crypt.strToHex ترميز سداسي عشري",
+        "2": "encrypt توليد ملخص التجزئة"
+      },
+      "toggleLabel": "إخراج التوقيع السداسي العشري بأحرف كبيرة",
+      "actions": {
+        "encode64": {
+          "label": "تنفيذ base64.encode()"
+        },
+        "decode64": {
+          "label": "تنفيذ base64.decode()"
+        },
+        "hash": {
+          "label": "توليد توقيع الملخص المشفَّر"
+        }
+      }
+    },
+    "core/decorators": {
+      "title": "مزخرفات الخصائص وفرض أنواع المُدخلات (coerceBoolean / coerceNumber / coerceCssPixelValue)",
+      "subtitle": "اختبر دوال التحويل التلقائي لأنواع خصائص إدخال مكوّنات Angular، وهي تحوّل النصوص/القيم الفارغة بأمان إلى قيم منطقية أو أرقام أو قيم بكسل CSS أو مصفوفات.",
+      "primaryLabel": "قيمة السلسلة المُدخلة الأصلية",
+      "numericLabel": "الرقم الافتراضي الاحتياطي (fallback)",
+      "optionLabel": "دالة التحويل (Coercion Utility)",
+      "toggleLabel": "وسم الخاصية كقابلة للعدّ (@enumerable(true))",
+      "actions": {
+        "pixel": {
+          "label": "التحويل إلى قيمة بكسل CSS"
+        },
+        "bool": {
+          "label": "التحويل إلى قيمة منطقية"
+        },
+        "array": {
+          "label": "التحويل إلى مصفوفة نصوص"
+        }
+      }
+    },
+    "core/dynamic": {
+      "title": "تركيب المكوّنات الديناميكية وأنبوب الروابط الآمنة (dui-dynamic / SafeurlPipe)",
+      "subtitle": "اجمع بين DynamicComponent وSafeurlPipe لعرض المكوّنات وقت التشغيل والموارد الخارجية الموثوقة ديناميكيًا.",
+      "primaryLabel": "معرّف القالب/المورد الديناميكي",
+      "numericLabel": "فاصل تحديث إدخال المكوّن (بالثواني)",
+      "optionLabel": "وضع التركيب",
+      "options": {
+        "0": "مضيف المكوّن DynamicComponent",
+        "1": "تعقيم الموارد عبر SafeurlPipe"
+      },
+      "toggleLabel": "تدمير النسخة القديمة تلقائيًا عند تبديل المكوّنات",
+      "actions": {
+        "renderDyn": {
+          "label": "تركيب المكوّن dui-dynamic"
+        },
+        "safeUrl": {
+          "label": "تحويل الرابط الآمن"
+        }
+      }
+    },
+    "core/form": {
+      "title": "أدوات ربط نموذج النماذج منخفضة المستوى والنسخ العميق (assignModelValue / assignFieldValue / clone)",
+      "subtitle": "عرض الإسناد ثنائي الاتجاه بحسب المسار والمسح والنسخ العميق بين نماذج بيانات JSON المتداخلة المعقدة وشجرة عناصر FormGroup التفاعلية.",
+      "primaryLabel": "مسار خاصية النموذج (Property Path)",
+      "numericLabel": "القيمة الهدف للإسناد",
+      "optionLabel": "دالة عمليات النموذج منخفضة المستوى",
+      "toggleLabel": "بث تغيّر القيمة بعد الإسناد (emitEvent)",
+      "actions": {
+        "assign": {
+          "label": "تنفيذ assignModelValue()"
+        },
+        "clone": {
+          "label": "تنفيذ النسخ العميق clone()"
+        },
+        "clearCtrl": {
+          "label": "تنفيذ clearControl()"
+        }
+      }
+    },
+    "core/index": {
+      "title": "الفئة الأساسية لوقت التشغيل ومراقبة التركيز وموجّهات اتجاه النص (ComponentBase / [cdkMonitorElementFocus] / [dir])",
+      "subtitle": "جرّب الفئة الأساسية ComponentBase لإلغاء الاشتراك التلقائي واكتشاف مصدر التركيز (mouse / keyboard / touch) وموجّه تخطيط النص ثنائي الاتجاه LTR/RTL.",
+      "primaryLabel": "نص معاينة التخطيط ثنائي الاتجاه",
+      "primaryDefault": "DotOS Core Runtime Infrastructure · البنية التحتية الأساسية لوقت التشغيل",
+      "numericLabel": "إزاحة تحويل CSS على المحور X (px)",
+      "optionLabel": "اتجاه تخطيط النص ([dir])",
+      "options": {
+        "0": "ltr (من اليسار إلى اليمين)",
+        "1": "rtl (من اليمين إلى اليسار)"
+      },
+      "toggleLabel": "تفعيل مراقبة التركيز في الشجرة الفرعية ([cdkMonitorSubtreeFocus])",
+      "actions": {
+        "transform": {
+          "label": "استدعاء applyCssTransform()"
+        },
+        "flipDir": {
+          "label": "تبديل الاتجاه LTR / RTL"
+        }
+      }
+    },
+    "core/media": {
+      "title": "خدمة نقاط توقف إطار العرض الأساسية واتجاه الجهاز (MediaService / MediaBreakpoints / MediaOrientation)",
+      "subtitle": "استعلم في الوقت الفعلي عن جدول نقاط التوقف المتجاوبة MediaBreakpoints واتجاه الشاشة (LANDSCAPE / PORTRAIT).",
+      "primaryLabel": "تعبير استعلام الوسائط الحالي",
+      "numericLabel": "عرض النافذة المحاكى حاليًا (px)",
+      "optionLabel": "اتجاه الشاشة (MediaOrientation)",
+      "options": {
+        "0": "MediaOrientation.LANDSCAPE (أفقي)",
+        "1": "MediaOrientation.PORTRAIT (عمودي)"
+      },
+      "toggleLabel": "الاشتراك في تدفق إشعارات تغيّر حجم النافذة resize المباشر",
+      "actions": {
+        "checkBp": {
+          "label": "اكتشاف نقطة توقف Media الحالية"
+        },
+        "orient": {
+          "label": "تبديل محاكاة الوضع الأفقي/العمودي"
+        }
+      }
+    },
+    "core/meta": {
+      "title": "خدمة إدارة SEO الصفحة ووسوم Meta في الرأس (MetaService / MetaGuard)",
+      "subtitle": "حدّث ديناميكيًا document.title في المتصفح وخصائص OpenGraph ووسوم وصف الصفحة بحسب إعدادات المسار النشط حاليًا.",
+      "primaryLabel": "عنوان الصفحة (pageTitle)",
+      "primaryDefault": "منصة تجربة المكوّنات التفاعلية - مركز وثائق DotOS DUI",
+      "numericLabel": "عدد أزواج مفتاح وقيمة Meta",
+      "optionLabel": "عملية MetaService",
+      "toggleLabel": "إلحاق لاحقة اسم التطبيق تلقائيًا (applicationName)",
+      "actions": {
+        "setTitle": {
+          "label": "تحديث عنوان الصفحة Title"
+        },
+        "setOg": {
+          "label": "كتابة وسوم OpenGraph Meta"
+        }
+      }
+    },
+    "core/mobx": {
+      "title": "موجّهات التتبع التلقائي للحالة التفاعلية في MobX ([mobxAutorun] / [mobxReaction] / computed)",
+      "subtitle": "شغّل @action لتغيير الحالة القابلة للمراقبة، وراقب إعادة حساب الخصائص المشتقة @computed وتحديث عرض [mobxAutorun] عند الحاجة.",
+      "primaryLabel": "اسم الحالة Observable",
+      "numericLabel": "قيمة عدّاد Observable الحالية",
+      "optionLabel": "وضع الموجّه التفاعلي",
+      "options": {
+        "0": "[mobxAutorun] إعادة رسم بتتبع تلقائي",
+        "1": "[mobxReaction] مراقبة قيمة مشتقة محددة",
+        "2": "@computed خاصية محسوبة مخزّنة مؤقتًا"
+      },
+      "toggleLabel": "تفعيل سجل أداء اكتشاف التغيير",
+      "actions": {
+        "incAction": {
+          "label": "تنفيذ @action لزيادة الحالة"
+        },
+        "reaction": {
+          "label": "تشغيل التأثير الجانبي mobxReaction"
+        }
+      }
+    },
+    "core/position": {
+      "title": "حساب تحديد المواضع ثنائية الأبعاد والمحاذاة إلى الشبكة (IPoint / IPositionState / defaultGrid)",
+      "subtitle": "اضبط إحداثيات نقطة التثبيت (x, y) وخطوة المحاذاة إلى الشبكة (defaultGrid)، وعاين في الوقت الفعلي تصحيح الإحداثيات ضمن قيد الحدود (defaultBound).",
+      "primaryLabel": "معرّف نقطة تثبيت الموضع",
+      "numericLabel": "خطوة المحاذاة إلى الشبكة (px)",
+      "optionLabel": "مرجع محاذاة الموضع",
+      "options": {
+        "0": "top-left (نقطة الأصل أعلى اليسار)",
+        "1": "center (محاذاة في المنتصف)",
+        "2": "bottom-right (محاذاة أسفل اليمين)"
+      },
+      "toggleLabel": "تفعيل قيد منع تجاوز حدود الحاوية (defaultBound)",
+      "actions": {
+        "snapGrid": {
+          "label": "تنفيذ محاذاة الإحداثيات إلى الشبكة"
+        },
+        "resetPos": {
+          "label": "إعادة الإحداثيات إلى نقطة الأصل (0, 0)"
+        }
+      }
+    },
+    "core/services": {
+      "title": "الخدمات الأساسية المشتركة ومحلل المكوّنات الديناميكية (DynamicComponentResolver / DynamicComponentMapper)",
+      "subtitle": "سجّل مصانع المكوّنات الديناميكية وحلّها بحسب اسم النوع النصي، وأدِر نسخ الخدمات المشتركة بين الوحدات.",
+      "primaryLabel": "تسجيل اسم مستعار للمكوّن (Alias)",
+      "numericLabel": "سعة جدول الربط المسجَّل",
+      "optionLabel": "عملية المحلل",
+      "toggleLabel": "تخزين مراجع مصانع المكوّنات المحلولة مؤقتًا",
+      "actions": {
+        "register": {
+          "label": "تسجيل ربط المكوّن"
+        },
+        "resolve": {
+          "label": "حل نوع المكوّن بحسب الاسم"
+        }
+      }
+    },
+    "core/storage": {
+      "title": "خدمة التخزين المحلي ذات مساحة الأسماء (LocalStorageService)",
+      "subtitle": "اقرأ localStorage / sessionStorage واكتب فيهما بأمان تحت مساحة أسماء ببادئة موحدة، مع بث أحداث التغيير (ILocalStorageEvent).",
+      "primaryLabel": "اسم مفتاح التخزين (Storage Key)",
+      "numericLabel": "عدد أزواج المفتاح والقيمة المخزَّنة",
+      "optionLabel": "محرك التخزين الأساسي (storageType)",
+      "options": {
+        "0": "localStorage (تخزين دائم)",
+        "1": "sessionStorage (تخزين على مستوى الجلسة)"
+      },
+      "toggleLabel": "إرسال إشعار بين المكوّنات عند الكتابة/الحذف (INotifyOptions)",
+      "actions": {
+        "setItem": {
+          "label": "تنفيذ localStorageService.set()"
+        },
+        "keys": {
+          "label": "سرد جميع المفاتيح في مساحة الأسماء الحالية"
+        },
+        "clearAll": {
+          "label": "مسح العناصر المخزَّنة تحت البادئة الحالية"
+        }
+      }
+    },
+    "form/card": {
+      "title": "حاوية بطاقة مجموعة النموذج (form-card)",
+      "subtitle": "اجمع حقول النماذج المعقدة بحسب وحدة الأعمال في حاوية بطاقة قابلة للطي بعنوان رئيسي وفرعي ومنطقة إجراءات في الرأس.",
+      "primaryLabel": "عنوان بطاقة النموذج",
+      "primaryDefault": "إعداد المعاملات الأساسية لهندسة الحفر",
+      "numericLabel": "عدد أعمدة حقول النموذج في البطاقة",
+      "optionLabel": "مستوى ظل ارتفاع البطاقة",
+      "options": {
+        "0": "outlined (بطاقة بإطار)",
+        "1": "elevation-1 (ظل خفيف)",
+        "2": "elevation-4 (ظل عائم)"
+      },
+      "toggleLabel": "السماح بطي محتوى مجموعة النموذج",
+      "actions": {
+        "validateCard": {
+          "label": "التحقق من حقول بطاقة المجموعة الحالية"
+        },
+        "resetCard": {
+          "label": "إعادة قيم بطاقة المجموعة إلى الافتراضية"
+        }
+      }
+    },
+    "form/date": {
+      "title": "مكوّن حقل التاريخ في النموذج (date-field)",
+      "subtitle": "عنصر إدخال تاريخ يدعم قناع التنسيق وحدود النطاق الأدنى/الأقصى للتاريخ والربط ثنائي الاتجاه مع النموذج.",
+      "primaryLabel": "قيمة التاريخ المحدد حاليًا",
+      "numericLabel": "نطاق السنوات القابل للاختيار",
+      "optionLabel": "تنسيق عرض التاريخ",
+      "options": {
+        "3": "YYYY-MM-DD"
+      },
+      "toggleLabel": "تفعيل التحقق من إلزامية نطاق التاريخ (required)",
+      "actions": {
+        "today": {
+          "label": "ضبط على تاريخ اليوم"
+        },
+        "nextMonth": {
+          "label": "التأجيل 30 يومًا"
+        }
+      }
+    },
+    "form/date--adapter": {
+      "title": "تجريد محوّل التاريخ والوقت وتنفيذه الأصلي (DatetimeAdapter / NativeDatetimeAdapter)",
+      "subtitle": "استخدم DatetimeAdapter لعمليات الجمع والطرح على التواريخ واستخراج السنة والشهر واليوم والساعة والدقيقة والثانية وتحليل ISO8601 والتنسيق بحسب اللغة.",
+      "primaryLabel": "أدخل سلسلة تاريخ ووقت بصيغة ISO",
+      "numericLabel": "إزاحة الأيام بالجمع/الطرح (addCalendarDays)",
+      "optionLabel": "عنصر تنسيق MAT_NATIVE_DATETIME_FORMATS",
+      "toggleLabel": "الإخراج بنظام 24 ساعة",
+      "actions": {
+        "formatDate": {
+          "label": "استدعاء adapter.format()"
+        },
+        "addDays": {
+          "label": "تنفيذ addCalendarDays(+7)"
+        }
+      }
+    },
+    "form/date--moment": {
+      "title": "محوّل التاريخ والوقت Moment.js (MomentDatetimeAdapter / MatMomentDatetimeModule)",
+      "subtitle": "يوفّر تحليل التواريخ في الوضع الصارم وتنسيق المناطق الزمنية بعدة لغات وMAT_MOMENT_DATETIME_FORMATS مخصصة اعتمادًا على Moment.js.",
+      "primaryLabel": "قالب تنسيق Moment",
+      "numericLabel": "إزاحة المنطقة الزمنية UTC (بالساعات)",
+      "optionLabel": "اللغة النشطة (Locale)",
+      "options": {
+        "0": "zh-cn (الصينية المبسّطة)",
+        "2": "ja (اليابانية)"
+      },
+      "toggleLabel": "تفعيل التحليل الصارم (useStrict)",
+      "actions": {
+        "momentFmt": {
+          "label": "تنسيق الوقت الحالي بحسب القالب"
+        },
+        "switchLocale": {
+          "label": "تبديل حزمة لغة Moment"
+        }
+      }
+    },
+    "form/date--picker": {
+      "title": "منتقي التاريخ والوقت بالتقويم وقرص الساعة (mat-datetimepicker / mat-clock)",
+      "subtitle": "يدعم اختيار تاريخ واحد وربط التاريخ بالوقت وقرص خطوات الدقائق (CLOCK_TICK_RADIUS) واختيار نطاق البداية والنهاية.",
+      "primaryLabel": "التاريخ والوقت المحددان حاليًا",
+      "numericLabel": "فاصل خطوة الدقائق في الساعة (minuteInterval)",
+      "optionLabel": "وضع المنتقي (type)",
+      "options": {
+        "0": "datetime (التاريخ + قرص الوقت)",
+        "1": "date (التقويم فقط)",
+        "2": "time (قرص الساعة فقط)",
+        "3": "month (اختيار الشهر)"
+      },
+      "toggleLabel": "فتح لوحة التقويم في وضع النافذة المنبثقة",
+      "actions": {
+        "openPicker": {
+          "label": "فتح منتقي التاريخ والوقت"
+        },
+        "selectHour": {
+          "label": "ضبط القرص على 16:45"
+        }
+      }
+    },
+    "form/range": {
+      "title": "عناصر النموذج للنطاق الرقمي ونطاق التاريخ (number-range-field / date-range-field)",
+      "subtitle": "اربط بنية النطاق { begin, end } في الاتجاهين، مع تحقق تلقائي من أن الحد الأدنى <= الحد الأعلى وفحص حارس النوع isRangeValue.",
+      "primaryLabel": "تسمية حقل النطاق",
+      "primaryDefault": "نطاق قياس عمق البئر (m)",
+      "numericLabel": "الحد الأعلى للنطاق (end)",
+      "optionLabel": "نوع عنصر النطاق",
+      "options": {
+        "0": "number-range-field (نطاق رقمي)",
+        "1": "date-range-field (نطاق تاريخ)"
+      },
+      "toggleLabel": "تبديل حدّي البداية والنهاية المعكوسين تلقائيًا",
+      "actions": {
+        "checkRange": {
+          "label": "التحقق من isRangeValue(val)"
+        },
+        "widenRange": {
+          "label": "توسيع النطاق إلى [1000, 4500]"
+        }
+      }
+    },
+    "form/toggle-select": {
+      "title": "مكوّن رأس التبديل المجزّأ (toggle-header / toggle-option)",
+      "subtitle": "بدّل بسرعة بين مرشحات الاختيار المفرد/المتعدد على شكل أزرار مجزّأة بهيئة كبسولات أو شريط تبويب، مع أزرار تمرير أفقي عند الفيض.",
+      "primaryLabel": "معرّف العنصر المحدد حاليًا",
+      "numericLabel": "تباعد خيارات الأجزاء (px)",
+      "optionLabel": "وضع مظهر ToggleHeader (appearance)",
+      "options": {
+        "0": "realtime-telemetry (القياس عن بُعد المباشر)",
+        "1": "history-trend (الاتجاه التاريخي)",
+        "2": "alarm-log (سجل التنبيهات)",
+        "3": "device-topology (عرض الطوبولوجيا)"
+      },
+      "toggleLabel": "إظهار أسهم التمرير الأفقي على الجانبين",
+      "actions": {
+        "selectNext": {
+          "label": "التبديل إلى الجزء التالي"
+        },
+        "scrollRight": {
+          "label": "تمرير شريط الخيارات أفقيًا"
+        }
+      }
+    },
+    "net/index": {
+      "title": "سلسلة معترضات HTTP ومؤشر التحميل العام للطلبات (http-loader / CacheInterceptor / HeaderInterceptor)",
+      "subtitle": "حاكِ إرسال طلبات HTTP وراقب حقن HeaderInterceptor لترويسة المصادقة وإصابات الذاكرة المؤقتة في CacheInterceptor وتفاعل شريط تقدم HttpLoaderComponent معها.",
+      "primaryLabel": "مسار واجهة الطلب المحاكى",
+      "numericLabel": "زمن الذهاب والإياب المحاكى للشبكة (ms)",
+      "optionLabel": "عقدة المعترض النشطة",
+      "options": {
+        "0": "HeaderInterceptor (حقن ترويسة الطلب)",
+        "1": "CacheInterceptor (ذاكرة مؤقتة لاستجابات GET)",
+        "2": "ErrorInterceptor (تحويل موحّد للأخطاء)"
+      },
+      "toggleLabel": "إظهار شريط تقدم http-loader العلوي",
+      "actions": {
+        "sendReq": {
+          "label": "إرسال طلب HTTP محاكى"
+        },
+        "hitCache": {
+          "label": "تشغيل إصابة ذاكرة مؤقتة في CacheInterceptor"
+        },
+        "simError": {
+          "label": "محاكاة خطأ 503 وتشغيل ErrorInterceptor"
+        }
+      }
+    },
+    "ui/color-button": {
+      "title": "زر منتقي الألوان المنبثق (colorpicker-button)",
+      "subtitle": "يجمع بين زر مؤشر لون مضغوط ولوحة ألوان منبثقة، ويناسب لون الخط في شريط الأدوات وتعبئة الخلفية وتلوين الطبقات.",
+      "primaryLabel": "قيمة اللون المرتبطة حاليًا بالزر",
+      "numericLabel": "نصف قطر زوايا معاينة اللون (px)",
+      "optionLabel": "سمة لوحة الألوان المعدّة مسبقًا",
+      "options": {
+        "0": "#E53935 (قرمزي)",
+        "1": "#1E88E5 (أزرق بحري)",
+        "2": "#43A047 (أخضر زمردي)",
+        "3": "#FB8C00 (برتقالي ساطع)",
+        "4": "#8E24AA (بنفسجي)"
+      },
+      "toggleLabel": "إظهار تسمية نص قيمة اللون HEX",
+      "actions": {
+        "pickColor": {
+          "label": "فتح لوحة الألوان وتبديل اللون"
+        }
+      }
+    },
+    "ui/toolbar": {
+      "title": "شريط أدوات التطبيق وتخطيط التباعد المرن (dui-toolbar / tbspacer / tbfill / divider)",
+      "subtitle": "ادمج أزرار إجراءات شريط الأدوات والتباعد الثابت (tbspacer) والفراغ المرن (tbfill) والفواصل العمودية (divider) لبناء شريط أدوات بمستوى سطح المكتب.",
+      "primaryLabel": "نص عنوان شريط الأدوات",
+      "primaryDefault": "منصة تفسير المقاطع الزلزالية v2.4",
+      "numericLabel": "تباعد أزرار شريط الأدوات (px)",
+      "optionLabel": "لون سمة شريط الأدوات (color)",
+      "options": {
+        "2": "default (سطح رمادي فاتح)",
+        "3": "dark (داكن غامر)"
+      },
+      "toggleLabel": "تفعيل منطقة الإجراءات المرنة المحاذاة إلى اليمين tbfill",
+      "actions": {
+        "clickTool": {
+          "label": "النقر على «حفظ منطقة العمل» في شريط الأدوات",
+          "payload": "toolbar.itemClick({ id: \"save\", text: \"حفظ منطقة العمل\" })"
+        },
+        "toggleDiv": {
+          "label": "إدراج/إزالة الفاصل divider"
+        }
+      }
+    },
+    "util/index": {
+      "title": "الدوال المساعدة العامة وBase64 ومقارنة الكائنات (util / Base64 / Change)",
+      "subtitle": "اختبر في الوقت الفعلي المقارنة السطحية والعميقة وحساب مجموعة تغييرات خصائص الكائن (ChangeItem / ChangeType) وتوليد UUID ومراقبة نشاط المستخدم (ActivityService).",
+      "primaryLabel": "أدخل نص الاختبار / JSON",
+      "numericLabel": "عتبة اكتشاف الخمول وعدم النشاط (بالثواني)",
+      "optionLabel": "وضع قدرة الأداة",
+      "options": {
+        "0": "ترميز/فك ترميز Base64",
+        "1": "مقارنة تغييرات الكائن ChangeDiff",
+        "2": "تتبع حالة النشاط ActivityService"
+      },
+      "toggleLabel": "تجاهل فروق المسافات البيضاء",
+      "actions": {
+        "diffObj": {
+          "label": "حساب فروق خصائص الكائن (Change)"
+        },
+        "activity": {
+          "label": "إعادة ضبط مؤقت ActivityService"
+        }
+      }
+    },
+    "util/jpeg": {
+      "title": "مرمّز ومفكّك صور JPEG بلغة TypeScript الخالصة (encode / decode)",
+      "subtitle": "رمّز مصفوفة بكسلات RGBA مباشرة إلى تدفق JPEG ثنائي داخل المتصفح، أو فكّ ترميز عرض وارتفاع رأس JPEG ومعلومات قنوات اللون.",
+      "primaryLabel": "وصف كتلة ألوان صورة الاختبار",
+      "primaryDefault": "بطاقة ألوان اختبارية متدرجة 64×64 (RGBA Raw Buffer)",
+      "numericLabel": "جودة ضغط JPEG (Quality 1-100)",
+      "optionLabel": "وضع أخذ عينات البكسل",
+      "options": {
+        "0": "4:4:4 صبغية بلا فقد",
+        "1": "4:2:0 ضغط قياسي",
+        "2": "معاينة أحادية القناة بتدرج رمادي"
+      },
+      "toggleLabel": "إنشاء معاينة DataURL بعد الترميز",
+      "actions": {
+        "encodeJpg": {
+          "label": "تنفيذ encode(rawImageData, quality)"
+        },
+        "decodeJpg": {
+          "label": "تنفيذ decode(jpegBytes)"
+        }
+      }
+    },
+    "util/pipes": {
+      "title": "المجموعة الكاملة لأنابيب تنسيق البيانات كثيرة الاستخدام (bytes / camelCaseToDash / DecimalNumber / digits)",
+      "subtitle": "أدخل أي رقم خام أو عدد بايتات أو معرّف بنمط camelCase وشاهد في الوقت الفعلي مخرجات أكثر من 20 أنبوب Angular مدمجًا.",
+      "primaryLabel": "السلسلة المُدخلة (لـ camelCaseToDash / truncate)",
+      "numericLabel": "عدد البايتات / الرقم المُدخل (لـ bytes / DecimalNumber)",
+      "optionLabel": "الأنبوب المعروض أولًا",
+      "options": {
+        "0": "bytes (تحويل حجم البايتات)",
+        "1": "camelCaseToDash (تحويل camelCase إلى شرطات)",
+        "2": "DecimalNumber (فواصل الآلاف والكسور العشرية)",
+        "3": "digits (ملء الأرقام بالأصفار)"
+      },
+      "toggleLabel": "الاحتفاظ بمنزلتين عشريتين",
+      "actions": {
+        "runBytes": {
+          "label": "تنفيذ تحويل أنبوب bytes"
+        },
+        "runDash": {
+          "label": "تنفيذ تحويل camelCaseToDash"
+        }
+      }
+    },
+    "ux/avatar": {
+      "title": "مكوّن الأحرف الأولى الذكية والصورة الرمزية (dui-avatar / AvatarService)",
+      "subtitle": "يستخرج تلقائيًا الأحرف الأولى الصينية والغربية من اسم المستخدم ويطابقها مع لوحة خلفيات عالية التباين (defaultColors)، مع دعم الشكل الدائري وتراكب الشارات.",
+      "primaryLabel": "اسم المستخدم / الاسم المعروض",
+      "primaryDefault": "张伟 (Zhang Wei)",
+      "numericLabel": "حجم الصورة الرمزية (px)",
+      "optionLabel": "الإعداد المسبق للون خلفية الصورة الرمزية",
+      "options": {
+        "0": "#1976D2 (أزرق بحري عميق)",
+        "1": "#00897B (أخضر فيروزي)",
+        "2": "#8E24AA (بنفسجي بلوري)",
+        "3": "#E65100 (برتقالي الغروب)",
+        "4": "#C62828 (أحمر مرجاني)"
+      },
+      "toggleLabel": "استخدام مظهر الصورة الرمزية الدائرية (round)",
+      "actions": {
+        "nextUser": {
+          "label": "التبديل إلى مثال الاسم الإنجليزي"
+        },
+        "zhUser": {
+          "label": "التبديل إلى مثال الاسم الصيني",
+          "payload": "name = \"李明轩\" -> initials \"李\""
+        }
+      }
+    },
+    "ux/iconpicker": {
+      "title": "حقل منتقي الأيقونات في النموذج (icon-picker-field)",
+      "subtitle": "ابحث عن الأيقونات في شبكة مصنَّفة منبثقة واخترها، مع الربط ثنائي الاتجاه بالنموذج ومعاينة الأيقونة مباشرة.",
+      "primaryLabel": "اسم الأيقونة المحددة حاليًا",
+      "numericLabel": "حجم معاينة المنتقي (px)",
+      "optionLabel": "مكتبة الأيقونات المرشحة",
+      "toggleLabel": "السماح بمسح الأيقونة المحددة (clearable)",
+      "actions": {
+        "pickIcon": {
+          "label": "تحديد الأيقونة المميّزة حاليًا"
+        }
+      }
+    },
+    "ux/index": {
+      "title": "حزمة إضافات UX ومحرر الشيفرة (td-code-editor / icon-picker-field / ExtUxModule)",
+      "subtitle": "نقطة دخول مركّبة لإضافات UX تدمج مكوّن محرر الشيفرة (ExtCodeEditorComponent) ومنتقي الأيقونات.",
+      "primaryLabel": "سطر الشيفرة الأولي في المحرر",
+      "primaryDefault": "const wellDepth = 3850; // الوحدة: متر (m)",
+      "numericLabel": "حجم خط المحرر (fontSize px)",
+      "optionLabel": "لغة تمييز الصياغة",
+      "toggleLabel": "إظهار أرقام الأسطر ومجرى طي الشيفرة",
+      "actions": {
+        "formatCode": {
+          "label": "تنسيق مخزن الشيفرة"
+        }
+      }
+    },
+    "ux/line-style": {
+      "title": "محدد نمط وسُمك الخط في الرسم الهندسي (line-style-field / line-size-field)",
+      "subtitle": "عنصر اختيار مرئي لأنماط الخطوط المتجهة (متصل ومتقطع ونقطة-شرطة) وسُمك الخط بالبكسل لرسومات CAD / GIS والمقاطع الجيولوجية.",
+      "primaryLabel": "اسم منحنى المسار",
+      "primaryDefault": "منحنى تسجيل أشعة غاما الطبيعية GR",
+      "numericLabel": "سُمك الخط (line-size px)",
+      "optionLabel": "نمط الخط (stroke-dasharray)",
+      "options": {
+        "0": "solid (خط متصل)",
+        "1": "dashed (متقطع قياسي 8,4)",
+        "2": "dotted (منقّط 2,4)",
+        "3": "dash-dot (شرطة-نقطة 10,4,2,4)"
+      },
+      "toggleLabel": "تفعيل أطراف الخط الدائرية (stroke-linecap: round)",
+      "actions": {
+        "applyDash": {
+          "label": "التبديل إلى نمط شرطة-نقطة"
+        },
+        "thickLine": {
+          "label": "زيادة سُمك الخط إلى 5px"
+        }
+      }
+    },
+    "ux/link-preview": {
+      "title": "معاينة بطاقة ملخص الوسائط الغنية للرابط (link-preview / LinkPreviewCacheService)",
+      "subtitle": "حلّل بيانات OpenGraph الوصفية للرابط (العنوان ووصف الموقع ومعرّف الصورة المصغّرة) واعرض بطاقة معاينة وسائط غنية.",
+      "primaryLabel": "عنوان بطاقة المعاينة (og:title)",
+      "primaryDefault": "الكتاب الأبيض للبنية التقنية لمكتبة مكوّنات Angular المؤسسية @dotos1/dui",
+      "numericLabel": "الحد الأقصى لعدد أحرف الملخص المعروضة",
+      "optionLabel": "مصدر الموقع الهدف",
+      "options": {
+        "0": "docs.dotos.cn · مركز الوثائق التقنية",
+        "1": "git.dotos.cn · مستودع الشيفرة",
+        "2": "cloud.dotos.cn · وحدة تحكم السحابة الذكية"
+      },
+      "toggleLabel": "تفعيل إعادة استخدام ذاكرة LinkPreviewCacheService المؤقتة",
+      "actions": {
+        "fetchOg": {
+          "label": "تحليل بيانات OpenGraph الوصفية للرابط"
+        }
+      }
+    },
+    "ux/multi-window": {
+      "title": "خدمة الاتصال بين نوافذ المتصفح والتعاون متعدد الشاشات (MultiWindowService / AppWindow)",
+      "subtitle": "أدِر سجل النوافذ الفرعية المقسّمة عبر عدة شاشات (KnownAppWindow)، مع الاتصال عبر ناقل الرسائل بين نقطتين أو بالبث (MessageType).",
+      "primaryLabel": "نص رسالة البث بين النوافذ",
+      "numericLabel": "عدد النوافذ الفرعية المتعاونة المتصلة",
+      "optionLabel": "نوع حدث الرسالة (MessageType)",
+      "options": {
+        "0": "MESSAGE (مزامنة بيانات الأعمال)",
+        "1": "PING (فحص نبضات الاتصال)",
+        "2": "WINDOW_GOT_FOCUS (تفعيل التركيز)",
+        "3": "CLOSE (إغلاق النافذة عن بُعد)"
+      },
+      "toggleLabel": "تنظيف النوافذ الفرعية المفقودة أو المنتهية المهلة تلقائيًا",
+      "actions": {
+        "broadcast": {
+          "label": "بث الرسالة إلى جميع نوافذ الشاشات المقسّمة"
+        },
+        "spawnWin": {
+          "label": "تسجيل نافذة فرعية تعاونية جديدة",
+          "payload": "multiWindowService.registerWindow({ id: \"win-seismic-3d\", name: \"شاشة التفسير الزلزالي ثلاثي الأبعاد\" })"
+        }
+      }
+    },
+    "ux/query-builder": {
+      "title": "منشئ الاستعلامات المرئي بالشروط المركبة (query-builder)",
+      "subtitle": "اسحب وادمج مجموعات المنطق AND / OR وقواعد مقارنة الحقول لتوليد أشجار استعلام منظَّمة وتعبيرات تصفية SQL / JSON في الوقت الفعلي.",
+      "primaryLabel": "القيمة الهدف لشرط الاستعلام",
+      "numericLabel": "عتبة تصفية العمق (m)",
+      "optionLabel": "علاقة الدمج المنطقي (condition)",
+      "options": {
+        "0": "AND (تحقق جميع الشروط)",
+        "1": "OR (تحقق أي شرط)"
+      },
+      "toggleLabel": "تضمين مجموعة شروط استعلام فرعي متداخلة (Nested RuleSet)",
+      "actions": {
+        "addRule": {
+          "label": "إضافة قاعدة تصفية للحقل (Add Rule)"
+        },
+        "addGroup": {
+          "label": "إضافة مجموعة شروط متداخلة (Add Group)"
+        }
+      }
+    },
+    "ux/windows": {
+      "title": "مدير النوافذ العائمة بمستوى سطح المكتب وموجّهات السحب (os-window / [osDraggable] / [osAppendToBody])",
+      "subtitle": "أنشئ نوافذ عائمة متعددة المهام يمكن سحبها بحرية وتصغيرها وتكبيرها ووضعها في المقدمة (z-index) وتركيبها في body.",
+      "primaryLabel": "عنوان النافذة العائمة النشطة حاليًا",
+      "primaryDefault": "نافذة تحليل المخطط العمودي المركّب لبئر واحد رقم #01",
+      "numericLabel": "إزاحة إحداثي النافذة X (px)",
+      "optionLabel": "التحكم بحالة النافذة",
+      "options": {
+        "0": "normal (نافذة عائمة قياسية)",
+        "1": "maximized (مكبّرة بملء الشاشة)",
+        "2": "minimized (مصغّرة إلى شريط المهام)"
+      },
+      "toggleLabel": "التركيب في document.body ([osAppendToBody])",
+      "actions": {
+        "createWin": {
+          "label": "نافذة عائمة جديدة",
+          "payload": "windowManager.open({ title: \"نافذة تحليل جديدة\", width: 480, height: 320 })"
+        },
+        "bringFront": {
+          "label": "إحضار النافذة الحالية إلى المقدمة (bringToFront)"
+        },
+        "toggleMax": {
+          "label": "تبديل حالة تكبير النافذة"
+        }
+      }
+    },
+    "_default": {
+      "title": "منصة التجربة التفاعلية لـ {{importPath}}",
+      "subtitle": "اضبط معاملات إدخال المكوّن أدناه، وشغّل أحداث الإخراج أو استدعاءات الدوال، وأنشئ في الوقت نفسه مقتطفات TypeScript / HTML قابلة للنسخ.",
+      "primaryLabel": "نص الإدخال التجريبي",
+      "primaryDefault": "عرض تفاعلي مباشر لـ {{importPath}}",
+      "numericLabel": "التحكم بقيمة المعامل",
+      "optionLabel": "وضع الإعداد المسبق",
+      "toggleLabel": "تفعيل وضع التفاعل المحسَّن",
+      "actions": {
+        "invoke": {
+          "label": "تشغيل إجراء التفاعل التجريبي"
+        },
+        "reset": {
+          "label": "إعادة ضبط حالة المعاملات"
+        }
+      }
+    }
+  }
+}
