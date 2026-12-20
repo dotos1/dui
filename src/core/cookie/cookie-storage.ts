@@ -57,7 +57,8 @@ export class CookieStorage {
    * @param cookie - cookie parameter (`Cookie`) / Cookie参数（`Cookie`）
    */
   public static addCookie(cookie: Cookie): void {
-		document.cookie = CookieSerializer.serializeCookie(cookie);
+		const secure = cookie.secure === true || CookieStorage.isHttpsPage();
+		document.cookie = CookieSerializer.serializeCookie(secure ? { ...cookie, secure: true } : cookie);
   }
    /**
     * Executes `addCookies` to handle add cookies.
@@ -75,10 +76,21 @@ export class CookieStorage {
 	 * @param cookieKey - cookie key parameter (`string | Cookie`) / Cookie键参数（`string | Cookie`）
 	 */
 	public static removeCookie(cookieKey: string | Cookie): void {
-		if (cookieKey.constructor === Cookie) {
-			return CookieStorage.removeCookie((cookieKey as Cookie).key);
-		}
-		document.cookie = `${cookieKey}=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;`;
+		// 删除时 path / domain 必须与写入时一致，否则浏览器不会删掉；传字符串时缺省 path=/
+		const target: Cookie = typeof cookieKey === 'string' ? { key: cookieKey, value: '' } : cookieKey;
+		const expired: Cookie = {
+			key: target.key,
+			value: '',
+			expires: 'Thu, 01 Jan 1970 00:00:00 UTC',
+			path: target.path,
+			domain: target.domain
+		};
+		document.cookie = CookieSerializer.serializeCookie(expired);
+  }
+
+  /** 当前页面是否 https（决定缺省是否带 Secure）。 */
+  public static isHttpsPage(): boolean {
+      return typeof location !== 'undefined' && location.protocol === 'https:';
   }
 
    /**

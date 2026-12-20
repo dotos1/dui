@@ -20,7 +20,25 @@ export class CookieSerializer {
 	 * @returns Result of type `string` / 类型为 `string` 的返回值
 	 */
 	public static serializeCookie(cookie: Cookie): string {
-		return cookie.key + '=' + cookie.value + ';';
+		let result = cookie.key + '=' + cookie.value;
+		if (cookie.expires !== undefined && cookie.expires !== null && cookie.expires !== '') {
+			const expires = cookie.expires instanceof Date ? cookie.expires.toUTCString() : cookie.expires;
+			result += '; expires=' + expires;
+		}
+		if (cookie.maxAge !== undefined && cookie.maxAge !== null) {
+			result += '; max-age=' + Math.floor(cookie.maxAge);
+		}
+		result += '; path=' + (cookie.path ? cookie.path : '/');
+		if (cookie.domain) {
+			result += '; domain=' + cookie.domain;
+		}
+		if (cookie.sameSite) {
+			result += '; samesite=' + cookie.sameSite;
+		}
+		if (cookie.secure) {
+			result += '; secure';
+		}
+		return result + ';';
 	}
 
 	/**

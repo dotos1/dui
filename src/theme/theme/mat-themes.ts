@@ -616,7 +616,17 @@ export function matExpansionPanelTheme(theme: Theme): Record<string, unknown> {
  * @returns Style map (`Record<string, unknown>`) / 样式规则表
  */
 export function matFormFieldTheme(theme: Theme): Record<string, unknown> {
+  // 浮动标签：原令牌聚焦时用主色（如 #3da3f4）压在填充层 #e4e4e4 上，对比度只有 2.13:1。
+  // 改取主题前景文字色（on-surface 一类，随浅色 / 深色主题变化），保证 >= 4.5:1；错误态仍由 warn 令牌负责。
+  const labelColor: string = matColor(theme.foreground, 'text');
+  const labelTokens: Record<string, string> = {};
+  for (const appearance of ['filled', 'outlined']) {
+    for (const state of ['', 'hover-', 'focus-']) {
+      labelTokens[`--mat-form-field-${appearance}-${state}label-text-color`] = labelColor;
+    }
+  }
   return mergeThemeStyleMaps(resolveM2BlocksForTheme(theme, ['--mat-form-field-']), {
+    '.mat-mdc-form-field': labelTokens,
     '.mat-mdc-text-field-wrapper': {
       '--mat-mdc-form-field-label-offset-x': '-8px',
     },

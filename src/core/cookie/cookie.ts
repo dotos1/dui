@@ -49,4 +49,5 @@ export class Cookie {
        * @zh 属性 `httpOnly`（类型：`boolean`），用于存储或配置HTTPOnly。
        */
       public httpOnly?: boolean;
+      public sameSite?: 'Strict' | 'Lax' | 'None';
  }
