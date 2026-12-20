@@ -18,7 +18,7 @@ const fs = require('fs');
 const path = require('path');
 
 const ROOT = path.resolve(__dirname, '..');
-const DIRS = ['src/i18n/dui', 'src/i18n/dui/file', 'projects/testdui/src/i18n/public'];
+const DIRS = ['src/i18n/dui', 'src/i18n/dui/file', 'projects/testdui/src/i18n/public', 'projects/testdui/src/i18n/presets'];
 /** 各语种都照写原文的专有名词 / 技术词 */
 const ALLOW = new Set([
   'OK', 'PDF', 'URL', 'ID', 'API', 'JSON', 'XML', 'CSV', 'HTML', 'SVG', 'PNG', 'JPG', 'GIF', 'Excel', 'Word', 'Markdown',
