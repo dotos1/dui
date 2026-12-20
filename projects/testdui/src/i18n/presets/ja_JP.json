@@ -1,1469 +1,1469 @@
 {
   "PRESETS": {
     "base/index": {
-      "title": "Runtime base class and DOM helpers workbench (Base / DOM Helpers)",
-      "subtitle": "Test the Base class lifecycle, DOM class add/remove (addClass/removeClass) and attribute-binding helpers in real time.",
-      "primaryLabel": "Target element class list",
-      "numericLabel": "Throttle interval (ms)",
-      "optionLabel": "DOM operation function",
-      "toggleLabel": "Enable automatic cleanup of event bindings (BoundOptions)",
+      "title": "ランタイム基底クラス＆DOM ヘルパーワークベンチ (Base / DOM Helpers)",
+      "subtitle": "Base クラスのライフサイクル、DOM クラスの追加・削除 (addClass/removeClass)、属性バインディング用ヘルパーをリアルタイムでテストします。",
+      "primaryLabel": "対象要素のクラス一覧",
+      "numericLabel": "スロットル間隔 (ms)",
+      "optionLabel": "DOM 操作関数",
+      "toggleLabel": "イベントバインディングの自動クリーンアップを有効化 (BoundOptions)",
       "actions": {
         "addClass": {
-          "label": "Run addClass()"
+          "label": "addClass() を実行"
         },
         "attrs": {
-          "label": "Inject attributes()"
+          "label": "attributes() を注入"
         },
         "emit": {
-          "label": "Trigger BaseEventArgs"
+          "label": "BaseEventArgs を発火"
         }
       }
     },
     "common/animations": {
-      "title": "Built-in animation trigger playground (duiAnimations)",
-      "subtitle": "Switch between rotate, bounce, fade in/out, collapse and shake animation triggers in real time, and tune the duration and easing curve.",
-      "primaryLabel": "Animation preview card text",
-      "primaryDefault": "@dotos1/dui/common/animations dynamic transition preview",
-      "numericLabel": "Animation duration (ms)",
-      "optionLabel": "Animation trigger (Trigger)",
-      "toggleLabel": "Loop the animation",
+      "title": "組み込みアニメーショントリガープレイグラウンド (duiAnimations)",
+      "subtitle": "回転・バウンス・フェードイン/アウト・折りたたみ・シェイクの各トリガーをリアルタイムで切り替え、再生時間とイージング曲線を調整します。",
+      "primaryLabel": "アニメーションプレビューカードのテキスト",
+      "primaryDefault": "@dotos1/dui/common/animations 動的トランジションプレビュー",
+      "numericLabel": "アニメーション再生時間 (ms)",
+      "optionLabel": "アニメーショントリガー (Trigger)",
+      "toggleLabel": "アニメーションをループ再生",
       "actions": {
         "play": {
-          "label": "Play current animation"
+          "label": "現在のアニメーションを再生"
         },
         "bounce": {
-          "label": "Trigger Bounce"
+          "label": "Bounce をトリガー"
         },
         "collapse": {
-          "label": "Toggle Collapse state"
+          "label": "Collapse 状態を切り替え"
         }
       }
     },
     "common/backdrop": {
-      "title": "Modal backdrop interaction demo (dui-backdrop)",
-      "subtitle": "Adjust the backdrop opacity, background blur and click-through behavior dynamically, and observe the overlay and click events in real time.",
-      "primaryLabel": "Backdrop hint text",
-      "primaryDefault": "Click the backdrop area or the close button in the top-right corner to return to the main view",
-      "numericLabel": "Backdrop opacity (%)",
-      "optionLabel": "Backdrop color mode",
-      "toggleLabel": "Show backdrop (visible)",
+      "title": "モーダルバックドロップ操作デモ (dui-backdrop)",
+      "subtitle": "バックドロップの不透明度、背景ぼかし、クリック透過の挙動を動的に調整し、オーバーレイ効果とクリックイベントをリアルタイムで確認します。",
+      "primaryLabel": "バックドロップ案内テキスト",
+      "primaryDefault": "バックドロップ領域または右上の閉じるボタンをクリックしてメインビューに戻ります",
+      "numericLabel": "バックドロップ不透明度 (%)",
+      "optionLabel": "バックドロップ配色モード",
+      "toggleLabel": "バックドロップを表示 (visible)",
       "actions": {
         "show": {
-          "label": "Open backdrop"
+          "label": "バックドロップを開く"
         },
         "hide": {
-          "label": "Close backdrop"
+          "label": "バックドロップを閉じる"
         },
         "click": {
-          "label": "Simulate backdrop click"
+          "label": "バックドロップクリックをシミュレート"
         }
       }
     },
     "common/carousel": {
-      "title": "Carousel interaction workbench (mat-carousel / mat-carousel-slide)",
-      "subtitle": "Switch carousel slides interactively, adjust the autoplay interval, indicator position and transition easing.",
-      "primaryLabel": "Current slide title",
-      "primaryDefault": "Smart oilfield digital twin visualization platform",
-      "numericLabel": "Autoplay interval (ms)",
-      "optionLabel": "Carousel theme color",
-      "toggleLabel": "Enable autoplay (autoplay)",
+      "title": "カルーセル操作ワークベンチ (mat-carousel / mat-carousel-slide)",
+      "subtitle": "カルーセルスライドを対話的に切り替え、自動再生間隔・インジケーター位置・トランジション曲線を調整します。",
+      "primaryLabel": "現在のスライドタイトル",
+      "primaryDefault": "スマート油田デジタルツイン可視化プラットフォーム",
+      "numericLabel": "自動再生間隔 (ms)",
+      "optionLabel": "カルーセルテーマカラー",
+      "toggleLabel": "自動再生を有効化 (autoplay)",
       "actions": {
         "prev": {
-          "label": "Previous (previous)"
+          "label": "前へ (previous)"
         },
         "next": {
-          "label": "Next (next)"
+          "label": "次へ (next)"
         },
         "slide0": {
-          "label": "Jump to first slide"
+          "label": "先頭スライドへ移動"
         }
       }
     },
     "common/clickout": {
-      "title": "Outside-click detection directive ([clickOutside])",
-      "subtitle": "Click inside or outside the controlled container to verify the event capture and filtering logic of ClickOutsideDirective in real time.",
-      "primaryLabel": "Protected overlay title",
-      "primaryDefault": "Clicking anywhere outside the container triggers the clickOutside event",
-      "numericLabel": "Listener delay threshold (ms)",
-      "optionLabel": "Listened event type",
-      "toggleLabel": "Enable close on outside click ([attachOutsideOnClick])",
+      "title": "領域外クリック検出ディレクティブ ([clickOutside])",
+      "subtitle": "制御対象コンテナの内外をクリックし、ClickOutsideDirective のイベント捕捉およびフィルタリング動作をリアルタイムで検証します。",
+      "primaryLabel": "保護対象オーバーレイのタイトル",
+      "primaryDefault": "コンテナ外の任意の場所をクリックすると clickOutside イベントが発火します",
+      "numericLabel": "リスナー遅延しきい値 (ms)",
+      "optionLabel": "監視するイベント種別",
+      "toggleLabel": "領域外クリックで閉じるを有効化 ([attachOutsideOnClick])",
       "actions": {
         "inside": {
-          "label": "Click inside the container (does not close)"
+          "label": "コンテナ内をクリック (閉じない)"
         },
         "outside": {
-          "label": "Simulate click outside the container (fires the event)"
+          "label": "コンテナ外クリックをシミュレート (イベント発火)"
         }
       }
     },
     "common/clipboard": {
-      "title": "Clipboard copy component and directive (copy-button / [dui-clipboard] / ClipboardService)",
-      "subtitle": "Enter any text or code snippet, copy it to the system clipboard with one click via ClipboardService and see the feedback hint.",
-      "primaryLabel": "Text to copy",
-      "numericLabel": "Success hint duration (ms)",
-      "optionLabel": "Copy trigger",
+      "title": "クリップボードコピーコンポーネント＆ディレクティブ (copy-button / [dui-clipboard] / ClipboardService)",
+      "subtitle": "任意のテキストやコード断片を入力し、ClipboardService でワンクリックコピーしてフィードバック表示を確認します。",
+      "primaryLabel": "コピー対象テキスト",
+      "numericLabel": "成功通知の表示時間 (ms)",
+      "optionLabel": "コピー起動方式",
       "options": {
-        "0": "copy-button component",
-        "1": "[dui-clipboard] directive"
+        "0": "copy-button コンポーネント",
+        "1": "[dui-clipboard] ディレクティブ"
       },
-      "toggleLabel": "Show Tooltip bubble after copying",
+      "toggleLabel": "コピー後に Tooltip 吹き出しを表示",
       "actions": {
         "copy": {
-          "label": "Copy to clipboard now"
+          "label": "今すぐクリップボードにコピー"
         },
         "clear": {
-          "label": "Clear copy buffer"
+          "label": "コピーバッファをクリア"
         }
       }
     },
     "common/colorpicker--common": {
-      "title": "Color picker core and alpha channel controls (color-alpha / color-checkboard / Color)",
-      "subtitle": "Adjust the HEX, RGB and Alpha channels in real time, preview the blended color on a checkerboard transparent background and inspect the ColorEvent output.",
-      "primaryLabel": "Currently picked color (HEX)",
-      "numericLabel": "Alpha opacity (%)",
-      "optionLabel": "Color space format",
-      "toggleLabel": "Show transparent checkerboard pattern (color-checkboard)",
+      "title": "カラーピッカー共通コア＆アルファチャネル制御 (color-alpha / color-checkboard / Color)",
+      "subtitle": "HEX・RGB・Alpha チャネルをリアルタイムで調整し、市松模様の透過背景上で合成色をプレビューしながら ColorEvent 出力を確認します。",
+      "primaryLabel": "現在選択中の色 (HEX)",
+      "numericLabel": "Alpha 不透明度 (%)",
+      "optionLabel": "色空間フォーマット",
+      "toggleLabel": "透過市松模様パターンを表示 (color-checkboard)",
       "actions": {
         "sample1": {
-          "label": "Apply tech blue #1976D2"
+          "label": "テックブルー #1976D2 を適用"
         },
         "sample2": {
-          "label": "Apply emerald green #00897B"
+          "label": "エメラルドグリーン #00897B を適用"
         },
         "sample3": {
-          "label": "Apply amber orange #FB8C00"
+          "label": "アンバーオレンジ #FB8C00 を適用"
         }
       }
     },
     "common/colorpicker--components": {
-      "title": "Multi-style color picker panel set (color-chrome / color-circle / color-sketch)",
-      "subtitle": "Switch between Chrome, Circle, Compact, Github, Swatches and other picker panel styles, with the palette and input fields linked in real time.",
-      "primaryLabel": "Primary color value (HEX)",
-      "numericLabel": "Hue angle Hue (°)",
-      "optionLabel": "Picker panel style",
-      "toggleLabel": "Disable alpha channel adjustment (disableAlpha)",
+      "title": "マルチスタイルカラーピッカーパネル集 (color-chrome / color-circle / color-sketch)",
+      "subtitle": "Chrome・Circle・Compact・Github・Swatches などのパネルスタイルを切り替え、パレットと入力欄をリアルタイム連動させます。",
+      "primaryLabel": "メイン選択カラー値 (HEX)",
+      "numericLabel": "色相角 Hue (°)",
+      "optionLabel": "ピッカーパネルスタイル",
+      "toggleLabel": "アルファチャネル調整を無効化 (disableAlpha)",
       "actions": {
         "chrome": {
-          "label": "Switch to Chrome pro panel"
+          "label": "Chrome プロパネルに切り替え"
         },
         "circle": {
-          "label": "Switch to Circle swatches"
+          "label": "Circle スウォッチに切り替え"
         }
       }
     },
     "common/directives": {
-      "title": "DOM mount condition directive ([duiIfOnDom])",
-      "subtitle": "Toggle in real time whether the host element is mounted in the actual DOM tree, and observe how DuiIfOnDomDirective controls the template rendering lifecycle.",
-      "primaryLabel": "Controlled view content",
-      "primaryDefault": "This node is rendered by [duiIfOnDom] only after it is mounted in the actual DOM tree",
-      "numericLabel": "DOM detection polling delay (ms)",
-      "optionLabel": "Mount container strategy",
+      "title": "DOM マウント条件ディレクティブ ([duiIfOnDom])",
+      "subtitle": "ホスト要素が実 DOM ツリーにマウントされているかをリアルタイムで切り替え、DuiIfOnDomDirective のテンプレート描画ライフサイクル制御を確認します。",
+      "primaryLabel": "制御対象ビューの内容",
+      "primaryDefault": "このノードは実 DOM ツリーにマウントされた後にのみ [duiIfOnDom] によって描画されます",
+      "numericLabel": "DOM 検出ポーリング遅延 (ms)",
+      "optionLabel": "マウント先コンテナ戦略",
       "options": {
-        "0": "Mount directly into the host container",
-        "1": "Deferred mount into Portal",
-        "2": "Unmount and destroy embedded view"
+        "0": "ホストコンテナへ直接マウント",
+        "1": "Portal へ遅延マウント",
+        "2": "アンマウントして埋め込みビューを破棄"
       },
-      "toggleLabel": "Node mounted in DOM (isOnDom)",
+      "toggleLabel": "ノードが DOM にマウント済み (isOnDom)",
       "actions": {
         "mount": {
-          "label": "Mount node into DOM"
+          "label": "ノードを DOM にマウント"
         },
         "unmount": {
-          "label": "Remove from DOM and clean up view"
+          "label": "DOM から削除してビューを破棄"
         }
       }
     },
     "common/dnd": {
-      "title": "Drag-and-drop transfer directive suite ([dndDraggable] / [dndDropzone])",
-      "subtitle": "Try out data transfer between drag sources and drop zones interactively, with the allowed dropEffect (copy/move/link) and drag-handle control.",
-      "primaryLabel": "Drag transfer payload (dndData)",
-      "numericLabel": "Drag preview offset (px)",
-      "optionLabel": "Drop effect (EffectAllowed)",
-      "toggleLabel": "Allow dragging only via handle ([dndHandle])",
+      "title": "ドラッグ＆ドロップ転送ディレクティブ群 ([dndDraggable] / [dndDropzone])",
+      "subtitle": "ドラッグ元とドロップゾーン間のデータ転送、許可される dropEffect (copy/move/link)、ドラッグハンドル制御を対話的に試します。",
+      "primaryLabel": "ドラッグ転送データ (dndData)",
+      "numericLabel": "ドラッグプレビューオフセット (px)",
+      "optionLabel": "ドロップ効果 (EffectAllowed)",
+      "toggleLabel": "ハンドル経由のみドラッグ許可 ([dndHandle])",
       "actions": {
         "dragstart": {
-          "label": "Simulate dndStart drag"
+          "label": "dndStart ドラッグ開始をシミュレート"
         },
         "drop": {
-          "label": "Run dndDrop to drop onto target zone"
+          "label": "dndDrop でターゲット領域にドロップ"
         }
       }
     },
     "common/dragselect": {
-      "title": "Box-select multi-selection workbench (DragSelect / boxIntersects)",
-      "subtitle": "Click or box-select multiple items in a grid of cards to test bounding-box collision detection (boxIntersects), invert selection and one-click clear.",
-      "primaryLabel": "Box-select filter selector",
-      "numericLabel": "Auto-scroll edge speed (px/frame)",
-      "optionLabel": "Selection overlay mode",
+      "title": "矩形範囲選択マルチセレクトワークベンチ (DragSelect / boxIntersects)",
+      "subtitle": "カードグリッド上でクリックまたはドラッグ囲み選択を行い、バウンディングボックス交差判定 (boxIntersects)・選択反転・一括解除をテストします。",
+      "primaryLabel": "範囲選択フィルターセレクター",
+      "numericLabel": "エッジ自動スクロール速度 (px/frame)",
+      "optionLabel": "選択重ね合わせモード",
       "options": {
-        "0": "Replace selection (Replace)",
-        "1": "Add to selection (Shift+Add)",
-        "2": "Toggle (Toggle)"
+        "0": "選択を置換 (Replace)",
+        "1": "選択に追加 (Shift+Add)",
+        "2": "選択を反転切替 (Toggle)"
       },
-      "toggleLabel": "Enable edge auto-scroll (autoScroll)",
+      "toggleLabel": "エッジ自動スクロールを有効化 (autoScroll)",
       "actions": {
         "selectAll": {
-          "label": "Box-select all cards"
+          "label": "全カードを範囲選択"
         },
         "invert": {
-          "label": "Invert current card selection"
+          "label": "現在のカード選択を反転"
         },
         "clear": {
-          "label": "Clear selection (clearSelection)"
+          "label": "選択をクリア (clearSelection)"
         }
       }
     },
     "common/dynamic": {
-      "title": "Dynamic component host (dui-dynamic-component)",
-      "subtitle": "Instantiate child components at runtime by component type or registered alias and inject context properties.",
-      "primaryLabel": "Dynamic component input title",
-      "primaryDefault": "Business plugin card assembled dynamically at runtime",
-      "numericLabel": "Instance refresh count",
-      "optionLabel": "Target dynamic component type",
-      "toggleLabel": "Keep state snapshot on destroy and rebuild",
+      "title": "動的コンポーネントホスト (dui-dynamic-component)",
+      "subtitle": "実行時にコンポーネント型または登録済みエイリアスから子コンポーネントを動的に生成し、コンテキストプロパティを注入します。",
+      "primaryLabel": "動的コンポーネントの入力タイトル",
+      "primaryDefault": "実行時に動的組み立てされた業務プラグインカード",
+      "numericLabel": "インスタンス更新回数",
+      "optionLabel": "対象動的コンポーネント型",
+      "toggleLabel": "破棄・再構築時に状態スナップショットを保持",
       "actions": {
         "mount": {
-          "label": "Instantiate dynamic component"
+          "label": "動的コンポーネントを生成"
         },
         "update": {
-          "label": "Hot-update component input properties"
+          "label": "入力プロパティをホット更新"
         }
       }
     },
     "common/fileupload": {
-      "title": "File drag-and-drop upload and queue management ([duiFileDrop] / FileUploader / FileItem)",
-      "subtitle": "Add simulated files to the drop upload area and watch the upload queue progress, file size validation and completion callbacks in real time.",
-      "primaryLabel": "Upload server endpoint URL",
-      "numericLabel": "Max size per file (MB)",
-      "optionLabel": "Allowed MIME type filter",
+      "title": "ドラッグ＆ドロップファイルアップロード＆キュー管理 ([duiFileDrop] / FileUploader / FileItem)",
+      "subtitle": "ドロップ領域に模擬ファイルを追加し、アップロードキューの進捗、ファイルサイズ検証、完了コールバックをリアルタイムで確認します。",
+      "primaryLabel": "アップロード先エンドポイント URL",
+      "numericLabel": "1 ファイルあたりの上限サイズ (MB)",
+      "optionLabel": "許可する MIME タイプフィルター",
       "options": {
-        "2": "*/* (all file types)"
+        "2": "*/* (すべてのファイル形式)"
       },
-      "toggleLabel": "Start uploading automatically after drop (autoUpload)",
+      "toggleLabel": "ドロップ後に自動アップロード開始 (autoUpload)",
       "actions": {
         "addFile": {
-          "label": "Add simulated file to queue"
+          "label": "模擬ファイルをキューに追加"
         },
         "uploadAll": {
-          "label": "Upload all queued files"
+          "label": "キュー内の全ファイルをアップロード"
         },
         "clearQueue": {
-          "label": "Clear upload queue"
+          "label": "アップロードキューをクリア"
         }
       }
     },
     "common/icon": {
-      "title": "Vector and font icon component (dui-icon / FontLoaderService)",
-      "subtitle": "Switch between Material font icons and custom vector icons in real time, and adjust the icon size, color token and rotation angle dynamically.",
-      "primaryLabel": "Icon name (Icon Name)",
-      "numericLabel": "Icon size (px)",
-      "optionLabel": "Built-in featured icons",
-      "toggleLabel": "Tint with theme accent color",
+      "title": "ベクター＆フォントアイコンコンポーネント (dui-icon / FontLoaderService)",
+      "subtitle": "Material フォントアイコンとカスタムベクターアイコンをリアルタイムで切り替え、サイズ・カラートークン・回転角を動的に調整します。",
+      "primaryLabel": "アイコン名 (Icon Name)",
+      "numericLabel": "アイコンサイズ (px)",
+      "optionLabel": "組み込みピックアップアイコン",
+      "toggleLabel": "テーマアクセントカラーで着色",
       "actions": {
         "switchIcon": {
-          "label": "Switch to next icon"
+          "label": "次のアイコンに切り替え"
         },
         "loadFont": {
-          "label": "Trigger FontLoaderService"
+          "label": "FontLoaderService を実行"
         }
       }
     },
     "common/icon-sprite": {
-      "title": "SVG sprite symbol icons (svg-icon-sprite / [svgIconSpriteAttr])",
-      "subtitle": "Render vector icons from an SVG Sprite symbol table by symbolId, with dynamic viewBox, stroke and fill configuration.",
-      "numericLabel": "Render size (px)",
-      "optionLabel": "Sprite symbol preset",
-      "toggleLabel": "Inherit text color via currentColor",
+      "title": "SVG スプライトシンボルアイコン (svg-icon-sprite / [svgIconSpriteAttr])",
+      "subtitle": "SVG Sprite シンボルテーブルから symbolId 指定でベクターアイコンを描画し、viewBox・線・塗りを動的に設定します。",
+      "numericLabel": "描画サイズ (px)",
+      "optionLabel": "Sprite シンボルプリセット",
+      "toggleLabel": "currentColor でテキスト色を継承",
       "actions": {
         "setPath": {
-          "label": "Update Sprite path configuration"
+          "label": "Sprite パス設定を更新"
         },
         "render": {
-          "label": "Redraw <svg><use xlink:href=\"...\"></svg>"
+          "label": "<svg><use xlink:href=\"...\"></svg> を再描画"
         }
       }
     },
     "common/iframe": {
-      "title": "Sandboxed iframe and safe pipe (dui-iframe / SafePipe)",
-      "subtitle": "Use SafePipe to turn an external or local document URL into a DomSanitizer-safe resource URL and preview it in a sandboxed container.",
-      "primaryLabel": "Embedded resource URL",
-      "numericLabel": "Viewport height (px)",
-      "optionLabel": "SafePipe trust level",
-      "toggleLabel": "Show loading skeleton and fullscreen button",
+      "title": "サンドボックス iframe＆安全パイプ (dui-iframe / SafePipe)",
+      "subtitle": "SafePipe で外部またはローカルのドキュメント URL を DomSanitizer の安全なリソース URL に変換し、サンドボックス内でプレビューします。",
+      "primaryLabel": "埋め込みリソース URL",
+      "numericLabel": "ビューポート高さ (px)",
+      "optionLabel": "SafePipe 信頼レベル",
+      "toggleLabel": "読み込みスケルトンと全画面ボタンを表示",
       "actions": {
         "sanitize": {
-          "label": "Run SafePipe.transform()"
+          "label": "SafePipe.transform() を実行"
         },
         "reload": {
-          "label": "Reload Iframe view"
+          "label": "Iframe ビューを再読み込み"
         }
       }
     },
     "common/inline-svg": {
-      "title": "Inline SVG async loading directive and component ([inlineSVG] / inline-svg)",
-      "subtitle": "Fetch an SVG file asynchronously and inject it inline into the DOM tree, with cache reuse, SVG attribute overrides and symbol wrapping.",
-      "primaryLabel": "SVG resource path",
-      "numericLabel": "SVG scaled width (px)",
-      "optionLabel": "Inline injection strategy",
-      "toggleLabel": "Enable in-memory SVG cache (cacheSVG)",
+      "title": "インライン SVG 非同期読み込みディレクティブ＆コンポーネント ([inlineSVG] / inline-svg)",
+      "subtitle": "SVG ファイルを非同期取得して DOM ツリーへインライン注入し、キャッシュ再利用・SVG 属性上書き・symbol ラップに対応します。",
+      "primaryLabel": "SVG リソースパス",
+      "numericLabel": "SVG 表示幅 (px)",
+      "optionLabel": "インライン注入戦略",
+      "toggleLabel": "インメモリ SVG キャッシュを有効化 (cacheSVG)",
       "actions": {
         "inject": {
-          "label": "Run inline SVG injection"
+          "label": "インライン SVG 注入を実行"
         },
         "symbol": {
-          "label": "Call createSymbolSvg()"
+          "label": "createSymbolSvg() を呼び出し"
         }
       }
     },
     "common/keyboard": {
-      "title": "Global keyboard shortcut management and command binding (KeyboardShortcuts)",
-      "subtitle": "Test shortcut combination listening, the form-input focus pass-through rule (AllowIn) and shortcut conflict detection.",
-      "primaryLabel": "Currently listened shortcut combination",
-      "numericLabel": "Key chord window (ms)",
-      "optionLabel": "AllowIn scope",
+      "title": "グローバルキーボードショートカット管理＆コマンドバインド (KeyboardShortcuts)",
+      "subtitle": "ショートカットキー組み合わせ監視、フォーム入力フォーカス時の透過ルール (AllowIn)、競合検出をテストします。",
+      "primaryLabel": "監視中のショートカット組み合わせ",
+      "numericLabel": "キー連続入力ウィンドウ (ms)",
+      "optionLabel": "AllowIn 適用範囲",
       "options": {
-        "0": "AllowIn.None (non-input elements only)"
+        "0": "AllowIn.None (入力要素以外のみ)"
       },
-      "toggleLabel": "Prevent browser default shortcut behavior (preventDefault)",
+      "toggleLabel": "ブラウザー標準ショートカットを抑止 (preventDefault)",
       "actions": {
         "ctrlK": {
-          "label": "Simulate pressing Ctrl+Shift+K"
+          "label": "Ctrl+Shift+K 押下をシミュレート"
         },
         "ctrlS": {
-          "label": "Simulate pressing Ctrl+S to save"
+          "label": "Ctrl+S 保存押下をシミュレート"
         },
         "esc": {
-          "label": "Simulate pressing Escape to cancel"
+          "label": "Escape キャンセル押下をシミュレート"
         }
       }
     },
     "common/matcolorpicker": {
-      "title": "Material form-integrated color picker (color-picker)",
-      "subtitle": "A Material-style color picker with ControlValueAccessor two-way binding that embeds seamlessly into mat-form-field and dynamic forms.",
-      "primaryLabel": "Bound form color value",
-      "numericLabel": "Swatch grid columns",
-      "optionLabel": "Color value output format",
-      "toggleLabel": "Form control read-only/disabled state",
+      "title": "Material フォーム統合カラーピッカー (color-picker)",
+      "subtitle": "ControlValueAccessor 双方向バインディング対応の Material スタイルカラーピッカー。mat-form-field や動的フォームにシームレスに組み込めます。",
+      "primaryLabel": "フォームにバインドされた色値",
+      "numericLabel": "スウォッチグリッド列数",
+      "optionLabel": "色値の出力形式",
+      "toggleLabel": "フォームコントロールの読み取り専用/無効状態",
       "actions": {
         "pickPrimary": {
-          "label": "Pick deep purple #7B1FA2"
+          "label": "ディープパープル #7B1FA2 を選択"
         },
         "pickCyan": {
-          "label": "Pick cyan blue #0097A7"
+          "label": "シアンブルー #0097A7 を選択"
         }
       }
     },
     "common/media": {
-      "title": "Responsive media query service and directive (MediaService / [extMediaToggle])",
-      "subtitle": "Simulate different viewport width breakpoints (xs / sm / md / lg / xl) and observe how MediaService and [extMediaToggle] switch styles.",
-      "primaryLabel": "Responsive style class to toggle",
-      "numericLabel": "Simulated viewport width (px)",
-      "optionLabel": "Media query breakpoint preset",
-      "toggleLabel": "Apply extended style class automatically when the breakpoint matches",
+      "title": "レスポンシブメディアクエリサービス＆ディレクティブ (MediaService / [extMediaToggle])",
+      "subtitle": "各ビューポート幅ブレークポイント (xs / sm / md / lg / xl) をシミュレートし、MediaService と [extMediaToggle] のスタイル切り替えを確認します。",
+      "primaryLabel": "切り替えるレスポンシブスタイルクラス",
+      "numericLabel": "模擬ビューポート幅 (px)",
+      "optionLabel": "メディアクエリブレークポイントプリセット",
+      "toggleLabel": "ブレークポイント一致時に拡張クラスを自動適用",
       "actions": {
         "desktop": {
-          "label": "Switch to desktop viewport (1440px)"
+          "label": "デスクトップ幅へ切替 (1440px)"
         },
         "mobile": {
-          "label": "Switch to mobile viewport (375px)"
+          "label": "モバイル幅へ切替 (375px)"
         }
       }
     },
     "common/message": {
-      "title": "Inline message banner component (dui-message / [duiMessageContainer])",
-      "subtitle": "Switch the message type, icon, title and description dynamically, and test the collapsible details and close callbacks.",
-      "primaryLabel": "Message banner body",
-      "primaryDefault": "Data sync completed: 128 wellbore trajectory records updated, no conflicts.",
-      "numericLabel": "Message padding (px)",
-      "optionLabel": "Message severity (color / icon)",
+      "title": "インラインメッセージバナーコンポーネント (dui-message / [duiMessageContainer])",
+      "subtitle": "メッセージ種別・アイコン・タイトル・説明文を動的に切り替え、折りたたみ詳細や閉じるコールバックをテストします。",
+      "primaryLabel": "メッセージバナー本文",
+      "primaryDefault": "データ同期が完了しました：坑井軌道レコード 128 件を更新、競合なし。",
+      "numericLabel": "メッセージ内側余白 (px)",
+      "optionLabel": "メッセージ重要度 (color / icon)",
       "options": {
-        "0": "info (information)",
-        "1": "success (operation succeeded)",
-        "2": "warning (risk warning)",
-        "3": "error (error alert)"
+        "0": "info (情報)",
+        "1": "success (操作成功)",
+        "2": "warning (リスク警告)",
+        "3": "error (エラーアラート)"
       },
-      "toggleLabel": "Show action buttons and expandable details",
+      "toggleLabel": "操作ボタンと展開可能な詳細を表示",
       "actions": {
         "toggle": {
-          "label": "Expand/collapse message details"
+          "label": "メッセージ詳細を展開/折りたたみ"
         },
         "close": {
-          "label": "Close current message banner"
+          "label": "現在のメッセージバナーを閉じる"
         }
       }
     },
     "common/notifications": {
-      "title": "Unread message badge component (dui-notification-count)",
-      "subtitle": "Increase or decrease the notification count in real time, and configure the maximum limit (limit) and the horizontal/vertical badge anchor position.",
-      "primaryLabel": "Associated host module name",
-      "primaryDefault": "Live alert center",
-      "numericLabel": "Current unread notification count (count)",
-      "optionLabel": "Badge position (positionX / positionY)",
+      "title": "未読メッセージバッジコンポーネント (dui-notification-count)",
+      "subtitle": "通知件数をリアルタイムで増減し、上限しきい値 (limit) と水平・垂直のバッジ配置位置を設定します。",
+      "primaryLabel": "関連付けられたホストモジュール名",
+      "primaryDefault": "リアルタイムアラートセンター",
+      "numericLabel": "現在の未読通知数 (count)",
+      "optionLabel": "バッジ配置位置 (positionX / positionY)",
       "options": {
-        "0": "after + above (top right)",
-        "1": "before + above (top left)",
-        "2": "after + below (bottom right)",
-        "3": "before + below (bottom left)"
+        "0": "after + above (右上)",
+        "1": "before + above (左上)",
+        "2": "after + below (右下)",
+        "3": "before + below (左下)"
       },
-      "toggleLabel": "Show 99+ when over 99 (DEFAULT_NOTIFICATION_LIMIT)",
+      "toggleLabel": "99 件超で 99+ を表示 (DEFAULT_NOTIFICATION_LIMIT)",
       "actions": {
         "inc": {
-          "label": "Unread +5"
+          "label": "未読数 +5"
         },
         "overflow": {
-          "label": "Set to 120 (test the limit truncation)"
+          "label": "120 に設定 (上限切り捨てテスト)"
         },
         "zero": {
-          "label": "Mark all as read (reset to zero)"
+          "label": "すべて既読にする (0 にリセット)"
         }
       }
     },
     "common/password": {
-      "title": "Password show/hide toggle control (toggle-password)",
-      "subtitle": "Interactively test the password field's show/hide toggle button, real-time password strength evaluation and masked display.",
-      "primaryLabel": "Current password input",
-      "numericLabel": "Minimum secure length",
-      "optionLabel": "Password validation policy",
+      "title": "パスワード表示/非表示切り替えコントロール (toggle-password)",
+      "subtitle": "パスワード欄の表示/非表示切り替えボタン、リアルタイム強度評価、マスク表示を対話的にテストします。",
+      "primaryLabel": "現在入力中のパスワード",
+      "numericLabel": "最小安全文字数",
+      "optionLabel": "パスワード検証ポリシー",
       "options": {
-        "0": "High security (upper/lower case + digits + symbols)",
-        "1": "Standard (letters + digits)",
-        "2": "Length check only"
+        "0": "高セキュリティ (大小英字 + 数字 + 記号)",
+        "1": "標準 (英字 + 数字)",
+        "2": "文字数チェックのみ"
       },
-      "toggleLabel": "Show plaintext password (showPassword)",
+      "toggleLabel": "パスワードを平文表示 (showPassword)",
       "actions": {
         "toggleVis": {
-          "label": "Toggle plain/masked state"
+          "label": "平文/マスク表示を切り替え"
         },
         "genStrong": {
-          "label": "Generate random strong password"
+          "label": "ランダムな強力パスワードを生成"
         }
       }
     },
     "common/perfect-scrollbar": {
-      "title": "Custom lightweight scroll container (perfect-scrollbar)",
-      "subtitle": "Test virtual-list scrollbar geometry calculation (Geometry), smooth scrolling to top/bottom and the native-scroll fallback directive.",
-      "primaryLabel": "Scroll row item prefix",
-      "primaryDefault": "Formation logging sample data segment #",
-      "numericLabel": "Total rendered rows",
-      "optionLabel": "Scroll mode",
+      "title": "カスタム軽量スクロールコンテナ (perfect-scrollbar)",
+      "subtitle": "仮想リストのスクロールバー幾何計算 (Geometry)、先頭・末尾へのスムーズスクロール、ネイティブスクロール切替ディレクティブをテストします。",
+      "primaryLabel": "スクロール行項目の接頭辞",
+      "primaryDefault": "地層検層サンプリングデータ区間 #",
+      "numericLabel": "描画する総行数",
+      "optionLabel": "スクロールモード",
       "options": {
-        "0": "Custom styled scrollbar",
-        "1": "[forceNativeScrolling] native scrolling",
-        "2": "Vertical scrolling only (suppressScrollX)"
+        "0": "カスタムスタイルスクロールバー",
+        "1": "[forceNativeScrolling] ネイティブスクロール",
+        "2": "縦スクロールのみ (suppressScrollX)"
       },
-      "toggleLabel": "Auto-hide idle scrollbar",
+      "toggleLabel": "非操作時にスクロールバーを自動非表示",
       "actions": {
         "scrollTop": {
-          "label": "Smooth scroll to top (scrollToTop)"
+          "label": "先頭へスムーズスクロール (scrollToTop)"
         },
         "scrollBottom": {
-          "label": "Smooth scroll to bottom (scrollToBottom)"
+          "label": "末尾へスムーズスクロール (scrollToBottom)"
         }
       }
     },
     "common/popover": {
-      "title": "Floating popover card component (popover / [popoverTarget])",
-      "subtitle": "Switch the popover direction, trigger mode (click / hover) and offset spacing, and preview the popover content in real time.",
-      "primaryLabel": "Popover title and description",
-      "primaryDefault": "Node health: CPU 28% · Memory 4.2GB · Latency 11ms",
-      "numericLabel": "Popup animation duration (ms)",
-      "optionLabel": "Popup alignment",
+      "title": "フローティングポップオーバーカード (popover / [popoverTarget])",
+      "subtitle": "ポップオーバーの展開方向、トリガー方式 (click / hover)、オフセット距離を切り替え、内容をリアルタイムプレビューします。",
+      "primaryLabel": "Popover タイトルと説明",
+      "primaryDefault": "ノード健全性：CPU 28% · メモリ 4.2GB · 遅延 11ms",
+      "numericLabel": "ポップアップアニメーション時間 (ms)",
+      "optionLabel": "展開方向の配置",
       "options": {
-        "0": "below (open below)",
-        "1": "above (open above)",
-        "2": "before (open to the left)",
-        "3": "after (open to the right)"
+        "0": "below (下方向に展開)",
+        "1": "above (上方向に展開)",
+        "2": "before (左方向に展開)",
+        "3": "after (右方向に展開)"
       },
-      "toggleLabel": "Popover panel currently open (isOpen)",
+      "toggleLabel": "Popover パネルを表示中 (isOpen)",
       "actions": {
         "open": {
-          "label": "Open Popover"
+          "label": "Popover を開く"
         },
         "close": {
-          "label": "Close Popover"
+          "label": "Popover を閉じる"
         }
       }
     },
     "common/print": {
-      "title": "Local-area print directive and service (button[duiPrint] / PrintService)",
-      "subtitle": "Configure the print target DOM selector, custom print header title and extra stylesheets, and preview the structure of the partial print output.",
-      "primaryLabel": "Print report title (printTitle)",
-      "primaryDefault": "2026 annual production well pattern development metrics summary report",
-      "numericLabel": "Print page margin (mm)",
-      "optionLabel": "Paper orientation and size",
+      "title": "部分印刷ディレクティブ＆サービス (button[duiPrint] / PrintService)",
+      "subtitle": "印刷対象 DOM セレクター、カスタム印刷ヘッダータイトル、追加スタイルシートを設定し、部分印刷出力の構造をプレビューします。",
+      "primaryLabel": "印刷レポートタイトル (printTitle)",
+      "primaryDefault": "2026 年度生産井網開発指標サマリーレポート",
+      "numericLabel": "印刷ページ余白 (mm)",
+      "optionLabel": "用紙の向きとサイズ",
       "options": {
-        "0": "A4 Portrait",
-        "1": "A4 Landscape",
-        "2": "A3 wide-format report"
+        "0": "A4 縦向き",
+        "1": "A4 横向き",
+        "2": "A3 ワイド帳票"
       },
-      "toggleLabel": "Reuse host global stylesheets (useExistingCss)",
+      "toggleLabel": "ホストのグローバルスタイルを再利用 (useExistingCss)",
       "actions": {
         "preview": {
-          "label": "Generate print preview snapshot"
+          "label": "印刷プレビュースナップショットを生成"
         },
         "exportHtml": {
-          "label": "Inspect print document HTML"
+          "label": "印刷ドキュメント HTML を確認"
         }
       }
     },
     "common/resize-element": {
-      "title": "Element drag-resize directive ([duiResizable] / [duiResizeHandle])",
-      "subtitle": "Drag the slider or click a preset size to adjust the width and height of the controlled container, and output BoundingRectangle and Edges change events in real time.",
-      "primaryLabel": "Resizable panel title",
-      "primaryDefault": "Drag the borders or the slider to resize the container dynamically",
-      "numericLabel": "Current panel width (px)",
-      "optionLabel": "Active resize edges (Edges)",
+      "title": "要素ドラッグリサイズディレクティブ ([duiResizable] / [duiResizeHandle])",
+      "subtitle": "スライダー操作またはプリセットサイズ選択で対象コンテナの幅・高さを変更し、BoundingRectangle と Edges の変更イベントをリアルタイム出力します。",
+      "primaryLabel": "リサイズ可能パネルのタイトル",
+      "primaryDefault": "枠線またはスライダーをドラッグしてコンテナサイズを動的に変更",
+      "numericLabel": "現在のパネル幅 (px)",
+      "optionLabel": "有効なリサイズ辺 (Edges)",
       "options": {
-        "0": "right + bottom (bottom-right corner)",
-        "1": "all (all four edges)",
-        "2": "right only (horizontal stretch only)",
-        "3": "bottom only (vertical stretch only)"
+        "0": "right + bottom (右下コーナー)",
+        "1": "all (四辺すべて)",
+        "2": "right only (横方向のみ)",
+        "3": "bottom only (縦方向のみ)"
       },
-      "toggleLabel": "Show grid snap guides",
+      "toggleLabel": "グリッドスナップガイドを表示",
       "actions": {
         "compact": {
-          "label": "Set compact size (240×140)"
+          "label": "コンパクトサイズに設定 (240×140)"
         },
         "wide": {
-          "label": "Set widescreen size (520×220)"
+          "label": "ワイドサイズに設定 (520×220)"
         }
       }
     },
     "common/screenfull": {
-      "title": "Browser fullscreen control service (ScreenfullService)",
-      "subtitle": "Call ScreenfullService to make the page or a given workspace container enter/exit fullscreen mode.",
-      "primaryLabel": "Target fullscreen container selector",
-      "numericLabel": "Fullscreen transition delay (ms)",
-      "optionLabel": "Fullscreen action",
+      "title": "ブラウザー全画面制御サービス (ScreenfullService)",
+      "subtitle": "ScreenfullService を呼び出し、ページ全体または指定ワークスペースコンテナの全画面表示の開始・終了を制御します。",
+      "primaryLabel": "全画面対象コンテナのセレクター",
+      "numericLabel": "全画面切り替え遅延 (ms)",
+      "optionLabel": "全画面アクション",
       "options": {
-        "0": "toggle() toggle fullscreen",
-        "1": "request() request fullscreen",
-        "2": "exit() exit fullscreen"
+        "0": "toggle() 全画面を切り替え",
+        "1": "request() 全画面を要求",
+        "2": "exit() 全画面を終了"
       },
-      "toggleLabel": "Simulate being in fullscreen immersive state (isFullscreen)",
+      "toggleLabel": "全画面没入状態をシミュレート (isFullscreen)",
       "actions": {
         "toggleFs": {
-          "label": "Run ScreenfullService.toggle()"
+          "label": "ScreenfullService.toggle() を実行"
         },
         "exitFs": {
-          "label": "Exit fullscreen mode"
+          "label": "全画面モードを終了"
         }
       }
     },
     "common/scrollbar": {
-      "title": "Responsive virtual and custom scrollbar component (ng-scrollbar)",
-      "subtitle": "Configure the scrollbar track appearance, visibility policy, asynchronous size-change detection (AsyncDetection) and position jumps.",
-      "primaryLabel": "Viewport content label",
-      "primaryDefault": "High-density data stream log monitoring window",
-      "numericLabel": "Scroll track thickness (px)",
-      "optionLabel": "Scrollbar display timing (visibility)",
+      "title": "レスポンシブ仮想＆カスタムスクロールバー (ng-scrollbar)",
+      "subtitle": "スクロールバートラックの外観、表示ポリシー、非同期サイズ変化検出 (AsyncDetection)、位置ジャンプを設定します。",
+      "primaryLabel": "ビューポート内容ラベル",
+      "primaryDefault": "高密度データストリームログ監視ウィンドウ",
+      "numericLabel": "スクロールトラック太さ (px)",
+      "optionLabel": "スクロールバー表示タイミング (visibility)",
       "options": {
-        "0": "hover (show on hover)",
-        "1": "always (always visible)",
-        "2": "native (native look)"
+        "0": "hover (ホバー時に表示)",
+        "1": "always (常に表示)",
+        "2": "native (ネイティブ外観)"
       },
-      "toggleLabel": "Enable async size detection of the external viewport ([asyncDetection])",
+      "toggleLabel": "外部ビューポートの非同期サイズ検出を有効化 ([asyncDetection])",
       "actions": {
         "scrollToTop": {
-          "label": "Scroll to first row"
+          "label": "先頭行へスクロール"
         },
         "scrollToEnd": {
-          "label": "Scroll to last log"
+          "label": "末尾ログへスクロール"
         }
       }
     },
     "common/stop-propagation": {
-      "title": "DOM event bubbling interception directive ([duiStopPropagation] / [duiStopDropPropagation])",
-      "subtitle": "Click the inner button to test event bubbling interception, and compare how the parent container responds with [duiStopPropagation] on and off.",
-      "primaryLabel": "Inner controlled button text",
-      "primaryDefault": "Click me ([duiStopPropagation] attached)",
-      "numericLabel": "Intercepted bubble count",
-      "optionLabel": "Intercepted event type",
-      "toggleLabel": "Enable event bubbling interception (stopPropagation)",
+      "title": "DOM イベントバブリング抑止ディレクティブ ([duiStopPropagation] / [duiStopDropPropagation])",
+      "subtitle": "内側ボタンをクリックしてイベントバブリング抑止をテストし、[duiStopPropagation] のオン/オフによる親コンテナ応答の違いを比較します。",
+      "primaryLabel": "内側制御ボタンのテキスト",
+      "primaryDefault": "クリックしてください ([duiStopPropagation] 適用済み)",
+      "numericLabel": "抑止したバブリング回数",
+      "optionLabel": "抑止対象のイベント種別",
+      "toggleLabel": "イベントバブリング抑止を有効化 (stopPropagation)",
       "actions": {
         "innerClick": {
-          "label": "Click inner button (test interception)"
+          "label": "内側ボタンをクリック (抑止テスト)"
         },
         "outerClick": {
-          "label": "Click outer parent container directly"
+          "label": "外側の親コンテナを直接クリック"
         }
       }
     },
     "common/trigger": {
-      "title": "Popup trigger bridge contract (TriggerPopup)",
-      "subtitle": "Manage open/close state synchronization and focus restoration between a trigger button and its target popup panel (Popup / Menu / Dialog).",
-      "primaryLabel": "Associated popup panel ID",
-      "numericLabel": "Trigger debounce delay (ms)",
-      "optionLabel": "Trigger interaction mode",
+      "title": "ポップアップトリガー連携コントラクト (TriggerPopup)",
+      "subtitle": "トリガーボタンと対象ポップアップパネル (Popup / Menu / Dialog) 間の開閉状態同期およびフォーカス復帰を管理します。",
+      "primaryLabel": "関連ポップアップパネル ID",
+      "numericLabel": "トリガーデバウンス遅延 (ms)",
+      "optionLabel": "トリガー操作モード",
       "options": {
-        "0": "click toggle",
-        "1": "mouseenter open on hover",
-        "2": "focus open on focus"
+        "0": "click クリックで開閉",
+        "1": "mouseenter ホバーで展開",
+        "2": "focus フォーカスで展開"
       },
-      "toggleLabel": "Trigger is currently active (active)",
+      "toggleLabel": "トリガー現在アクティブ (active)",
       "actions": {
         "triggerOpen": {
-          "label": "Trigger TriggerPopup.open()"
+          "label": "TriggerPopup.open() を発火"
         },
         "triggerClose": {
-          "label": "Trigger TriggerPopup.close()"
+          "label": "TriggerPopup.close() を発火"
         }
       }
     },
     "core/angular2parse": {
-      "title": "Angular expression lexer and parser (angular2parse / _ParseAST)",
-      "subtitle": "Enter any dynamic binding expression to parse the lexical token stream and AST nodes in real time and evaluate it against a context object.",
-      "primaryLabel": "Expression to parse (Expression)",
-      "primaryDefault": "user.role === \"admin\" && metrics.count > 10 ? \"Authorized\" : \"Restricted\"",
-      "numericLabel": "Context variable metrics.count",
-      "optionLabel": "AST parse mode",
+      "title": "Angular 式字句・構文パーサー (angular2parse / _ParseAST)",
+      "subtitle": "任意の動的バインディング式を入力し、字句トークン列と AST ノードをリアルタイム解析してコンテキストオブジェクト上で評価します。",
+      "primaryLabel": "解析対象の式 (Expression)",
+      "primaryDefault": "user.role === \"admin\" && metrics.count > 10 ? \"許可済み\" : \"制限中\"",
+      "numericLabel": "コンテキスト変数 metrics.count",
+      "optionLabel": "AST 解析モード",
       "options": {
-        "0": "parseBinding (property binding)",
-        "1": "parseAction (event action)",
-        "2": "parseInterpolation (interpolation expression)",
-        "3": "lex (lexical tokenization)"
+        "0": "parseBinding (プロパティバインディング)",
+        "1": "parseAction (イベントアクション)",
+        "2": "parseInterpolation (補間式)",
+        "3": "lex (字句トークン化)"
       },
-      "toggleLabel": "Set context user.role to \"admin\"",
+      "toggleLabel": "コンテキスト user.role を \"admin\" に設定",
       "actions": {
         "parse": {
-          "label": "Parse expression AST"
+          "label": "式の AST を解析"
         },
         "eval": {
-          "label": "Evaluate against current context"
+          "label": "現在のコンテキストで評価"
         }
       }
     },
     "core/animation": {
-      "title": "Material standard animation curves and duration constants (AnimationCurves / AnimationDurations)",
-      "subtitle": "Compare the motion trajectories of the standard easing curves (STANDARD_CURVE / DECELERATION_CURVE / ACCELERATION_CURVE / SHARP_CURVE).",
-      "primaryLabel": "Motion slider label",
-      "primaryDefault": "AnimationCurves easing trajectory live comparison",
-      "numericLabel": "Transition duration (ms)",
-      "optionLabel": "AnimationCurves preset curve",
-      "toggleLabel": "Use COMPLEX transition duration (375ms)",
+      "title": "Material 標準アニメーション曲線＆時間定数 (AnimationCurves / AnimationDurations)",
+      "subtitle": "標準イージング曲線 (STANDARD_CURVE / DECELERATION_CURVE / ACCELERATION_CURVE / SHARP_CURVE) のモーション軌跡を比較します。",
+      "primaryLabel": "モーションスライダーラベル",
+      "primaryDefault": "AnimationCurves イージング軌跡リアルタイム比較",
+      "numericLabel": "トランジション時間 (ms)",
+      "optionLabel": "AnimationCurves プリセット曲線",
+      "toggleLabel": "COMPLEX トランジション時間を使用 (375ms)",
       "actions": {
         "runCurve": {
-          "label": "Trigger easing trajectory comparison"
+          "label": "イージング軌跡比較を実行"
         }
       }
     },
     "core/auth": {
-      "title": "Unified identity authentication and route guard services (AuthService / AuthGuard / AuthBearerInterceptor)",
-      "subtitle": "Simulate user login token issuance, SSO role permission validation (AuthGuardSsoRoleService) and automatic Bearer header injection.",
-      "primaryLabel": "Current login username / role",
-      "numericLabel": "Token remaining validity (minutes)",
-      "optionLabel": "Route guard validation policy",
+      "title": "統合認証＆ルートガードサービス (AuthService / AuthGuard / AuthBearerInterceptor)",
+      "subtitle": "ログイン用トークン発行、SSO ロール権限チェック (AuthGuardSsoRoleService)、Bearer ヘッダー自動付与をシミュレートします。",
+      "primaryLabel": "現在のログインユーザー名 / ロール",
+      "numericLabel": "トークン残り有効時間 (分)",
+      "optionLabel": "ルートガード検証ポリシー",
       "options": {
-        "0": "AuthenticatedGuard (logged-in check)",
-        "1": "AuthGuardSsoRoleService (SSO role check)",
-        "2": "AuthBearerInterceptor (inject Authorization header)"
+        "0": "AuthenticatedGuard (ログイン確認)",
+        "1": "AuthGuardSsoRoleService (SSO ロール確認)",
+        "2": "AuthBearerInterceptor (Authorization ヘッダー注入)"
       },
-      "toggleLabel": "Current session is authenticated (isAuthenticated)",
+      "toggleLabel": "現在のセッションは認証済み (isAuthenticated)",
       "actions": {
         "login": {
-          "label": "Issue simulated JWT token"
+          "label": "模擬 JWT トークンを発行"
         },
         "checkGuard": {
-          "label": "Run AuthGuard.canActivate()"
+          "label": "AuthGuard.canActivate() を実行"
         },
         "logout": {
-          "label": "Sign out current session token"
+          "label": "現在のセッショントークンを破棄"
         }
       }
     },
     "core/auth--lock": {
-      "title": "Idle session lock screen protection component (lock-dialog / LockscreenSaverModule)",
-      "subtitle": "Simulate automatic lock on session timeout, unlocking the workbench with a passcode and USER_STATUS_CODES state transitions.",
-      "primaryLabel": "Unlock passcode",
-      "numericLabel": "Idle auto-lock threshold (seconds)",
-      "optionLabel": "User session status code (USER_STATUS_CODES)",
+      "title": "アイドルセッション画面ロック保護コンポーネント (lock-dialog / LockscreenSaverModule)",
+      "subtitle": "セッションタイムアウト時の自動ロック、パスコードによるロック解除、USER_STATUS_CODES の状態遷移をシミュレートします。",
+      "primaryLabel": "ロック解除パスコード",
+      "numericLabel": "アイドル自動ロックしきい値 (秒)",
+      "optionLabel": "ユーザーセッション状態コード (USER_STATUS_CODES)",
       "options": {
-        "0": "ACTIVE (online)",
-        "1": "IDLE (idle waiting)",
-        "2": "LOCKED (screen locked)",
-        "3": "EXPIRED (credential expired)"
+        "0": "ACTIVE (オンライン)",
+        "1": "IDLE (アイドル待機)",
+        "2": "LOCKED (画面ロック中)",
+        "3": "EXPIRED (認証情報期限切れ)"
       },
-      "toggleLabel": "Currently in lock screen protection",
+      "toggleLabel": "現在画面ロック保護中",
       "actions": {
         "lockNow": {
-          "label": "Lock workbench now (LockscreenDialog)"
+          "label": "今すぐ画面をロック (LockscreenDialog)"
         },
         "unlock": {
-          "label": "Verify passcode and unlock"
+          "label": "パスコードを検証して解除"
         }
       }
     },
     "core/behaviors": {
-      "title": "Component common behavior Mixin composer (mixinDisabled / mixinControlValueAccessor)",
-      "subtitle": "Use TypeScript Mixin factories to quickly mix the disabled state, disableRipple ripple control and form value accessor capability into custom components.",
-      "primaryLabel": "Mixed-in component instance value (value)",
-      "numericLabel": "Change detection trigger count",
-      "optionLabel": "Composed Mixin capabilities",
-      "toggleLabel": "Disable component interaction (disabled = true)",
+      "title": "コンポーネント共通振る舞い Mixin 合成器 (mixinDisabled / mixinControlValueAccessor)",
+      "subtitle": "TypeScript Mixin ファクトリを用いて、カスタムコンポーネントへ disabled 状態・disableRipple リップル制御・フォーム値アクセス機能を素早く組み込みます。",
+      "primaryLabel": "Mixin 適用コンポーネントのインスタンス値 (value)",
+      "numericLabel": "変更検知トリガー回数",
+      "optionLabel": "合成済み Mixin 機能",
+      "toggleLabel": "コンポーネント操作を無効化 (disabled = true)",
       "actions": {
         "writeVal": {
-          "label": "Call writeValue()"
+          "label": "writeValue() を呼び出し"
         },
         "toggleDis": {
-          "label": "Toggle disabled mixin property"
+          "label": "disabled ミックスイン属性を切り替え"
         }
       }
     },
     "core/cache": {
-      "title": "In-memory object collection and key-value cache management (Collection / MixedCollection / BaseObject)",
-      "subtitle": "Add, remove, update and query entries in an in-memory Collection interactively, and test index lookup, custom sorting and eviction policies.",
-      "primaryLabel": "Cache key / value (Key=Value)",
-      "numericLabel": "Collection capacity limit",
-      "optionLabel": "Collection operation method",
-      "toggleLabel": "Allow overwriting cache keys with the same name (allowFunctions)",
+      "title": "インメモリオブジェクトコレクション＆KV キャッシュ管理 (Collection / MixedCollection / BaseObject)",
+      "subtitle": "メモリ上の Collection に対して追加・削除・更新・検索を対話的に行い、インデックス検索・カスタムソート・追い出しポリシーをテストします。",
+      "primaryLabel": "キャッシュキー / 値 (Key=Value)",
+      "numericLabel": "コレクション容量上限",
+      "optionLabel": "コレクション操作メソッド",
+      "toggleLabel": "同名キャッシュキーの上書きを許可 (allowFunctions)",
       "actions": {
         "putCache": {
-          "label": "Write cache entry (add)"
+          "label": "キャッシュ項目を書き込み (add)"
         },
         "sortCache": {
-          "label": "Sort collection lexicographically"
+          "label": "コレクションを辞書順に並び替え"
         },
         "clearCache": {
-          "label": "Clear in-memory collection (clear)"
+          "label": "メモリコレクションをクリア (clear)"
         }
       }
     },
     "core/color": {
-      "title": "Color math and lightness conversion engine (Color / clamp01 / boundAlpha)",
-      "subtitle": "Use the Color class to convert between RGB/HSL/HSV/HEX, compute perceived brightness (getBrightness / isDark) and blend colors.",
-      "primaryLabel": "Input source color value",
-      "numericLabel": "Lightness adjustment percentage (%)",
-      "optionLabel": "Color conversion algorithm",
+      "title": "色彩計算＆明度変換エンジン (Color / clamp01 / boundAlpha)",
+      "subtitle": "Color クラスで RGB/HSL/HSV/HEX 相互変換、知覚輝度計算 (getBrightness / isDark)、カラーブレンドを行います。",
+      "primaryLabel": "入力元の色値",
+      "numericLabel": "明度調整パーセント (%)",
+      "optionLabel": "色変換アルゴリズム",
       "options": {
-        "0": "lighten(amount) lighten",
-        "1": "darken(amount) darken",
-        "2": "saturate(amount) saturate",
-        "3": "spin(deg) hue rotation",
-        "4": "complement() complementary color"
+        "0": "lighten(amount) 明度アップ",
+        "1": "darken(amount) 明度ダウン",
+        "2": "saturate(amount) 彩度アップ",
+        "3": "spin(deg) 色相回転",
+        "4": "complement() 補色"
       },
-      "toggleLabel": "Normalize Alpha to [0, 1] (boundAlpha)",
+      "toggleLabel": "Alpha を [0, 1] に正規化 (boundAlpha)",
       "actions": {
         "lighten": {
-          "label": "Run Color.lighten(15)"
+          "label": "Color.lighten(15) を実行"
         },
         "darken": {
-          "label": "Run Color.darken(15)"
+          "label": "Color.darken(15) を実行"
         },
         "complement": {
-          "label": "Compute complementary color (complement)"
+          "label": "補色を計算 (complement)"
         }
       }
     },
     "core/config": {
-      "title": "Multi-source app configuration loading and merging service (ConfigService / ConfigMergeLoader)",
-      "subtitle": "Demonstrate the deep merge of static default configuration with remote HTTP configuration (ConfigHttpLoader), path-based reads and runtime hot changes.",
-      "primaryLabel": "Configuration query path (Key Path)",
-      "numericLabel": "HTTP request timeout (ms)",
-      "optionLabel": "Loader type (ConfigLoader)",
+      "title": "マルチソースアプリ設定読み込み＆マージサービス (ConfigService / ConfigMergeLoader)",
+      "subtitle": "静的デフォルト設定とリモート HTTP 設定 (ConfigHttpLoader) のディープマージ、パス指定読み取り、実行時ホット更新を実演します。",
+      "primaryLabel": "設定参照パス (Key Path)",
+      "numericLabel": "HTTP リクエストタイムアウト (ms)",
+      "optionLabel": "ローダー種別 (ConfigLoader)",
       "options": {
-        "0": "ConfigMergeLoader (multi-source merge)",
-        "1": "ConfigHttpLoader (remote JSON)",
-        "2": "ConfigStaticLoader (inline object)"
+        "0": "ConfigMergeLoader (マルチソース統合)",
+        "1": "ConfigHttpLoader (リモート JSON)",
+        "2": "ConfigStaticLoader (インラインオブジェクト)"
       },
-      "toggleLabel": "Enable strict configuration validation for production",
+      "toggleLabel": "本番環境向けの厳格設定検証を有効化",
       "actions": {
         "getCfg": {
-          "label": "Read configuration item getSettings()"
+          "label": "設定項目 getSettings() を読み取り"
         },
         "mergeCfg": {
-          "label": "Merge runtime override configuration"
+          "label": "実行時オーバーライド設定をマージ"
         }
       }
     },
     "core/cookie": {
-      "title": "Browser cookie serialization and storage management (Cookie / CookieStorage / CookieSerializer)",
-      "subtitle": "Visually set, read, serialize and clear browser cookie key-values with expiry and path scope.",
-      "primaryLabel": "Cookie key-value pair",
-      "numericLabel": "Expiry (expires, in days)",
-      "optionLabel": "SameSite security policy",
-      "toggleLabel": "Enable automatic JSON serialization (CookieSerializer)",
+      "title": "ブラウザー Cookie シリアライズ＆ストレージ管理 (Cookie / CookieStorage / CookieSerializer)",
+      "subtitle": "有効期限とパススコープを指定したブラウザー Cookie のキー・値を視覚的に設定・読み取り・シリアライズ・削除します。",
+      "primaryLabel": "Cookie キー・値ペア",
+      "numericLabel": "有効期限 (expires、日数)",
+      "optionLabel": "SameSite セキュリティポリシー",
+      "toggleLabel": "JSON 自動シリアライズを有効化 (CookieSerializer)",
       "actions": {
         "setCookie": {
-          "label": "Write Cookie.set()"
+          "label": "Cookie.set() で書き込み"
         },
         "getCookie": {
-          "label": "Read Cookie.getAll()"
+          "label": "Cookie.getAll() で読み取り"
         },
         "delCookie": {
-          "label": "Delete specified Cookie"
+          "label": "指定した Cookie を削除"
         }
       }
     },
     "core/crypt": {
-      "title": "Front-end encoding and hash digest service (base64 / crypt / encrypt)",
-      "subtitle": "Enter any plaintext string to compute the Base64 encode/decode result and the MD5/SHA hash digest signature in real time.",
-      "primaryLabel": "Plaintext to encode/encrypt",
-      "numericLabel": "Key iteration rounds",
-      "optionLabel": "Algorithm mode",
+      "title": "フロントエンドエンコード＆ハッシュダイジェストサービス (base64 / crypt / encrypt)",
+      "subtitle": "任意の平文文字列を入力し、Base64 エンコード/デコード結果と MD5/SHA ハッシュダイジェスト署名をリアルタイム計算します。",
+      "primaryLabel": "エンコード/暗号化する平文",
+      "numericLabel": "鍵の反復回数",
+      "optionLabel": "アルゴリズムモード",
       "options": {
-        "1": "crypt.strToHex hex encoding",
-        "2": "encrypt hash digest generation"
+        "1": "crypt.strToHex 16 進エンコード",
+        "2": "encrypt ハッシュダイジェスト生成"
       },
-      "toggleLabel": "Output uppercase hex signature",
+      "toggleLabel": "大文字の 16 進署名を出力",
       "actions": {
         "encode64": {
-          "label": "Run base64.encode()"
+          "label": "base64.encode() を実行"
         },
         "decode64": {
-          "label": "Run base64.decode()"
+          "label": "base64.decode() を実行"
         },
         "hash": {
-          "label": "Generate encrypted digest signature"
+          "label": "暗号化ダイジェスト署名を生成"
         }
       }
     },
     "core/decorators": {
-      "title": "Property decorators and input type coercion (coerceBoolean / coerceNumber / coerceCssPixelValue)",
-      "subtitle": "Test the utility functions that automatically convert Angular component input property types, safely turning strings/empty values into booleans, numbers, CSS pixel values or arrays.",
-      "primaryLabel": "Raw input string value",
-      "numericLabel": "Fallback default number (fallback)",
-      "optionLabel": "Coercion function (Coercion Utility)",
-      "toggleLabel": "Mark property as enumerable (@enumerable(true))",
+      "title": "プロパティデコレーター＆入力型強制変換 (coerceBoolean / coerceNumber / coerceCssPixelValue)",
+      "subtitle": "Angular コンポーネントの入力プロパティ型を自動変換するユーティリティをテストし、文字列や空値を安全に真偽値・数値・CSS ピクセル値・配列へ変換します。",
+      "primaryLabel": "元の入力文字列値",
+      "numericLabel": "フォールバック既定数値 (fallback)",
+      "optionLabel": "強制変換関数 (Coercion Utility)",
+      "toggleLabel": "プロパティを列挙可能に設定 (@enumerable(true))",
       "actions": {
         "pixel": {
-          "label": "Convert to CSS pixel value"
+          "label": "CSS ピクセル値へ変換"
         },
         "bool": {
-          "label": "Convert to boolean"
+          "label": "真偽値へ変換"
         },
         "array": {
-          "label": "Convert to string array"
+          "label": "文字列配列へ変換"
         }
       }
     },
     "core/dynamic": {
-      "title": "Dynamic component mounting and safe URL pipe (dui-dynamic / SafeurlPipe)",
-      "subtitle": "Combine DynamicComponent and SafeurlPipe to render runtime components and trusted external resources dynamically.",
-      "primaryLabel": "Dynamic template/resource identifier",
-      "numericLabel": "Component input refresh interval (seconds)",
-      "optionLabel": "Mount mode",
+      "title": "動的コンポーネントマウント＆安全 URL パイプ (dui-dynamic / SafeurlPipe)",
+      "subtitle": "DynamicComponent と SafeurlPipe を組み合わせ、実行時コンポーネントと信頼済み外部リソースを動的に描画します。",
+      "primaryLabel": "動的テンプレート/リソース識別子",
+      "numericLabel": "コンポーネント入力更新間隔 (秒)",
+      "optionLabel": "マウントモード",
       "options": {
-        "0": "DynamicComponent component host",
-        "1": "SafeurlPipe resource sanitization"
+        "0": "DynamicComponent コンポーネントホスト",
+        "1": "SafeurlPipe リソース無害化"
       },
-      "toggleLabel": "Destroy the old instance automatically when switching components",
+      "toggleLabel": "コンポーネント切替時に旧インスタンスを自動破棄",
       "actions": {
         "renderDyn": {
-          "label": "Mount dui-dynamic component"
+          "label": "dui-dynamic コンポーネントをマウント"
         },
         "safeUrl": {
-          "label": "Convert safe URL"
+          "label": "安全な URL に変換"
         }
       }
     },
     "core/form": {
-      "title": "Low-level form model mapping and deep-clone utilities (assignModelValue / assignFieldValue / clone)",
-      "subtitle": "Demonstrate two-way path assignment, clearing and deep cloning between complex nested JSON data models and a reactive FormGroup control tree.",
-      "primaryLabel": "Model property path (Property Path)",
-      "numericLabel": "Target value to assign",
-      "optionLabel": "Low-level form operation function",
-      "toggleLabel": "Broadcast value change after assignment (emitEvent)",
+      "title": "低レベルフォームモデルマッピング＆ディープクローン (assignModelValue / assignFieldValue / clone)",
+      "subtitle": "複雑なネスト JSON データモデルとリアクティブ FormGroup コントロールツリー間の双方向パス代入・クリア・ディープクローンを実演します。",
+      "primaryLabel": "モデルプロパティパス (Property Path)",
+      "numericLabel": "代入するターゲット数値",
+      "optionLabel": "低レベルフォーム操作関数",
+      "toggleLabel": "代入後に値変更イベントを通知 (emitEvent)",
       "actions": {
         "assign": {
-          "label": "Run assignModelValue()"
+          "label": "assignModelValue() を実行"
         },
         "clone": {
-          "label": "Run deep clone clone()"
+          "label": "ディープクローン clone() を実行"
         },
         "clearCtrl": {
-          "label": "Run clearControl()"
+          "label": "clearControl() を実行"
         }
       }
     },
     "core/index": {
-      "title": "Core runtime base class, focus monitoring and text direction directives (ComponentBase / [cdkMonitorElementFocus] / [dir])",
-      "subtitle": "Try the ComponentBase auto-unsubscribe base class, focus origin detection (mouse / keyboard / touch) and the LTR/RTL bidirectional text layout directive.",
-      "primaryLabel": "Bidirectional layout preview text",
-      "primaryDefault": "DotOS Core Runtime Infrastructure",
-      "numericLabel": "CSS transform offset X (px)",
-      "optionLabel": "Text layout direction ([dir])",
+      "title": "コアランタイム基底クラス・フォーカス監視・書字方向ディレクティブ (ComponentBase / [cdkMonitorElementFocus] / [dir])",
+      "subtitle": "自動購読解除の ComponentBase 基底クラス、フォーカス発生源検出 (mouse / keyboard / touch)、LTR/RTL 双方向テキスト配置ディレクティブを体験します。",
+      "primaryLabel": "双方向レイアウトプレビューテキスト",
+      "primaryDefault": "DotOS Core Runtime Infrastructure · コアランタイム基盤",
+      "numericLabel": "CSS 変形オフセット X (px)",
+      "optionLabel": "テキスト配置方向 ([dir])",
       "options": {
-        "0": "ltr (left to right)",
-        "1": "rtl (right to left)"
+        "0": "ltr (左から右)",
+        "1": "rtl (右から左)"
       },
-      "toggleLabel": "Enable subtree focus monitoring ([cdkMonitorSubtreeFocus])",
+      "toggleLabel": "サブツリーフォーカス監視を有効化 ([cdkMonitorSubtreeFocus])",
       "actions": {
         "transform": {
-          "label": "Call applyCssTransform()"
+          "label": "applyCssTransform() を呼び出し"
         },
         "flipDir": {
-          "label": "Toggle LTR / RTL direction"
+          "label": "LTR / RTL 方向を切り替え"
         }
       }
     },
     "core/media": {
-      "title": "Core viewport breakpoint and device orientation service (MediaService / MediaBreakpoints / MediaOrientation)",
-      "subtitle": "Query the MediaBreakpoints responsive breakpoint table and the screen orientation (LANDSCAPE / PORTRAIT) in real time.",
-      "primaryLabel": "Current media query expression",
-      "numericLabel": "Current simulated window width (px)",
-      "optionLabel": "Screen orientation (MediaOrientation)",
+      "title": "コアビューポートブレークポイント＆画面向きサービス (MediaService / MediaBreakpoints / MediaOrientation)",
+      "subtitle": "MediaBreakpoints のレスポンシブブレークポイント表と画面の向き (LANDSCAPE / PORTRAIT) をリアルタイムで照会します。",
+      "primaryLabel": "現在のメディアクエリ式",
+      "numericLabel": "現在の模擬ウィンドウ幅 (px)",
+      "optionLabel": "画面の向き (MediaOrientation)",
       "options": {
-        "0": "MediaOrientation.LANDSCAPE (landscape)",
-        "1": "MediaOrientation.PORTRAIT (portrait)"
+        "0": "MediaOrientation.LANDSCAPE (横向き)",
+        "1": "MediaOrientation.PORTRAIT (縦向き)"
       },
-      "toggleLabel": "Subscribe to the live window resize notification stream",
+      "toggleLabel": "ウィンドウ resize のリアルタイム通知ストリームを購読",
       "actions": {
         "checkBp": {
-          "label": "Detect current Media breakpoint"
+          "label": "現在の Media ブレークポイントを検出"
         },
         "orient": {
-          "label": "Toggle landscape/portrait simulation"
+          "label": "横向き/縦向きシミュレーションを切り替え"
         }
       }
     },
     "core/meta": {
-      "title": "Page SEO and head Meta tag management service (MetaService / MetaGuard)",
-      "subtitle": "Dynamically update the browser document.title, OpenGraph properties and page description tags according to the currently active route configuration.",
-      "primaryLabel": "Page title (pageTitle)",
-      "primaryDefault": "Interactive component workbench - DotOS DUI Documentation Center",
-      "numericLabel": "Meta key-value count",
-      "optionLabel": "MetaService operation",
-      "toggleLabel": "Append application name suffix automatically (applicationName)",
+      "title": "ページ SEO＆head Meta タグ管理サービス (MetaService / MetaGuard)",
+      "subtitle": "アクティブなルート設定に応じてブラウザーの document.title、OpenGraph 属性、ページ説明タグを動的に更新します。",
+      "primaryLabel": "ページタイトル (pageTitle)",
+      "primaryDefault": "インタラクティブコンポーネントワークベンチ - DotOS DUI ドキュメントセンター",
+      "numericLabel": "Meta キー・値の数",
+      "optionLabel": "MetaService 操作",
+      "toggleLabel": "アプリ名の接尾辞を自動付与 (applicationName)",
       "actions": {
         "setTitle": {
-          "label": "Update page Title"
+          "label": "ページ Title を更新"
         },
         "setOg": {
-          "label": "Write OpenGraph Meta tags"
+          "label": "OpenGraph Meta タグを書き込み"
         }
       }
     },
     "core/mobx": {
-      "title": "MobX reactive state auto-tracking directives ([mobxAutorun] / [mobxReaction] / computed)",
-      "subtitle": "Trigger an @action to change observable state, and watch @computed derived properties recompute and the [mobxAutorun] view refresh on demand.",
-      "primaryLabel": "Observable state name",
-      "numericLabel": "Current Observable counter value",
-      "optionLabel": "Reactive directive mode",
+      "title": "MobX リアクティブ状態自動追跡ディレクティブ ([mobxAutorun] / [mobxReaction] / computed)",
+      "subtitle": "@action で observable 状態を変更し、@computed 派生プロパティの再計算と [mobxAutorun] ビューのオンデマンド更新を確認します。",
+      "primaryLabel": "Observable 状態名",
+      "numericLabel": "現在の Observable カウンター値",
+      "optionLabel": "リアクティブディレクティブモード",
       "options": {
-        "0": "[mobxAutorun] auto-tracked re-render",
-        "1": "[mobxReaction] watch a specific derived value",
-        "2": "@computed cached computed property"
+        "0": "[mobxAutorun] 自動追跡再描画",
+        "1": "[mobxReaction] 特定の派生値を監視",
+        "2": "@computed キャッシュ付き算出プロパティ"
       },
-      "toggleLabel": "Enable change detection performance logging",
+      "toggleLabel": "変更検知パフォーマンスログを有効化",
       "actions": {
         "incAction": {
-          "label": "Run @action to increment state"
+          "label": "@action で状態をインクリメント"
         },
         "reaction": {
-          "label": "Trigger mobxReaction side effect"
+          "label": "mobxReaction 副作用を発火"
         }
       }
     },
     "core/position": {
-      "title": "2D coordinate positioning and grid snapping computation (IPoint / IPositionState / defaultGrid)",
-      "subtitle": "Adjust the anchor point (x, y) coordinates and grid snap step (defaultGrid), and preview the coordinate correction under the boundary constraint (defaultBound) in real time.",
-      "primaryLabel": "Positioning anchor identifier",
-      "numericLabel": "Grid snap step (px)",
-      "optionLabel": "Positioning alignment reference",
+      "title": "2D 座標配置＆グリッドスナップ計算 (IPoint / IPositionState / defaultGrid)",
+      "subtitle": "アンカー点 (x, y) 座標とグリッドスナップ刻み (defaultGrid) を調整し、境界制約 (defaultBound) 下での座標補正をリアルタイムプレビューします。",
+      "primaryLabel": "配置アンカー識別子",
+      "numericLabel": "グリッドスナップ刻み (px)",
+      "optionLabel": "配置基準アライメント",
       "options": {
-        "0": "top-left (top-left origin)",
-        "1": "center (center aligned)",
-        "2": "bottom-right (bottom-right aligned)"
+        "0": "top-left (左上原点)",
+        "1": "center (中央揃え)",
+        "2": "bottom-right (右下揃え)"
       },
-      "toggleLabel": "Enable container boundary overflow constraint (defaultBound)",
+      "toggleLabel": "コンテナ境界のはみ出し制約を有効化 (defaultBound)",
       "actions": {
         "snapGrid": {
-          "label": "Run grid coordinate alignment"
+          "label": "グリッド座標アライメントを実行"
         },
         "resetPos": {
-          "label": "Reset coordinates to origin (0, 0)"
+          "label": "座標を原点 (0, 0) にリセット"
         }
       }
     },
     "core/services": {
-      "title": "Common base services and dynamic component resolver (DynamicComponentResolver / DynamicComponentMapper)",
-      "subtitle": "Register and resolve dynamic component factories by string type name, and manage service instances shared across modules.",
-      "primaryLabel": "Register component alias (Alias)",
-      "numericLabel": "Registered mapping table capacity",
-      "optionLabel": "Resolver operation",
-      "toggleLabel": "Cache resolved component factory references",
+      "title": "共通基盤サービス＆動的コンポーネントリゾルバー (DynamicComponentResolver / DynamicComponentMapper)",
+      "subtitle": "文字列の型名で動的コンポーネントファクトリを登録・解決し、モジュール間で共有するサービスインスタンスを管理します。",
+      "primaryLabel": "登録コンポーネントエイリアス (Alias)",
+      "numericLabel": "登録済みマッピングテーブル容量",
+      "optionLabel": "リゾルバー操作",
+      "toggleLabel": "解決済みコンポーネントファクトリ参照をキャッシュ",
       "actions": {
         "register": {
-          "label": "Register component mapping"
+          "label": "コンポーネントマッピングを登録"
         },
         "resolve": {
-          "label": "Resolve component type by name"
+          "label": "名前からコンポーネント型を解決"
         }
       }
     },
     "core/storage": {
-      "title": "Namespaced local storage service (LocalStorageService)",
-      "subtitle": "Read and write localStorage / sessionStorage safely under a unified prefix namespace, with change event broadcasting (ILocalStorageEvent).",
-      "primaryLabel": "Storage key name (Storage Key)",
-      "numericLabel": "Stored key-value pair count",
-      "optionLabel": "Underlying storage engine (storageType)",
+      "title": "名前空間付きローカルストレージサービス (LocalStorageService)",
+      "subtitle": "統一プレフィックス名前空間のもとで localStorage / sessionStorage を安全に読み書きし、変更イベント配信 (ILocalStorageEvent) を行います。",
+      "primaryLabel": "ストレージキー名 (Storage Key)",
+      "numericLabel": "保存済みキー・値ペア数",
+      "optionLabel": "基盤ストレージエンジン (storageType)",
       "options": {
-        "0": "localStorage (persistent storage)",
-        "1": "sessionStorage (session-level storage)"
+        "0": "localStorage (永続ストレージ)",
+        "1": "sessionStorage (セッションストレージ)"
       },
-      "toggleLabel": "Notify across components on write/delete (INotifyOptions)",
+      "toggleLabel": "書き込み/削除時にコンポーネント間通知を発行 (INotifyOptions)",
       "actions": {
         "setItem": {
-          "label": "Run localStorageService.set()"
+          "label": "localStorageService.set() を実行"
         },
         "keys": {
-          "label": "List all keys in the current namespace"
+          "label": "現在の名前空間の全キーを一覧表示"
         },
         "clearAll": {
-          "label": "Clear stored items under the current prefix"
+          "label": "現在のプレフィックス配下を全消去"
         }
       }
     },
     "form/card": {
-      "title": "Form group card container (form-card)",
-      "subtitle": "Gather complex form fields by business module into a collapsible card container with a title, subtitle and header action area.",
-      "primaryLabel": "Form card title",
-      "primaryDefault": "Drilling engineering basic parameter configuration",
-      "numericLabel": "Form field columns in the card",
-      "optionLabel": "Card elevation shadow level",
+      "title": "フォームグループカードコンテナ (form-card)",
+      "subtitle": "複雑なフォーム項目を業務モジュールごとに、タイトル・サブタイトル・ヘッダー操作欄付きの折りたたみカードへまとめます。",
+      "primaryLabel": "フォームカードタイトル",
+      "primaryDefault": "掘削エンジニアリング基本パラメーター設定",
+      "numericLabel": "カード内フォーム項目の列数",
+      "optionLabel": "カードエレベーション影レベル",
       "options": {
-        "0": "outlined (outlined card)",
-        "1": "elevation-1 (light shadow)",
-        "2": "elevation-4 (floating shadow)"
+        "0": "outlined (枠線カード)",
+        "1": "elevation-1 (薄い影)",
+        "2": "elevation-4 (浮き上がり影)"
       },
-      "toggleLabel": "Allow collapsing form group content",
+      "toggleLabel": "フォームグループ内容の折りたたみを許可",
       "actions": {
         "validateCard": {
-          "label": "Validate current group card fields"
+          "label": "現在のグループカード項目を検証"
         },
         "resetCard": {
-          "label": "Reset group card defaults"
+          "label": "グループカードの既定値をリセット"
         }
       }
     },
     "form/date": {
-      "title": "Date form field component (date-field)",
-      "subtitle": "A date input control with format mask, minimum/maximum date range limits and two-way model binding.",
-      "primaryLabel": "Currently selected date value",
-      "numericLabel": "Selectable year span",
-      "optionLabel": "Date display format",
+      "title": "日付フォームフィールドコンポーネント (date-field)",
+      "subtitle": "フォーマットマスク、最小/最大日付範囲制限、双方向モデルバインディングを備えた日付入力コントロールです。",
+      "primaryLabel": "現在選択中の日付値",
+      "numericLabel": "選択可能な年数幅",
+      "optionLabel": "日付表示フォーマット",
       "options": {
-        "3": "YYYY-MM-DD"
+        "3": "YYYY年MM月DD日"
       },
-      "toggleLabel": "Enable date range required validation (required)",
+      "toggleLabel": "日付範囲の必須検証を有効化 (required)",
       "actions": {
         "today": {
-          "label": "Set to today's date"
+          "label": "今日の日付に設定"
         },
         "nextMonth": {
-          "label": "Postpone by 30 days"
+          "label": "30 日後に設定"
         }
       }
     },
     "form/date--adapter": {
-      "title": "Datetime adapter abstraction and native implementation (DatetimeAdapter / NativeDatetimeAdapter)",
-      "subtitle": "Use DatetimeAdapter for date arithmetic, year/month/day/hour/minute/second extraction, ISO8601 parsing and localized formatting.",
-      "primaryLabel": "Enter an ISO datetime string",
-      "numericLabel": "Add/subtract day offset (addCalendarDays)",
-      "optionLabel": "MAT_NATIVE_DATETIME_FORMATS format item",
-      "toggleLabel": "Output in 24-hour format",
+      "title": "日時アダプター抽象＆ネイティブ実装 (DatetimeAdapter / NativeDatetimeAdapter)",
+      "subtitle": "DatetimeAdapter を使って日付加減算、年月日時分秒の抽出、ISO8601 解析、ロケール書式設定を行います。",
+      "primaryLabel": "ISO 日時文字列を入力",
+      "numericLabel": "日数の加減算オフセット (addCalendarDays)",
+      "optionLabel": "MAT_NATIVE_DATETIME_FORMATS 書式項目",
+      "toggleLabel": "24 時間表記で出力",
       "actions": {
         "formatDate": {
-          "label": "Call adapter.format()"
+          "label": "adapter.format() を呼び出し"
         },
         "addDays": {
-          "label": "Run addCalendarDays(+7)"
+          "label": "addCalendarDays(+7) を実行"
         }
       }
     },
     "form/date--moment": {
-      "title": "Moment.js datetime adapter (MomentDatetimeAdapter / MatMomentDatetimeModule)",
-      "subtitle": "Provides strict-mode date parsing, multilingual timezone formatting and custom MAT_MOMENT_DATETIME_FORMATS based on Moment.js.",
-      "primaryLabel": "Moment format template",
-      "numericLabel": "UTC timezone offset (hours)",
-      "optionLabel": "Active locale (Locale)",
+      "title": "Moment.js 日時アダプター (MomentDatetimeAdapter / MatMomentDatetimeModule)",
+      "subtitle": "Moment.js ベースの厳格モード日付解析、多言語タイムゾーン書式設定、カスタム MAT_MOMENT_DATETIME_FORMATS を提供します。",
+      "primaryLabel": "Moment 書式テンプレート",
+      "numericLabel": "UTC タイムゾーンオフセット (時間)",
+      "optionLabel": "有効なロケール (Locale)",
       "options": {
-        "0": "zh-cn (Simplified Chinese)",
-        "2": "ja (Japanese)"
+        "0": "zh-cn (簡体字中国語)",
+        "2": "ja (日本語)"
       },
-      "toggleLabel": "Enable strict-mode parsing (useStrict)",
+      "toggleLabel": "厳格モード解析を有効化 (useStrict)",
       "actions": {
         "momentFmt": {
-          "label": "Format current time with template"
+          "label": "テンプレートで現在時刻を書式化"
         },
         "switchLocale": {
-          "label": "Switch Moment locale pack"
+          "label": "Moment ロケールパックを切り替え"
         }
       }
     },
     "form/date--picker": {
-      "title": "Calendar and clock dial datetime picker (mat-datetimepicker / mat-clock)",
-      "subtitle": "Supports single date selection, linked date and time, a minute-step dial (CLOCK_TICK_RADIUS) and start/end range selection.",
-      "primaryLabel": "Currently selected datetime",
-      "numericLabel": "Clock minute step interval (minuteInterval)",
-      "optionLabel": "Picker mode (type)",
+      "title": "カレンダー＆時計ダイヤル日時ピッカー (mat-datetimepicker / mat-clock)",
+      "subtitle": "単一日付選択、日時連動、分ステップダイヤル (CLOCK_TICK_RADIUS)、開始/終了範囲選択に対応します。",
+      "primaryLabel": "現在選択中の日時",
+      "numericLabel": "時計の分ステップ間隔 (minuteInterval)",
+      "optionLabel": "ピッカーモード (type)",
       "options": {
-        "0": "datetime (date + time dial)",
-        "1": "date (calendar only)",
-        "2": "time (clock dial only)",
-        "3": "month (month selection)"
+        "0": "datetime (日付 + 時計ダイヤル)",
+        "1": "date (カレンダーのみ)",
+        "2": "time (時計ダイヤルのみ)",
+        "3": "month (月選択)"
       },
-      "toggleLabel": "Open calendar panel in popup mode",
+      "toggleLabel": "カレンダーパネルをポップアップ表示",
       "actions": {
         "openPicker": {
-          "label": "Open datetime picker"
+          "label": "日時ピッカーを開く"
         },
         "selectHour": {
-          "label": "Set dial to 16:45"
+          "label": "ダイヤルを 16:45 に設定"
         }
       }
     },
     "form/range": {
-      "title": "Numeric range and date range form controls (number-range-field / date-range-field)",
-      "subtitle": "Two-way bind a { begin, end } range structure, with automatic lower <= upper bound validation and isRangeValue type-guard checks.",
-      "primaryLabel": "Range field label",
-      "primaryDefault": "Well depth measurement interval (m)",
-      "numericLabel": "Range upper limit (end)",
-      "optionLabel": "Range control type",
+      "title": "数値範囲＆日付範囲フォームコントロール (number-range-field / date-range-field)",
+      "subtitle": "{ begin, end } の範囲構造を双方向バインドし、下限 <= 上限の自動検証と isRangeValue 型ガード判定に対応します。",
+      "primaryLabel": "範囲フィールドラベル",
+      "primaryDefault": "坑井深度計測区間 (m)",
+      "numericLabel": "範囲上限値 (end)",
+      "optionLabel": "範囲コントロール種別",
       "options": {
-        "0": "number-range-field (numeric range)",
-        "1": "date-range-field (date range)"
+        "0": "number-range-field (数値範囲)",
+        "1": "date-range-field (日付範囲)"
       },
-      "toggleLabel": "Swap inverted start/end bounds automatically",
+      "toggleLabel": "逆転した開始/終了境界を自動入れ替え",
       "actions": {
         "checkRange": {
-          "label": "Validate isRangeValue(val)"
+          "label": "isRangeValue(val) を検証"
         },
         "widenRange": {
-          "label": "Expand range to [1000, 4500]"
+          "label": "範囲を [1000, 4500] に拡張"
         }
       }
     },
     "form/toggle-select": {
-      "title": "Segmented toggle header component (toggle-header / toggle-option)",
-      "subtitle": "Quickly switch single/multi-select filters as pill-style segmented buttons or a tab bar, with horizontal overflow scroll buttons.",
-      "primaryLabel": "Currently selected item identifier",
-      "numericLabel": "Segment option spacing (px)",
-      "optionLabel": "ToggleHeader appearance mode (appearance)",
+      "title": "セグメント切替ヘッダーコンポーネント (toggle-header / toggle-option)",
+      "subtitle": "ピル型セグメントボタンまたはタブバー形式で単一/複数選択フィルターを素早く切り替え、横スクロールボタンにも対応します。",
+      "primaryLabel": "現在選択中の項目識別子",
+      "numericLabel": "セグメント項目間隔 (px)",
+      "optionLabel": "ToggleHeader 外観モード (appearance)",
       "options": {
-        "0": "realtime-telemetry (real-time telemetry)",
-        "1": "history-trend (historical trend)",
-        "2": "alarm-log (alarm log)",
-        "3": "device-topology (topology view)"
+        "0": "realtime-telemetry (リアルタイムテレメトリ)",
+        "1": "history-trend (履歴トレンド)",
+        "2": "alarm-log (アラームログ)",
+        "3": "device-topology (トポロジービュー)"
       },
-      "toggleLabel": "Show horizontal scroll arrows on both sides",
+      "toggleLabel": "両端に横スクロール矢印を表示",
       "actions": {
         "selectNext": {
-          "label": "Switch to next segment"
+          "label": "次のセグメントへ切り替え"
         },
         "scrollRight": {
-          "label": "Scroll option bar horizontally"
+          "label": "選択肢バーを横スクロール"
         }
       }
     },
     "net/index": {
-      "title": "HTTP interceptor chain and global request loading indicator (http-loader / CacheInterceptor / HeaderInterceptor)",
-      "subtitle": "Simulate sending HTTP requests and observe HeaderInterceptor injecting the auth header, CacheInterceptor cache hits and the HttpLoaderComponent progress bar working together.",
-      "primaryLabel": "Simulated request API path",
-      "numericLabel": "Simulated network round-trip time (ms)",
-      "optionLabel": "Active interceptor node",
+      "title": "HTTP インターセプターチェーン＆全体ローディング表示 (http-loader / CacheInterceptor / HeaderInterceptor)",
+      "subtitle": "模擬 HTTP リクエストを送信し、HeaderInterceptor の認証ヘッダー注入、CacheInterceptor のキャッシュヒット、HttpLoaderComponent 進捗バーの連携を確認します。",
+      "primaryLabel": "模擬リクエスト API パス",
+      "numericLabel": "模擬ネットワーク往復時間 (ms)",
+      "optionLabel": "有効なインターセプターノード",
       "options": {
-        "0": "HeaderInterceptor (inject request header)",
-        "1": "CacheInterceptor (GET response cache)",
-        "2": "ErrorInterceptor (unified error conversion)"
+        "0": "HeaderInterceptor (リクエストヘッダー注入)",
+        "1": "CacheInterceptor (GET レスポンスキャッシュ)",
+        "2": "ErrorInterceptor (共通エラー変換)"
       },
-      "toggleLabel": "Show top http-loader progress bar",
+      "toggleLabel": "上部に http-loader 進捗バーを表示",
       "actions": {
         "sendReq": {
-          "label": "Send simulated HTTP request"
+          "label": "模擬 HTTP リクエストを送信"
         },
         "hitCache": {
-          "label": "Trigger CacheInterceptor cache hit"
+          "label": "CacheInterceptor キャッシュヒットを発火"
         },
         "simError": {
-          "label": "Simulate a 503 error and trigger ErrorInterceptor"
+          "label": "503 エラーを模擬し ErrorInterceptor を発火"
         }
       }
     },
     "ui/color-button": {
-      "title": "Popup color picker button (colorpicker-button)",
-      "subtitle": "Combine a compact color indicator button with a popup palette, suited to toolbar font color, background fill and layer coloring.",
-      "primaryLabel": "Button's currently bound color value",
-      "numericLabel": "Swatch preview corner radius (px)",
-      "optionLabel": "Preset palette theme",
+      "title": "ポップアップカラー選択ボタン (colorpicker-button)",
+      "subtitle": "コンパクトな色インジケーターボタンとポップアップパレットを組み合わせ、ツールバーの文字色・背景塗り・レイヤー着色に最適です。",
+      "primaryLabel": "ボタンにバインドされた色値",
+      "numericLabel": "色見本プレビュー角丸半径 (px)",
+      "optionLabel": "プリセットパレットテーマ",
       "options": {
-        "0": "#E53935 (vermilion)",
-        "1": "#1E88E5 (sea blue)",
-        "2": "#43A047 (emerald)",
-        "3": "#FB8C00 (bright orange)",
-        "4": "#8E24AA (violet)"
+        "0": "#E53935 (バーミリオン)",
+        "1": "#1E88E5 (シーブルー)",
+        "2": "#43A047 (エメラルド)",
+        "3": "#FB8C00 (ブライトオレンジ)",
+        "4": "#8E24AA (バイオレット)"
       },
-      "toggleLabel": "Show HEX color value text label",
+      "toggleLabel": "HEX カラー値のテキストラベルを表示",
       "actions": {
         "pickColor": {
-          "label": "Open palette and switch color"
+          "label": "パレットを開いて色を変更"
         }
       }
     },
     "ui/toolbar": {
-      "title": "Application toolbar and flexible spacing layout (dui-toolbar / tbspacer / tbfill / divider)",
-      "subtitle": "Combine toolbar action buttons, fixed spacing (tbspacer), flexible filler (tbfill) and vertical dividers (divider) to build a desktop-grade toolbar.",
-      "primaryLabel": "Toolbar title text",
-      "primaryDefault": "Seismic section interpretation workbench v2.4",
-      "numericLabel": "Toolbar button spacing (px)",
-      "optionLabel": "Toolbar theme color (color)",
+      "title": "アプリツールバー＆伸縮スペーサーレイアウト (dui-toolbar / tbspacer / tbfill / divider)",
+      "subtitle": "アクションボタン・固定間隔 (tbspacer)・伸縮スペーサー (tbfill)・垂直区切り線 (divider) を組み合わせてデスクトップ級ツールバーを構築します。",
+      "primaryLabel": "ツールバータイトルテキスト",
+      "primaryDefault": "地震断面解釈ワークベンチ v2.4",
+      "numericLabel": "ツールバーボタン間隔 (px)",
+      "optionLabel": "ツールバーテーマカラー (color)",
       "options": {
-        "2": "default (light gray surface)",
-        "3": "dark (dark immersive)"
+        "2": "default (ライトグレーサーフェス)",
+        "3": "dark (ダーク没入)"
       },
-      "toggleLabel": "Enable tbfill flexible right-aligned action area",
+      "toggleLabel": "tbfill による右寄せ伸縮アクション領域を有効化",
       "actions": {
         "clickTool": {
-          "label": "Click toolbar \"Save workspace\"",
-          "payload": "toolbar.itemClick({ id: \"save\", text: \"Save workspace\" })"
+          "label": "ツールバーの「ワークスペース保存」をクリック",
+          "payload": "toolbar.itemClick({ id: \"save\", text: \"ワークスペース保存\" })"
         },
         "toggleDiv": {
-          "label": "Insert/remove divider"
+          "label": "divider 区切り線を挿入/削除"
         }
       }
     },
     "util/index": {
-      "title": "Common utility functions, Base64 and object diff (util / Base64 / Change)",
-      "subtitle": "Test shallow/deep comparison, object property change set computation (ChangeItem / ChangeType), UUID generation and user activity monitoring (ActivityService) in real time.",
-      "primaryLabel": "Enter test string / JSON",
-      "numericLabel": "Idle inactivity detection threshold (seconds)",
-      "optionLabel": "Utility capability mode",
+      "title": "汎用ユーティリティ・Base64・オブジェクト差分比較 (util / Base64 / Change)",
+      "subtitle": "浅い/深い比較、オブジェクト属性の変更差分算出 (ChangeItem / ChangeType)、UUID 生成、ユーザー操作監視 (ActivityService) をリアルタイムでテストします。",
+      "primaryLabel": "テスト文字列 / JSON を入力",
+      "numericLabel": "非アクティブ検出タイムアウト (秒)",
+      "optionLabel": "ユーティリティ機能モード",
       "options": {
-        "0": "Base64 encode/decode",
-        "1": "Object ChangeDiff comparison",
-        "2": "ActivityService activity state tracking"
+        "0": "Base64 エンコード/デコード",
+        "1": "オブジェクト ChangeDiff 差分比較",
+        "2": "ActivityService アクティブ状態追跡"
       },
-      "toggleLabel": "Ignore whitespace differences",
+      "toggleLabel": "空白文字の差異を無視",
       "actions": {
         "diffObj": {
-          "label": "Compute object property differences (Change)"
+          "label": "オブジェクト属性差分を計算 (Change)"
         },
         "activity": {
-          "label": "Reset ActivityService timer"
+          "label": "ActivityService タイマーをリセット"
         }
       }
     },
     "util/jpeg": {
-      "title": "Pure TypeScript JPEG image codec (encode / decode)",
-      "subtitle": "Encode an RGBA pixel matrix directly into a JPEG binary stream in the browser, or decode the JPEG header width, height and color channel information.",
-      "primaryLabel": "Test image color block description",
-      "primaryDefault": "64×64 gradient test color chart (RGBA Raw Buffer)",
-      "numericLabel": "JPEG compression quality (Quality 1-100)",
-      "optionLabel": "Pixel sampling mode",
+      "title": "純 TypeScript JPEG 画像コーデック (encode / decode)",
+      "subtitle": "ブラウザー上で RGBA ピクセル配列を直接 JPEG バイナリストリームにエンコード、または JPEG ヘッダーの幅・高さ・色チャネル情報をデコードします。",
+      "primaryLabel": "テスト画像カラーブロック説明",
+      "primaryDefault": "64×64 グラデーションテストカラーチャート (RGBA Raw Buffer)",
+      "numericLabel": "JPEG 圧縮品質 (Quality 1-100)",
+      "optionLabel": "ピクセルサンプリングモード",
       "options": {
-        "0": "4:4:4 lossless chroma",
-        "1": "4:2:0 standard compression",
-        "2": "Grayscale single-channel preview"
+        "0": "4:4:4 ロスレス色差",
+        "1": "4:2:0 標準圧縮",
+        "2": "グレースケール単一チャネルプレビュー"
       },
-      "toggleLabel": "Generate DataURL preview after encoding",
+      "toggleLabel": "エンコード後に DataURL プレビューを生成",
       "actions": {
         "encodeJpg": {
-          "label": "Run encode(rawImageData, quality)"
+          "label": "encode(rawImageData, quality) を実行"
         },
         "decodeJpg": {
-          "label": "Run decode(jpegBytes)"
+          "label": "decode(jpegBytes) を実行"
         }
       }
     },
     "util/pipes": {
-      "title": "Complete set of high-frequency data formatting pipes (bytes / camelCaseToDash / DecimalNumber / digits)",
-      "subtitle": "Enter any raw number, byte count or camelCase identifier and view the output of 20+ built-in Angular pipes in real time.",
-      "primaryLabel": "Input string (for camelCaseToDash / truncate)",
-      "numericLabel": "Input byte count / number (for bytes / DecimalNumber)",
-      "optionLabel": "Featured pipe to demo",
+      "title": "高頻度データ整形パイプ集 (bytes / camelCaseToDash / DecimalNumber / digits)",
+      "subtitle": "任意の数値・バイト数・camelCase 識別子を入力し、20 種以上の組み込み Angular パイプの変換結果をリアルタイムで確認します。",
+      "primaryLabel": "入力文字列 (camelCaseToDash / truncate 用)",
+      "numericLabel": "入力バイト数 / 数値 (bytes / DecimalNumber 用)",
+      "optionLabel": "デモ対象のパイプ",
       "options": {
-        "0": "bytes (byte size conversion)",
-        "1": "camelCaseToDash (camelCase to kebab-case)",
-        "2": "DecimalNumber (thousands separators and decimals)",
-        "3": "digits (zero-pad numbers)"
+        "0": "bytes (バイト容量単位変換)",
+        "1": "camelCaseToDash (camelCase から kebab-case へ)",
+        "2": "DecimalNumber (3 桁区切りと小数点)",
+        "3": "digits (数値のゼロ埋め)"
       },
-      "toggleLabel": "Keep two decimal places",
+      "toggleLabel": "小数点以下 2 桁を保持",
       "actions": {
         "runBytes": {
-          "label": "Run bytes pipe conversion"
+          "label": "bytes パイプ変換を実行"
         },
         "runDash": {
-          "label": "Run camelCaseToDash conversion"
+          "label": "camelCaseToDash 変換を実行"
         }
       }
     },
     "ux/avatar": {
-      "title": "Smart initials and image avatar component (dui-avatar / AvatarService)",
-      "subtitle": "Automatically extract Chinese and Western initials from a user name and match a high-contrast background palette (defaultColors), with rounded shape and badge overlay support.",
-      "primaryLabel": "User name / display name",
-      "primaryDefault": "Zhang Wei",
-      "numericLabel": "Avatar size (px)",
-      "optionLabel": "Avatar background color preset",
+      "title": "スマートイニシャル＆画像アバターコンポーネント (dui-avatar / AvatarService)",
+      "subtitle": "ユーザー名から漢字・英字のイニシャルを自動抽出し、高コントラスト背景パレット (defaultColors) を割り当てます。丸型表示やバッジ重ね合わせに対応します。",
+      "primaryLabel": "ユーザー名 / 表示名",
+      "primaryDefault": "張偉 (Zhang Wei)",
+      "numericLabel": "アバターサイズ (px)",
+      "optionLabel": "アバター背景色プリセット",
       "options": {
-        "0": "#1976D2 (deep sea blue)",
-        "1": "#00897B (turquoise green)",
-        "2": "#8E24AA (crystal purple)",
-        "3": "#E65100 (sunset orange)",
-        "4": "#C62828 (coral red)"
+        "0": "#1976D2 (ディープシーブルー)",
+        "1": "#00897B (ターコイズグリーン)",
+        "2": "#8E24AA (クリスタルパープル)",
+        "3": "#E65100 (サンセットオレンジ)",
+        "4": "#C62828 (コーラルレッド)"
       },
-      "toggleLabel": "Use round avatar style (round)",
+      "toggleLabel": "丸型アバタースタイルを使用 (round)",
       "actions": {
         "nextUser": {
-          "label": "Switch to English name example"
+          "label": "英語名の例に切り替え"
         },
         "zhUser": {
-          "label": "Switch to Chinese name example",
+          "label": "中国語名の例に切り替え",
           "payload": "name = \"李明轩\" -> initials \"李\""
         }
       }
     },
     "ux/iconpicker": {
-      "title": "Form icon picker field (icon-picker-field)",
-      "subtitle": "Search and pick icons in a popup categorized grid, with two-way form binding and live icon preview.",
-      "primaryLabel": "Currently selected icon name",
-      "numericLabel": "Picker preview size (px)",
-      "optionLabel": "Candidate icon library",
-      "toggleLabel": "Allow clearing the selected icon (clearable)",
+      "title": "フォームアイコンピッカーフィールド (icon-picker-field)",
+      "subtitle": "ポップアップのカテゴリ別グリッドからアイコンを検索・選択でき、フォーム双方向バインディングとリアルタイムプレビューに対応します。",
+      "primaryLabel": "現在選択中のアイコン名",
+      "numericLabel": "ピッカープレビューサイズ (px)",
+      "optionLabel": "候補アイコンライブラリ",
+      "toggleLabel": "選択済みアイコンのクリアを許可 (clearable)",
       "actions": {
         "pickIcon": {
-          "label": "Select currently highlighted icon"
+          "label": "現在ハイライト中のアイコンを選択"
         }
       }
     },
     "ux/index": {
-      "title": "UX extension suite and code editor (td-code-editor / icon-picker-field / ExtUxModule)",
-      "subtitle": "A composite UX extension entry that integrates the code editor component (ExtCodeEditorComponent) and the icon picker.",
-      "primaryLabel": "Editor initial code line",
-      "primaryDefault": "const wellDepth = 3850; // unit: meters (m)",
-      "numericLabel": "Editor font size (fontSize px)",
-      "optionLabel": "Syntax highlighting language",
-      "toggleLabel": "Show line numbers and code folding gutter",
+      "title": "UX 拡張スイート＆コードエディター (td-code-editor / icon-picker-field / ExtUxModule)",
+      "subtitle": "コードエディターコンポーネント (ExtCodeEditorComponent) とアイコンピッカーを統合した複合 UX 拡張エントリーです。",
+      "primaryLabel": "エディター初期コード行",
+      "primaryDefault": "const wellDepth = 3850; // 単位：メートル (m)",
+      "numericLabel": "エディターフォントサイズ (fontSize px)",
+      "optionLabel": "シンタックスハイライト言語",
+      "toggleLabel": "行番号とコード折りたたみガターを表示",
       "actions": {
         "formatCode": {
-          "label": "Format code buffer"
+          "label": "コードバッファを整形"
         }
       }
     },
     "ux/line-style": {
-      "title": "Engineering drawing line style and width selector (line-style-field / line-size-field)",
-      "subtitle": "A visual selector for vector line styles (solid, dashed, dash-dot) and pixel line widths for CAD / GIS / geological section drawings.",
-      "primaryLabel": "Track curve name",
-      "primaryDefault": "GR natural gamma ray log curve",
-      "numericLabel": "Line thickness (line-size px)",
-      "optionLabel": "Line style (stroke-dasharray)",
+      "title": "製図用線種＆線幅セレクター (line-style-field / line-size-field)",
+      "subtitle": "CAD / GIS / 地質断面図向けのベクター線種 (実線・破線・一点鎖線) とピクセル線幅を視覚的に選択できます。",
+      "primaryLabel": "トラック曲線名",
+      "primaryDefault": "GR 自然ガンマ線検層曲線",
+      "numericLabel": "線の太さ (line-size px)",
+      "optionLabel": "線種スタイル (stroke-dasharray)",
       "options": {
-        "0": "solid (solid line)",
-        "1": "dashed (standard dashed 8,4)",
-        "2": "dotted (dotted 2,4)",
-        "3": "dash-dot (dash-dot 10,4,2,4)"
+        "0": "solid (実線)",
+        "1": "dashed (標準破線 8,4)",
+        "2": "dotted (点線 2,4)",
+        "3": "dash-dot (一点鎖線 10,4,2,4)"
       },
-      "toggleLabel": "Enable rounded line caps (stroke-linecap: round)",
+      "toggleLabel": "線端の丸みを有効化 (stroke-linecap: round)",
       "actions": {
         "applyDash": {
-          "label": "Switch to dash-dot style"
+          "label": "一点鎖線スタイルに切り替え"
         },
         "thickLine": {
-          "label": "Increase line width to 5px"
+          "label": "線幅を 5px に太くする"
         }
       }
     },
     "ux/link-preview": {
-      "title": "Hyperlink rich-media summary card preview (link-preview / LinkPreviewCacheService)",
-      "subtitle": "Parse a hyperlink's OpenGraph metadata (title, site description, thumbnail identifier) and render a rich-media preview card.",
-      "primaryLabel": "Preview card title (og:title)",
-      "primaryDefault": "@dotos1/dui enterprise Angular component library technical architecture white paper",
-      "numericLabel": "Maximum summary characters displayed",
-      "optionLabel": "Target site source",
+      "title": "ハイパーリンクリッチ概要カードプレビュー (link-preview / LinkPreviewCacheService)",
+      "subtitle": "リンクの OpenGraph メタデータ (タイトル・サイト説明・サムネイル識別子) を解析し、リッチプレビューカードを描画します。",
+      "primaryLabel": "プレビューカードタイトル (og:title)",
+      "primaryDefault": "@dotos1/dui エンタープライズ Angular コンポーネントライブラリ技術アーキテクチャ白書",
+      "numericLabel": "概要の最大表示文字数",
+      "optionLabel": "対象サイトソース",
       "options": {
-        "0": "docs.dotos.cn · Technical documentation center",
-        "1": "git.dotos.cn · Code repository",
-        "2": "cloud.dotos.cn · Smart cloud console"
+        "0": "docs.dotos.cn · 技術ドキュメントセンター",
+        "1": "git.dotos.cn · コードリポジトリ",
+        "2": "cloud.dotos.cn · スマートクラウドコンソール"
       },
-      "toggleLabel": "Enable LinkPreviewCacheService cache reuse",
+      "toggleLabel": "LinkPreviewCacheService のキャッシュ再利用を有効化",
       "actions": {
         "fetchOg": {
-          "label": "Parse link OpenGraph metadata"
+          "label": "リンクの OpenGraph メタデータを解析"
         }
       }
     },
     "ux/multi-window": {
-      "title": "Cross-browser-window communication and multi-screen collaboration service (MultiWindowService / AppWindow)",
-      "subtitle": "Manage the registry of split-screen child windows across multiple monitors (KnownAppWindow), with point-to-point or broadcast message bus communication (MessageType).",
-      "primaryLabel": "Cross-window broadcast message body",
-      "numericLabel": "Online collaborating child windows",
-      "optionLabel": "Message event type (MessageType)",
+      "title": "クロスウィンドウ通信＆マルチ画面連携サービス (MultiWindowService / AppWindow)",
+      "subtitle": "マルチモニター上の分割子ウィンドウ一覧 (KnownAppWindow) を管理し、1 対 1 またはブロードキャストのメッセージバス通信 (MessageType) を行います。",
+      "primaryLabel": "ウィンドウ間ブロードキャストメッセージ本文",
+      "numericLabel": "オンライン連携中の子ウィンドウ数",
+      "optionLabel": "メッセージイベント種別 (MessageType)",
       "options": {
-        "0": "MESSAGE (business data sync)",
-        "1": "PING (heartbeat check)",
-        "2": "WINDOW_GOT_FOCUS (focus activated)",
-        "3": "CLOSE (remotely close window)"
+        "0": "MESSAGE (業務データ同期)",
+        "1": "PING (ハートビート確認)",
+        "2": "WINDOW_GOT_FOCUS (フォーカス取得)",
+        "3": "CLOSE (ウィンドウをリモート閉じる)"
       },
-      "toggleLabel": "Automatically clean up lost/timed-out child windows",
+      "toggleLabel": "応答途絶/タイムアウトした子ウィンドウを自動整理",
       "actions": {
         "broadcast": {
-          "label": "Broadcast message to all split-screen windows"
+          "label": "全分割ウィンドウにブロードキャスト送信"
         },
         "spawnWin": {
-          "label": "Register new collaborating child window",
-          "payload": "multiWindowService.registerWindow({ id: \"win-seismic-3d\", name: \"3D seismic interpretation screen\" })"
+          "label": "新しい連携子ウィンドウを登録",
+          "payload": "multiWindowService.registerWindow({ id: \"win-seismic-3d\", name: \"3D 地震探査解釈画面\" })"
         }
       }
     },
     "ux/query-builder": {
-      "title": "Visual compound condition query builder (query-builder)",
-      "subtitle": "Drag and combine AND / OR logic groups and field comparison rules to generate structured query trees and SQL / JSON filter expressions in real time.",
-      "primaryLabel": "Query condition target value",
-      "numericLabel": "Depth filter threshold (m)",
-      "optionLabel": "Logic combination (condition)",
+      "title": "ビジュアル複合条件クエリビルダー (query-builder)",
+      "subtitle": "AND / OR 論理グループとフィールド比較ルールをドラッグ＆組み合わせて、構造化クエリツリーと SQL / JSON フィルター式をリアルタイム生成します。",
+      "primaryLabel": "クエリ条件のターゲット値",
+      "numericLabel": "深度フィルターしきい値 (m)",
+      "optionLabel": "論理結合条件 (condition)",
       "options": {
-        "0": "AND (all must match)",
-        "1": "OR (any matches)"
+        "0": "AND (すべて一致)",
+        "1": "OR (いずれかに一致)"
       },
-      "toggleLabel": "Include nested sub-query condition group (Nested RuleSet)",
+      "toggleLabel": "ネストされたサブクエリ条件グループを含める (Nested RuleSet)",
       "actions": {
         "addRule": {
-          "label": "Add field filter rule (Add Rule)"
+          "label": "フィールドフィルタールールを追加 (Add Rule)"
         },
         "addGroup": {
-          "label": "Add nested condition group (Add Group)"
+          "label": "ネスト条件グループを追加 (Add Group)"
         }
       }
     },
     "ux/windows": {
-      "title": "Desktop-grade floating window manager and drag directives (os-window / [osDraggable] / [osAppendToBody])",
-      "subtitle": "Create multitasking floating windows that can be freely dragged, minimized, maximized, stacked on top (z-index) and mounted to the body.",
-      "primaryLabel": "Currently active floating window title",
-      "primaryDefault": "Single-well composite column chart analysis window #01",
-      "numericLabel": "Window coordinate offset X (px)",
-      "optionLabel": "Window state control",
+      "title": "デスクトップ級フローティングウィンドウ管理＆ドラッグディレクティブ (os-window / [osDraggable] / [osAppendToBody])",
+      "subtitle": "自由ドラッグ・最小化・最大化・最前面表示 (z-index)・body へのマウントに対応したマルチタスク用フローティングウィンドウを作成します。",
+      "primaryLabel": "現在アクティブなフローティングウィンドウのタイトル",
+      "primaryDefault": "単一坑井総合柱状図解析ウィンドウ #01",
+      "numericLabel": "ウィンドウ座標オフセット X (px)",
+      "optionLabel": "ウィンドウ状態制御",
       "options": {
-        "0": "normal (standard floating window)",
-        "1": "maximized (maximized to fill)",
-        "2": "minimized (minimized to the taskbar)"
+        "0": "normal (標準フローティングウィンドウ)",
+        "1": "maximized (最大化表示)",
+        "2": "minimized (タスクバーへ最小化)"
       },
-      "toggleLabel": "Mount to document.body ([osAppendToBody])",
+      "toggleLabel": "document.body にマウント ([osAppendToBody])",
       "actions": {
         "createWin": {
-          "label": "New floating window",
-          "payload": "windowManager.open({ title: \"New analysis window\", width: 480, height: 320 })"
+          "label": "新しいフローティングウィンドウ",
+          "payload": "windowManager.open({ title: \"新規解析ウィンドウ\", width: 480, height: 320 })"
         },
         "bringFront": {
-          "label": "Bring current window to front (bringToFront)"
+          "label": "現在のウィンドウを最前面へ移動 (bringToFront)"
         },
         "toggleMax": {
-          "label": "Toggle window maximized state"
+          "label": "ウィンドウ最大化を切り替え"
         }
       }
     },
     "_default": {
-      "title": "{{importPath}} interactive demo workbench",
-      "subtitle": "Adjust the component input parameters below, trigger output events or method calls, and generate copyable TypeScript / HTML code snippets in sync.",
-      "primaryLabel": "Example input text",
-      "primaryDefault": "{{importPath}} live interactive demo",
-      "numericLabel": "Parameter value control",
-      "optionLabel": "Preset configuration mode",
-      "toggleLabel": "Enable enhanced interaction mode",
+      "title": "{{importPath}} インタラクティブデモワークベンチ",
+      "subtitle": "下のコンポーネント入力パラメーターを調整し、出力イベントやメソッド呼び出しを実行しながら、コピー可能な TypeScript / HTML コードを同期生成します。",
+      "primaryLabel": "サンプル入力テキスト",
+      "primaryDefault": "{{importPath}} ライブインタラクティブデモ",
+      "numericLabel": "パラメーター数値制御",
+      "optionLabel": "プリセット設定モード",
+      "toggleLabel": "拡張インタラクションモードを有効化",
       "actions": {
         "invoke": {
-          "label": "Trigger example interaction action"
+          "label": "サンプル操作アクションを実行"
         },
         "reset": {
-          "label": "Reset parameter state"
+          "label": "パラメーター状態をリセット"
         }
       }
     }
