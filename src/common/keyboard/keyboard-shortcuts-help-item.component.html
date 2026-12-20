@@ -4,7 +4,8 @@
     </div>
     <div class="keys">
         <div *ngFor="let sKey of parsedKeys;let i = index" class="key__container">
-            <span class="key" *ngFor="let key of sKey;">{{key}}</span>
+            <!-- 组合键内部固定从左到右（与菜单栏快捷键 dir="ltr" 一致）；不同组合之间的「/」仍随页面方向 -->
+            <span class="key__combo" dir="ltr"><span class="key" *ngFor="let key of sKey;">{{key}}</span></span>
             <span *ngIf="parsedKeys.length > 1 && i < parsedKeys.length - 1" class="separator"> / </span>
         </div>
     </div>
