@@ -3,18 +3,18 @@
  * @zh 覆盖 ar_SA → rtl、en_US / zh_CN → ltr、往返切换、应用显式设置不被覆盖。
  */
 
-import { EMPTY, of } from 'rxjs';
+import { EMPTY, of, throwError } from 'rxjs';
 import { TranslationService } from './translation.service';
 import { TranslateService } from './translate.service';
 import { TranslateLoaderService } from './translate-loader.service';
 
-function make(lang: string): TranslationService {
+function make(lang: string, getTranslation: TranslateService['getTranslation'] = () => EMPTY): TranslationService {
   // 用真实类的原型造实例(不跑构造器),再把用到的方法替换成桩,不需要任何类型逃逸。
   const translate: TranslateService = Object.create(TranslateService.prototype);
   translate.setDefaultLang = () => undefined;
   translate.getBrowserCultureLang = () => lang;
   translate.use = () => of({});
-  translate.getTranslation = () => EMPTY;
+  translate.getTranslation = getTranslation;
   const loader: TranslateLoaderService = Object.create(TranslateLoaderService.prototype);
   loader.setDefaultLang = () => undefined;
   loader.init = () => undefined;
@@ -73,5 +73,20 @@ describe('TranslationService 文档方向', () => {
     expect(html().getAttribute('dir')).toBe('rtl');
     svc.changeLang('en_US');
     expect(html().getAttribute('dir')).toBe('ltr');
+  });
+
+  it('加载失败退回 fallback 时方向跟着 fallback 走（ar_SA 失败 → zh_CN 为 ltr）', async () => {
+    const svc = make('en', (l: string) => (l === 'ar_SA' ? throwError(() => new Error('404')) : of({})));
+    svc.changeLang('ar_SA');
+    expect(html().getAttribute('dir')).toBe('rtl');
+    await svc.loadTranslation('ar_SA', 'zh_CN');
+    expect(html().getAttribute('dir')).toBe('ltr');
+    expect(body().getAttribute('dir')).toBe('ltr');
+  });
+
+  it('加载成功时方向与语言一致（loadTranslation 直接调用也同步）', async () => {
+    const svc = make('en', () => of({}));
+    await svc.loadTranslation('ar_SA');
+    expect(html().getAttribute('dir')).toBe('rtl');
   });
 });
