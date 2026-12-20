@@ -194,10 +194,25 @@ export class ModuleExamplePageComponent implements OnInit, OnDestroy {
   api: ModuleApiFile | null = null;
 
   /**
-   * Property `preset` (`ModuleScenarioPreset`) storing resolved interactive scenario preset.
-   * @zh 属性 `preset`（类型：`ModuleScenarioPreset`），用于存储当前模块匹配的可交互场景预设。
+   * Arguments used to resolve the current scenario preset (re-resolved on every read so text follows the active language).
+   * @zh 解析当前场景预设所用的参数；预设每次读取时重新解析，文案随当前语言变化。
    */
-  preset: ModuleScenarioPreset = resolveModuleScenarioPreset('common', 'index', '@dotos1/dui/common');
+  private presetArgs = { category: 'common', moduleId: 'index', importPath: '@dotos1/dui/common' };
+
+  /**
+   * Options of the preset in the language they were last applied, used to keep the selected option when the language changes.
+   * @zh 上次应用时（当时语言下）的预设选项列表，切换语言时据此按序号保持已选项。
+   */
+  private optionsSnapshot: string[] = [];
+
+  /**
+   * Property `preset` (`ModuleScenarioPreset`) returning the resolved interactive scenario preset in the active language.
+   * @zh 属性 `preset`（类型：`ModuleScenarioPreset`），返回当前模块匹配、且已按当前语言翻译的可交互场景预设。
+   */
+  get preset(): ModuleScenarioPreset {
+    const { category, moduleId, importPath } = this.presetArgs;
+    return resolveModuleScenarioPreset(category, moduleId, importPath);
+  }
 
   /**
    * Property `selectedExport` (`ApiExport | null`) storing currently inspected export symbol.
@@ -464,6 +479,16 @@ export class ModuleExamplePageComponent implements OnInit, OnDestroy {
    * @zh 组件初始化时订阅路由参数，加载对应模块的 API 元数据并初始化可交互场景预设。
    */
   ngOnInit(): void {
+    this.optionsSnapshot = [...this.preset.options];
+    this.translation?.translate.onLangChange.pipe(takeUntil(this.destroy$)).subscribe(() => {
+      // 切换语言后预设文案已变，已选项按序号换成新语言下的同一项
+      const idx = this.optionsSnapshot.indexOf(this.selectedOption);
+      const next = this.preset.options;
+      if (idx >= 0 && next[idx] !== undefined) {
+        this.selectedOption = next[idx];
+      }
+      this.optionsSnapshot = [...next];
+    });
     const paramMap$ = this.route.parent ? this.route.parent.paramMap : this.route.paramMap;
 
     paramMap$
@@ -484,11 +509,12 @@ export class ModuleExamplePageComponent implements OnInit, OnDestroy {
         this.moduleId = moduleId;
         this.api = api;
         const importPath = api?.importPath || `@dotos1/dui/${category}/${moduleId}`;
-        this.preset = resolveModuleScenarioPreset(category, moduleId, importPath);
+        this.presetArgs = { category, moduleId, importPath };
 
         this.primaryText = this.preset.primaryDefault;
         this.numericValue = this.preset.numericDefault;
         this.selectedOption = this.preset.options[0] || 'default';
+        this.optionsSnapshot = [...this.preset.options];
         this.booleanToggle = true;
         if (this.preset.mode === 'color' && this.primaryText.startsWith('#')) {
           this.selectedColor = this.primaryText;

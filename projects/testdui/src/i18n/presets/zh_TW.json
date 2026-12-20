@@ -1,0 +1,1471 @@
+{
+  "PRESETS": {
+    "base/index": {
+      "title": "底層執行時基類與 DOM 工具工作臺 (Base / DOM Helpers)",
+      "subtitle": "即時測試 Base 基類生命週期、DOM 樣式類增刪 (addClass/removeClass) 與屬性繫結輔助函式。",
+      "primaryLabel": "目標元素 Class 列表",
+      "numericLabel": "節流間隔 (ms)",
+      "optionLabel": "DOM 操作函式",
+      "toggleLabel": "啟用事件繫結自動清理 (BoundOptions)",
+      "actions": {
+        "addClass": {
+          "label": "執行 addClass()"
+        },
+        "attrs": {
+          "label": "注入 attributes()"
+        },
+        "emit": {
+          "label": "觸發 BaseEventArgs"
+        }
+      }
+    },
+    "common/animations": {
+      "title": "預置動畫觸發器演練場 (duiAnimations)",
+      "subtitle": "即時切換旋轉、彈跳、淡入淡出、摺疊與震動動畫觸發器，並調節動畫時長與緩動曲線。",
+      "primaryLabel": "動畫預覽卡片文案",
+      "primaryDefault": "@dotos1/dui/common/animations 動態過渡預覽",
+      "numericLabel": "動畫時長 (ms)",
+      "optionLabel": "動畫觸發器 (Trigger)",
+      "toggleLabel": "迴圈播放動畫效果",
+      "actions": {
+        "play": {
+          "label": "播放目前動畫"
+        },
+        "bounce": {
+          "label": "觸發 Bounce 彈跳"
+        },
+        "collapse": {
+          "label": "切換 Collapse 摺疊態"
+        }
+      }
+    },
+    "common/backdrop": {
+      "title": "模態遮罩層互動示例 (dui-backdrop)",
+      "subtitle": "動態調整遮罩層透明度、背景模糊度與點選穿透行為，即時觀察遮罩層覆蓋效果與點選事件。",
+      "primaryLabel": "遮罩提示文案",
+      "primaryDefault": "點選遮罩區域或右上角關閉按鈕返回主檢視",
+      "numericLabel": "遮罩不透明度 (%)",
+      "optionLabel": "遮罩配色模式",
+      "toggleLabel": "顯示遮罩層 (visible)",
+      "actions": {
+        "show": {
+          "label": "開啟遮罩層"
+        },
+        "hide": {
+          "label": "關閉遮罩層"
+        },
+        "click": {
+          "label": "模擬遮罩點選"
+        }
+      }
+    },
+    "common/carousel": {
+      "title": "輪播走馬燈互動工作臺 (mat-carousel / mat-carousel-slide)",
+      "subtitle": "互動式切換輪播頁、調節自動播放間隔、切換指示器位置與過渡動畫曲線。",
+      "primaryLabel": "目前輪播頁標題",
+      "primaryDefault": "智慧油田數字孿生視覺化平臺",
+      "numericLabel": "自動輪播間隔 (ms)",
+      "optionLabel": "輪播主題配色",
+      "toggleLabel": "啟用自動播放 (autoplay)",
+      "actions": {
+        "prev": {
+          "label": "上一頁 (previous)"
+        },
+        "next": {
+          "label": "下一頁 (next)"
+        },
+        "slide0": {
+          "label": "跳轉至首幀"
+        }
+      }
+    },
+    "common/clickout": {
+      "title": "區域外點選檢測指令 ([clickOutside])",
+      "subtitle": "點選受控容器內部或外部區域，即時驗證 ClickOutsideDirective 的事件捕獲與過濾邏輯。",
+      "primaryLabel": "受保護浮層標題",
+      "primaryDefault": "在容器外部任意位置點選將觸發 clickOutside 事件",
+      "numericLabel": "延遲監聽閾值 (ms)",
+      "optionLabel": "監聽事件型別",
+      "toggleLabel": "啟用外部點選關閉 ([attachOutsideOnClick])",
+      "actions": {
+        "inside": {
+          "label": "點選容器內部 (不觸發關閉)"
+        },
+        "outside": {
+          "label": "模擬點選容器外部 (觸發事件)"
+        }
+      }
+    },
+    "common/clipboard": {
+      "title": "剪貼簿複製元件與指令 (copy-button / [dui-clipboard] / ClipboardService)",
+      "subtitle": "輸入任意文字或程式碼片段，一鍵呼叫 ClipboardService 複製到系統剪貼簿並展示回饋提示。",
+      "primaryLabel": "待複製文字內容",
+      "numericLabel": "成功提示保留時長 (ms)",
+      "optionLabel": "複製觸發方式",
+      "options": {
+        "0": "copy-button 元件",
+        "1": "[dui-clipboard] 指令"
+      },
+      "toggleLabel": "複製後顯示 Tooltip 氣泡提示",
+      "actions": {
+        "copy": {
+          "label": "立即複製到剪貼簿"
+        },
+        "clear": {
+          "label": "清空複製緩衝區"
+        }
+      }
+    },
+    "common/colorpicker--common": {
+      "title": "拾色器公共核心與透明通道控制元件 (color-alpha / color-checkboard / Color)",
+      "subtitle": "即時調節顏色 HEX、RGB 與 Alpha 透明度通道，在棋盤格透明背景上預覽合成色彩並檢視 ColorEvent 輸出。",
+      "primaryLabel": "目前拾取顏色 (HEX)",
+      "numericLabel": "Alpha 透明度 (%)",
+      "optionLabel": "色彩空間格式",
+      "toggleLabel": "顯示透明棋盤格底紋 (color-checkboard)",
+      "actions": {
+        "sample1": {
+          "label": "應用科技藍 #1976D2"
+        },
+        "sample2": {
+          "label": "應用翡翠綠 #00897B"
+        },
+        "sample3": {
+          "label": "應用琥珀橙 #FB8C00"
+        }
+      }
+    },
+    "common/colorpicker--components": {
+      "title": "多形態拾色器面板元件集 (color-chrome / color-circle / color-sketch)",
+      "subtitle": "切換 Chrome、Circle、Compact、Github、Swatches 等多種拾色器面板形態，即時聯動色板與輸入欄位。",
+      "primaryLabel": "主選色值 (HEX)",
+      "numericLabel": "色相角 Hue (°)",
+      "optionLabel": "拾色器面板形態",
+      "toggleLabel": "禁用 Alpha 通道調節 (disableAlpha)",
+      "actions": {
+        "chrome": {
+          "label": "切換 Chrome 專業面板"
+        },
+        "circle": {
+          "label": "切換 Circle 圓環色卡"
+        }
+      }
+    },
+    "common/directives": {
+      "title": "DOM 掛載條件指令 ([duiIfOnDom])",
+      "subtitle": "即時切換宿主元素在真實 DOM 樹中的掛載狀態，觀察 DuiIfOnDomDirective 對模板渲染生命週期的控制。",
+      "primaryLabel": "受控檢視內容",
+      "primaryDefault": "該節點僅在已掛載至真實 DOM 樹時由 [duiIfOnDom] 渲染",
+      "numericLabel": "DOM 檢測輪詢延遲 (ms)",
+      "optionLabel": "掛載容器策略",
+      "options": {
+        "0": "直接掛載至宿主容器",
+        "1": "延遲掛載至 Portal",
+        "2": "解除安裝並銷燬嵌入式檢視"
+      },
+      "toggleLabel": "節點已掛載至 DOM (isOnDom)",
+      "actions": {
+        "mount": {
+          "label": "掛載節點至 DOM"
+        },
+        "unmount": {
+          "label": "從 DOM 移除並清理檢視"
+        }
+      }
+    },
+    "common/dnd": {
+      "title": "拖放傳輸指令套件 ([dndDraggable] / [dndDropzone])",
+      "subtitle": "互動式體驗拖曳源與放置目標區的資料傳輸、允許的 dropEffect (copy/move/link) 與拖曳手柄控制。",
+      "primaryLabel": "拖曳傳輸負載 (dndData)",
+      "numericLabel": "拖曳預覽偏移量 (px)",
+      "optionLabel": "拖放效果 (EffectAllowed)",
+      "toggleLabel": "僅允許透過手柄拖曳 ([dndHandle])",
+      "actions": {
+        "dragstart": {
+          "label": "模擬 dndStart 拖起"
+        },
+        "drop": {
+          "label": "執行 dndDrop 放置到目標區"
+        }
+      }
+    },
+    "common/dragselect": {
+      "title": "框選多選互動工作臺 (DragSelect / boxIntersects)",
+      "subtitle": "在網格卡片中點選或框選多個條目，測試包圍盒碰撞檢測 (boxIntersects)、反選與一鍵清空選區。",
+      "primaryLabel": "框選過濾器選擇器",
+      "numericLabel": "自動滾動邊緣速度 (px/frame)",
+      "optionLabel": "選區疊加模式",
+      "options": {
+        "0": "替換選區 (Replace)",
+        "1": "追加選區 (Shift+Add)",
+        "2": "反向切換 (Toggle)"
+      },
+      "toggleLabel": "啟用邊緣自動滾屏 (autoScroll)",
+      "actions": {
+        "selectAll": {
+          "label": "框選全部卡片"
+        },
+        "invert": {
+          "label": "反選目前卡片"
+        },
+        "clear": {
+          "label": "清空選區 (clearSelection)"
+        }
+      }
+    },
+    "common/dynamic": {
+      "title": "動態擴充套件元件宿主 (dui-dynamic-component)",
+      "subtitle": "在執行時按元件型別或註冊別名動態例項化子元件並注入上下文屬性。",
+      "primaryLabel": "動態元件輸入標題",
+      "primaryDefault": "執行時動態裝配的業務外掛卡片",
+      "numericLabel": "例項重新整理計數",
+      "optionLabel": "目標動態元件型別",
+      "toggleLabel": "銷燬重建時保留狀態快照",
+      "actions": {
+        "mount": {
+          "label": "動態例項化元件"
+        },
+        "update": {
+          "label": "熱更新元件輸入屬性"
+        }
+      }
+    },
+    "common/fileupload": {
+      "title": "檔案拖曳上傳與佇列管理 ([duiFileDrop] / FileUploader / FileItem)",
+      "subtitle": "向拖曳上傳區新增模擬檔案，即時檢視上傳佇列進度、檔案大小校驗與上傳完成回撥。",
+      "primaryLabel": "上傳服務端點 URL",
+      "numericLabel": "單檔案大小上限 (MB)",
+      "optionLabel": "允許的 MIME 型別過濾",
+      "options": {
+        "2": "*/* (全部檔案型別)"
+      },
+      "toggleLabel": "拖入後自動開始上傳 (autoUpload)",
+      "actions": {
+        "addFile": {
+          "label": "新增模擬檔案到佇列"
+        },
+        "uploadAll": {
+          "label": "上傳全部佇列檔案"
+        },
+        "clearQueue": {
+          "label": "清空上傳佇列"
+        }
+      }
+    },
+    "common/icon": {
+      "title": "向量與字型圖示元件 (dui-icon / FontLoaderService)",
+      "subtitle": "即時切換 Material 字型圖示與自定義向量圖示，動態調整圖示尺寸、顏色令牌與旋轉角度。",
+      "primaryLabel": "圖示名稱 (Icon Name)",
+      "numericLabel": "圖示尺寸 (px)",
+      "optionLabel": "內建精選圖示",
+      "toggleLabel": "啟用主題強調色染色",
+      "actions": {
+        "switchIcon": {
+          "label": "切換下一個圖示"
+        },
+        "loadFont": {
+          "label": "觸發 FontLoaderService"
+        }
+      }
+    },
+    "common/icon-sprite": {
+      "title": "SVG 雪碧圖符號圖示 (svg-icon-sprite / [svgIconSpriteAttr])",
+      "subtitle": "從 SVG Sprite 符號表中按 symbolId 渲染向量圖示，支援動態配置 viewBox、描邊與填充色。",
+      "numericLabel": "渲染尺寸 (px)",
+      "optionLabel": "Sprite 符號預設",
+      "toggleLabel": "使用 currentColor 繼承文字顏色",
+      "actions": {
+        "setPath": {
+          "label": "更新 Sprite 路徑配置"
+        },
+        "render": {
+          "label": "重繪 <svg><use xlink:href=\"...\"></svg>"
+        }
+      }
+    },
+    "common/iframe": {
+      "title": "安全沙箱內嵌框架與安全管道 (dui-iframe / SafePipe)",
+      "subtitle": "使用 SafePipe 將外部或本地文件 URL 轉換為 DomSanitizer 安全資源連結並在沙箱容器中預覽。",
+      "primaryLabel": "內嵌資源地址 (URL)",
+      "numericLabel": "視口高度 (px)",
+      "optionLabel": "SafePipe 信任級別",
+      "toggleLabel": "顯示載入骨架屏與全屏按鈕",
+      "actions": {
+        "sanitize": {
+          "label": "執行 SafePipe.transform()"
+        },
+        "reload": {
+          "label": "重新載入 Iframe 檢視"
+        }
+      }
+    },
+    "common/inline-svg": {
+      "title": "內聯 SVG 非同步載入指令與元件 ([inlineSVG] / inline-svg)",
+      "subtitle": "非同步拉取 SVG 檔案並內聯注入 DOM 樹，支援快取複用、SVG 屬性覆寫與 symbol 封裝。",
+      "primaryLabel": "SVG 資源路徑",
+      "numericLabel": "SVG 縮放寬度 (px)",
+      "optionLabel": "內聯注入策略",
+      "toggleLabel": "啟用記憶體級 SVG 快取 (cacheSVG)",
+      "actions": {
+        "inject": {
+          "label": "執行內聯 SVG 注入"
+        },
+        "symbol": {
+          "label": "呼叫 createSymbolSvg()"
+        }
+      }
+    },
+    "common/keyboard": {
+      "title": "全域性鍵盤快捷鍵管理與命令繫結 (KeyboardShortcuts)",
+      "subtitle": "測試快捷鍵組合監聽、表單輸入焦點放行規則 (AllowIn) 與快捷鍵衝突檢測。",
+      "primaryLabel": "目前監聽快捷鍵組合",
+      "numericLabel": "按鍵連擊視窗 (ms)",
+      "optionLabel": "AllowIn 生效範圍",
+      "options": {
+        "0": "AllowIn.None (僅非輸入框)"
+      },
+      "toggleLabel": "阻止瀏覽器預設快捷鍵行為 (preventDefault)",
+      "actions": {
+        "ctrlK": {
+          "label": "模擬按下 Ctrl+Shift+K"
+        },
+        "ctrlS": {
+          "label": "模擬按下 Ctrl+S 儲存"
+        },
+        "esc": {
+          "label": "模擬按下 Escape 取消"
+        }
+      }
+    },
+    "common/matcolorpicker": {
+      "title": "Material 表單整合拾色器 (color-picker)",
+      "subtitle": "支援 ControlValueAccessor 雙向繫結的 Material 風格拾色器，可無縫嵌入 mat-form-field 與動態表單。",
+      "primaryLabel": "繫結表單色值",
+      "numericLabel": "色板網格列數",
+      "optionLabel": "色值輸出格式",
+      "toggleLabel": "表單控制元件只讀/禁用狀態",
+      "actions": {
+        "pickPrimary": {
+          "label": "選擇深紫 #7B1FA2"
+        },
+        "pickCyan": {
+          "label": "選擇青藍 #0097A7"
+        }
+      }
+    },
+    "common/media": {
+      "title": "響應式媒體查詢服務與指令 (MediaService / [extMediaToggle])",
+      "subtitle": "模擬不同視口寬度斷點 (xs / sm / md / lg / xl)，觀察 MediaService 與 [extMediaToggle] 的樣式切換響應。",
+      "primaryLabel": "響應式切換樣式類",
+      "numericLabel": "模擬視口寬度 (px)",
+      "optionLabel": "媒體查詢斷點預設",
+      "toggleLabel": "匹配斷點時自動應用擴充套件樣式類",
+      "actions": {
+        "desktop": {
+          "label": "切換桌面端視口 (1440px)"
+        },
+        "mobile": {
+          "label": "切換移動端視口 (375px)"
+        }
+      }
+    },
+    "common/message": {
+      "title": "內嵌訊息橫幅元件 (dui-message / [duiMessageContainer])",
+      "subtitle": "動態切換訊息型別、圖示、標題與說明文字，測試可摺疊詳情與關閉操作回撥。",
+      "primaryLabel": "訊息橫幅正文內容",
+      "primaryDefault": "資料同步已完成：共更新 128 條井筒軌跡記錄，無衝突項。",
+      "numericLabel": "訊息內邊距 (px)",
+      "optionLabel": "訊息嚴重級別 (color / icon)",
+      "options": {
+        "0": "info (資訊提示)",
+        "1": "success (操作成功)",
+        "2": "warning (風險預警)",
+        "3": "error (異常告警)"
+      },
+      "toggleLabel": "顯示操作按鈕區與展開詳情",
+      "actions": {
+        "toggle": {
+          "label": "展開/收起訊息詳情"
+        },
+        "close": {
+          "label": "關閉目前訊息橫幅"
+        }
+      }
+    },
+    "common/notifications": {
+      "title": "未讀訊息角標元件 (dui-notification-count)",
+      "subtitle": "即時增減通知計數、配置最大上限閾值 (limit) 與水平/垂直角標停靠方位。",
+      "primaryLabel": "關聯宿主模組名稱",
+      "primaryDefault": "即時告警中心",
+      "numericLabel": "目前未讀通知數 (count)",
+      "optionLabel": "角標方位 (positionX / positionY)",
+      "options": {
+        "0": "after + above (右上角)",
+        "1": "before + above (左上角)",
+        "2": "after + below (右下角)",
+        "3": "before + below (左下角)"
+      },
+      "toggleLabel": "超出 99 條時顯示 99+ (DEFAULT_NOTIFICATION_LIMIT)",
+      "actions": {
+        "inc": {
+          "label": "未讀數 +5"
+        },
+        "overflow": {
+          "label": "設為 120 條 (測試上限截斷)"
+        },
+        "zero": {
+          "label": "全部標為已讀 (清零)"
+        }
+      }
+    },
+    "common/password": {
+      "title": "密碼明文/密文切換控制元件 (toggle-password)",
+      "subtitle": "互動式測試密碼輸入框的明暗文切換按鈕、密碼強度即時評估與掩碼顯示。",
+      "primaryLabel": "目前輸入密碼內容",
+      "numericLabel": "最小安全長度要求",
+      "optionLabel": "密碼校驗策略",
+      "options": {
+        "0": "高安全級 (大小寫+數字+符號)",
+        "1": "標準級 (字母+數字)",
+        "2": "僅長度校驗"
+      },
+      "toggleLabel": "顯示明文密碼 (showPassword)",
+      "actions": {
+        "toggleVis": {
+          "label": "切換明文/密文狀態"
+        },
+        "genStrong": {
+          "label": "生成隨機高強度密碼"
+        }
+      }
+    },
+    "common/perfect-scrollbar": {
+      "title": "自定義輕量滾動容器 (perfect-scrollbar)",
+      "subtitle": "測試虛擬列表捲軸几何位置計算 (Geometry)、平滑滾動到頂部/底部及原生滾動降級指令。",
+      "primaryLabel": "滾動行專案字首",
+      "primaryDefault": "地層測井取樣資料段 #",
+      "numericLabel": "渲染列表總行數",
+      "optionLabel": "滾動模式",
+      "options": {
+        "0": "自定義美化捲軸",
+        "1": "[forceNativeScrolling] 原生滾動",
+        "2": "僅縱向滾動 (suppressScrollX)"
+      },
+      "toggleLabel": "自動隱藏空閒捲軸",
+      "actions": {
+        "scrollTop": {
+          "label": "平滑滾至頂部 (scrollToTop)"
+        },
+        "scrollBottom": {
+          "label": "平滑滾至底部 (scrollToBottom)"
+        }
+      }
+    },
+    "common/popover": {
+      "title": "浮動氣泡卡片元件 (popover / [popoverTarget])",
+      "subtitle": "切換氣泡彈出方向、觸發模式 (click / hover) 與偏移間距，即時預覽氣泡卡片內容。",
+      "primaryLabel": "Popover 氣泡標題與說明",
+      "primaryDefault": "節點健康度：CPU 28% · 記憶體 4.2GB · 延遲 11ms",
+      "numericLabel": "彈出動畫時長 (ms)",
+      "optionLabel": "彈出對齊方位",
+      "options": {
+        "0": "below (下方展開)",
+        "1": "above (上方展開)",
+        "2": "before (左側展開)",
+        "3": "after (右側展開)"
+      },
+      "toggleLabel": "目前展開氣泡麵板 (isOpen)",
+      "actions": {
+        "open": {
+          "label": "開啟 Popover 氣泡"
+        },
+        "close": {
+          "label": "關閉 Popover 氣泡"
+        }
+      }
+    },
+    "common/print": {
+      "title": "區域性區域列印指令與服務 (button[duiPrint] / PrintService)",
+      "subtitle": "配置列印目標 DOM 選擇器、自定義列印頁首標題與附加樣式表，預覽區域性列印輸出結構。",
+      "primaryLabel": "列印報表標題 (printTitle)",
+      "primaryDefault": "2026 年度生產井網開發指標彙總報表",
+      "numericLabel": "列印頁面邊距 (mm)",
+      "optionLabel": "紙張方向與規格",
+      "options": {
+        "0": "A4 縱向 (Portrait)",
+        "1": "A4 橫向 (Landscape)",
+        "2": "A3 寬幅報表"
+      },
+      "toggleLabel": "複用宿主全域性樣式表 (useExistingCss)",
+      "actions": {
+        "preview": {
+          "label": "生成列印預覽快照"
+        },
+        "exportHtml": {
+          "label": "檢視列印文件 HTML"
+        }
+      }
+    },
+    "common/resize-element": {
+      "title": "元素尺寸拖曳縮放指令 ([duiResizable] / [duiResizeHandle])",
+      "subtitle": "即時拖動滑塊或點選預設尺寸調整受控容器寬高，即時輸出 BoundingRectangle 與 Edges 變更事件。",
+      "primaryLabel": "可縮放面板標題",
+      "primaryDefault": "拖曳四周邊框或滑塊動態調整容器尺寸",
+      "numericLabel": "目前面板寬度 (px)",
+      "optionLabel": "啟用的縮放邊緣 (Edges)",
+      "options": {
+        "0": "right + bottom (右下雙邊)",
+        "1": "all (四邊全開)",
+        "2": "right only (僅水平拉伸)",
+        "3": "bottom only (僅垂直拉伸)"
+      },
+      "toggleLabel": "顯示網格對齊參考線",
+      "actions": {
+        "compact": {
+          "label": "設為緊湊尺寸 (240×140)"
+        },
+        "wide": {
+          "label": "設為寬屏尺寸 (520×220)"
+        }
+      }
+    },
+    "common/screenfull": {
+      "title": "瀏覽器全屏控制服務 (ScreenfullService)",
+      "subtitle": "呼叫 ScreenfullService 控制頁面或指定工作區容器進入/退出全屏顯示模式。",
+      "primaryLabel": "目標全屏容器選擇器",
+      "numericLabel": "全屏過渡延時 (ms)",
+      "optionLabel": "全屏控制動作",
+      "options": {
+        "0": "toggle() 切換全屏",
+        "1": "request() 請求全屏",
+        "2": "exit() 退出全屏"
+      },
+      "toggleLabel": "模擬處於全屏沉浸狀態 (isFullscreen)",
+      "actions": {
+        "toggleFs": {
+          "label": "執行 ScreenfullService.toggle()"
+        },
+        "exitFs": {
+          "label": "退出全屏模式"
+        }
+      }
+    },
+    "common/scrollbar": {
+      "title": "響應式虛擬與自定義捲軸元件 (ng-scrollbar)",
+      "subtitle": "配置捲軸軌道外觀、可見性策略、尺寸變更非同步檢測 (AsyncDetection) 與位置跳轉。",
+      "primaryLabel": "視口內容標識",
+      "primaryDefault": "高密度資料流日誌監控視窗",
+      "numericLabel": "滾動軌道粗細 (px)",
+      "optionLabel": "捲軸顯示時機 (visibility)",
+      "options": {
+        "0": "hover (懸停時顯示)",
+        "1": "always (始終常駐)",
+        "2": "native (原生外觀)"
+      },
+      "toggleLabel": "啟用外部視口非同步尺寸檢測 ([asyncDetection])",
+      "actions": {
+        "scrollToTop": {
+          "label": "滾動至首行"
+        },
+        "scrollToEnd": {
+          "label": "滾動至末尾日誌"
+        }
+      }
+    },
+    "common/stop-propagation": {
+      "title": "DOM 事件冒泡攔截指令 ([duiStopPropagation] / [duiStopDropPropagation])",
+      "subtitle": "點選內層按鈕測試事件冒泡攔截，對比開啟與關閉 [duiStopPropagation] 時父容器的響應差異。",
+      "primaryLabel": "內層受控按鈕文案",
+      "primaryDefault": "點選我（已掛載 [duiStopPropagation]）",
+      "numericLabel": "已攔截冒泡次數",
+      "optionLabel": "攔截事件型別",
+      "toggleLabel": "啟用事件冒泡攔截 (stopPropagation)",
+      "actions": {
+        "innerClick": {
+          "label": "點選內層按鈕 (測試攔截)"
+        },
+        "outerClick": {
+          "label": "直接點選外層父容器"
+        }
+      }
+    },
+    "common/trigger": {
+      "title": "彈出層觸發器橋接契約 (TriggerPopup)",
+      "subtitle": "管理觸發按鈕與目標彈出面板 (Popup / Menu / Dialog) 的開關狀態同步與焦點歸還。",
+      "primaryLabel": "關聯彈出面板 ID",
+      "numericLabel": "觸發防抖延時 (ms)",
+      "optionLabel": "觸發互動方式",
+      "options": {
+        "0": "click 切換開關",
+        "1": "mouseenter 懸停展開",
+        "2": "focus 聚焦展開"
+      },
+      "toggleLabel": "目前觸發器處於啟用態 (active)",
+      "actions": {
+        "triggerOpen": {
+          "label": "觸發 TriggerPopup.open()"
+        },
+        "triggerClose": {
+          "label": "觸發 TriggerPopup.close()"
+        }
+      }
+    },
+    "core/angular2parse": {
+      "title": "Angular 運算式詞法與語法解析器 (angular2parse / _ParseAST)",
+      "subtitle": "輸入任意動態繫結運算式，即時解析詞法 Token 流、AST 抽象語法樹節點並針對上下文物件求值。",
+      "primaryLabel": "待解析運算式 (Expression)",
+      "primaryDefault": "user.role === \"admin\" && metrics.count > 10 ? \"已授權\" : \"受限\"",
+      "numericLabel": "上下文變數 metrics.count",
+      "optionLabel": "AST 解析模式",
+      "options": {
+        "0": "parseBinding (屬性繫結)",
+        "1": "parseAction (事件動作)",
+        "2": "parseInterpolation (插值運算式)",
+        "3": "lex (詞法分詞)"
+      },
+      "toggleLabel": "上下文 user.role 設為 \"admin\"",
+      "actions": {
+        "parse": {
+          "label": "解析運算式 AST"
+        },
+        "eval": {
+          "label": "對目前上下文求值"
+        }
+      }
+    },
+    "core/animation": {
+      "title": "Material 標準動畫曲線與持續時間常量 (AnimationCurves / AnimationDurations)",
+      "subtitle": "對比標準緩動曲線 (STANDARD_CURVE / DECELERATION_CURVE / ACCELERATION_CURVE / SHARP_CURVE) 的運動軌跡。",
+      "primaryLabel": "運動滑塊標籤",
+      "primaryDefault": "AnimationCurves 緩動軌跡即時對比",
+      "numericLabel": "過渡時長 (ms)",
+      "optionLabel": "AnimationCurves 預設曲線",
+      "toggleLabel": "使用 COMPLEX 複雜過渡時長 (375ms)",
+      "actions": {
+        "runCurve": {
+          "label": "觸發緩動軌跡對比"
+        }
+      }
+    },
+    "core/auth": {
+      "title": "統一身份認證與路由守衛服務 (AuthService / AuthGuard / AuthBearerInterceptor)",
+      "subtitle": "模擬使用者登入令牌簽發、SSO 角色許可權校驗 (AuthGuardSsoRoleService) 與 Bearer 請求頭自動注入。",
+      "primaryLabel": "目前登入使用者名稱 / 角色",
+      "numericLabel": "Token 剩餘有效期 (分鐘)",
+      "optionLabel": "路由守衛校驗策略",
+      "options": {
+        "0": "AuthenticatedGuard (已登入校驗)",
+        "1": "AuthGuardSsoRoleService (SSO 角色校驗)",
+        "2": "AuthBearerInterceptor (注入 Authorization 頭)"
+      },
+      "toggleLabel": "目前會話已透過身份認證 (isAuthenticated)",
+      "actions": {
+        "login": {
+          "label": "簽發模擬 JWT 令牌"
+        },
+        "checkGuard": {
+          "label": "執行 AuthGuard.canActivate()"
+        },
+        "logout": {
+          "label": "登出目前會話令牌"
+        }
+      }
+    },
+    "core/auth--lock": {
+      "title": "會話空閒鎖屏保護元件 (lock-dialog / LockscreenSaverModule)",
+      "subtitle": "模擬會話超時自動鎖屏、輸入解鎖口令恢復工作臺以及 USER_STATUS_CODES 狀態流轉。",
+      "primaryLabel": "解鎖驗證口令",
+      "numericLabel": "無操作自動鎖屏閾值 (秒)",
+      "optionLabel": "使用者會話狀態碼 (USER_STATUS_CODES)",
+      "options": {
+        "0": "ACTIVE (正常線上)",
+        "1": "IDLE (空閒等待)",
+        "2": "LOCKED (已鎖屏保護)",
+        "3": "EXPIRED (憑證過期)"
+      },
+      "toggleLabel": "目前處於鎖屏保護狀態",
+      "actions": {
+        "lockNow": {
+          "label": "立即鎖定工作臺 (LockscreenDialog)"
+        },
+        "unlock": {
+          "label": "驗證口令並解鎖"
+        }
+      }
+    },
+    "core/behaviors": {
+      "title": "元件通用行為 Mixin 組合器 (mixinDisabled / mixinControlValueAccessor)",
+      "subtitle": "透過 TypeScript Mixin 工廠為自定義元件快速混入 disabled 禁用態、disableRipple 波紋控制與表單值訪問能力。",
+      "primaryLabel": "混入元件例項值 (value)",
+      "numericLabel": "變更檢測觸發次數",
+      "optionLabel": "已組合的 Mixin 能力",
+      "toggleLabel": "禁用元件互動 (disabled = true)",
+      "actions": {
+        "writeVal": {
+          "label": "呼叫 writeValue()"
+        },
+        "toggleDis": {
+          "label": "切換 disabled 混入屬性"
+        }
+      }
+    },
+    "core/cache": {
+      "title": "記憶體物件集合與鍵值快取管理 (Collection / MixedCollection / BaseObject)",
+      "subtitle": "互動式向記憶體 Collection 增刪改查資料條目，測試索引檢索、自定義排序與淘汰策略。",
+      "primaryLabel": "快取鍵 / 值 (Key=Value)",
+      "numericLabel": "集合容量上限",
+      "optionLabel": "集合操作方法",
+      "toggleLabel": "允許覆寫同名快取鍵 (allowFunctions)",
+      "actions": {
+        "putCache": {
+          "label": "寫入快取條目 (add)"
+        },
+        "sortCache": {
+          "label": "按字典序排列集合"
+        },
+        "clearCache": {
+          "label": "清空記憶體集合 (clear)"
+        }
+      }
+    },
+    "core/color": {
+      "title": "色彩數學計算與明暗度轉換引擎 (Color / clamp01 / boundAlpha)",
+      "subtitle": "呼叫 Color 類完成 RGB/HSL/HSV/HEX 互轉、亮度感知計算 (getBrightness / isDark) 與色彩混合調色。",
+      "primaryLabel": "輸入源色值",
+      "numericLabel": "明度調整百分比 (%)",
+      "optionLabel": "Color 轉換演算法",
+      "options": {
+        "0": "lighten(amount) 提亮",
+        "1": "darken(amount) 加深",
+        "2": "saturate(amount) 增豔",
+        "3": "spin(deg) 色相旋轉",
+        "4": "complement() 互補色"
+      },
+      "toggleLabel": "歸一化 Alpha 至 [0, 1] (boundAlpha)",
+      "actions": {
+        "lighten": {
+          "label": "執行 Color.lighten(15)"
+        },
+        "darken": {
+          "label": "執行 Color.darken(15)"
+        },
+        "complement": {
+          "label": "計算互補色 (complement)"
+        }
+      }
+    },
+    "core/config": {
+      "title": "多源應用配置載入與合併服務 (ConfigService / ConfigMergeLoader)",
+      "subtitle": "演示靜態預設配置與遠端 HTTP 配置 (ConfigHttpLoader) 的深度合併、路徑讀取與執行時熱修改。",
+      "primaryLabel": "配置查詢路徑 (Key Path)",
+      "numericLabel": "HTTP 請求超時配置 (ms)",
+      "optionLabel": "載入器型別 (ConfigLoader)",
+      "options": {
+        "0": "ConfigMergeLoader (多源合併)",
+        "1": "ConfigHttpLoader (遠端 JSON)",
+        "2": "ConfigStaticLoader (內聯物件)"
+      },
+      "toggleLabel": "啟用生產環境嚴格配置校驗",
+      "actions": {
+        "getCfg": {
+          "label": "讀取配置項 getSettings()"
+        },
+        "mergeCfg": {
+          "label": "合併執行時覆蓋配置"
+        }
+      }
+    },
+    "core/cookie": {
+      "title": "瀏覽器 Cookie 序列化與儲存管理 (Cookie / CookieStorage / CookieSerializer)",
+      "subtitle": "視覺化設定、讀取、序列化與清除帶過期時間和路徑作用域的瀏覽器 Cookie 鍵值。",
+      "primaryLabel": "Cookie 鍵值對",
+      "numericLabel": "過期時間 (expires 天數)",
+      "optionLabel": "SameSite 安全策略",
+      "toggleLabel": "啟用 JSON 自動序列化 (CookieSerializer)",
+      "actions": {
+        "setCookie": {
+          "label": "寫入 Cookie.set()"
+        },
+        "getCookie": {
+          "label": "讀取 Cookie.getAll()"
+        },
+        "delCookie": {
+          "label": "刪除指定 Cookie"
+        }
+      }
+    },
+    "core/crypt": {
+      "title": "前端編碼與雜湊摘要服務 (base64 / crypt / encrypt)",
+      "subtitle": "輸入任意明文字串，即時計算 Base64 編解碼結果與 MD5/SHA 雜湊摘要簽名。",
+      "primaryLabel": "待編碼/加密明文",
+      "numericLabel": "金鑰迭代輪數",
+      "optionLabel": "演算法模式",
+      "options": {
+        "1": "crypt.strToHex 十六進位制編碼",
+        "2": "encrypt 雜湊摘要生成"
+      },
+      "toggleLabel": "輸出大寫十六進位制簽名",
+      "actions": {
+        "encode64": {
+          "label": "執行 base64.encode()"
+        },
+        "decode64": {
+          "label": "執行 base64.decode()"
+        },
+        "hash": {
+          "label": "生成加密摘要簽名"
+        }
+      }
+    },
+    "core/decorators": {
+      "title": "屬性裝飾器與輸入型別強制轉換 (coerceBoolean / coerceNumber / coerceCssPixelValue)",
+      "subtitle": "測試 Angular 元件輸入屬性的自動型別轉換工具函式，將字串/空值安全轉換為布林、數字、CSS 畫素值或陣列。",
+      "primaryLabel": "原始輸入字串值",
+      "numericLabel": "回退預設數值 (fallback)",
+      "optionLabel": "轉換函式 (Coercion Utility)",
+      "toggleLabel": "標記屬性為可列舉 (@enumerable(true))",
+      "actions": {
+        "pixel": {
+          "label": "轉換為 CSS 畫素值"
+        },
+        "bool": {
+          "label": "轉換為布林值"
+        },
+        "array": {
+          "label": "轉換為字串陣列"
+        }
+      }
+    },
+    "core/dynamic": {
+      "title": "動態元件掛載與安全 URL 管道 (dui-dynamic / SafeurlPipe)",
+      "subtitle": "結合 DynamicComponent 與 SafeurlPipe 動態渲染執行時元件及外部受信資源。",
+      "primaryLabel": "動態模板/資源標識",
+      "numericLabel": "元件輸入重新整理間隔 (秒)",
+      "optionLabel": "掛載模式",
+      "options": {
+        "0": "DynamicComponent 元件宿主",
+        "1": "SafeurlPipe 資源淨化"
+      },
+      "toggleLabel": "元件切換時自動銷燬舊例項",
+      "actions": {
+        "renderDyn": {
+          "label": "掛載 dui-dynamic 元件"
+        },
+        "safeUrl": {
+          "label": "轉換安全 URL"
+        }
+      }
+    },
+    "core/form": {
+      "title": "底層表單模型對映與深複製工具 (assignModelValue / assignFieldValue / clone)",
+      "subtitle": "演示覆雜巢狀 JSON 資料模型與響應式 FormGroup 控制元件樹之間的雙向路徑賦值、清空與深複製。",
+      "primaryLabel": "模型屬性路徑 (Property Path)",
+      "numericLabel": "賦入目標數值",
+      "optionLabel": "表單底層操作函式",
+      "toggleLabel": "賦值後觸發值變更廣播 (emitEvent)",
+      "actions": {
+        "assign": {
+          "label": "執行 assignModelValue()"
+        },
+        "clone": {
+          "label": "執行深複製 clone()"
+        },
+        "clearCtrl": {
+          "label": "執行 clearControl()"
+        }
+      }
+    },
+    "core/index": {
+      "title": "核心執行時基類、焦點監控與文字方向指令 (ComponentBase / [cdkMonitorElementFocus] / [dir])",
+      "subtitle": "體驗 ComponentBase 訂閱自動銷燬基類、焦點來源檢測 (mouse / keyboard / touch) 與 LTR/RTL 雙向文字排版指令。",
+      "primaryLabel": "雙向排版預覽文字",
+      "primaryDefault": "DotOS Core Runtime Infrastructure · 核心執行時基礎設施",
+      "numericLabel": "CSS 變換位移 X (px)",
+      "optionLabel": "文字排版方向 ([dir])",
+      "options": {
+        "0": "ltr (從左至右)",
+        "1": "rtl (從右至左)"
+      },
+      "toggleLabel": "啟用子樹焦點監控 ([cdkMonitorSubtreeFocus])",
+      "actions": {
+        "transform": {
+          "label": "呼叫 applyCssTransform()"
+        },
+        "flipDir": {
+          "label": "切換 LTR / RTL 方向"
+        }
+      }
+    },
+    "core/media": {
+      "title": "核心視口斷點與裝置朝向服務 (MediaService / MediaBreakpoints / MediaOrientation)",
+      "subtitle": "即時查詢 MediaBreakpoints 響應式斷點表與螢幕橫豎屏朝向 (LANDSCAPE / PORTRAIT)。",
+      "primaryLabel": "目前媒體查詢運算式",
+      "numericLabel": "目前模擬視窗寬度 (px)",
+      "optionLabel": "螢幕朝向 (MediaOrientation)",
+      "options": {
+        "0": "MediaOrientation.LANDSCAPE (橫屏)",
+        "1": "MediaOrientation.PORTRAIT (豎屏)"
+      },
+      "toggleLabel": "訂閱視窗 resize 即時通知流",
+      "actions": {
+        "checkBp": {
+          "label": "檢測目前 Media 斷點"
+        },
+        "orient": {
+          "label": "切換橫屏/豎屏模擬"
+        }
+      }
+    },
+    "core/meta": {
+      "title": "頁面 SEO 與頭部 Meta 標籤管理服務 (MetaService / MetaGuard)",
+      "subtitle": "根據目前啟用路由配置動態更新瀏覽器 document.title、OpenGraph 屬性與頁面描述標籤。",
+      "primaryLabel": "頁面標題 (pageTitle)",
+      "primaryDefault": "元件可互動工作臺 - DotOS DUI 文件中心",
+      "numericLabel": "Meta 鍵值數量",
+      "optionLabel": "MetaService 操作",
+      "toggleLabel": "自動追加應用名稱字尾 (applicationName)",
+      "actions": {
+        "setTitle": {
+          "label": "更新頁面 Title"
+        },
+        "setOg": {
+          "label": "寫入 OpenGraph Meta 標籤"
+        }
+      }
+    },
+    "core/mobx": {
+      "title": "MobX 響應式狀態自動追蹤指令 ([mobxAutorun] / [mobxReaction] / computed)",
+      "subtitle": "觸發 @action 修改可觀察狀態，觀察 @computed 派生屬性重算與 [mobxAutorun] 檢視按需重新整理。",
+      "primaryLabel": "Observable 狀態名稱",
+      "numericLabel": "目前 Observable 計數值",
+      "optionLabel": "響應式指令模式",
+      "options": {
+        "0": "[mobxAutorun] 自動追蹤重繪",
+        "1": "[mobxReaction] 監聽特定派生值",
+        "2": "@computed 快取計算屬性"
+      },
+      "toggleLabel": "開啟變更檢測效能統計日誌",
+      "actions": {
+        "incAction": {
+          "label": "執行 @action 遞增狀態"
+        },
+        "reaction": {
+          "label": "觸發 mobxReaction 副作用"
+        }
+      }
+    },
+    "core/position": {
+      "title": "二維座標定位與網格吸附計算 (IPoint / IPositionState / defaultGrid)",
+      "subtitle": "調節定位點 (x, y) 座標與網格吸附步長 (defaultGrid)，即時預覽邊界約束 (defaultBound) 下的座標修正結果。",
+      "primaryLabel": "定位錨點標識",
+      "numericLabel": "網格吸附步長 (px)",
+      "optionLabel": "定位對齊基準",
+      "options": {
+        "0": "top-left (左上原點)",
+        "1": "center (中心對齊)",
+        "2": "bottom-right (右下對齊)"
+      },
+      "toggleLabel": "啟用容器邊界防溢位約束 (defaultBound)",
+      "actions": {
+        "snapGrid": {
+          "label": "執行網格座標對齊"
+        },
+        "resetPos": {
+          "label": "重置座標至原點 (0, 0)"
+        }
+      }
+    },
+    "core/services": {
+      "title": "公共基礎服務與動態元件解析器 (DynamicComponentResolver / DynamicComponentMapper)",
+      "subtitle": "透過字串型別名註冊並解析動態元件工廠，管理跨模組共享服務例項。",
+      "primaryLabel": "註冊元件別名 (Alias)",
+      "numericLabel": "已註冊對映表容量",
+      "optionLabel": "解析器操作",
+      "toggleLabel": "快取已解析的元件工廠引用",
+      "actions": {
+        "register": {
+          "label": "註冊元件對映關係"
+        },
+        "resolve": {
+          "label": "按名稱解析元件型別"
+        }
+      }
+    },
+    "core/storage": {
+      "title": "名稱空間本地儲存服務 (LocalStorageService)",
+      "subtitle": "以統一字首名稱空間安全讀寫 localStorage / sessionStorage，支援變更事件廣播 (ILocalStorageEvent)。",
+      "primaryLabel": "儲存鍵名 (Storage Key)",
+      "numericLabel": "已存鍵值對數量",
+      "optionLabel": "底層儲存引擎 (storageType)",
+      "options": {
+        "0": "localStorage (持久化儲存)",
+        "1": "sessionStorage (會話級儲存)"
+      },
+      "toggleLabel": "寫入/刪除時觸發跨元件通知 (INotifyOptions)",
+      "actions": {
+        "setItem": {
+          "label": "執行 localStorageService.set()"
+        },
+        "keys": {
+          "label": "列出目前名稱空間全部鍵"
+        },
+        "clearAll": {
+          "label": "清空目前字首儲存項"
+        }
+      }
+    },
+    "form/card": {
+      "title": "表單分組卡片容器 (form-card)",
+      "subtitle": "將複雜的表單欄位按業務模組收攏到可摺疊、帶主副標題與頭部操作區的卡片容器中。",
+      "primaryLabel": "表單卡片標題",
+      "primaryDefault": "鑽井工程基礎引數配置",
+      "numericLabel": "卡片內表單欄位列數",
+      "optionLabel": "卡片海拔陰影級別",
+      "options": {
+        "0": "outlined (線框卡片)",
+        "1": "elevation-1 (輕陰影)",
+        "2": "elevation-4 (浮動陰影)"
+      },
+      "toggleLabel": "允許摺疊表單分組內容",
+      "actions": {
+        "validateCard": {
+          "label": "校驗目前分組卡片欄位"
+        },
+        "resetCard": {
+          "label": "重置分組卡片預設值"
+        }
+      }
+    },
+    "form/date": {
+      "title": "日期表單欄位元件 (date-field)",
+      "subtitle": "支援格式化掩碼、最小/最大日期範圍限制與雙向模型繫結的日期輸入控制元件。",
+      "primaryLabel": "目前選中日期值",
+      "numericLabel": "可選跨度年限",
+      "optionLabel": "日期顯示格式",
+      "options": {
+        "3": "YYYY年MM月DD日"
+      },
+      "toggleLabel": "開啟日期範圍必填校驗 (required)",
+      "actions": {
+        "today": {
+          "label": "設為今日日期"
+        },
+        "nextMonth": {
+          "label": "順延 30 天"
+        }
+      }
+    },
+    "form/date--adapter": {
+      "title": "日期時間介面卡抽象與原生實現 (DatetimeAdapter / NativeDatetimeAdapter)",
+      "subtitle": "使用 DatetimeAdapter 進行日期加減運算、年月日時分秒提取、ISO8601 解析與本地化格式化。",
+      "primaryLabel": "輸入 ISO 日期時間字串",
+      "numericLabel": "加減天數偏移 (addCalendarDays)",
+      "optionLabel": "MAT_NATIVE_DATETIME_FORMATS 格式項",
+      "toggleLabel": "使用 24 小時制格式輸出",
+      "actions": {
+        "formatDate": {
+          "label": "呼叫 adapter.format()"
+        },
+        "addDays": {
+          "label": "執行 addCalendarDays(+7)"
+        }
+      }
+    },
+    "form/date--moment": {
+      "title": "Moment.js 日期時間介面卡 (MomentDatetimeAdapter / MatMomentDatetimeModule)",
+      "subtitle": "基於 Moment.js 提供嚴格模式日期解析、多語言時區格式化與自定義 MAT_MOMENT_DATETIME_FORMATS。",
+      "primaryLabel": "Moment 格式化模板",
+      "numericLabel": "UTC 時區偏移 (小時)",
+      "optionLabel": "啟用的語言環境 (Locale)",
+      "options": {
+        "0": "zh-cn (簡體中文)",
+        "2": "ja (日本語)"
+      },
+      "toggleLabel": "啟用嚴格模式解析 (useStrict)",
+      "actions": {
+        "momentFmt": {
+          "label": "按模板格式化目前時間"
+        },
+        "switchLocale": {
+          "label": "切換 Moment 語言包"
+        }
+      }
+    },
+    "form/date--picker": {
+      "title": "日曆與時鐘撥盤日期時間選擇器 (mat-datetimepicker / mat-clock)",
+      "subtitle": "支援單選日期、日期時間聯動、分鐘步長刻度盤 (CLOCK_TICK_RADIUS) 與起止範圍選擇。",
+      "primaryLabel": "目前選擇日期時間",
+      "numericLabel": "時鐘分鐘步進間隔 (minuteInterval)",
+      "optionLabel": "選擇器模式 (type)",
+      "options": {
+        "0": "datetime (日期+時間撥盤)",
+        "1": "date (僅日曆)",
+        "2": "time (僅時鐘撥盤)",
+        "3": "month (月份選擇)"
+      },
+      "toggleLabel": "彈窗模式展開日曆面板",
+      "actions": {
+        "openPicker": {
+          "label": "展開日期時間選擇器"
+        },
+        "selectHour": {
+          "label": "撥盤切換至 16:45"
+        }
+      }
+    },
+    "form/range": {
+      "title": "數值區間與日期區間表單控制元件 (number-range-field / date-range-field)",
+      "subtitle": "雙向繫結 { begin, end } 區間結構，支援自動校驗下界 <= 上界與 isRangeValue 型別守衛判斷。",
+      "primaryLabel": "區間欄位標籤名",
+      "primaryDefault": "井深測量區間 (m)",
+      "numericLabel": "區間上限值 (end)",
+      "optionLabel": "區間控制元件形態",
+      "options": {
+        "0": "number-range-field (數值區間)",
+        "1": "date-range-field (日期區間)"
+      },
+      "toggleLabel": "自動交換倒置的起止邊界",
+      "actions": {
+        "checkRange": {
+          "label": "驗證 isRangeValue(val)"
+        },
+        "widenRange": {
+          "label": "擴充套件區間至 [1000, 4500]"
+        }
+      }
+    },
+    "form/toggle-select": {
+      "title": "分段切換選擇頭元件 (toggle-header / toggle-option)",
+      "subtitle": "以膠囊分段按鈕或標籤欄形式快速切換單選/多選過濾條件，支援橫向溢位滾動按鈕。",
+      "primaryLabel": "目前選中項標識",
+      "numericLabel": "分段選項間距 (px)",
+      "optionLabel": "ToggleHeader 外觀模式 (appearance)",
+      "options": {
+        "0": "realtime-telemetry (即時遙測)",
+        "1": "history-trend (歷史趨勢)",
+        "2": "alarm-log (告警日誌)",
+        "3": "device-topology (拓撲檢視)"
+      },
+      "toggleLabel": "顯示兩側橫向滾動箭頭",
+      "actions": {
+        "selectNext": {
+          "label": "切換下一個分段項"
+        },
+        "scrollRight": {
+          "label": "橫向滾動選項欄"
+        }
+      }
+    },
+    "net/index": {
+      "title": "HTTP 攔截器鏈與全域性請求載入指示器 (http-loader / CacheInterceptor / HeaderInterceptor)",
+      "subtitle": "模擬發起 HTTP 請求，觀察 HeaderInterceptor 注入認證頭、CacheInterceptor 命中快取與 HttpLoaderComponent 進度條聯動。",
+      "primaryLabel": "模擬請求介面路徑",
+      "numericLabel": "模擬網路往返耗時 (ms)",
+      "optionLabel": "啟用的攔截器節點",
+      "options": {
+        "0": "HeaderInterceptor (注入請求頭)",
+        "1": "CacheInterceptor (GET 響應快取)",
+        "2": "ErrorInterceptor (統一異常轉換)"
+      },
+      "toggleLabel": "顯示頂部 http-loader 載入進度條",
+      "actions": {
+        "sendReq": {
+          "label": "發起模擬 HTTP 請求"
+        },
+        "hitCache": {
+          "label": "觸發 CacheInterceptor 快取命中"
+        },
+        "simError": {
+          "label": "模擬 503 異常並觸發 ErrorInterceptor"
+        }
+      }
+    },
+    "ui/color-button": {
+      "title": "彈出式顏色選擇按鈕 (colorpicker-button)",
+      "subtitle": "將緊湊的顏色指示按鈕與彈出式調色盤結合，適合工具欄字型顏色、背景填充與圖層著色。",
+      "primaryLabel": "按鈕目前繫結色值",
+      "numericLabel": "色塊預覽圓角 (px)",
+      "optionLabel": "預設色板主題",
+      "options": {
+        "0": "#E53935 (硃紅)",
+        "1": "#1E88E5 (海藍)",
+        "2": "#43A047 (翠綠)",
+        "3": "#FB8C00 (明橙)",
+        "4": "#8E24AA (紫羅蘭)"
+      },
+      "toggleLabel": "顯示色值 HEX 文字標籤",
+      "actions": {
+        "pickColor": {
+          "label": "彈出色板並切換顏色"
+        }
+      }
+    },
+    "ui/toolbar": {
+      "title": "應用工具欄與彈性分隔佈局 (dui-toolbar / tbspacer / tbfill / divider)",
+      "subtitle": "組合工具欄動作按鈕、固定間距 (tbspacer)、彈性佔位 (tbfill) 與垂直分割線 (divider) 構建桌面級工具條。",
+      "primaryLabel": "工具欄標題文案",
+      "primaryDefault": "地震剖面解釋工作臺 v2.4",
+      "numericLabel": "工具欄按鈕間距 (px)",
+      "optionLabel": "工具欄主題色 (color)",
+      "options": {
+        "2": "default (淺灰表面)",
+        "3": "dark (深色沉浸)"
+      },
+      "toggleLabel": "啟用 tbfill 彈性右對齊操作區",
+      "actions": {
+        "clickTool": {
+          "label": "點選工具欄「儲存工區」",
+          "payload": "toolbar.itemClick({ id: \"save\", text: \"儲存工區\" })"
+        },
+        "toggleDiv": {
+          "label": "插入/移除 divider 分割線"
+        }
+      }
+    },
+    "util/index": {
+      "title": "通用工具函式、Base64 與物件差異對比 (util / Base64 / Change)",
+      "subtitle": "即時測試深淺比較、物件屬性變更集計算 (ChangeItem / ChangeType)、UUID 生成與使用者活動監控 (ActivityService)。",
+      "primaryLabel": "輸入測試字串 / JSON",
+      "numericLabel": "空閒不活動檢測閾值 (秒)",
+      "optionLabel": "工具能力模式",
+      "options": {
+        "0": "Base64 編解碼",
+        "1": "物件 ChangeDiff 變更比對",
+        "2": "ActivityService 活躍狀態追蹤"
+      },
+      "toggleLabel": "忽略空白字元差異",
+      "actions": {
+        "diffObj": {
+          "label": "計算物件屬性差異 (Change)"
+        },
+        "activity": {
+          "label": "重置 ActivityService 計時器"
+        }
+      }
+    },
+    "util/jpeg": {
+      "title": "純 TypeScript JPEG 影象編解碼器 (encode / decode)",
+      "subtitle": "在瀏覽器端直接將 RGBA 畫素矩陣編碼為 JPEG 二進位制流，或解碼 JPEG 頭部寬高與色彩通道資訊。",
+      "primaryLabel": "測試影象色塊描述",
+      "primaryDefault": "64×64 漸變測試色卡 (RGBA Raw Buffer)",
+      "numericLabel": "JPEG 壓縮質量 (Quality 1-100)",
+      "optionLabel": "畫素取樣模式",
+      "options": {
+        "0": "4:4:4 無損色度",
+        "1": "4:2:0 標準壓縮",
+        "2": "灰度單通道預覽"
+      },
+      "toggleLabel": "編碼後生成 DataURL 預覽",
+      "actions": {
+        "encodeJpg": {
+          "label": "執行 encode(rawImageData, quality)"
+        },
+        "decodeJpg": {
+          "label": "執行 decode(jpegBytes)"
+        }
+      }
+    },
+    "util/pipes": {
+      "title": "高頻資料格式化管道全集 (bytes / camelCaseToDash / DecimalNumber / digits)",
+      "subtitle": "輸入任意原始數值、位元組數或駝峰識別符號，即時檢視 20+ 內建 Angular 管道的轉換輸出。",
+      "primaryLabel": "輸入字串 (用於 camelCaseToDash / truncate)",
+      "numericLabel": "輸入位元組數 / 數值 (用於 bytes / DecimalNumber)",
+      "optionLabel": "優先演示管道",
+      "options": {
+        "0": "bytes (位元組容量換算)",
+        "1": "camelCaseToDash (駝峰轉連字元)",
+        "2": "DecimalNumber (千分位小數)",
+        "3": "digits (數字補零)"
+      },
+      "toggleLabel": "保留兩位小數精度",
+      "actions": {
+        "runBytes": {
+          "label": "執行 bytes 管道轉換"
+        },
+        "runDash": {
+          "label": "執行 camelCaseToDash 轉換"
+        }
+      }
+    },
+    "ux/avatar": {
+      "title": "智慧首字母與影象頭像元件 (dui-avatar / AvatarService)",
+      "subtitle": "根據使用者名稱自動提取中西文首字母縮寫、匹配高對比度背景色板 (defaultColors)，支援圓角與徽章疊加。",
+      "primaryLabel": "使用者姓名 / 顯示名",
+      "primaryDefault": "張偉 (Zhang Wei)",
+      "numericLabel": "頭像尺寸 (px)",
+      "optionLabel": "頭像背景色預設",
+      "options": {
+        "0": "#1976D2 (深海藍)",
+        "1": "#00897B (松石綠)",
+        "2": "#8E24AA (水晶紫)",
+        "3": "#E65100 (落日橙)",
+        "4": "#C62828 (珊瑚紅)"
+      },
+      "toggleLabel": "使用圓形頭像外觀 (round)",
+      "actions": {
+        "nextUser": {
+          "label": "切換英文姓名示例"
+        },
+        "zhUser": {
+          "label": "切換中文姓名示例",
+          "payload": "name = \"李明軒\" -> initials \"李\""
+        }
+      }
+    },
+    "ux/iconpicker": {
+      "title": "表單圖示選擇器欄位 (icon-picker-field)",
+      "subtitle": "在彈出式分類網格中搜尋並點選圖示，支援表單雙向繫結與即時圖示預覽。",
+      "primaryLabel": "目前選定圖示名",
+      "numericLabel": "選擇器預覽尺寸 (px)",
+      "optionLabel": "候選圖示庫",
+      "toggleLabel": "允許清空已選圖示 (clearable)",
+      "actions": {
+        "pickIcon": {
+          "label": "選擇目前高亮圖示"
+        }
+      }
+    },
+    "ux/index": {
+      "title": "UX 綜合擴充套件套件與程式碼編輯器 (td-code-editor / icon-picker-field / ExtUxModule)",
+      "subtitle": "整合程式碼編輯器元件 (ExtCodeEditorComponent) 與圖示選擇器的複合型 UX 擴充套件入口。",
+      "primaryLabel": "程式碼編輯器初始程式碼行",
+      "primaryDefault": "const wellDepth = 3850; // 單位：米 (m)",
+      "numericLabel": "編輯器字號 (fontSize px)",
+      "optionLabel": "語法高亮語言",
+      "toggleLabel": "顯示行號與程式碼摺疊槽",
+      "actions": {
+        "formatCode": {
+          "label": "格式化程式碼緩衝區"
+        }
+      }
+    },
+    "ux/line-style": {
+      "title": "工程繪圖線型與線寬選擇器 (line-style-field / line-size-field)",
+      "subtitle": "用於 CAD / GIS / 地質剖面圖的向量線型 (實線、虛線、點劃線) 與畫素線寬視覺化選擇控制元件。",
+      "primaryLabel": "圖道曲線名稱",
+      "primaryDefault": "GR 自然伽馬測井曲線",
+      "numericLabel": "線條粗細 (line-size px)",
+      "optionLabel": "線型樣式 (stroke-dasharray)",
+      "options": {
+        "0": "solid (實線)",
+        "1": "dashed (標準虛線 8,4)",
+        "2": "dotted (點線 2,4)",
+        "3": "dash-dot (點劃線 10,4,2,4)"
+      },
+      "toggleLabel": "啟用端點圓角平滑 (stroke-linecap: round)",
+      "actions": {
+        "applyDash": {
+          "label": "切換為點劃線樣式"
+        },
+        "thickLine": {
+          "label": "加粗線寬至 5px"
+        }
+      }
+    },
+    "ux/link-preview": {
+      "title": "超連結富媒體摘要卡片預覽 (link-preview / LinkPreviewCacheService)",
+      "subtitle": "解析超連結的 OpenGraph 後設資料 (標題、站點描述、縮圖標識) 並渲染富媒體預覽卡片。",
+      "primaryLabel": "預覽卡片標題 (og:title)",
+      "primaryDefault": "@dotos1/dui 企業級 Angular 元件庫技術架構白皮書",
+      "numericLabel": "摘要最大顯示字數",
+      "optionLabel": "目標站點來源",
+      "options": {
+        "0": "docs.dotos.cn · 技術文件中心",
+        "1": "git.dotos.cn · 程式碼倉庫",
+        "2": "cloud.dotos.cn · 智慧雲控制檯"
+      },
+      "toggleLabel": "啟用 LinkPreviewCacheService 快取複用",
+      "actions": {
+        "fetchOg": {
+          "label": "解析連結 OpenGraph 後設資料"
+        }
+      }
+    },
+    "ux/multi-window": {
+      "title": "跨瀏覽器視窗通訊與多屏協同服務 (MultiWindowService / AppWindow)",
+      "subtitle": "管理多顯示器分屏子視窗註冊列表 (KnownAppWindow)，支援點對點或廣播訊息匯流排通訊 (MessageType)。",
+      "primaryLabel": "跨視窗廣播訊息正文",
+      "numericLabel": "線上協同子視窗數",
+      "optionLabel": "訊息事件型別 (MessageType)",
+      "options": {
+        "0": "MESSAGE (業務資料同步)",
+        "1": "PING (心跳檢測)",
+        "2": "WINDOW_GOT_FOCUS (焦點啟用)",
+        "3": "CLOSE (遠端關閉視窗)"
+      },
+      "toggleLabel": "自動清理失聯超時的從屬視窗",
+      "actions": {
+        "broadcast": {
+          "label": "向所有分屏視窗廣播訊息"
+        },
+        "spawnWin": {
+          "label": "註冊新協同子視窗",
+          "payload": "multiWindowService.registerWindow({ id: \"win-seismic-3d\", name: \"三維地震解釋屏\" })"
+        }
+      }
+    },
+    "ux/query-builder": {
+      "title": "視覺化複合條件查詢建置器 (query-builder)",
+      "subtitle": "透過拖曳與組合 AND / OR 邏輯組及欄位比較規則，即時生成結構化查詢樹與 SQL / JSON 過濾運算式。",
+      "primaryLabel": "查詢條件目標值",
+      "numericLabel": "深度過濾閾值 (m)",
+      "optionLabel": "邏輯組合關係 (condition)",
+      "options": {
+        "0": "AND (全部滿足)",
+        "1": "OR (滿足任一)"
+      },
+      "toggleLabel": "包含子查詢條件組 (Nested RuleSet)",
+      "actions": {
+        "addRule": {
+          "label": "新增欄位過濾規則 (Add Rule)"
+        },
+        "addGroup": {
+          "label": "新增巢狀條件組 (Add Group)"
+        }
+      }
+    },
+    "ux/windows": {
+      "title": "桌面級浮動視窗管理器與拖曳指令 (os-window / [osDraggable] / [osAppendToBody])",
+      "subtitle": "建立可自由拖曳、最小化、最大化、置頂層疊 (z-index) 與掛載至 body 的多工浮動視窗。",
+      "primaryLabel": "目前啟用浮動視窗標題",
+      "primaryDefault": "單井綜合柱狀圖分析視窗 #01",
+      "numericLabel": "視窗座標偏移 X (px)",
+      "optionLabel": "視窗狀態控制",
+      "options": {
+        "0": "normal (標準浮動視窗)",
+        "1": "maximized (最大化鋪滿)",
+        "2": "minimized (最小化收起至工作列)"
+      },
+      "toggleLabel": "掛載至 document.body ([osAppendToBody])",
+      "actions": {
+        "createWin": {
+          "label": "新建浮動視窗",
+          "payload": "windowManager.open({ title: \"新建分析視窗\", width: 480, height: 320 })"
+        },
+        "bringFront": {
+          "label": "置頂目前視窗 (bringToFront)"
+        },
+        "toggleMax": {
+          "label": "切換視窗最大化狀態"
+        }
+      }
+    },
+    "_default": {
+      "title": "{{importPath}} 可互動示例工作臺",
+      "subtitle": "即時調整下方元件輸入引數、觸發輸出事件或方法呼叫，並同步生成可複製的 TypeScript / HTML 程式碼片段。",
+      "primaryLabel": "示例輸入文字",
+      "primaryDefault": "{{importPath}} 即時互動演示",
+      "numericLabel": "引數數值控制",
+      "optionLabel": "預設配置模式",
+      "toggleLabel": "啟用增強互動模式",
+      "actions": {
+        "invoke": {
+          "label": "觸發示例互動動作"
+        },
+        "reset": {
+          "label": "重置引數狀態"
+        }
+      }
+    }
+  }
+}

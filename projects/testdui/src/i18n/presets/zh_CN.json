@@ -1,0 +1,1471 @@
+{
+  "PRESETS": {
+    "base/index": {
+      "title": "底层运行时基类与 DOM 工具工作台 (Base / DOM Helpers)",
+      "subtitle": "实时测试 Base 基类生命周期、DOM 样式类增删 (addClass/removeClass) 与属性绑定辅助函数。",
+      "primaryLabel": "目标元素 Class 列表",
+      "numericLabel": "节流间隔 (ms)",
+      "optionLabel": "DOM 操作函数",
+      "toggleLabel": "启用事件绑定自动清理 (BoundOptions)",
+      "actions": {
+        "addClass": {
+          "label": "执行 addClass()"
+        },
+        "attrs": {
+          "label": "注入 attributes()"
+        },
+        "emit": {
+          "label": "触发 BaseEventArgs"
+        }
+      }
+    },
+    "common/animations": {
+      "title": "预置动画触发器演练场 (duiAnimations)",
+      "subtitle": "实时切换旋转、弹跳、淡入淡出、折叠与震动动画触发器，并调节动画时长与缓动曲线。",
+      "primaryLabel": "动画预览卡片文案",
+      "primaryDefault": "@dotos1/dui/common/animations 动态过渡预览",
+      "numericLabel": "动画时长 (ms)",
+      "optionLabel": "动画触发器 (Trigger)",
+      "toggleLabel": "循环播放动画效果",
+      "actions": {
+        "play": {
+          "label": "播放当前动画"
+        },
+        "bounce": {
+          "label": "触发 Bounce 弹跳"
+        },
+        "collapse": {
+          "label": "切换 Collapse 折叠态"
+        }
+      }
+    },
+    "common/backdrop": {
+      "title": "模态遮罩层交互示例 (dui-backdrop)",
+      "subtitle": "动态调整遮罩层透明度、背景模糊度与点击穿透行为，实时观察遮罩层覆盖效果与点击事件。",
+      "primaryLabel": "遮罩提示文案",
+      "primaryDefault": "点击遮罩区域或右上角关闭按钮返回主视图",
+      "numericLabel": "遮罩不透明度 (%)",
+      "optionLabel": "遮罩配色模式",
+      "toggleLabel": "显示遮罩层 (visible)",
+      "actions": {
+        "show": {
+          "label": "打开遮罩层"
+        },
+        "hide": {
+          "label": "关闭遮罩层"
+        },
+        "click": {
+          "label": "模拟遮罩点击"
+        }
+      }
+    },
+    "common/carousel": {
+      "title": "轮播走马灯交互工作台 (mat-carousel / mat-carousel-slide)",
+      "subtitle": "交互式切换轮播页、调节自动播放间隔、切换指示器位置与过渡动画曲线。",
+      "primaryLabel": "当前轮播页标题",
+      "primaryDefault": "智慧油田数字孪生可视化平台",
+      "numericLabel": "自动轮播间隔 (ms)",
+      "optionLabel": "轮播主题配色",
+      "toggleLabel": "启用自动播放 (autoplay)",
+      "actions": {
+        "prev": {
+          "label": "上一页 (previous)"
+        },
+        "next": {
+          "label": "下一页 (next)"
+        },
+        "slide0": {
+          "label": "跳转至首帧"
+        }
+      }
+    },
+    "common/clickout": {
+      "title": "区域外点击检测指令 ([clickOutside])",
+      "subtitle": "点击受控容器内部或外部区域，实时验证 ClickOutsideDirective 的事件捕获与过滤逻辑。",
+      "primaryLabel": "受保护浮层标题",
+      "primaryDefault": "在容器外部任意位置点击将触发 clickOutside 事件",
+      "numericLabel": "延迟监听阈值 (ms)",
+      "optionLabel": "监听事件类型",
+      "toggleLabel": "启用外部点击关闭 ([attachOutsideOnClick])",
+      "actions": {
+        "inside": {
+          "label": "点击容器内部 (不触发关闭)"
+        },
+        "outside": {
+          "label": "模拟点击容器外部 (触发事件)"
+        }
+      }
+    },
+    "common/clipboard": {
+      "title": "剪贴板复制组件与指令 (copy-button / [dui-clipboard] / ClipboardService)",
+      "subtitle": "输入任意文本或代码片段，一键调用 ClipboardService 复制到系统剪贴板并展示反馈提示。",
+      "primaryLabel": "待复制文本内容",
+      "numericLabel": "成功提示保留时长 (ms)",
+      "optionLabel": "复制触发方式",
+      "options": {
+        "0": "copy-button 组件",
+        "1": "[dui-clipboard] 指令"
+      },
+      "toggleLabel": "复制后显示 Tooltip 气泡提示",
+      "actions": {
+        "copy": {
+          "label": "立即复制到剪贴板"
+        },
+        "clear": {
+          "label": "清空复制缓冲区"
+        }
+      }
+    },
+    "common/colorpicker--common": {
+      "title": "拾色器公共核心与透明通道控件 (color-alpha / color-checkboard / Color)",
+      "subtitle": "实时调节颜色 HEX、RGB 与 Alpha 透明度通道，在棋盘格透明背景上预览合成色彩并查看 ColorEvent 输出。",
+      "primaryLabel": "当前拾取颜色 (HEX)",
+      "numericLabel": "Alpha 透明度 (%)",
+      "optionLabel": "色彩空间格式",
+      "toggleLabel": "显示透明棋盘格底纹 (color-checkboard)",
+      "actions": {
+        "sample1": {
+          "label": "应用科技蓝 #1976D2"
+        },
+        "sample2": {
+          "label": "应用翡翠绿 #00897B"
+        },
+        "sample3": {
+          "label": "应用琥珀橙 #FB8C00"
+        }
+      }
+    },
+    "common/colorpicker--components": {
+      "title": "多形态拾色器面板组件集 (color-chrome / color-circle / color-sketch)",
+      "subtitle": "切换 Chrome、Circle、Compact、Github、Swatches 等多种拾色器面板形态，实时联动色板与输入字段。",
+      "primaryLabel": "主选色值 (HEX)",
+      "numericLabel": "色相角 Hue (°)",
+      "optionLabel": "拾色器面板形态",
+      "toggleLabel": "禁用 Alpha 通道调节 (disableAlpha)",
+      "actions": {
+        "chrome": {
+          "label": "切换 Chrome 专业面板"
+        },
+        "circle": {
+          "label": "切换 Circle 圆环色卡"
+        }
+      }
+    },
+    "common/directives": {
+      "title": "DOM 挂载条件指令 ([duiIfOnDom])",
+      "subtitle": "实时切换宿主元素在真实 DOM 树中的挂载状态，观察 DuiIfOnDomDirective 对模板渲染生命周期的控制。",
+      "primaryLabel": "受控视图内容",
+      "primaryDefault": "该节点仅在已挂载至真实 DOM 树时由 [duiIfOnDom] 渲染",
+      "numericLabel": "DOM 检测轮询延迟 (ms)",
+      "optionLabel": "挂载容器策略",
+      "options": {
+        "0": "直接挂载至宿主容器",
+        "1": "延迟挂载至 Portal",
+        "2": "卸载并销毁嵌入式视图"
+      },
+      "toggleLabel": "节点已挂载至 DOM (isOnDom)",
+      "actions": {
+        "mount": {
+          "label": "挂载节点至 DOM"
+        },
+        "unmount": {
+          "label": "从 DOM 移除并清理视图"
+        }
+      }
+    },
+    "common/dnd": {
+      "title": "拖放传输指令套件 ([dndDraggable] / [dndDropzone])",
+      "subtitle": "交互式体验拖拽源与放置目标区的数据传输、允许的 dropEffect (copy/move/link) 与拖拽手柄控制。",
+      "primaryLabel": "拖拽传输负载 (dndData)",
+      "numericLabel": "拖拽预览偏移量 (px)",
+      "optionLabel": "拖放效果 (EffectAllowed)",
+      "toggleLabel": "仅允许通过手柄拖拽 ([dndHandle])",
+      "actions": {
+        "dragstart": {
+          "label": "模拟 dndStart 拖起"
+        },
+        "drop": {
+          "label": "执行 dndDrop 放置到目标区"
+        }
+      }
+    },
+    "common/dragselect": {
+      "title": "框选多选交互工作台 (DragSelect / boxIntersects)",
+      "subtitle": "在网格卡片中点击或框选多个条目，测试包围盒碰撞检测 (boxIntersects)、反选与一键清空选区。",
+      "primaryLabel": "框选过滤器选择器",
+      "numericLabel": "自动滚动边缘速度 (px/frame)",
+      "optionLabel": "选区叠加模式",
+      "options": {
+        "0": "替换选区 (Replace)",
+        "1": "追加选区 (Shift+Add)",
+        "2": "反向切换 (Toggle)"
+      },
+      "toggleLabel": "启用边缘自动滚屏 (autoScroll)",
+      "actions": {
+        "selectAll": {
+          "label": "框选全部卡片"
+        },
+        "invert": {
+          "label": "反选当前卡片"
+        },
+        "clear": {
+          "label": "清空选区 (clearSelection)"
+        }
+      }
+    },
+    "common/dynamic": {
+      "title": "动态扩展组件宿主 (dui-dynamic-component)",
+      "subtitle": "在运行时按组件类型或注册别名动态实例化子组件并注入上下文属性。",
+      "primaryLabel": "动态组件输入标题",
+      "primaryDefault": "运行时动态装配的业务插件卡片",
+      "numericLabel": "实例刷新计数",
+      "optionLabel": "目标动态组件类型",
+      "toggleLabel": "销毁重建时保留状态快照",
+      "actions": {
+        "mount": {
+          "label": "动态实例化组件"
+        },
+        "update": {
+          "label": "热更新组件输入属性"
+        }
+      }
+    },
+    "common/fileupload": {
+      "title": "文件拖拽上传与队列管理 ([duiFileDrop] / FileUploader / FileItem)",
+      "subtitle": "向拖拽上传区添加模拟文件，实时查看上传队列进度、文件大小校验与上传完成回调。",
+      "primaryLabel": "上传服务端点 URL",
+      "numericLabel": "单文件大小上限 (MB)",
+      "optionLabel": "允许的 MIME 类型过滤",
+      "options": {
+        "2": "*/* (全部文件类型)"
+      },
+      "toggleLabel": "拖入后自动开始上传 (autoUpload)",
+      "actions": {
+        "addFile": {
+          "label": "添加模拟文件到队列"
+        },
+        "uploadAll": {
+          "label": "上传全部队列文件"
+        },
+        "clearQueue": {
+          "label": "清空上传队列"
+        }
+      }
+    },
+    "common/icon": {
+      "title": "矢量与字体图标组件 (dui-icon / FontLoaderService)",
+      "subtitle": "实时切换 Material 字体图标与自定义矢量图标，动态调整图标尺寸、颜色令牌与旋转角度。",
+      "primaryLabel": "图标名称 (Icon Name)",
+      "numericLabel": "图标尺寸 (px)",
+      "optionLabel": "内置精选图标",
+      "toggleLabel": "启用主题强调色染色",
+      "actions": {
+        "switchIcon": {
+          "label": "切换下一个图标"
+        },
+        "loadFont": {
+          "label": "触发 FontLoaderService"
+        }
+      }
+    },
+    "common/icon-sprite": {
+      "title": "SVG 雪碧图符号图标 (svg-icon-sprite / [svgIconSpriteAttr])",
+      "subtitle": "从 SVG Sprite 符号表中按 symbolId 渲染矢量图标，支持动态配置 viewBox、描边与填充色。",
+      "numericLabel": "渲染尺寸 (px)",
+      "optionLabel": "Sprite 符号预设",
+      "toggleLabel": "使用 currentColor 继承文本颜色",
+      "actions": {
+        "setPath": {
+          "label": "更新 Sprite 路径配置"
+        },
+        "render": {
+          "label": "重绘 <svg><use xlink:href=\"...\"></svg>"
+        }
+      }
+    },
+    "common/iframe": {
+      "title": "安全沙箱内嵌框架与安全管道 (dui-iframe / SafePipe)",
+      "subtitle": "使用 SafePipe 将外部或本地文档 URL 转换为 DomSanitizer 安全资源链接并在沙箱容器中预览。",
+      "primaryLabel": "内嵌资源地址 (URL)",
+      "numericLabel": "视口高度 (px)",
+      "optionLabel": "SafePipe 信任级别",
+      "toggleLabel": "显示加载骨架屏与全屏按钮",
+      "actions": {
+        "sanitize": {
+          "label": "执行 SafePipe.transform()"
+        },
+        "reload": {
+          "label": "重新加载 Iframe 视图"
+        }
+      }
+    },
+    "common/inline-svg": {
+      "title": "内联 SVG 异步加载指令与组件 ([inlineSVG] / inline-svg)",
+      "subtitle": "异步拉取 SVG 文件并内联注入 DOM 树，支持缓存复用、SVG 属性覆写与 symbol 封装。",
+      "primaryLabel": "SVG 资源路径",
+      "numericLabel": "SVG 缩放宽度 (px)",
+      "optionLabel": "内联注入策略",
+      "toggleLabel": "启用内存级 SVG 缓存 (cacheSVG)",
+      "actions": {
+        "inject": {
+          "label": "执行内联 SVG 注入"
+        },
+        "symbol": {
+          "label": "调用 createSymbolSvg()"
+        }
+      }
+    },
+    "common/keyboard": {
+      "title": "全局键盘快捷键管理与命令绑定 (KeyboardShortcuts)",
+      "subtitle": "测试快捷键组合监听、表单输入焦点放行规则 (AllowIn) 与快捷键冲突检测。",
+      "primaryLabel": "当前监听快捷键组合",
+      "numericLabel": "按键连击窗口 (ms)",
+      "optionLabel": "AllowIn 生效范围",
+      "options": {
+        "0": "AllowIn.None (仅非输入框)"
+      },
+      "toggleLabel": "阻止浏览器默认快捷键行为 (preventDefault)",
+      "actions": {
+        "ctrlK": {
+          "label": "模拟按下 Ctrl+Shift+K"
+        },
+        "ctrlS": {
+          "label": "模拟按下 Ctrl+S 保存"
+        },
+        "esc": {
+          "label": "模拟按下 Escape 取消"
+        }
+      }
+    },
+    "common/matcolorpicker": {
+      "title": "Material 表单集成拾色器 (color-picker)",
+      "subtitle": "支持 ControlValueAccessor 双向绑定的 Material 风格拾色器，可无缝嵌入 mat-form-field 与动态表单。",
+      "primaryLabel": "绑定表单色值",
+      "numericLabel": "色板网格列数",
+      "optionLabel": "色值输出格式",
+      "toggleLabel": "表单控件只读/禁用状态",
+      "actions": {
+        "pickPrimary": {
+          "label": "选择深紫 #7B1FA2"
+        },
+        "pickCyan": {
+          "label": "选择青蓝 #0097A7"
+        }
+      }
+    },
+    "common/media": {
+      "title": "响应式媒体查询服务与指令 (MediaService / [extMediaToggle])",
+      "subtitle": "模拟不同视口宽度断点 (xs / sm / md / lg / xl)，观察 MediaService 与 [extMediaToggle] 的样式切换响应。",
+      "primaryLabel": "响应式切换样式类",
+      "numericLabel": "模拟视口宽度 (px)",
+      "optionLabel": "媒体查询断点预设",
+      "toggleLabel": "匹配断点时自动应用扩展样式类",
+      "actions": {
+        "desktop": {
+          "label": "切换桌面端视口 (1440px)"
+        },
+        "mobile": {
+          "label": "切换移动端视口 (375px)"
+        }
+      }
+    },
+    "common/message": {
+      "title": "内嵌消息横幅组件 (dui-message / [duiMessageContainer])",
+      "subtitle": "动态切换消息类型、图标、标题与说明文本，测试可折叠详情与关闭操作回调。",
+      "primaryLabel": "消息横幅正文内容",
+      "primaryDefault": "数据同步已完成：共更新 128 条井筒轨迹记录，无冲突项。",
+      "numericLabel": "消息内边距 (px)",
+      "optionLabel": "消息严重级别 (color / icon)",
+      "options": {
+        "0": "info (信息提示)",
+        "1": "success (操作成功)",
+        "2": "warning (风险预警)",
+        "3": "error (异常告警)"
+      },
+      "toggleLabel": "显示操作按钮区与展开详情",
+      "actions": {
+        "toggle": {
+          "label": "展开/收起消息详情"
+        },
+        "close": {
+          "label": "关闭当前消息横幅"
+        }
+      }
+    },
+    "common/notifications": {
+      "title": "未读消息角标组件 (dui-notification-count)",
+      "subtitle": "实时增减通知计数、配置最大上限阈值 (limit) 与水平/垂直角标停靠方位。",
+      "primaryLabel": "关联宿主模块名称",
+      "primaryDefault": "实时告警中心",
+      "numericLabel": "当前未读通知数 (count)",
+      "optionLabel": "角标方位 (positionX / positionY)",
+      "options": {
+        "0": "after + above (右上角)",
+        "1": "before + above (左上角)",
+        "2": "after + below (右下角)",
+        "3": "before + below (左下角)"
+      },
+      "toggleLabel": "超出 99 条时显示 99+ (DEFAULT_NOTIFICATION_LIMIT)",
+      "actions": {
+        "inc": {
+          "label": "未读数 +5"
+        },
+        "overflow": {
+          "label": "设为 120 条 (测试上限截断)"
+        },
+        "zero": {
+          "label": "全部标为已读 (清零)"
+        }
+      }
+    },
+    "common/password": {
+      "title": "密码明文/密文切换控件 (toggle-password)",
+      "subtitle": "交互式测试密码输入框的明暗文切换按钮、密码强度实时评估与掩码显示。",
+      "primaryLabel": "当前输入密码内容",
+      "numericLabel": "最小安全长度要求",
+      "optionLabel": "密码校验策略",
+      "options": {
+        "0": "高安全级 (大小写+数字+符号)",
+        "1": "标准级 (字母+数字)",
+        "2": "仅长度校验"
+      },
+      "toggleLabel": "显示明文密码 (showPassword)",
+      "actions": {
+        "toggleVis": {
+          "label": "切换明文/密文状态"
+        },
+        "genStrong": {
+          "label": "生成随机高强度密码"
+        }
+      }
+    },
+    "common/perfect-scrollbar": {
+      "title": "自定义轻量滚动容器 (perfect-scrollbar)",
+      "subtitle": "测试虚拟列表滚动条几何位置计算 (Geometry)、平滑滚动到顶部/底部及原生滚动降级指令。",
+      "primaryLabel": "滚动行项目前缀",
+      "primaryDefault": "地层测井采样数据段 #",
+      "numericLabel": "渲染列表总行数",
+      "optionLabel": "滚动模式",
+      "options": {
+        "0": "自定义美化滚动条",
+        "1": "[forceNativeScrolling] 原生滚动",
+        "2": "仅纵向滚动 (suppressScrollX)"
+      },
+      "toggleLabel": "自动隐藏空闲滚动条",
+      "actions": {
+        "scrollTop": {
+          "label": "平滑滚至顶部 (scrollToTop)"
+        },
+        "scrollBottom": {
+          "label": "平滑滚至底部 (scrollToBottom)"
+        }
+      }
+    },
+    "common/popover": {
+      "title": "浮动气泡卡片组件 (popover / [popoverTarget])",
+      "subtitle": "切换气泡弹出方向、触发模式 (click / hover) 与偏移间距，实时预览气泡卡片内容。",
+      "primaryLabel": "Popover 气泡标题与说明",
+      "primaryDefault": "节点健康度：CPU 28% · 内存 4.2GB · 延迟 11ms",
+      "numericLabel": "弹出动画时长 (ms)",
+      "optionLabel": "弹出对齐方位",
+      "options": {
+        "0": "below (下方展开)",
+        "1": "above (上方展开)",
+        "2": "before (左侧展开)",
+        "3": "after (右侧展开)"
+      },
+      "toggleLabel": "当前展开气泡面板 (isOpen)",
+      "actions": {
+        "open": {
+          "label": "打开 Popover 气泡"
+        },
+        "close": {
+          "label": "关闭 Popover 气泡"
+        }
+      }
+    },
+    "common/print": {
+      "title": "局部区域打印指令与服务 (button[duiPrint] / PrintService)",
+      "subtitle": "配置打印目标 DOM 选择器、自定义打印页眉标题与附加样式表，预览局部打印输出结构。",
+      "primaryLabel": "打印报表标题 (printTitle)",
+      "primaryDefault": "2026 年度生产井网开发指标汇总报表",
+      "numericLabel": "打印页面边距 (mm)",
+      "optionLabel": "纸张方向与规格",
+      "options": {
+        "0": "A4 纵向 (Portrait)",
+        "1": "A4 横向 (Landscape)",
+        "2": "A3 宽幅报表"
+      },
+      "toggleLabel": "复用宿主全局样式表 (useExistingCss)",
+      "actions": {
+        "preview": {
+          "label": "生成打印预览快照"
+        },
+        "exportHtml": {
+          "label": "检视打印文档 HTML"
+        }
+      }
+    },
+    "common/resize-element": {
+      "title": "元素尺寸拖拽缩放指令 ([duiResizable] / [duiResizeHandle])",
+      "subtitle": "实时拖动滑块或点击预设尺寸调整受控容器宽高，实时输出 BoundingRectangle 与 Edges 变更事件。",
+      "primaryLabel": "可缩放面板标题",
+      "primaryDefault": "拖拽四周边框或滑块动态调整容器尺寸",
+      "numericLabel": "当前面板宽度 (px)",
+      "optionLabel": "激活的缩放边缘 (Edges)",
+      "options": {
+        "0": "right + bottom (右下双边)",
+        "1": "all (四边全开)",
+        "2": "right only (仅水平拉伸)",
+        "3": "bottom only (仅垂直拉伸)"
+      },
+      "toggleLabel": "显示网格对齐参考线",
+      "actions": {
+        "compact": {
+          "label": "设为紧凑尺寸 (240×140)"
+        },
+        "wide": {
+          "label": "设为宽屏尺寸 (520×220)"
+        }
+      }
+    },
+    "common/screenfull": {
+      "title": "浏览器全屏控制服务 (ScreenfullService)",
+      "subtitle": "调用 ScreenfullService 控制页面或指定工作区容器进入/退出全屏显示模式。",
+      "primaryLabel": "目标全屏容器选择器",
+      "numericLabel": "全屏过渡延时 (ms)",
+      "optionLabel": "全屏控制动作",
+      "options": {
+        "0": "toggle() 切换全屏",
+        "1": "request() 请求全屏",
+        "2": "exit() 退出全屏"
+      },
+      "toggleLabel": "模拟处于全屏沉浸状态 (isFullscreen)",
+      "actions": {
+        "toggleFs": {
+          "label": "执行 ScreenfullService.toggle()"
+        },
+        "exitFs": {
+          "label": "退出全屏模式"
+        }
+      }
+    },
+    "common/scrollbar": {
+      "title": "响应式虚拟与自定义滚动条组件 (ng-scrollbar)",
+      "subtitle": "配置滚动条轨道外观、可见性策略、尺寸变更异步检测 (AsyncDetection) 与位置跳转。",
+      "primaryLabel": "视口内容标识",
+      "primaryDefault": "高密度数据流日志监控窗口",
+      "numericLabel": "滚动轨道粗细 (px)",
+      "optionLabel": "滚动条显示时机 (visibility)",
+      "options": {
+        "0": "hover (悬停时显示)",
+        "1": "always (始终常驻)",
+        "2": "native (原生外观)"
+      },
+      "toggleLabel": "启用外部视口异步尺寸检测 ([asyncDetection])",
+      "actions": {
+        "scrollToTop": {
+          "label": "滚动至首行"
+        },
+        "scrollToEnd": {
+          "label": "滚动至末尾日志"
+        }
+      }
+    },
+    "common/stop-propagation": {
+      "title": "DOM 事件冒泡拦截指令 ([duiStopPropagation] / [duiStopDropPropagation])",
+      "subtitle": "点击内层按钮测试事件冒泡拦截，对比开启与关闭 [duiStopPropagation] 时父容器的响应差异。",
+      "primaryLabel": "内层受控按钮文案",
+      "primaryDefault": "点击我（已挂载 [duiStopPropagation]）",
+      "numericLabel": "已拦截冒泡次数",
+      "optionLabel": "拦截事件类型",
+      "toggleLabel": "启用事件冒泡拦截 (stopPropagation)",
+      "actions": {
+        "innerClick": {
+          "label": "点击内层按钮 (测试拦截)"
+        },
+        "outerClick": {
+          "label": "直接点击外层父容器"
+        }
+      }
+    },
+    "common/trigger": {
+      "title": "弹出层触发器桥接契约 (TriggerPopup)",
+      "subtitle": "管理触发按钮与目标弹出面板 (Popup / Menu / Dialog) 的开关状态同步与焦点归还。",
+      "primaryLabel": "关联弹出面板 ID",
+      "numericLabel": "触发防抖延时 (ms)",
+      "optionLabel": "触发交互方式",
+      "options": {
+        "0": "click 切换开关",
+        "1": "mouseenter 悬停展开",
+        "2": "focus 聚焦展开"
+      },
+      "toggleLabel": "当前触发器处于激活态 (active)",
+      "actions": {
+        "triggerOpen": {
+          "label": "触发 TriggerPopup.open()"
+        },
+        "triggerClose": {
+          "label": "触发 TriggerPopup.close()"
+        }
+      }
+    },
+    "core/angular2parse": {
+      "title": "Angular 表达式词法与语法解析器 (angular2parse / _ParseAST)",
+      "subtitle": "输入任意动态绑定表达式，实时解析词法 Token 流、AST 抽象语法树节点并针对上下文对象求值。",
+      "primaryLabel": "待解析表达式 (Expression)",
+      "primaryDefault": "user.role === \"admin\" && metrics.count > 10 ? \"已授权\" : \"受限\"",
+      "numericLabel": "上下文变量 metrics.count",
+      "optionLabel": "AST 解析模式",
+      "options": {
+        "0": "parseBinding (属性绑定)",
+        "1": "parseAction (事件动作)",
+        "2": "parseInterpolation (插值表达式)",
+        "3": "lex (词法分词)"
+      },
+      "toggleLabel": "上下文 user.role 设为 \"admin\"",
+      "actions": {
+        "parse": {
+          "label": "解析表达式 AST"
+        },
+        "eval": {
+          "label": "对当前上下文求值"
+        }
+      }
+    },
+    "core/animation": {
+      "title": "Material 标准动画曲线与持续时间常量 (AnimationCurves / AnimationDurations)",
+      "subtitle": "对比标准缓动曲线 (STANDARD_CURVE / DECELERATION_CURVE / ACCELERATION_CURVE / SHARP_CURVE) 的运动轨迹。",
+      "primaryLabel": "运动滑块标签",
+      "primaryDefault": "AnimationCurves 缓动轨迹实时对比",
+      "numericLabel": "过渡时长 (ms)",
+      "optionLabel": "AnimationCurves 预设曲线",
+      "toggleLabel": "使用 COMPLEX 复杂过渡时长 (375ms)",
+      "actions": {
+        "runCurve": {
+          "label": "触发缓动轨迹对比"
+        }
+      }
+    },
+    "core/auth": {
+      "title": "统一身份认证与路由守卫服务 (AuthService / AuthGuard / AuthBearerInterceptor)",
+      "subtitle": "模拟用户登录令牌签发、SSO 角色权限校验 (AuthGuardSsoRoleService) 与 Bearer 请求头自动注入。",
+      "primaryLabel": "当前登录用户名 / 角色",
+      "numericLabel": "Token 剩余有效期 (分钟)",
+      "optionLabel": "路由守卫校验策略",
+      "options": {
+        "0": "AuthenticatedGuard (已登录校验)",
+        "1": "AuthGuardSsoRoleService (SSO 角色校验)",
+        "2": "AuthBearerInterceptor (注入 Authorization 头)"
+      },
+      "toggleLabel": "当前会话已通过身份认证 (isAuthenticated)",
+      "actions": {
+        "login": {
+          "label": "签发模拟 JWT 令牌"
+        },
+        "checkGuard": {
+          "label": "执行 AuthGuard.canActivate()"
+        },
+        "logout": {
+          "label": "注销当前会话令牌"
+        }
+      }
+    },
+    "core/auth--lock": {
+      "title": "会话空闲锁屏保护组件 (lock-dialog / LockscreenSaverModule)",
+      "subtitle": "模拟会话超时自动锁屏、输入解锁口令恢复工作台以及 USER_STATUS_CODES 状态流转。",
+      "primaryLabel": "解锁验证口令",
+      "numericLabel": "无操作自动锁屏阈值 (秒)",
+      "optionLabel": "用户会话状态码 (USER_STATUS_CODES)",
+      "options": {
+        "0": "ACTIVE (正常在线)",
+        "1": "IDLE (空闲等待)",
+        "2": "LOCKED (已锁屏保护)",
+        "3": "EXPIRED (凭证过期)"
+      },
+      "toggleLabel": "当前处于锁屏保护状态",
+      "actions": {
+        "lockNow": {
+          "label": "立即锁定工作台 (LockscreenDialog)"
+        },
+        "unlock": {
+          "label": "验证口令并解锁"
+        }
+      }
+    },
+    "core/behaviors": {
+      "title": "组件通用行为 Mixin 组合器 (mixinDisabled / mixinControlValueAccessor)",
+      "subtitle": "通过 TypeScript Mixin 工厂为自定义组件快速混入 disabled 禁用态、disableRipple 波纹控制与表单值访问能力。",
+      "primaryLabel": "混入组件实例值 (value)",
+      "numericLabel": "变更检测触发次数",
+      "optionLabel": "已组合的 Mixin 能力",
+      "toggleLabel": "禁用组件交互 (disabled = true)",
+      "actions": {
+        "writeVal": {
+          "label": "调用 writeValue()"
+        },
+        "toggleDis": {
+          "label": "切换 disabled 混入属性"
+        }
+      }
+    },
+    "core/cache": {
+      "title": "内存对象集合与键值缓存管理 (Collection / MixedCollection / BaseObject)",
+      "subtitle": "交互式向内存 Collection 增删改查数据条目，测试索引检索、自定义排序与淘汰策略。",
+      "primaryLabel": "缓存键 / 值 (Key=Value)",
+      "numericLabel": "集合容量上限",
+      "optionLabel": "集合操作方法",
+      "toggleLabel": "允许覆写同名缓存键 (allowFunctions)",
+      "actions": {
+        "putCache": {
+          "label": "写入缓存条目 (add)"
+        },
+        "sortCache": {
+          "label": "按字典序排列集合"
+        },
+        "clearCache": {
+          "label": "清空内存集合 (clear)"
+        }
+      }
+    },
+    "core/color": {
+      "title": "色彩数学计算与明暗度转换引擎 (Color / clamp01 / boundAlpha)",
+      "subtitle": "调用 Color 类完成 RGB/HSL/HSV/HEX 互转、亮度感知计算 (getBrightness / isDark) 与色彩混合调色。",
+      "primaryLabel": "输入源色值",
+      "numericLabel": "明度调整百分比 (%)",
+      "optionLabel": "Color 转换算法",
+      "options": {
+        "0": "lighten(amount) 提亮",
+        "1": "darken(amount) 加深",
+        "2": "saturate(amount) 增艳",
+        "3": "spin(deg) 色相旋转",
+        "4": "complement() 互补色"
+      },
+      "toggleLabel": "归一化 Alpha 至 [0, 1] (boundAlpha)",
+      "actions": {
+        "lighten": {
+          "label": "执行 Color.lighten(15)"
+        },
+        "darken": {
+          "label": "执行 Color.darken(15)"
+        },
+        "complement": {
+          "label": "计算互补色 (complement)"
+        }
+      }
+    },
+    "core/config": {
+      "title": "多源应用配置加载与合并服务 (ConfigService / ConfigMergeLoader)",
+      "subtitle": "演示静态默认配置与远端 HTTP 配置 (ConfigHttpLoader) 的深度合并、路径读取与运行时热修改。",
+      "primaryLabel": "配置查询路径 (Key Path)",
+      "numericLabel": "HTTP 请求超时配置 (ms)",
+      "optionLabel": "加载器类型 (ConfigLoader)",
+      "options": {
+        "0": "ConfigMergeLoader (多源合并)",
+        "1": "ConfigHttpLoader (远端 JSON)",
+        "2": "ConfigStaticLoader (内联对象)"
+      },
+      "toggleLabel": "启用生产环境严格配置校验",
+      "actions": {
+        "getCfg": {
+          "label": "读取配置项 getSettings()"
+        },
+        "mergeCfg": {
+          "label": "合并运行时覆盖配置"
+        }
+      }
+    },
+    "core/cookie": {
+      "title": "浏览器 Cookie 序列化与存储管理 (Cookie / CookieStorage / CookieSerializer)",
+      "subtitle": "可视化设置、读取、序列化与清除带过期时间和路径作用域的浏览器 Cookie 键值。",
+      "primaryLabel": "Cookie 键值对",
+      "numericLabel": "过期时间 (expires 天数)",
+      "optionLabel": "SameSite 安全策略",
+      "toggleLabel": "启用 JSON 自动序列化 (CookieSerializer)",
+      "actions": {
+        "setCookie": {
+          "label": "写入 Cookie.set()"
+        },
+        "getCookie": {
+          "label": "读取 Cookie.getAll()"
+        },
+        "delCookie": {
+          "label": "删除指定 Cookie"
+        }
+      }
+    },
+    "core/crypt": {
+      "title": "前端编码与哈希摘要服务 (base64 / crypt / encrypt)",
+      "subtitle": "输入任意明文字符串，实时计算 Base64 编解码结果与 MD5/SHA 哈希摘要签名。",
+      "primaryLabel": "待编码/加密明文",
+      "numericLabel": "密钥迭代轮数",
+      "optionLabel": "算法模式",
+      "options": {
+        "1": "crypt.strToHex 十六进制编码",
+        "2": "encrypt 哈希摘要生成"
+      },
+      "toggleLabel": "输出大写十六进制签名",
+      "actions": {
+        "encode64": {
+          "label": "执行 base64.encode()"
+        },
+        "decode64": {
+          "label": "执行 base64.decode()"
+        },
+        "hash": {
+          "label": "生成加密摘要签名"
+        }
+      }
+    },
+    "core/decorators": {
+      "title": "属性装饰器与输入类型强制转换 (coerceBoolean / coerceNumber / coerceCssPixelValue)",
+      "subtitle": "测试 Angular 组件输入属性的自动类型转换工具函数，将字符串/空值安全转换为布尔、数字、CSS 像素值或数组。",
+      "primaryLabel": "原始输入字符串值",
+      "numericLabel": "回退默认数值 (fallback)",
+      "optionLabel": "转换函数 (Coercion Utility)",
+      "toggleLabel": "标记属性为可枚举 (@enumerable(true))",
+      "actions": {
+        "pixel": {
+          "label": "转换为 CSS 像素值"
+        },
+        "bool": {
+          "label": "转换为布尔值"
+        },
+        "array": {
+          "label": "转换为字符串数组"
+        }
+      }
+    },
+    "core/dynamic": {
+      "title": "动态组件挂载与安全 URL 管道 (dui-dynamic / SafeurlPipe)",
+      "subtitle": "结合 DynamicComponent 与 SafeurlPipe 动态渲染运行时组件及外部受信资源。",
+      "primaryLabel": "动态模板/资源标识",
+      "numericLabel": "组件输入刷新间隔 (秒)",
+      "optionLabel": "挂载模式",
+      "options": {
+        "0": "DynamicComponent 组件宿主",
+        "1": "SafeurlPipe 资源净化"
+      },
+      "toggleLabel": "组件切换时自动销毁旧实例",
+      "actions": {
+        "renderDyn": {
+          "label": "挂载 dui-dynamic 组件"
+        },
+        "safeUrl": {
+          "label": "转换安全 URL"
+        }
+      }
+    },
+    "core/form": {
+      "title": "底层表单模型映射与深拷贝工具 (assignModelValue / assignFieldValue / clone)",
+      "subtitle": "演示复杂嵌套 JSON 数据模型与响应式 FormGroup 控件树之间的双向路径赋值、清空与深拷贝。",
+      "primaryLabel": "模型属性路径 (Property Path)",
+      "numericLabel": "赋入目标数值",
+      "optionLabel": "表单底层操作函数",
+      "toggleLabel": "赋值后触发值变更广播 (emitEvent)",
+      "actions": {
+        "assign": {
+          "label": "执行 assignModelValue()"
+        },
+        "clone": {
+          "label": "执行深拷贝 clone()"
+        },
+        "clearCtrl": {
+          "label": "执行 clearControl()"
+        }
+      }
+    },
+    "core/index": {
+      "title": "核心运行时基类、焦点监控与文字方向指令 (ComponentBase / [cdkMonitorElementFocus] / [dir])",
+      "subtitle": "体验 ComponentBase 订阅自动销毁基类、焦点来源检测 (mouse / keyboard / touch) 与 LTR/RTL 双向文字排版指令。",
+      "primaryLabel": "双向排版预览文本",
+      "primaryDefault": "DotOS Core Runtime Infrastructure · 核心运行时基础设施",
+      "numericLabel": "CSS 变换位移 X (px)",
+      "optionLabel": "文字排版方向 ([dir])",
+      "options": {
+        "0": "ltr (从左至右)",
+        "1": "rtl (从右至左)"
+      },
+      "toggleLabel": "启用子树焦点监控 ([cdkMonitorSubtreeFocus])",
+      "actions": {
+        "transform": {
+          "label": "调用 applyCssTransform()"
+        },
+        "flipDir": {
+          "label": "切换 LTR / RTL 方向"
+        }
+      }
+    },
+    "core/media": {
+      "title": "核心视口断点与设备朝向服务 (MediaService / MediaBreakpoints / MediaOrientation)",
+      "subtitle": "实时查询 MediaBreakpoints 响应式断点表与屏幕横竖屏朝向 (LANDSCAPE / PORTRAIT)。",
+      "primaryLabel": "当前媒体查询表达式",
+      "numericLabel": "当前模拟窗口宽度 (px)",
+      "optionLabel": "屏幕朝向 (MediaOrientation)",
+      "options": {
+        "0": "MediaOrientation.LANDSCAPE (横屏)",
+        "1": "MediaOrientation.PORTRAIT (竖屏)"
+      },
+      "toggleLabel": "订阅窗口 resize 实时通知流",
+      "actions": {
+        "checkBp": {
+          "label": "检测当前 Media 断点"
+        },
+        "orient": {
+          "label": "切换横屏/竖屏模拟"
+        }
+      }
+    },
+    "core/meta": {
+      "title": "页面 SEO 与头部 Meta 标签管理服务 (MetaService / MetaGuard)",
+      "subtitle": "根据当前激活路由配置动态更新浏览器 document.title、OpenGraph 属性与页面描述标签。",
+      "primaryLabel": "页面标题 (pageTitle)",
+      "primaryDefault": "组件可交互工作台 - DotOS DUI 文档中心",
+      "numericLabel": "Meta 键值数量",
+      "optionLabel": "MetaService 操作",
+      "toggleLabel": "自动追加应用名称后缀 (applicationName)",
+      "actions": {
+        "setTitle": {
+          "label": "更新页面 Title"
+        },
+        "setOg": {
+          "label": "写入 OpenGraph Meta 标签"
+        }
+      }
+    },
+    "core/mobx": {
+      "title": "MobX 响应式状态自动追踪指令 ([mobxAutorun] / [mobxReaction] / computed)",
+      "subtitle": "触发 @action 修改可观察状态，观察 @computed 派生属性重算与 [mobxAutorun] 视图按需刷新。",
+      "primaryLabel": "Observable 状态名称",
+      "numericLabel": "当前 Observable 计数值",
+      "optionLabel": "响应式指令模式",
+      "options": {
+        "0": "[mobxAutorun] 自动追踪重绘",
+        "1": "[mobxReaction] 监听特定派生值",
+        "2": "@computed 缓存计算属性"
+      },
+      "toggleLabel": "开启变更检测性能统计日志",
+      "actions": {
+        "incAction": {
+          "label": "执行 @action 递增状态"
+        },
+        "reaction": {
+          "label": "触发 mobxReaction 副作用"
+        }
+      }
+    },
+    "core/position": {
+      "title": "二维坐标定位与网格吸附计算 (IPoint / IPositionState / defaultGrid)",
+      "subtitle": "调节定位点 (x, y) 坐标与网格吸附步长 (defaultGrid)，实时预览边界约束 (defaultBound) 下的坐标修正结果。",
+      "primaryLabel": "定位锚点标识",
+      "numericLabel": "网格吸附步长 (px)",
+      "optionLabel": "定位对齐基准",
+      "options": {
+        "0": "top-left (左上原点)",
+        "1": "center (中心对齐)",
+        "2": "bottom-right (右下对齐)"
+      },
+      "toggleLabel": "启用容器边界防溢出约束 (defaultBound)",
+      "actions": {
+        "snapGrid": {
+          "label": "执行网格坐标对齐"
+        },
+        "resetPos": {
+          "label": "重置坐标至原点 (0, 0)"
+        }
+      }
+    },
+    "core/services": {
+      "title": "公共基础服务与动态组件解析器 (DynamicComponentResolver / DynamicComponentMapper)",
+      "subtitle": "通过字符串类型名注册并解析动态组件工厂，管理跨模块共享服务实例。",
+      "primaryLabel": "注册组件别名 (Alias)",
+      "numericLabel": "已注册映射表容量",
+      "optionLabel": "解析器操作",
+      "toggleLabel": "缓存已解析的组件工厂引用",
+      "actions": {
+        "register": {
+          "label": "注册组件映射关系"
+        },
+        "resolve": {
+          "label": "按名称解析组件类型"
+        }
+      }
+    },
+    "core/storage": {
+      "title": "命名空间本地存储服务 (LocalStorageService)",
+      "subtitle": "以统一前缀命名空间安全读写 localStorage / sessionStorage，支持变更事件广播 (ILocalStorageEvent)。",
+      "primaryLabel": "存储键名 (Storage Key)",
+      "numericLabel": "已存键值对数量",
+      "optionLabel": "底层存储引擎 (storageType)",
+      "options": {
+        "0": "localStorage (持久化存储)",
+        "1": "sessionStorage (会话级存储)"
+      },
+      "toggleLabel": "写入/删除时触发跨组件通知 (INotifyOptions)",
+      "actions": {
+        "setItem": {
+          "label": "执行 localStorageService.set()"
+        },
+        "keys": {
+          "label": "列出当前命名空间全部键"
+        },
+        "clearAll": {
+          "label": "清空当前前缀存储项"
+        }
+      }
+    },
+    "form/card": {
+      "title": "表单分组卡片容器 (form-card)",
+      "subtitle": "将复杂的表单字段按业务模块收拢到可折叠、带主副标题与头部操作区的卡片容器中。",
+      "primaryLabel": "表单卡片标题",
+      "primaryDefault": "钻井工程基础参数配置",
+      "numericLabel": "卡片内表单字段列数",
+      "optionLabel": "卡片海拔阴影级别",
+      "options": {
+        "0": "outlined (线框卡片)",
+        "1": "elevation-1 (轻阴影)",
+        "2": "elevation-4 (浮动阴影)"
+      },
+      "toggleLabel": "允许折叠表单分组内容",
+      "actions": {
+        "validateCard": {
+          "label": "校验当前分组卡片字段"
+        },
+        "resetCard": {
+          "label": "重置分组卡片默认值"
+        }
+      }
+    },
+    "form/date": {
+      "title": "日期表单字段组件 (date-field)",
+      "subtitle": "支持格式化掩码、最小/最大日期范围限制与双向模型绑定的日期输入控件。",
+      "primaryLabel": "当前选中日期值",
+      "numericLabel": "可选跨度年限",
+      "optionLabel": "日期显示格式",
+      "options": {
+        "3": "YYYY年MM月DD日"
+      },
+      "toggleLabel": "开启日期范围必填校验 (required)",
+      "actions": {
+        "today": {
+          "label": "设为今日日期"
+        },
+        "nextMonth": {
+          "label": "顺延 30 天"
+        }
+      }
+    },
+    "form/date--adapter": {
+      "title": "日期时间适配器抽象与原生实现 (DatetimeAdapter / NativeDatetimeAdapter)",
+      "subtitle": "使用 DatetimeAdapter 进行日期加减运算、年月日时分秒提取、ISO8601 解析与本地化格式化。",
+      "primaryLabel": "输入 ISO 日期时间字符串",
+      "numericLabel": "加减天数偏移 (addCalendarDays)",
+      "optionLabel": "MAT_NATIVE_DATETIME_FORMATS 格式项",
+      "toggleLabel": "使用 24 小时制格式输出",
+      "actions": {
+        "formatDate": {
+          "label": "调用 adapter.format()"
+        },
+        "addDays": {
+          "label": "执行 addCalendarDays(+7)"
+        }
+      }
+    },
+    "form/date--moment": {
+      "title": "Moment.js 日期时间适配器 (MomentDatetimeAdapter / MatMomentDatetimeModule)",
+      "subtitle": "基于 Moment.js 提供严格模式日期解析、多语言时区格式化与自定义 MAT_MOMENT_DATETIME_FORMATS。",
+      "primaryLabel": "Moment 格式化模板",
+      "numericLabel": "UTC 时区偏移 (小时)",
+      "optionLabel": "激活的语言环境 (Locale)",
+      "options": {
+        "0": "zh-cn (简体中文)",
+        "2": "ja (日本語)"
+      },
+      "toggleLabel": "启用严格模式解析 (useStrict)",
+      "actions": {
+        "momentFmt": {
+          "label": "按模板格式化当前时间"
+        },
+        "switchLocale": {
+          "label": "切换 Moment 语言包"
+        }
+      }
+    },
+    "form/date--picker": {
+      "title": "日历与时钟拨盘日期时间选择器 (mat-datetimepicker / mat-clock)",
+      "subtitle": "支持单选日期、日期时间联动、分钟步长刻度盘 (CLOCK_TICK_RADIUS) 与起止范围选择。",
+      "primaryLabel": "当前选择日期时间",
+      "numericLabel": "时钟分钟步进间隔 (minuteInterval)",
+      "optionLabel": "选择器模式 (type)",
+      "options": {
+        "0": "datetime (日期+时间拨盘)",
+        "1": "date (仅日历)",
+        "2": "time (仅时钟拨盘)",
+        "3": "month (月份选择)"
+      },
+      "toggleLabel": "弹窗模式展开日历面板",
+      "actions": {
+        "openPicker": {
+          "label": "展开日期时间选择器"
+        },
+        "selectHour": {
+          "label": "拨盘切换至 16:45"
+        }
+      }
+    },
+    "form/range": {
+      "title": "数值区间与日期区间表单控件 (number-range-field / date-range-field)",
+      "subtitle": "双向绑定 { begin, end } 区间结构，支持自动校验下界 <= 上界与 isRangeValue 类型守卫判断。",
+      "primaryLabel": "区间字段标签名",
+      "primaryDefault": "井深测量区间 (m)",
+      "numericLabel": "区间上限值 (end)",
+      "optionLabel": "区间控件形态",
+      "options": {
+        "0": "number-range-field (数值区间)",
+        "1": "date-range-field (日期区间)"
+      },
+      "toggleLabel": "自动交换倒置的起止边界",
+      "actions": {
+        "checkRange": {
+          "label": "验证 isRangeValue(val)"
+        },
+        "widenRange": {
+          "label": "扩展区间至 [1000, 4500]"
+        }
+      }
+    },
+    "form/toggle-select": {
+      "title": "分段切换选择头组件 (toggle-header / toggle-option)",
+      "subtitle": "以胶囊分段按钮或标签栏形式快速切换单选/多选过滤条件，支持横向溢出滚动按钮。",
+      "primaryLabel": "当前选中项标识",
+      "numericLabel": "分段选项间距 (px)",
+      "optionLabel": "ToggleHeader 外观模式 (appearance)",
+      "options": {
+        "0": "realtime-telemetry (实时遥测)",
+        "1": "history-trend (历史趋势)",
+        "2": "alarm-log (告警日志)",
+        "3": "device-topology (拓扑视图)"
+      },
+      "toggleLabel": "显示两侧横向滚动箭头",
+      "actions": {
+        "selectNext": {
+          "label": "切换下一个分段项"
+        },
+        "scrollRight": {
+          "label": "横向滚动选项栏"
+        }
+      }
+    },
+    "net/index": {
+      "title": "HTTP 拦截器链与全局请求加载指示器 (http-loader / CacheInterceptor / HeaderInterceptor)",
+      "subtitle": "模拟发起 HTTP 请求，观察 HeaderInterceptor 注入认证头、CacheInterceptor 命中缓存与 HttpLoaderComponent 进度条联动。",
+      "primaryLabel": "模拟请求接口路径",
+      "numericLabel": "模拟网络往返耗时 (ms)",
+      "optionLabel": "激活的拦截器节点",
+      "options": {
+        "0": "HeaderInterceptor (注入请求头)",
+        "1": "CacheInterceptor (GET 响应缓存)",
+        "2": "ErrorInterceptor (统一异常转换)"
+      },
+      "toggleLabel": "显示顶部 http-loader 加载进度条",
+      "actions": {
+        "sendReq": {
+          "label": "发起模拟 HTTP 请求"
+        },
+        "hitCache": {
+          "label": "触发 CacheInterceptor 缓存命中"
+        },
+        "simError": {
+          "label": "模拟 503 异常并触发 ErrorInterceptor"
+        }
+      }
+    },
+    "ui/color-button": {
+      "title": "弹出式颜色选择按钮 (colorpicker-button)",
+      "subtitle": "将紧凑的颜色指示按钮与弹出式调色板结合，适合工具栏字体颜色、背景填充与图层着色。",
+      "primaryLabel": "按钮当前绑定色值",
+      "numericLabel": "色块预览圆角 (px)",
+      "optionLabel": "预设色板主题",
+      "options": {
+        "0": "#E53935 (朱红)",
+        "1": "#1E88E5 (海蓝)",
+        "2": "#43A047 (翠绿)",
+        "3": "#FB8C00 (明橙)",
+        "4": "#8E24AA (紫罗兰)"
+      },
+      "toggleLabel": "显示色值 HEX 文本标签",
+      "actions": {
+        "pickColor": {
+          "label": "弹出色板并切换颜色"
+        }
+      }
+    },
+    "ui/toolbar": {
+      "title": "应用工具栏与弹性分隔布局 (dui-toolbar / tbspacer / tbfill / divider)",
+      "subtitle": "组合工具栏动作按钮、固定间距 (tbspacer)、弹性占位 (tbfill) 与垂直分割线 (divider) 构建桌面级工具条。",
+      "primaryLabel": "工具栏标题文案",
+      "primaryDefault": "地震剖面解释工作台 v2.4",
+      "numericLabel": "工具栏按钮间距 (px)",
+      "optionLabel": "工具栏主题色 (color)",
+      "options": {
+        "2": "default (浅灰表面)",
+        "3": "dark (深色沉浸)"
+      },
+      "toggleLabel": "启用 tbfill 弹性右对齐操作区",
+      "actions": {
+        "clickTool": {
+          "label": "点击工具栏「保存工区」",
+          "payload": "toolbar.itemClick({ id: \"save\", text: \"保存工区\" })"
+        },
+        "toggleDiv": {
+          "label": "插入/移除 divider 分割线"
+        }
+      }
+    },
+    "util/index": {
+      "title": "通用工具函数、Base64 与对象差异对比 (util / Base64 / Change)",
+      "subtitle": "实时测试深浅比较、对象属性变更集计算 (ChangeItem / ChangeType)、UUID 生成与用户活动监控 (ActivityService)。",
+      "primaryLabel": "输入测试字符串 / JSON",
+      "numericLabel": "空闲不活动检测阈值 (秒)",
+      "optionLabel": "工具能力模式",
+      "options": {
+        "0": "Base64 编解码",
+        "1": "对象 ChangeDiff 变更比对",
+        "2": "ActivityService 活跃状态追踪"
+      },
+      "toggleLabel": "忽略空白字符差异",
+      "actions": {
+        "diffObj": {
+          "label": "计算对象属性差异 (Change)"
+        },
+        "activity": {
+          "label": "重置 ActivityService 计时器"
+        }
+      }
+    },
+    "util/jpeg": {
+      "title": "纯 TypeScript JPEG 图像编解码器 (encode / decode)",
+      "subtitle": "在浏览器端直接将 RGBA 像素矩阵编码为 JPEG 二进制流，或解码 JPEG 头部宽高与色彩通道信息。",
+      "primaryLabel": "测试图像色块描述",
+      "primaryDefault": "64×64 渐变测试色卡 (RGBA Raw Buffer)",
+      "numericLabel": "JPEG 压缩质量 (Quality 1-100)",
+      "optionLabel": "像素采样模式",
+      "options": {
+        "0": "4:4:4 无损色度",
+        "1": "4:2:0 标准压缩",
+        "2": "灰度单通道预览"
+      },
+      "toggleLabel": "编码后生成 DataURL 预览",
+      "actions": {
+        "encodeJpg": {
+          "label": "执行 encode(rawImageData, quality)"
+        },
+        "decodeJpg": {
+          "label": "执行 decode(jpegBytes)"
+        }
+      }
+    },
+    "util/pipes": {
+      "title": "高频数据格式化管道全集 (bytes / camelCaseToDash / DecimalNumber / digits)",
+      "subtitle": "输入任意原始数值、字节数或驼峰标识符，实时查看 20+ 内置 Angular 管道的转换输出。",
+      "primaryLabel": "输入字符串 (用于 camelCaseToDash / truncate)",
+      "numericLabel": "输入字节数 / 数值 (用于 bytes / DecimalNumber)",
+      "optionLabel": "优先演示管道",
+      "options": {
+        "0": "bytes (字节容量换算)",
+        "1": "camelCaseToDash (驼峰转连字符)",
+        "2": "DecimalNumber (千分位小数)",
+        "3": "digits (数字补零)"
+      },
+      "toggleLabel": "保留两位小数精度",
+      "actions": {
+        "runBytes": {
+          "label": "执行 bytes 管道转换"
+        },
+        "runDash": {
+          "label": "执行 camelCaseToDash 转换"
+        }
+      }
+    },
+    "ux/avatar": {
+      "title": "智能首字母与图像头像组件 (dui-avatar / AvatarService)",
+      "subtitle": "根据用户名自动提取中西文首字母缩写、匹配高对比度背景色板 (defaultColors)，支持圆角与徽章叠加。",
+      "primaryLabel": "用户姓名 / 显示名",
+      "primaryDefault": "张伟 (Zhang Wei)",
+      "numericLabel": "头像尺寸 (px)",
+      "optionLabel": "头像背景色预设",
+      "options": {
+        "0": "#1976D2 (深海蓝)",
+        "1": "#00897B (松石绿)",
+        "2": "#8E24AA (水晶紫)",
+        "3": "#E65100 (落日橙)",
+        "4": "#C62828 (珊瑚红)"
+      },
+      "toggleLabel": "使用圆形头像外观 (round)",
+      "actions": {
+        "nextUser": {
+          "label": "切换英文姓名示例"
+        },
+        "zhUser": {
+          "label": "切换中文姓名示例",
+          "payload": "name = \"李明轩\" -> initials \"李\""
+        }
+      }
+    },
+    "ux/iconpicker": {
+      "title": "表单图标选择器字段 (icon-picker-field)",
+      "subtitle": "在弹出式分类网格中搜索并点选图标，支持表单双向绑定与实时图标预览。",
+      "primaryLabel": "当前选定图标名",
+      "numericLabel": "选择器预览尺寸 (px)",
+      "optionLabel": "候选图标库",
+      "toggleLabel": "允许清空已选图标 (clearable)",
+      "actions": {
+        "pickIcon": {
+          "label": "选择当前高亮图标"
+        }
+      }
+    },
+    "ux/index": {
+      "title": "UX 综合扩展套件与代码编辑器 (td-code-editor / icon-picker-field / ExtUxModule)",
+      "subtitle": "集成代码编辑器组件 (ExtCodeEditorComponent) 与图标选择器的复合型 UX 扩展入口。",
+      "primaryLabel": "代码编辑器初始代码行",
+      "primaryDefault": "const wellDepth = 3850; // 单位：米 (m)",
+      "numericLabel": "编辑器字号 (fontSize px)",
+      "optionLabel": "语法高亮语言",
+      "toggleLabel": "显示行号与代码折叠槽",
+      "actions": {
+        "formatCode": {
+          "label": "格式化代码缓冲区"
+        }
+      }
+    },
+    "ux/line-style": {
+      "title": "工程绘图线型与线宽选择器 (line-style-field / line-size-field)",
+      "subtitle": "用于 CAD / GIS / 地质剖面图的矢量线型 (实线、虚线、点划线) 与像素线宽可视化选择控件。",
+      "primaryLabel": "图道曲线名称",
+      "primaryDefault": "GR 自然伽马测井曲线",
+      "numericLabel": "线条粗细 (line-size px)",
+      "optionLabel": "线型样式 (stroke-dasharray)",
+      "options": {
+        "0": "solid (实线)",
+        "1": "dashed (标准虚线 8,4)",
+        "2": "dotted (点线 2,4)",
+        "3": "dash-dot (点划线 10,4,2,4)"
+      },
+      "toggleLabel": "启用端点圆角平滑 (stroke-linecap: round)",
+      "actions": {
+        "applyDash": {
+          "label": "切换为点划线样式"
+        },
+        "thickLine": {
+          "label": "加粗线宽至 5px"
+        }
+      }
+    },
+    "ux/link-preview": {
+      "title": "超链接富媒体摘要卡片预览 (link-preview / LinkPreviewCacheService)",
+      "subtitle": "解析超链接的 OpenGraph 元数据 (标题、站点描述、缩略图标识) 并渲染富媒体预览卡片。",
+      "primaryLabel": "预览卡片标题 (og:title)",
+      "primaryDefault": "@dotos1/dui 企业级 Angular 组件库技术架构白皮书",
+      "numericLabel": "摘要最大显示字数",
+      "optionLabel": "目标站点来源",
+      "options": {
+        "0": "docs.dotos.cn · 技术文档中心",
+        "1": "git.dotos.cn · 代码仓库",
+        "2": "cloud.dotos.cn · 智能云控制台"
+      },
+      "toggleLabel": "启用 LinkPreviewCacheService 缓存复用",
+      "actions": {
+        "fetchOg": {
+          "label": "解析链接 OpenGraph 元数据"
+        }
+      }
+    },
+    "ux/multi-window": {
+      "title": "跨浏览器窗口通信与多屏协同服务 (MultiWindowService / AppWindow)",
+      "subtitle": "管理多显示器分屏子窗口注册列表 (KnownAppWindow)，支持点对点或广播消息总线通信 (MessageType)。",
+      "primaryLabel": "跨窗口广播消息正文",
+      "numericLabel": "在线协同子窗口数",
+      "optionLabel": "消息事件类型 (MessageType)",
+      "options": {
+        "0": "MESSAGE (业务数据同步)",
+        "1": "PING (心跳检测)",
+        "2": "WINDOW_GOT_FOCUS (焦点激活)",
+        "3": "CLOSE (远程关闭窗口)"
+      },
+      "toggleLabel": "自动清理失联超时的从属窗口",
+      "actions": {
+        "broadcast": {
+          "label": "向所有分屏窗口广播消息"
+        },
+        "spawnWin": {
+          "label": "注册新协同子窗口",
+          "payload": "multiWindowService.registerWindow({ id: \"win-seismic-3d\", name: \"三维地震解释屏\" })"
+        }
+      }
+    },
+    "ux/query-builder": {
+      "title": "可视化复合条件查询构建器 (query-builder)",
+      "subtitle": "通过拖拽与组合 AND / OR 逻辑组及字段比较规则，实时生成结构化查询树与 SQL / JSON 过滤表达式。",
+      "primaryLabel": "查询条件目标值",
+      "numericLabel": "深度过滤阈值 (m)",
+      "optionLabel": "逻辑组合关系 (condition)",
+      "options": {
+        "0": "AND (全部满足)",
+        "1": "OR (满足任一)"
+      },
+      "toggleLabel": "包含子查询条件组 (Nested RuleSet)",
+      "actions": {
+        "addRule": {
+          "label": "新增字段过滤规则 (Add Rule)"
+        },
+        "addGroup": {
+          "label": "新增嵌套条件组 (Add Group)"
+        }
+      }
+    },
+    "ux/windows": {
+      "title": "桌面级浮动窗口管理器与拖拽指令 (os-window / [osDraggable] / [osAppendToBody])",
+      "subtitle": "创建可自由拖拽、最小化、最大化、置顶层叠 (z-index) 与挂载至 body 的多任务浮动窗口。",
+      "primaryLabel": "当前激活浮动窗口标题",
+      "primaryDefault": "单井综合柱状图分析窗口 #01",
+      "numericLabel": "窗口坐标偏移 X (px)",
+      "optionLabel": "窗口状态控制",
+      "options": {
+        "0": "normal (标准浮动窗口)",
+        "1": "maximized (最大化铺满)",
+        "2": "minimized (最小化收起至任务栏)"
+      },
+      "toggleLabel": "挂载至 document.body ([osAppendToBody])",
+      "actions": {
+        "createWin": {
+          "label": "新建浮动窗口",
+          "payload": "windowManager.open({ title: \"新建分析窗口\", width: 480, height: 320 })"
+        },
+        "bringFront": {
+          "label": "置顶当前窗口 (bringToFront)"
+        },
+        "toggleMax": {
+          "label": "切换窗口最大化状态"
+        }
+      }
+    },
+    "_default": {
+      "title": "{{importPath}} 可交互示例工作台",
+      "subtitle": "实时调整下方组件输入参数、触发输出事件或方法调用，并同步生成可复制的 TypeScript / HTML 代码片段。",
+      "primaryLabel": "示例输入文本",
+      "primaryDefault": "{{importPath}} 实时交互演示",
+      "numericLabel": "参数数值控制",
+      "optionLabel": "预设配置模式",
+      "toggleLabel": "启用增强交互模式",
+      "actions": {
+        "invoke": {
+          "label": "触发示例交互动作"
+        },
+        "reset": {
+          "label": "重置参数状态"
+        }
+      }
+    }
+  }
+}

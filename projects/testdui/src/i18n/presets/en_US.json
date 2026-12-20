@@ -1,0 +1,1471 @@
+{
+  "PRESETS": {
+    "base/index": {
+      "title": "Runtime base class and DOM helpers workbench (Base / DOM Helpers)",
+      "subtitle": "Test the Base class lifecycle, DOM class add/remove (addClass/removeClass) and attribute-binding helpers in real time.",
+      "primaryLabel": "Target element class list",
+      "numericLabel": "Throttle interval (ms)",
+      "optionLabel": "DOM operation function",
+      "toggleLabel": "Enable automatic cleanup of event bindings (BoundOptions)",
+      "actions": {
+        "addClass": {
+          "label": "Run addClass()"
+        },
+        "attrs": {
+          "label": "Inject attributes()"
+        },
+        "emit": {
+          "label": "Trigger BaseEventArgs"
+        }
+      }
+    },
+    "common/animations": {
+      "title": "Built-in animation trigger playground (duiAnimations)",
+      "subtitle": "Switch between rotate, bounce, fade in/out, collapse and shake animation triggers in real time, and tune the duration and easing curve.",
+      "primaryLabel": "Animation preview card text",
+      "primaryDefault": "@dotos1/dui/common/animations dynamic transition preview",
+      "numericLabel": "Animation duration (ms)",
+      "optionLabel": "Animation trigger (Trigger)",
+      "toggleLabel": "Loop the animation",
+      "actions": {
+        "play": {
+          "label": "Play current animation"
+        },
+        "bounce": {
+          "label": "Trigger Bounce"
+        },
+        "collapse": {
+          "label": "Toggle Collapse state"
+        }
+      }
+    },
+    "common/backdrop": {
+      "title": "Modal backdrop interaction demo (dui-backdrop)",
+      "subtitle": "Adjust the backdrop opacity, background blur and click-through behavior dynamically, and observe the overlay and click events in real time.",
+      "primaryLabel": "Backdrop hint text",
+      "primaryDefault": "Click the backdrop area or the close button in the top-right corner to return to the main view",
+      "numericLabel": "Backdrop opacity (%)",
+      "optionLabel": "Backdrop color mode",
+      "toggleLabel": "Show backdrop (visible)",
+      "actions": {
+        "show": {
+          "label": "Open backdrop"
+        },
+        "hide": {
+          "label": "Close backdrop"
+        },
+        "click": {
+          "label": "Simulate backdrop click"
+        }
+      }
+    },
+    "common/carousel": {
+      "title": "Carousel interaction workbench (mat-carousel / mat-carousel-slide)",
+      "subtitle": "Switch carousel slides interactively, adjust the autoplay interval, indicator position and transition easing.",
+      "primaryLabel": "Current slide title",
+      "primaryDefault": "Smart oilfield digital twin visualization platform",
+      "numericLabel": "Autoplay interval (ms)",
+      "optionLabel": "Carousel theme color",
+      "toggleLabel": "Enable autoplay (autoplay)",
+      "actions": {
+        "prev": {
+          "label": "Previous (previous)"
+        },
+        "next": {
+          "label": "Next (next)"
+        },
+        "slide0": {
+          "label": "Jump to first slide"
+        }
+      }
+    },
+    "common/clickout": {
+      "title": "Outside-click detection directive ([clickOutside])",
+      "subtitle": "Click inside or outside the controlled container to verify the event capture and filtering logic of ClickOutsideDirective in real time.",
+      "primaryLabel": "Protected overlay title",
+      "primaryDefault": "Clicking anywhere outside the container triggers the clickOutside event",
+      "numericLabel": "Listener delay threshold (ms)",
+      "optionLabel": "Listened event type",
+      "toggleLabel": "Enable close on outside click ([attachOutsideOnClick])",
+      "actions": {
+        "inside": {
+          "label": "Click inside the container (does not close)"
+        },
+        "outside": {
+          "label": "Simulate click outside the container (fires the event)"
+        }
+      }
+    },
+    "common/clipboard": {
+      "title": "Clipboard copy component and directive (copy-button / [dui-clipboard] / ClipboardService)",
+      "subtitle": "Enter any text or code snippet, copy it to the system clipboard with one click via ClipboardService and see the feedback hint.",
+      "primaryLabel": "Text to copy",
+      "numericLabel": "Success hint duration (ms)",
+      "optionLabel": "Copy trigger",
+      "options": {
+        "0": "copy-button component",
+        "1": "[dui-clipboard] directive"
+      },
+      "toggleLabel": "Show Tooltip bubble after copying",
+      "actions": {
+        "copy": {
+          "label": "Copy to clipboard now"
+        },
+        "clear": {
+          "label": "Clear copy buffer"
+        }
+      }
+    },
+    "common/colorpicker--common": {
+      "title": "Color picker core and alpha channel controls (color-alpha / color-checkboard / Color)",
+      "subtitle": "Adjust the HEX, RGB and Alpha channels in real time, preview the blended color on a checkerboard transparent background and inspect the ColorEvent output.",
+      "primaryLabel": "Currently picked color (HEX)",
+      "numericLabel": "Alpha opacity (%)",
+      "optionLabel": "Color space format",
+      "toggleLabel": "Show transparent checkerboard pattern (color-checkboard)",
+      "actions": {
+        "sample1": {
+          "label": "Apply tech blue #1976D2"
+        },
+        "sample2": {
+          "label": "Apply emerald green #00897B"
+        },
+        "sample3": {
+          "label": "Apply amber orange #FB8C00"
+        }
+      }
+    },
+    "common/colorpicker--components": {
+      "title": "Multi-style color picker panel set (color-chrome / color-circle / color-sketch)",
+      "subtitle": "Switch between Chrome, Circle, Compact, Github, Swatches and other picker panel styles, with the palette and input fields linked in real time.",
+      "primaryLabel": "Primary color value (HEX)",
+      "numericLabel": "Hue angle Hue (°)",
+      "optionLabel": "Picker panel style",
+      "toggleLabel": "Disable alpha channel adjustment (disableAlpha)",
+      "actions": {
+        "chrome": {
+          "label": "Switch to Chrome pro panel"
+        },
+        "circle": {
+          "label": "Switch to Circle swatches"
+        }
+      }
+    },
+    "common/directives": {
+      "title": "DOM mount condition directive ([duiIfOnDom])",
+      "subtitle": "Toggle in real time whether the host element is mounted in the actual DOM tree, and observe how DuiIfOnDomDirective controls the template rendering lifecycle.",
+      "primaryLabel": "Controlled view content",
+      "primaryDefault": "This node is rendered by [duiIfOnDom] only after it is mounted in the actual DOM tree",
+      "numericLabel": "DOM detection polling delay (ms)",
+      "optionLabel": "Mount container strategy",
+      "options": {
+        "0": "Mount directly into the host container",
+        "1": "Deferred mount into Portal",
+        "2": "Unmount and destroy embedded view"
+      },
+      "toggleLabel": "Node mounted in DOM (isOnDom)",
+      "actions": {
+        "mount": {
+          "label": "Mount node into DOM"
+        },
+        "unmount": {
+          "label": "Remove from DOM and clean up view"
+        }
+      }
+    },
+    "common/dnd": {
+      "title": "Drag-and-drop transfer directive suite ([dndDraggable] / [dndDropzone])",
+      "subtitle": "Try out data transfer between drag sources and drop zones interactively, with the allowed dropEffect (copy/move/link) and drag-handle control.",
+      "primaryLabel": "Drag transfer payload (dndData)",
+      "numericLabel": "Drag preview offset (px)",
+      "optionLabel": "Drop effect (EffectAllowed)",
+      "toggleLabel": "Allow dragging only via handle ([dndHandle])",
+      "actions": {
+        "dragstart": {
+          "label": "Simulate dndStart drag"
+        },
+        "drop": {
+          "label": "Run dndDrop to drop onto target zone"
+        }
+      }
+    },
+    "common/dragselect": {
+      "title": "Box-select multi-selection workbench (DragSelect / boxIntersects)",
+      "subtitle": "Click or box-select multiple items in a grid of cards to test bounding-box collision detection (boxIntersects), invert selection and one-click clear.",
+      "primaryLabel": "Box-select filter selector",
+      "numericLabel": "Auto-scroll edge speed (px/frame)",
+      "optionLabel": "Selection overlay mode",
+      "options": {
+        "0": "Replace selection (Replace)",
+        "1": "Add to selection (Shift+Add)",
+        "2": "Toggle (Toggle)"
+      },
+      "toggleLabel": "Enable edge auto-scroll (autoScroll)",
+      "actions": {
+        "selectAll": {
+          "label": "Box-select all cards"
+        },
+        "invert": {
+          "label": "Invert current card selection"
+        },
+        "clear": {
+          "label": "Clear selection (clearSelection)"
+        }
+      }
+    },
+    "common/dynamic": {
+      "title": "Dynamic component host (dui-dynamic-component)",
+      "subtitle": "Instantiate child components at runtime by component type or registered alias and inject context properties.",
+      "primaryLabel": "Dynamic component input title",
+      "primaryDefault": "Business plugin card assembled dynamically at runtime",
+      "numericLabel": "Instance refresh count",
+      "optionLabel": "Target dynamic component type",
+      "toggleLabel": "Keep state snapshot on destroy and rebuild",
+      "actions": {
+        "mount": {
+          "label": "Instantiate dynamic component"
+        },
+        "update": {
+          "label": "Hot-update component input properties"
+        }
+      }
+    },
+    "common/fileupload": {
+      "title": "File drag-and-drop upload and queue management ([duiFileDrop] / FileUploader / FileItem)",
+      "subtitle": "Add simulated files to the drop upload area and watch the upload queue progress, file size validation and completion callbacks in real time.",
+      "primaryLabel": "Upload server endpoint URL",
+      "numericLabel": "Max size per file (MB)",
+      "optionLabel": "Allowed MIME type filter",
+      "options": {
+        "2": "*/* (all file types)"
+      },
+      "toggleLabel": "Start uploading automatically after drop (autoUpload)",
+      "actions": {
+        "addFile": {
+          "label": "Add simulated file to queue"
+        },
+        "uploadAll": {
+          "label": "Upload all queued files"
+        },
+        "clearQueue": {
+          "label": "Clear upload queue"
+        }
+      }
+    },
+    "common/icon": {
+      "title": "Vector and font icon component (dui-icon / FontLoaderService)",
+      "subtitle": "Switch between Material font icons and custom vector icons in real time, and adjust the icon size, color token and rotation angle dynamically.",
+      "primaryLabel": "Icon name (Icon Name)",
+      "numericLabel": "Icon size (px)",
+      "optionLabel": "Built-in featured icons",
+      "toggleLabel": "Tint with theme accent color",
+      "actions": {
+        "switchIcon": {
+          "label": "Switch to next icon"
+        },
+        "loadFont": {
+          "label": "Trigger FontLoaderService"
+        }
+      }
+    },
+    "common/icon-sprite": {
+      "title": "SVG sprite symbol icons (svg-icon-sprite / [svgIconSpriteAttr])",
+      "subtitle": "Render vector icons from an SVG Sprite symbol table by symbolId, with dynamic viewBox, stroke and fill configuration.",
+      "numericLabel": "Render size (px)",
+      "optionLabel": "Sprite symbol preset",
+      "toggleLabel": "Inherit text color via currentColor",
+      "actions": {
+        "setPath": {
+          "label": "Update Sprite path configuration"
+        },
+        "render": {
+          "label": "Redraw <svg><use xlink:href=\"...\"></svg>"
+        }
+      }
+    },
+    "common/iframe": {
+      "title": "Sandboxed iframe and safe pipe (dui-iframe / SafePipe)",
+      "subtitle": "Use SafePipe to turn an external or local document URL into a DomSanitizer-safe resource URL and preview it in a sandboxed container.",
+      "primaryLabel": "Embedded resource URL",
+      "numericLabel": "Viewport height (px)",
+      "optionLabel": "SafePipe trust level",
+      "toggleLabel": "Show loading skeleton and fullscreen button",
+      "actions": {
+        "sanitize": {
+          "label": "Run SafePipe.transform()"
+        },
+        "reload": {
+          "label": "Reload Iframe view"
+        }
+      }
+    },
+    "common/inline-svg": {
+      "title": "Inline SVG async loading directive and component ([inlineSVG] / inline-svg)",
+      "subtitle": "Fetch an SVG file asynchronously and inject it inline into the DOM tree, with cache reuse, SVG attribute overrides and symbol wrapping.",
+      "primaryLabel": "SVG resource path",
+      "numericLabel": "SVG scaled width (px)",
+      "optionLabel": "Inline injection strategy",
+      "toggleLabel": "Enable in-memory SVG cache (cacheSVG)",
+      "actions": {
+        "inject": {
+          "label": "Run inline SVG injection"
+        },
+        "symbol": {
+          "label": "Call createSymbolSvg()"
+        }
+      }
+    },
+    "common/keyboard": {
+      "title": "Global keyboard shortcut management and command binding (KeyboardShortcuts)",
+      "subtitle": "Test shortcut combination listening, the form-input focus pass-through rule (AllowIn) and shortcut conflict detection.",
+      "primaryLabel": "Currently listened shortcut combination",
+      "numericLabel": "Key chord window (ms)",
+      "optionLabel": "AllowIn scope",
+      "options": {
+        "0": "AllowIn.None (non-input elements only)"
+      },
+      "toggleLabel": "Prevent browser default shortcut behavior (preventDefault)",
+      "actions": {
+        "ctrlK": {
+          "label": "Simulate pressing Ctrl+Shift+K"
+        },
+        "ctrlS": {
+          "label": "Simulate pressing Ctrl+S to save"
+        },
+        "esc": {
+          "label": "Simulate pressing Escape to cancel"
+        }
+      }
+    },
+    "common/matcolorpicker": {
+      "title": "Material form-integrated color picker (color-picker)",
+      "subtitle": "A Material-style color picker with ControlValueAccessor two-way binding that embeds seamlessly into mat-form-field and dynamic forms.",
+      "primaryLabel": "Bound form color value",
+      "numericLabel": "Swatch grid columns",
+      "optionLabel": "Color value output format",
+      "toggleLabel": "Form control read-only/disabled state",
+      "actions": {
+        "pickPrimary": {
+          "label": "Pick deep purple #7B1FA2"
+        },
+        "pickCyan": {
+          "label": "Pick cyan blue #0097A7"
+        }
+      }
+    },
+    "common/media": {
+      "title": "Responsive media query service and directive (MediaService / [extMediaToggle])",
+      "subtitle": "Simulate different viewport width breakpoints (xs / sm / md / lg / xl) and observe how MediaService and [extMediaToggle] switch styles.",
+      "primaryLabel": "Responsive style class to toggle",
+      "numericLabel": "Simulated viewport width (px)",
+      "optionLabel": "Media query breakpoint preset",
+      "toggleLabel": "Apply extended style class automatically when the breakpoint matches",
+      "actions": {
+        "desktop": {
+          "label": "Switch to desktop viewport (1440px)"
+        },
+        "mobile": {
+          "label": "Switch to mobile viewport (375px)"
+        }
+      }
+    },
+    "common/message": {
+      "title": "Inline message banner component (dui-message / [duiMessageContainer])",
+      "subtitle": "Switch the message type, icon, title and description dynamically, and test the collapsible details and close callbacks.",
+      "primaryLabel": "Message banner body",
+      "primaryDefault": "Data sync completed: 128 wellbore trajectory records updated, no conflicts.",
+      "numericLabel": "Message padding (px)",
+      "optionLabel": "Message severity (color / icon)",
+      "options": {
+        "0": "info (information)",
+        "1": "success (operation succeeded)",
+        "2": "warning (risk warning)",
+        "3": "error (error alert)"
+      },
+      "toggleLabel": "Show action buttons and expandable details",
+      "actions": {
+        "toggle": {
+          "label": "Expand/collapse message details"
+        },
+        "close": {
+          "label": "Close current message banner"
+        }
+      }
+    },
+    "common/notifications": {
+      "title": "Unread message badge component (dui-notification-count)",
+      "subtitle": "Increase or decrease the notification count in real time, and configure the maximum limit (limit) and the horizontal/vertical badge anchor position.",
+      "primaryLabel": "Associated host module name",
+      "primaryDefault": "Live alert center",
+      "numericLabel": "Current unread notification count (count)",
+      "optionLabel": "Badge position (positionX / positionY)",
+      "options": {
+        "0": "after + above (top right)",
+        "1": "before + above (top left)",
+        "2": "after + below (bottom right)",
+        "3": "before + below (bottom left)"
+      },
+      "toggleLabel": "Show 99+ when over 99 (DEFAULT_NOTIFICATION_LIMIT)",
+      "actions": {
+        "inc": {
+          "label": "Unread +5"
+        },
+        "overflow": {
+          "label": "Set to 120 (test the limit truncation)"
+        },
+        "zero": {
+          "label": "Mark all as read (reset to zero)"
+        }
+      }
+    },
+    "common/password": {
+      "title": "Password show/hide toggle control (toggle-password)",
+      "subtitle": "Interactively test the password field's show/hide toggle button, real-time password strength evaluation and masked display.",
+      "primaryLabel": "Current password input",
+      "numericLabel": "Minimum secure length",
+      "optionLabel": "Password validation policy",
+      "options": {
+        "0": "High security (upper/lower case + digits + symbols)",
+        "1": "Standard (letters + digits)",
+        "2": "Length check only"
+      },
+      "toggleLabel": "Show plaintext password (showPassword)",
+      "actions": {
+        "toggleVis": {
+          "label": "Toggle plain/masked state"
+        },
+        "genStrong": {
+          "label": "Generate random strong password"
+        }
+      }
+    },
+    "common/perfect-scrollbar": {
+      "title": "Custom lightweight scroll container (perfect-scrollbar)",
+      "subtitle": "Test virtual-list scrollbar geometry calculation (Geometry), smooth scrolling to top/bottom and the native-scroll fallback directive.",
+      "primaryLabel": "Scroll row item prefix",
+      "primaryDefault": "Formation logging sample data segment #",
+      "numericLabel": "Total rendered rows",
+      "optionLabel": "Scroll mode",
+      "options": {
+        "0": "Custom styled scrollbar",
+        "1": "[forceNativeScrolling] native scrolling",
+        "2": "Vertical scrolling only (suppressScrollX)"
+      },
+      "toggleLabel": "Auto-hide idle scrollbar",
+      "actions": {
+        "scrollTop": {
+          "label": "Smooth scroll to top (scrollToTop)"
+        },
+        "scrollBottom": {
+          "label": "Smooth scroll to bottom (scrollToBottom)"
+        }
+      }
+    },
+    "common/popover": {
+      "title": "Floating popover card component (popover / [popoverTarget])",
+      "subtitle": "Switch the popover direction, trigger mode (click / hover) and offset spacing, and preview the popover content in real time.",
+      "primaryLabel": "Popover title and description",
+      "primaryDefault": "Node health: CPU 28% · Memory 4.2GB · Latency 11ms",
+      "numericLabel": "Popup animation duration (ms)",
+      "optionLabel": "Popup alignment",
+      "options": {
+        "0": "below (open below)",
+        "1": "above (open above)",
+        "2": "before (open to the left)",
+        "3": "after (open to the right)"
+      },
+      "toggleLabel": "Popover panel currently open (isOpen)",
+      "actions": {
+        "open": {
+          "label": "Open Popover"
+        },
+        "close": {
+          "label": "Close Popover"
+        }
+      }
+    },
+    "common/print": {
+      "title": "Local-area print directive and service (button[duiPrint] / PrintService)",
+      "subtitle": "Configure the print target DOM selector, custom print header title and extra stylesheets, and preview the structure of the partial print output.",
+      "primaryLabel": "Print report title (printTitle)",
+      "primaryDefault": "2026 annual production well pattern development metrics summary report",
+      "numericLabel": "Print page margin (mm)",
+      "optionLabel": "Paper orientation and size",
+      "options": {
+        "0": "A4 Portrait",
+        "1": "A4 Landscape",
+        "2": "A3 wide-format report"
+      },
+      "toggleLabel": "Reuse host global stylesheets (useExistingCss)",
+      "actions": {
+        "preview": {
+          "label": "Generate print preview snapshot"
+        },
+        "exportHtml": {
+          "label": "Inspect print document HTML"
+        }
+      }
+    },
+    "common/resize-element": {
+      "title": "Element drag-resize directive ([duiResizable] / [duiResizeHandle])",
+      "subtitle": "Drag the slider or click a preset size to adjust the width and height of the controlled container, and output BoundingRectangle and Edges change events in real time.",
+      "primaryLabel": "Resizable panel title",
+      "primaryDefault": "Drag the borders or the slider to resize the container dynamically",
+      "numericLabel": "Current panel width (px)",
+      "optionLabel": "Active resize edges (Edges)",
+      "options": {
+        "0": "right + bottom (bottom-right corner)",
+        "1": "all (all four edges)",
+        "2": "right only (horizontal stretch only)",
+        "3": "bottom only (vertical stretch only)"
+      },
+      "toggleLabel": "Show grid snap guides",
+      "actions": {
+        "compact": {
+          "label": "Set compact size (240×140)"
+        },
+        "wide": {
+          "label": "Set widescreen size (520×220)"
+        }
+      }
+    },
+    "common/screenfull": {
+      "title": "Browser fullscreen control service (ScreenfullService)",
+      "subtitle": "Call ScreenfullService to make the page or a given workspace container enter/exit fullscreen mode.",
+      "primaryLabel": "Target fullscreen container selector",
+      "numericLabel": "Fullscreen transition delay (ms)",
+      "optionLabel": "Fullscreen action",
+      "options": {
+        "0": "toggle() toggle fullscreen",
+        "1": "request() request fullscreen",
+        "2": "exit() exit fullscreen"
+      },
+      "toggleLabel": "Simulate being in fullscreen immersive state (isFullscreen)",
+      "actions": {
+        "toggleFs": {
+          "label": "Run ScreenfullService.toggle()"
+        },
+        "exitFs": {
+          "label": "Exit fullscreen mode"
+        }
+      }
+    },
+    "common/scrollbar": {
+      "title": "Responsive virtual and custom scrollbar component (ng-scrollbar)",
+      "subtitle": "Configure the scrollbar track appearance, visibility policy, asynchronous size-change detection (AsyncDetection) and position jumps.",
+      "primaryLabel": "Viewport content label",
+      "primaryDefault": "High-density data stream log monitoring window",
+      "numericLabel": "Scroll track thickness (px)",
+      "optionLabel": "Scrollbar display timing (visibility)",
+      "options": {
+        "0": "hover (show on hover)",
+        "1": "always (always visible)",
+        "2": "native (native look)"
+      },
+      "toggleLabel": "Enable async size detection of the external viewport ([asyncDetection])",
+      "actions": {
+        "scrollToTop": {
+          "label": "Scroll to first row"
+        },
+        "scrollToEnd": {
+          "label": "Scroll to last log"
+        }
+      }
+    },
+    "common/stop-propagation": {
+      "title": "DOM event bubbling interception directive ([duiStopPropagation] / [duiStopDropPropagation])",
+      "subtitle": "Click the inner button to test event bubbling interception, and compare how the parent container responds with [duiStopPropagation] on and off.",
+      "primaryLabel": "Inner controlled button text",
+      "primaryDefault": "Click me ([duiStopPropagation] attached)",
+      "numericLabel": "Intercepted bubble count",
+      "optionLabel": "Intercepted event type",
+      "toggleLabel": "Enable event bubbling interception (stopPropagation)",
+      "actions": {
+        "innerClick": {
+          "label": "Click inner button (test interception)"
+        },
+        "outerClick": {
+          "label": "Click outer parent container directly"
+        }
+      }
+    },
+    "common/trigger": {
+      "title": "Popup trigger bridge contract (TriggerPopup)",
+      "subtitle": "Manage open/close state synchronization and focus restoration between a trigger button and its target popup panel (Popup / Menu / Dialog).",
+      "primaryLabel": "Associated popup panel ID",
+      "numericLabel": "Trigger debounce delay (ms)",
+      "optionLabel": "Trigger interaction mode",
+      "options": {
+        "0": "click toggle",
+        "1": "mouseenter open on hover",
+        "2": "focus open on focus"
+      },
+      "toggleLabel": "Trigger is currently active (active)",
+      "actions": {
+        "triggerOpen": {
+          "label": "Trigger TriggerPopup.open()"
+        },
+        "triggerClose": {
+          "label": "Trigger TriggerPopup.close()"
+        }
+      }
+    },
+    "core/angular2parse": {
+      "title": "Angular expression lexer and parser (angular2parse / _ParseAST)",
+      "subtitle": "Enter any dynamic binding expression to parse the lexical token stream and AST nodes in real time and evaluate it against a context object.",
+      "primaryLabel": "Expression to parse (Expression)",
+      "primaryDefault": "user.role === \"admin\" && metrics.count > 10 ? \"Authorized\" : \"Restricted\"",
+      "numericLabel": "Context variable metrics.count",
+      "optionLabel": "AST parse mode",
+      "options": {
+        "0": "parseBinding (property binding)",
+        "1": "parseAction (event action)",
+        "2": "parseInterpolation (interpolation expression)",
+        "3": "lex (lexical tokenization)"
+      },
+      "toggleLabel": "Set context user.role to \"admin\"",
+      "actions": {
+        "parse": {
+          "label": "Parse expression AST"
+        },
+        "eval": {
+          "label": "Evaluate against current context"
+        }
+      }
+    },
+    "core/animation": {
+      "title": "Material standard animation curves and duration constants (AnimationCurves / AnimationDurations)",
+      "subtitle": "Compare the motion trajectories of the standard easing curves (STANDARD_CURVE / DECELERATION_CURVE / ACCELERATION_CURVE / SHARP_CURVE).",
+      "primaryLabel": "Motion slider label",
+      "primaryDefault": "AnimationCurves easing trajectory live comparison",
+      "numericLabel": "Transition duration (ms)",
+      "optionLabel": "AnimationCurves preset curve",
+      "toggleLabel": "Use COMPLEX transition duration (375ms)",
+      "actions": {
+        "runCurve": {
+          "label": "Trigger easing trajectory comparison"
+        }
+      }
+    },
+    "core/auth": {
+      "title": "Unified identity authentication and route guard services (AuthService / AuthGuard / AuthBearerInterceptor)",
+      "subtitle": "Simulate user login token issuance, SSO role permission validation (AuthGuardSsoRoleService) and automatic Bearer header injection.",
+      "primaryLabel": "Current login username / role",
+      "numericLabel": "Token remaining validity (minutes)",
+      "optionLabel": "Route guard validation policy",
+      "options": {
+        "0": "AuthenticatedGuard (logged-in check)",
+        "1": "AuthGuardSsoRoleService (SSO role check)",
+        "2": "AuthBearerInterceptor (inject Authorization header)"
+      },
+      "toggleLabel": "Current session is authenticated (isAuthenticated)",
+      "actions": {
+        "login": {
+          "label": "Issue simulated JWT token"
+        },
+        "checkGuard": {
+          "label": "Run AuthGuard.canActivate()"
+        },
+        "logout": {
+          "label": "Sign out current session token"
+        }
+      }
+    },
+    "core/auth--lock": {
+      "title": "Idle session lock screen protection component (lock-dialog / LockscreenSaverModule)",
+      "subtitle": "Simulate automatic lock on session timeout, unlocking the workbench with a passcode and USER_STATUS_CODES state transitions.",
+      "primaryLabel": "Unlock passcode",
+      "numericLabel": "Idle auto-lock threshold (seconds)",
+      "optionLabel": "User session status code (USER_STATUS_CODES)",
+      "options": {
+        "0": "ACTIVE (online)",
+        "1": "IDLE (idle waiting)",
+        "2": "LOCKED (screen locked)",
+        "3": "EXPIRED (credential expired)"
+      },
+      "toggleLabel": "Currently in lock screen protection",
+      "actions": {
+        "lockNow": {
+          "label": "Lock workbench now (LockscreenDialog)"
+        },
+        "unlock": {
+          "label": "Verify passcode and unlock"
+        }
+      }
+    },
+    "core/behaviors": {
+      "title": "Component common behavior Mixin composer (mixinDisabled / mixinControlValueAccessor)",
+      "subtitle": "Use TypeScript Mixin factories to quickly mix the disabled state, disableRipple ripple control and form value accessor capability into custom components.",
+      "primaryLabel": "Mixed-in component instance value (value)",
+      "numericLabel": "Change detection trigger count",
+      "optionLabel": "Composed Mixin capabilities",
+      "toggleLabel": "Disable component interaction (disabled = true)",
+      "actions": {
+        "writeVal": {
+          "label": "Call writeValue()"
+        },
+        "toggleDis": {
+          "label": "Toggle disabled mixin property"
+        }
+      }
+    },
+    "core/cache": {
+      "title": "In-memory object collection and key-value cache management (Collection / MixedCollection / BaseObject)",
+      "subtitle": "Add, remove, update and query entries in an in-memory Collection interactively, and test index lookup, custom sorting and eviction policies.",
+      "primaryLabel": "Cache key / value (Key=Value)",
+      "numericLabel": "Collection capacity limit",
+      "optionLabel": "Collection operation method",
+      "toggleLabel": "Allow overwriting cache keys with the same name (allowFunctions)",
+      "actions": {
+        "putCache": {
+          "label": "Write cache entry (add)"
+        },
+        "sortCache": {
+          "label": "Sort collection lexicographically"
+        },
+        "clearCache": {
+          "label": "Clear in-memory collection (clear)"
+        }
+      }
+    },
+    "core/color": {
+      "title": "Color math and lightness conversion engine (Color / clamp01 / boundAlpha)",
+      "subtitle": "Use the Color class to convert between RGB/HSL/HSV/HEX, compute perceived brightness (getBrightness / isDark) and blend colors.",
+      "primaryLabel": "Input source color value",
+      "numericLabel": "Lightness adjustment percentage (%)",
+      "optionLabel": "Color conversion algorithm",
+      "options": {
+        "0": "lighten(amount) lighten",
+        "1": "darken(amount) darken",
+        "2": "saturate(amount) saturate",
+        "3": "spin(deg) hue rotation",
+        "4": "complement() complementary color"
+      },
+      "toggleLabel": "Normalize Alpha to [0, 1] (boundAlpha)",
+      "actions": {
+        "lighten": {
+          "label": "Run Color.lighten(15)"
+        },
+        "darken": {
+          "label": "Run Color.darken(15)"
+        },
+        "complement": {
+          "label": "Compute complementary color (complement)"
+        }
+      }
+    },
+    "core/config": {
+      "title": "Multi-source app configuration loading and merging service (ConfigService / ConfigMergeLoader)",
+      "subtitle": "Demonstrate the deep merge of static default configuration with remote HTTP configuration (ConfigHttpLoader), path-based reads and runtime hot changes.",
+      "primaryLabel": "Configuration query path (Key Path)",
+      "numericLabel": "HTTP request timeout (ms)",
+      "optionLabel": "Loader type (ConfigLoader)",
+      "options": {
+        "0": "ConfigMergeLoader (multi-source merge)",
+        "1": "ConfigHttpLoader (remote JSON)",
+        "2": "ConfigStaticLoader (inline object)"
+      },
+      "toggleLabel": "Enable strict configuration validation for production",
+      "actions": {
+        "getCfg": {
+          "label": "Read configuration item getSettings()"
+        },
+        "mergeCfg": {
+          "label": "Merge runtime override configuration"
+        }
+      }
+    },
+    "core/cookie": {
+      "title": "Browser cookie serialization and storage management (Cookie / CookieStorage / CookieSerializer)",
+      "subtitle": "Visually set, read, serialize and clear browser cookie key-values with expiry and path scope.",
+      "primaryLabel": "Cookie key-value pair",
+      "numericLabel": "Expiry (expires, in days)",
+      "optionLabel": "SameSite security policy",
+      "toggleLabel": "Enable automatic JSON serialization (CookieSerializer)",
+      "actions": {
+        "setCookie": {
+          "label": "Write Cookie.set()"
+        },
+        "getCookie": {
+          "label": "Read Cookie.getAll()"
+        },
+        "delCookie": {
+          "label": "Delete specified Cookie"
+        }
+      }
+    },
+    "core/crypt": {
+      "title": "Front-end encoding and hash digest service (base64 / crypt / encrypt)",
+      "subtitle": "Enter any plaintext string to compute the Base64 encode/decode result and the MD5/SHA hash digest signature in real time.",
+      "primaryLabel": "Plaintext to encode/encrypt",
+      "numericLabel": "Key iteration rounds",
+      "optionLabel": "Algorithm mode",
+      "options": {
+        "1": "crypt.strToHex hex encoding",
+        "2": "encrypt hash digest generation"
+      },
+      "toggleLabel": "Output uppercase hex signature",
+      "actions": {
+        "encode64": {
+          "label": "Run base64.encode()"
+        },
+        "decode64": {
+          "label": "Run base64.decode()"
+        },
+        "hash": {
+          "label": "Generate encrypted digest signature"
+        }
+      }
+    },
+    "core/decorators": {
+      "title": "Property decorators and input type coercion (coerceBoolean / coerceNumber / coerceCssPixelValue)",
+      "subtitle": "Test the utility functions that automatically convert Angular component input property types, safely turning strings/empty values into booleans, numbers, CSS pixel values or arrays.",
+      "primaryLabel": "Raw input string value",
+      "numericLabel": "Fallback default number (fallback)",
+      "optionLabel": "Coercion function (Coercion Utility)",
+      "toggleLabel": "Mark property as enumerable (@enumerable(true))",
+      "actions": {
+        "pixel": {
+          "label": "Convert to CSS pixel value"
+        },
+        "bool": {
+          "label": "Convert to boolean"
+        },
+        "array": {
+          "label": "Convert to string array"
+        }
+      }
+    },
+    "core/dynamic": {
+      "title": "Dynamic component mounting and safe URL pipe (dui-dynamic / SafeurlPipe)",
+      "subtitle": "Combine DynamicComponent and SafeurlPipe to render runtime components and trusted external resources dynamically.",
+      "primaryLabel": "Dynamic template/resource identifier",
+      "numericLabel": "Component input refresh interval (seconds)",
+      "optionLabel": "Mount mode",
+      "options": {
+        "0": "DynamicComponent component host",
+        "1": "SafeurlPipe resource sanitization"
+      },
+      "toggleLabel": "Destroy the old instance automatically when switching components",
+      "actions": {
+        "renderDyn": {
+          "label": "Mount dui-dynamic component"
+        },
+        "safeUrl": {
+          "label": "Convert safe URL"
+        }
+      }
+    },
+    "core/form": {
+      "title": "Low-level form model mapping and deep-clone utilities (assignModelValue / assignFieldValue / clone)",
+      "subtitle": "Demonstrate two-way path assignment, clearing and deep cloning between complex nested JSON data models and a reactive FormGroup control tree.",
+      "primaryLabel": "Model property path (Property Path)",
+      "numericLabel": "Target value to assign",
+      "optionLabel": "Low-level form operation function",
+      "toggleLabel": "Broadcast value change after assignment (emitEvent)",
+      "actions": {
+        "assign": {
+          "label": "Run assignModelValue()"
+        },
+        "clone": {
+          "label": "Run deep clone clone()"
+        },
+        "clearCtrl": {
+          "label": "Run clearControl()"
+        }
+      }
+    },
+    "core/index": {
+      "title": "Core runtime base class, focus monitoring and text direction directives (ComponentBase / [cdkMonitorElementFocus] / [dir])",
+      "subtitle": "Try the ComponentBase auto-unsubscribe base class, focus origin detection (mouse / keyboard / touch) and the LTR/RTL bidirectional text layout directive.",
+      "primaryLabel": "Bidirectional layout preview text",
+      "primaryDefault": "DotOS Core Runtime Infrastructure",
+      "numericLabel": "CSS transform offset X (px)",
+      "optionLabel": "Text layout direction ([dir])",
+      "options": {
+        "0": "ltr (left to right)",
+        "1": "rtl (right to left)"
+      },
+      "toggleLabel": "Enable subtree focus monitoring ([cdkMonitorSubtreeFocus])",
+      "actions": {
+        "transform": {
+          "label": "Call applyCssTransform()"
+        },
+        "flipDir": {
+          "label": "Toggle LTR / RTL direction"
+        }
+      }
+    },
+    "core/media": {
+      "title": "Core viewport breakpoint and device orientation service (MediaService / MediaBreakpoints / MediaOrientation)",
+      "subtitle": "Query the MediaBreakpoints responsive breakpoint table and the screen orientation (LANDSCAPE / PORTRAIT) in real time.",
+      "primaryLabel": "Current media query expression",
+      "numericLabel": "Current simulated window width (px)",
+      "optionLabel": "Screen orientation (MediaOrientation)",
+      "options": {
+        "0": "MediaOrientation.LANDSCAPE (landscape)",
+        "1": "MediaOrientation.PORTRAIT (portrait)"
+      },
+      "toggleLabel": "Subscribe to the live window resize notification stream",
+      "actions": {
+        "checkBp": {
+          "label": "Detect current Media breakpoint"
+        },
+        "orient": {
+          "label": "Toggle landscape/portrait simulation"
+        }
+      }
+    },
+    "core/meta": {
+      "title": "Page SEO and head Meta tag management service (MetaService / MetaGuard)",
+      "subtitle": "Dynamically update the browser document.title, OpenGraph properties and page description tags according to the currently active route configuration.",
+      "primaryLabel": "Page title (pageTitle)",
+      "primaryDefault": "Interactive component workbench - DotOS DUI Documentation Center",
+      "numericLabel": "Meta key-value count",
+      "optionLabel": "MetaService operation",
+      "toggleLabel": "Append application name suffix automatically (applicationName)",
+      "actions": {
+        "setTitle": {
+          "label": "Update page Title"
+        },
+        "setOg": {
+          "label": "Write OpenGraph Meta tags"
+        }
+      }
+    },
+    "core/mobx": {
+      "title": "MobX reactive state auto-tracking directives ([mobxAutorun] / [mobxReaction] / computed)",
+      "subtitle": "Trigger an @action to change observable state, and watch @computed derived properties recompute and the [mobxAutorun] view refresh on demand.",
+      "primaryLabel": "Observable state name",
+      "numericLabel": "Current Observable counter value",
+      "optionLabel": "Reactive directive mode",
+      "options": {
+        "0": "[mobxAutorun] auto-tracked re-render",
+        "1": "[mobxReaction] watch a specific derived value",
+        "2": "@computed cached computed property"
+      },
+      "toggleLabel": "Enable change detection performance logging",
+      "actions": {
+        "incAction": {
+          "label": "Run @action to increment state"
+        },
+        "reaction": {
+          "label": "Trigger mobxReaction side effect"
+        }
+      }
+    },
+    "core/position": {
+      "title": "2D coordinate positioning and grid snapping computation (IPoint / IPositionState / defaultGrid)",
+      "subtitle": "Adjust the anchor point (x, y) coordinates and grid snap step (defaultGrid), and preview the coordinate correction under the boundary constraint (defaultBound) in real time.",
+      "primaryLabel": "Positioning anchor identifier",
+      "numericLabel": "Grid snap step (px)",
+      "optionLabel": "Positioning alignment reference",
+      "options": {
+        "0": "top-left (top-left origin)",
+        "1": "center (center aligned)",
+        "2": "bottom-right (bottom-right aligned)"
+      },
+      "toggleLabel": "Enable container boundary overflow constraint (defaultBound)",
+      "actions": {
+        "snapGrid": {
+          "label": "Run grid coordinate alignment"
+        },
+        "resetPos": {
+          "label": "Reset coordinates to origin (0, 0)"
+        }
+      }
+    },
+    "core/services": {
+      "title": "Common base services and dynamic component resolver (DynamicComponentResolver / DynamicComponentMapper)",
+      "subtitle": "Register and resolve dynamic component factories by string type name, and manage service instances shared across modules.",
+      "primaryLabel": "Register component alias (Alias)",
+      "numericLabel": "Registered mapping table capacity",
+      "optionLabel": "Resolver operation",
+      "toggleLabel": "Cache resolved component factory references",
+      "actions": {
+        "register": {
+          "label": "Register component mapping"
+        },
+        "resolve": {
+          "label": "Resolve component type by name"
+        }
+      }
+    },
+    "core/storage": {
+      "title": "Namespaced local storage service (LocalStorageService)",
+      "subtitle": "Read and write localStorage / sessionStorage safely under a unified prefix namespace, with change event broadcasting (ILocalStorageEvent).",
+      "primaryLabel": "Storage key name (Storage Key)",
+      "numericLabel": "Stored key-value pair count",
+      "optionLabel": "Underlying storage engine (storageType)",
+      "options": {
+        "0": "localStorage (persistent storage)",
+        "1": "sessionStorage (session-level storage)"
+      },
+      "toggleLabel": "Notify across components on write/delete (INotifyOptions)",
+      "actions": {
+        "setItem": {
+          "label": "Run localStorageService.set()"
+        },
+        "keys": {
+          "label": "List all keys in the current namespace"
+        },
+        "clearAll": {
+          "label": "Clear stored items under the current prefix"
+        }
+      }
+    },
+    "form/card": {
+      "title": "Form group card container (form-card)",
+      "subtitle": "Gather complex form fields by business module into a collapsible card container with a title, subtitle and header action area.",
+      "primaryLabel": "Form card title",
+      "primaryDefault": "Drilling engineering basic parameter configuration",
+      "numericLabel": "Form field columns in the card",
+      "optionLabel": "Card elevation shadow level",
+      "options": {
+        "0": "outlined (outlined card)",
+        "1": "elevation-1 (light shadow)",
+        "2": "elevation-4 (floating shadow)"
+      },
+      "toggleLabel": "Allow collapsing form group content",
+      "actions": {
+        "validateCard": {
+          "label": "Validate current group card fields"
+        },
+        "resetCard": {
+          "label": "Reset group card defaults"
+        }
+      }
+    },
+    "form/date": {
+      "title": "Date form field component (date-field)",
+      "subtitle": "A date input control with format mask, minimum/maximum date range limits and two-way model binding.",
+      "primaryLabel": "Currently selected date value",
+      "numericLabel": "Selectable year span",
+      "optionLabel": "Date display format",
+      "options": {
+        "3": "YYYY-MM-DD"
+      },
+      "toggleLabel": "Enable date range required validation (required)",
+      "actions": {
+        "today": {
+          "label": "Set to today's date"
+        },
+        "nextMonth": {
+          "label": "Postpone by 30 days"
+        }
+      }
+    },
+    "form/date--adapter": {
+      "title": "Datetime adapter abstraction and native implementation (DatetimeAdapter / NativeDatetimeAdapter)",
+      "subtitle": "Use DatetimeAdapter for date arithmetic, year/month/day/hour/minute/second extraction, ISO8601 parsing and localized formatting.",
+      "primaryLabel": "Enter an ISO datetime string",
+      "numericLabel": "Add/subtract day offset (addCalendarDays)",
+      "optionLabel": "MAT_NATIVE_DATETIME_FORMATS format item",
+      "toggleLabel": "Output in 24-hour format",
+      "actions": {
+        "formatDate": {
+          "label": "Call adapter.format()"
+        },
+        "addDays": {
+          "label": "Run addCalendarDays(+7)"
+        }
+      }
+    },
+    "form/date--moment": {
+      "title": "Moment.js datetime adapter (MomentDatetimeAdapter / MatMomentDatetimeModule)",
+      "subtitle": "Provides strict-mode date parsing, multilingual timezone formatting and custom MAT_MOMENT_DATETIME_FORMATS based on Moment.js.",
+      "primaryLabel": "Moment format template",
+      "numericLabel": "UTC timezone offset (hours)",
+      "optionLabel": "Active locale (Locale)",
+      "options": {
+        "0": "zh-cn (Simplified Chinese)",
+        "2": "ja (Japanese)"
+      },
+      "toggleLabel": "Enable strict-mode parsing (useStrict)",
+      "actions": {
+        "momentFmt": {
+          "label": "Format current time with template"
+        },
+        "switchLocale": {
+          "label": "Switch Moment locale pack"
+        }
+      }
+    },
+    "form/date--picker": {
+      "title": "Calendar and clock dial datetime picker (mat-datetimepicker / mat-clock)",
+      "subtitle": "Supports single date selection, linked date and time, a minute-step dial (CLOCK_TICK_RADIUS) and start/end range selection.",
+      "primaryLabel": "Currently selected datetime",
+      "numericLabel": "Clock minute step interval (minuteInterval)",
+      "optionLabel": "Picker mode (type)",
+      "options": {
+        "0": "datetime (date + time dial)",
+        "1": "date (calendar only)",
+        "2": "time (clock dial only)",
+        "3": "month (month selection)"
+      },
+      "toggleLabel": "Open calendar panel in popup mode",
+      "actions": {
+        "openPicker": {
+          "label": "Open datetime picker"
+        },
+        "selectHour": {
+          "label": "Set dial to 16:45"
+        }
+      }
+    },
+    "form/range": {
+      "title": "Numeric range and date range form controls (number-range-field / date-range-field)",
+      "subtitle": "Two-way bind a { begin, end } range structure, with automatic lower <= upper bound validation and isRangeValue type-guard checks.",
+      "primaryLabel": "Range field label",
+      "primaryDefault": "Well depth measurement interval (m)",
+      "numericLabel": "Range upper limit (end)",
+      "optionLabel": "Range control type",
+      "options": {
+        "0": "number-range-field (numeric range)",
+        "1": "date-range-field (date range)"
+      },
+      "toggleLabel": "Swap inverted start/end bounds automatically",
+      "actions": {
+        "checkRange": {
+          "label": "Validate isRangeValue(val)"
+        },
+        "widenRange": {
+          "label": "Expand range to [1000, 4500]"
+        }
+      }
+    },
+    "form/toggle-select": {
+      "title": "Segmented toggle header component (toggle-header / toggle-option)",
+      "subtitle": "Quickly switch single/multi-select filters as pill-style segmented buttons or a tab bar, with horizontal overflow scroll buttons.",
+      "primaryLabel": "Currently selected item identifier",
+      "numericLabel": "Segment option spacing (px)",
+      "optionLabel": "ToggleHeader appearance mode (appearance)",
+      "options": {
+        "0": "realtime-telemetry (real-time telemetry)",
+        "1": "history-trend (historical trend)",
+        "2": "alarm-log (alarm log)",
+        "3": "device-topology (topology view)"
+      },
+      "toggleLabel": "Show horizontal scroll arrows on both sides",
+      "actions": {
+        "selectNext": {
+          "label": "Switch to next segment"
+        },
+        "scrollRight": {
+          "label": "Scroll option bar horizontally"
+        }
+      }
+    },
+    "net/index": {
+      "title": "HTTP interceptor chain and global request loading indicator (http-loader / CacheInterceptor / HeaderInterceptor)",
+      "subtitle": "Simulate sending HTTP requests and observe HeaderInterceptor injecting the auth header, CacheInterceptor cache hits and the HttpLoaderComponent progress bar working together.",
+      "primaryLabel": "Simulated request API path",
+      "numericLabel": "Simulated network round-trip time (ms)",
+      "optionLabel": "Active interceptor node",
+      "options": {
+        "0": "HeaderInterceptor (inject request header)",
+        "1": "CacheInterceptor (GET response cache)",
+        "2": "ErrorInterceptor (unified error conversion)"
+      },
+      "toggleLabel": "Show top http-loader progress bar",
+      "actions": {
+        "sendReq": {
+          "label": "Send simulated HTTP request"
+        },
+        "hitCache": {
+          "label": "Trigger CacheInterceptor cache hit"
+        },
+        "simError": {
+          "label": "Simulate a 503 error and trigger ErrorInterceptor"
+        }
+      }
+    },
+    "ui/color-button": {
+      "title": "Popup color picker button (colorpicker-button)",
+      "subtitle": "Combine a compact color indicator button with a popup palette, suited to toolbar font color, background fill and layer coloring.",
+      "primaryLabel": "Button's currently bound color value",
+      "numericLabel": "Swatch preview corner radius (px)",
+      "optionLabel": "Preset palette theme",
+      "options": {
+        "0": "#E53935 (vermilion)",
+        "1": "#1E88E5 (sea blue)",
+        "2": "#43A047 (emerald)",
+        "3": "#FB8C00 (bright orange)",
+        "4": "#8E24AA (violet)"
+      },
+      "toggleLabel": "Show HEX color value text label",
+      "actions": {
+        "pickColor": {
+          "label": "Open palette and switch color"
+        }
+      }
+    },
+    "ui/toolbar": {
+      "title": "Application toolbar and flexible spacing layout (dui-toolbar / tbspacer / tbfill / divider)",
+      "subtitle": "Combine toolbar action buttons, fixed spacing (tbspacer), flexible filler (tbfill) and vertical dividers (divider) to build a desktop-grade toolbar.",
+      "primaryLabel": "Toolbar title text",
+      "primaryDefault": "Seismic section interpretation workbench v2.4",
+      "numericLabel": "Toolbar button spacing (px)",
+      "optionLabel": "Toolbar theme color (color)",
+      "options": {
+        "2": "default (light gray surface)",
+        "3": "dark (dark immersive)"
+      },
+      "toggleLabel": "Enable tbfill flexible right-aligned action area",
+      "actions": {
+        "clickTool": {
+          "label": "Click toolbar \"Save workspace\"",
+          "payload": "toolbar.itemClick({ id: \"save\", text: \"Save workspace\" })"
+        },
+        "toggleDiv": {
+          "label": "Insert/remove divider"
+        }
+      }
+    },
+    "util/index": {
+      "title": "Common utility functions, Base64 and object diff (util / Base64 / Change)",
+      "subtitle": "Test shallow/deep comparison, object property change set computation (ChangeItem / ChangeType), UUID generation and user activity monitoring (ActivityService) in real time.",
+      "primaryLabel": "Enter test string / JSON",
+      "numericLabel": "Idle inactivity detection threshold (seconds)",
+      "optionLabel": "Utility capability mode",
+      "options": {
+        "0": "Base64 encode/decode",
+        "1": "Object ChangeDiff comparison",
+        "2": "ActivityService activity state tracking"
+      },
+      "toggleLabel": "Ignore whitespace differences",
+      "actions": {
+        "diffObj": {
+          "label": "Compute object property differences (Change)"
+        },
+        "activity": {
+          "label": "Reset ActivityService timer"
+        }
+      }
+    },
+    "util/jpeg": {
+      "title": "Pure TypeScript JPEG image codec (encode / decode)",
+      "subtitle": "Encode an RGBA pixel matrix directly into a JPEG binary stream in the browser, or decode the JPEG header width, height and color channel information.",
+      "primaryLabel": "Test image color block description",
+      "primaryDefault": "64×64 gradient test color chart (RGBA Raw Buffer)",
+      "numericLabel": "JPEG compression quality (Quality 1-100)",
+      "optionLabel": "Pixel sampling mode",
+      "options": {
+        "0": "4:4:4 lossless chroma",
+        "1": "4:2:0 standard compression",
+        "2": "Grayscale single-channel preview"
+      },
+      "toggleLabel": "Generate DataURL preview after encoding",
+      "actions": {
+        "encodeJpg": {
+          "label": "Run encode(rawImageData, quality)"
+        },
+        "decodeJpg": {
+          "label": "Run decode(jpegBytes)"
+        }
+      }
+    },
+    "util/pipes": {
+      "title": "Complete set of high-frequency data formatting pipes (bytes / camelCaseToDash / DecimalNumber / digits)",
+      "subtitle": "Enter any raw number, byte count or camelCase identifier and view the output of 20+ built-in Angular pipes in real time.",
+      "primaryLabel": "Input string (for camelCaseToDash / truncate)",
+      "numericLabel": "Input byte count / number (for bytes / DecimalNumber)",
+      "optionLabel": "Featured pipe to demo",
+      "options": {
+        "0": "bytes (byte size conversion)",
+        "1": "camelCaseToDash (camelCase to kebab-case)",
+        "2": "DecimalNumber (thousands separators and decimals)",
+        "3": "digits (zero-pad numbers)"
+      },
+      "toggleLabel": "Keep two decimal places",
+      "actions": {
+        "runBytes": {
+          "label": "Run bytes pipe conversion"
+        },
+        "runDash": {
+          "label": "Run camelCaseToDash conversion"
+        }
+      }
+    },
+    "ux/avatar": {
+      "title": "Smart initials and image avatar component (dui-avatar / AvatarService)",
+      "subtitle": "Automatically extract Chinese and Western initials from a user name and match a high-contrast background palette (defaultColors), with rounded shape and badge overlay support.",
+      "primaryLabel": "User name / display name",
+      "primaryDefault": "Zhang Wei",
+      "numericLabel": "Avatar size (px)",
+      "optionLabel": "Avatar background color preset",
+      "options": {
+        "0": "#1976D2 (deep sea blue)",
+        "1": "#00897B (turquoise green)",
+        "2": "#8E24AA (crystal purple)",
+        "3": "#E65100 (sunset orange)",
+        "4": "#C62828 (coral red)"
+      },
+      "toggleLabel": "Use round avatar style (round)",
+      "actions": {
+        "nextUser": {
+          "label": "Switch to English name example"
+        },
+        "zhUser": {
+          "label": "Switch to Chinese name example",
+          "payload": "name = \"李明轩\" -> initials \"李\""
+        }
+      }
+    },
+    "ux/iconpicker": {
+      "title": "Form icon picker field (icon-picker-field)",
+      "subtitle": "Search and pick icons in a popup categorized grid, with two-way form binding and live icon preview.",
+      "primaryLabel": "Currently selected icon name",
+      "numericLabel": "Picker preview size (px)",
+      "optionLabel": "Candidate icon library",
+      "toggleLabel": "Allow clearing the selected icon (clearable)",
+      "actions": {
+        "pickIcon": {
+          "label": "Select currently highlighted icon"
+        }
+      }
+    },
+    "ux/index": {
+      "title": "UX extension suite and code editor (td-code-editor / icon-picker-field / ExtUxModule)",
+      "subtitle": "A composite UX extension entry that integrates the code editor component (ExtCodeEditorComponent) and the icon picker.",
+      "primaryLabel": "Editor initial code line",
+      "primaryDefault": "const wellDepth = 3850; // unit: meters (m)",
+      "numericLabel": "Editor font size (fontSize px)",
+      "optionLabel": "Syntax highlighting language",
+      "toggleLabel": "Show line numbers and code folding gutter",
+      "actions": {
+        "formatCode": {
+          "label": "Format code buffer"
+        }
+      }
+    },
+    "ux/line-style": {
+      "title": "Engineering drawing line style and width selector (line-style-field / line-size-field)",
+      "subtitle": "A visual selector for vector line styles (solid, dashed, dash-dot) and pixel line widths for CAD / GIS / geological section drawings.",
+      "primaryLabel": "Track curve name",
+      "primaryDefault": "GR natural gamma ray log curve",
+      "numericLabel": "Line thickness (line-size px)",
+      "optionLabel": "Line style (stroke-dasharray)",
+      "options": {
+        "0": "solid (solid line)",
+        "1": "dashed (standard dashed 8,4)",
+        "2": "dotted (dotted 2,4)",
+        "3": "dash-dot (dash-dot 10,4,2,4)"
+      },
+      "toggleLabel": "Enable rounded line caps (stroke-linecap: round)",
+      "actions": {
+        "applyDash": {
+          "label": "Switch to dash-dot style"
+        },
+        "thickLine": {
+          "label": "Increase line width to 5px"
+        }
+      }
+    },
+    "ux/link-preview": {
+      "title": "Hyperlink rich-media summary card preview (link-preview / LinkPreviewCacheService)",
+      "subtitle": "Parse a hyperlink's OpenGraph metadata (title, site description, thumbnail identifier) and render a rich-media preview card.",
+      "primaryLabel": "Preview card title (og:title)",
+      "primaryDefault": "@dotos1/dui enterprise Angular component library technical architecture white paper",
+      "numericLabel": "Maximum summary characters displayed",
+      "optionLabel": "Target site source",
+      "options": {
+        "0": "docs.dotos.cn · Technical documentation center",
+        "1": "git.dotos.cn · Code repository",
+        "2": "cloud.dotos.cn · Smart cloud console"
+      },
+      "toggleLabel": "Enable LinkPreviewCacheService cache reuse",
+      "actions": {
+        "fetchOg": {
+          "label": "Parse link OpenGraph metadata"
+        }
+      }
+    },
+    "ux/multi-window": {
+      "title": "Cross-browser-window communication and multi-screen collaboration service (MultiWindowService / AppWindow)",
+      "subtitle": "Manage the registry of split-screen child windows across multiple monitors (KnownAppWindow), with point-to-point or broadcast message bus communication (MessageType).",
+      "primaryLabel": "Cross-window broadcast message body",
+      "numericLabel": "Online collaborating child windows",
+      "optionLabel": "Message event type (MessageType)",
+      "options": {
+        "0": "MESSAGE (business data sync)",
+        "1": "PING (heartbeat check)",
+        "2": "WINDOW_GOT_FOCUS (focus activated)",
+        "3": "CLOSE (remotely close window)"
+      },
+      "toggleLabel": "Automatically clean up lost/timed-out child windows",
+      "actions": {
+        "broadcast": {
+          "label": "Broadcast message to all split-screen windows"
+        },
+        "spawnWin": {
+          "label": "Register new collaborating child window",
+          "payload": "multiWindowService.registerWindow({ id: \"win-seismic-3d\", name: \"3D seismic interpretation screen\" })"
+        }
+      }
+    },
+    "ux/query-builder": {
+      "title": "Visual compound condition query builder (query-builder)",
+      "subtitle": "Drag and combine AND / OR logic groups and field comparison rules to generate structured query trees and SQL / JSON filter expressions in real time.",
+      "primaryLabel": "Query condition target value",
+      "numericLabel": "Depth filter threshold (m)",
+      "optionLabel": "Logic combination (condition)",
+      "options": {
+        "0": "AND (all must match)",
+        "1": "OR (any matches)"
+      },
+      "toggleLabel": "Include nested sub-query condition group (Nested RuleSet)",
+      "actions": {
+        "addRule": {
+          "label": "Add field filter rule (Add Rule)"
+        },
+        "addGroup": {
+          "label": "Add nested condition group (Add Group)"
+        }
+      }
+    },
+    "ux/windows": {
+      "title": "Desktop-grade floating window manager and drag directives (os-window / [osDraggable] / [osAppendToBody])",
+      "subtitle": "Create multitasking floating windows that can be freely dragged, minimized, maximized, stacked on top (z-index) and mounted to the body.",
+      "primaryLabel": "Currently active floating window title",
+      "primaryDefault": "Single-well composite column chart analysis window #01",
+      "numericLabel": "Window coordinate offset X (px)",
+      "optionLabel": "Window state control",
+      "options": {
+        "0": "normal (standard floating window)",
+        "1": "maximized (maximized to fill)",
+        "2": "minimized (minimized to the taskbar)"
+      },
+      "toggleLabel": "Mount to document.body ([osAppendToBody])",
+      "actions": {
+        "createWin": {
+          "label": "New floating window",
+          "payload": "windowManager.open({ title: \"New analysis window\", width: 480, height: 320 })"
+        },
+        "bringFront": {
+          "label": "Bring current window to front (bringToFront)"
+        },
+        "toggleMax": {
+          "label": "Toggle window maximized state"
+        }
+      }
+    },
+    "_default": {
+      "title": "{{importPath}} interactive demo workbench",
+      "subtitle": "Adjust the component input parameters below, trigger output events or method calls, and generate copyable TypeScript / HTML code snippets in sync.",
+      "primaryLabel": "Example input text",
+      "primaryDefault": "{{importPath}} live interactive demo",
+      "numericLabel": "Parameter value control",
+      "optionLabel": "Preset configuration mode",
+      "toggleLabel": "Enable enhanced interaction mode",
+      "actions": {
+        "invoke": {
+          "label": "Trigger example interaction action"
+        },
+        "reset": {
+          "label": "Reset parameter state"
+        }
+      }
+    }
+  }
+}
