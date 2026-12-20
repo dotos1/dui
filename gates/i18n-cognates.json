@@ -1,9 +1,14 @@
 {
   "//": "各语种里与英文原文同形、本身就是正确译法的词（逐条人工确认过；不是用来压问题的豁免表，新增条目须说明理由）",
-  "de_DE": ["Code", "Dashboard", "Information", "Link", "Name", "Status", "Filter", "Version", "Edition", "Drag & Drop", "Token", "Bytes"],
-  "fr_FR": ["Code", "Information", "Notifications", "Description", "Orientation", "Menu", "Message", "navigation", "texture", "Version", "Type", "Document", "Modules", "Mode", "Page {{number}}", "Page {{ pageNum }}"],
-  "es_419": ["chat", "Error", "hotel", "laptop", "mouse", "panorama", "panorama horizontal", "panorama vertical", "radio", "router", "smartphone", "spa", "No", "Token", "Bytes"],
-  "pt_BR": ["Link", "chat", "hotel", "mouse", "panorama", "panorama horizontal", "panorama vertical", "smartphone", "spa", "Menu", "Backspace", "Loop", "scanner", "Slides", "tablet", "Status", "Token", "Bytes"],
-  "id_ID": ["chat", "Menu", "airplay", "album", "android", "Backspace", "bluetooth", "domain", "folder", "Folder", "File", "Input", "Label", "Loop", "web", "Status", "Filter", "Mode", "Token"],
-  "ru_RU": ["Backspace"]
+  "de_DE": ["Code", "Dashboard", "Information", "Link", "Name", "Status", "Filter", "Version", "Edition", "Drag & Drop", "Token", "Bytes", "YYYY-MM-DD", "Zhang Wei", "name = \"李明轩\" -> initials \"李\""],
+  "fr_FR": ["Code", "Information", "Notifications", "Description", "Orientation", "Menu", "Message", "navigation", "texture", "Version", "Type", "Document", "Modules", "Mode", "Page {{number}}", "Page {{ pageNum }}", "#8E24AA (violet)", "YYYY-MM-DD", "Zhang Wei", "name = \"李明轩\" -> initials \"李\""],
+  "es_419": ["chat", "Error", "hotel", "laptop", "mouse", "panorama", "panorama horizontal", "panorama vertical", "radio", "router", "smartphone", "spa", "No", "Token", "Bytes", "YYYY-MM-DD", "Zhang Wei", "name = \"李明轩\" -> initials \"李\""],
+  "pt_BR": ["Link", "chat", "hotel", "mouse", "panorama", "panorama horizontal", "panorama vertical", "smartphone", "spa", "Menu", "Backspace", "Loop", "scanner", "Slides", "tablet", "Status", "Token", "Bytes", "YYYY-MM-DD", "Zhang Wei", "name = \"李明轩\" -> initials \"李\""],
+  "id_ID": ["chat", "Menu", "airplay", "album", "android", "Backspace", "bluetooth", "domain", "folder", "Folder", "File", "Input", "Label", "Loop", "web", "Status", "Filter", "Mode", "Token", "name = \"李明轩\" -> initials \"李\""],
+  "ru_RU": ["Backspace", "name = \"李明轩\" -> initials \"李\""],
+  "ar_SA": ["YYYY-MM-DD", "name = \"李明轩\" -> initials \"李\""],
+  "ja_JP": ["name = \"李明轩\" -> initials \"李\""],
+  "ko_KR": ["name = \"李明轩\" -> initials \"李\""],
+  "zh_CN": ["name = \"李明轩\" -> initials \"李\""],
+  "// presets-1219": "文档站交互示例预设（projects/testdui/src/i18n/presets）同形条目理由：YYYY-MM-DD 为日期格式记号；Zhang Wei 为示例人名（拼音）；name = \"李明轩\" -> initials \"李\" 为演示代码表达式，各语种原样保留；fr_FR 的 \"#8E24AA (violet)\" 中 violet 即法语正确写法。2026-12-19 逐条确认。"
 }

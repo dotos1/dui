@@ -1,1469 +1,1469 @@
 {
   "PRESETS": {
     "base/index": {
-      "title": "Runtime base class and DOM helpers workbench (Base / DOM Helpers)",
-      "subtitle": "Test the Base class lifecycle, DOM class add/remove (addClass/removeClass) and attribute-binding helpers in real time.",
-      "primaryLabel": "Target element class list",
-      "numericLabel": "Throttle interval (ms)",
-      "optionLabel": "DOM operation function",
-      "toggleLabel": "Enable automatic cleanup of event bindings (BoundOptions)",
+      "title": "Meja uji kelas dasar runtime dan utilitas DOM (Base / DOM Helpers)",
+      "subtitle": "Uji siklus hidup kelas dasar Base, tambah/hapus kelas DOM (addClass/removeClass), serta fungsi bantu pengikatan atribut secara real-time.",
+      "primaryLabel": "Daftar kelas elemen target",
+      "numericLabel": "Interval throttle (ms)",
+      "optionLabel": "Fungsi operasi DOM",
+      "toggleLabel": "Aktifkan pembersihan otomatis pengikatan event (BoundOptions)",
       "actions": {
         "addClass": {
-          "label": "Run addClass()"
+          "label": "Jalankan addClass()"
         },
         "attrs": {
-          "label": "Inject attributes()"
+          "label": "Suntikkan attributes()"
         },
         "emit": {
-          "label": "Trigger BaseEventArgs"
+          "label": "Picu BaseEventArgs"
         }
       }
     },
     "common/animations": {
-      "title": "Built-in animation trigger playground (duiAnimations)",
-      "subtitle": "Switch between rotate, bounce, fade in/out, collapse and shake animation triggers in real time, and tune the duration and easing curve.",
-      "primaryLabel": "Animation preview card text",
-      "primaryDefault": "@dotos1/dui/common/animations dynamic transition preview",
-      "numericLabel": "Animation duration (ms)",
-      "optionLabel": "Animation trigger (Trigger)",
-      "toggleLabel": "Loop the animation",
+      "title": "Arena pemicu animasi bawaan (duiAnimations)",
+      "subtitle": "Ganti pemicu animasi putar, pantul, pudar masuk/keluar, lipat, dan getar secara real-time, lalu atur durasi serta kurva easing.",
+      "primaryLabel": "Teks kartu pratinjau animasi",
+      "primaryDefault": "Pratinjau transisi dinamis @dotos1/dui/common/animations",
+      "numericLabel": "Durasi animasi (ms)",
+      "optionLabel": "Pemicu animasi (Trigger)",
+      "toggleLabel": "Ulangi animasi secara terus-menerus",
       "actions": {
         "play": {
-          "label": "Play current animation"
+          "label": "Putar animasi saat ini"
         },
         "bounce": {
-          "label": "Trigger Bounce"
+          "label": "Picu Bounce"
         },
         "collapse": {
-          "label": "Toggle Collapse state"
+          "label": "Alihkan status Collapse"
         }
       }
     },
     "common/backdrop": {
-      "title": "Modal backdrop interaction demo (dui-backdrop)",
-      "subtitle": "Adjust the backdrop opacity, background blur and click-through behavior dynamically, and observe the overlay and click events in real time.",
-      "primaryLabel": "Backdrop hint text",
-      "primaryDefault": "Click the backdrop area or the close button in the top-right corner to return to the main view",
-      "numericLabel": "Backdrop opacity (%)",
-      "optionLabel": "Backdrop color mode",
-      "toggleLabel": "Show backdrop (visible)",
+      "title": "Demo interaksi lapisan latar modal (dui-backdrop)",
+      "subtitle": "Sesuaikan opasitas lapisan latar, blur latar belakang, dan perilaku tembus klik secara dinamis, lalu amati efek hamparan dan event klik secara real-time.",
+      "primaryLabel": "Teks petunjuk lapisan latar",
+      "primaryDefault": "Klik area lapisan latar atau tombol tutup di sudut kanan atas untuk kembali ke tampilan utama",
+      "numericLabel": "Opasitas lapisan latar (%)",
+      "optionLabel": "Mode warna lapisan latar",
+      "toggleLabel": "Tampilkan lapisan latar (visible)",
       "actions": {
         "show": {
-          "label": "Open backdrop"
+          "label": "Buka lapisan latar"
         },
         "hide": {
-          "label": "Close backdrop"
+          "label": "Tutup lapisan latar"
         },
         "click": {
-          "label": "Simulate backdrop click"
+          "label": "Simulasikan klik lapisan latar"
         }
       }
     },
     "common/carousel": {
-      "title": "Carousel interaction workbench (mat-carousel / mat-carousel-slide)",
-      "subtitle": "Switch carousel slides interactively, adjust the autoplay interval, indicator position and transition easing.",
-      "primaryLabel": "Current slide title",
-      "primaryDefault": "Smart oilfield digital twin visualization platform",
-      "numericLabel": "Autoplay interval (ms)",
-      "optionLabel": "Carousel theme color",
-      "toggleLabel": "Enable autoplay (autoplay)",
+      "title": "Meja uji interaksi karosel (mat-carousel / mat-carousel-slide)",
+      "subtitle": "Beralih slide karosel secara interaktif, atur interval putar otomatis, posisi indikator, dan kurva transisi.",
+      "primaryLabel": "Judul slide saat ini",
+      "primaryDefault": "Platform visualisasi kembaran digital ladang minyak cerdas",
+      "numericLabel": "Interval putar otomatis (ms)",
+      "optionLabel": "Warna tema karosel",
+      "toggleLabel": "Aktifkan putar otomatis (autoplay)",
       "actions": {
         "prev": {
-          "label": "Previous (previous)"
+          "label": "Sebelumnya (previous)"
         },
         "next": {
-          "label": "Next (next)"
+          "label": "Berikutnya (next)"
         },
         "slide0": {
-          "label": "Jump to first slide"
+          "label": "Lompat ke slide pertama"
         }
       }
     },
     "common/clickout": {
-      "title": "Outside-click detection directive ([clickOutside])",
-      "subtitle": "Click inside or outside the controlled container to verify the event capture and filtering logic of ClickOutsideDirective in real time.",
-      "primaryLabel": "Protected overlay title",
-      "primaryDefault": "Clicking anywhere outside the container triggers the clickOutside event",
-      "numericLabel": "Listener delay threshold (ms)",
-      "optionLabel": "Listened event type",
-      "toggleLabel": "Enable close on outside click ([attachOutsideOnClick])",
+      "title": "Direktif deteksi klik di luar area ([clickOutside])",
+      "subtitle": "Klik di dalam atau di luar kontainer terkendali untuk memverifikasi logika penangkapan dan penyaringan event ClickOutsideDirective secara real-time.",
+      "primaryLabel": "Judul hamparan terlindungi",
+      "primaryDefault": "Mengklik di mana saja di luar kontainer akan memicu event clickOutside",
+      "numericLabel": "Ambang tunda pendengar (ms)",
+      "optionLabel": "Jenis event yang didengarkan",
+      "toggleLabel": "Aktifkan tutup saat klik di luar ([attachOutsideOnClick])",
       "actions": {
         "inside": {
-          "label": "Click inside the container (does not close)"
+          "label": "Klik di dalam kontainer (tidak menutup)"
         },
         "outside": {
-          "label": "Simulate click outside the container (fires the event)"
+          "label": "Simulasikan klik di luar kontainer (memicu event)"
         }
       }
     },
     "common/clipboard": {
-      "title": "Clipboard copy component and directive (copy-button / [dui-clipboard] / ClipboardService)",
-      "subtitle": "Enter any text or code snippet, copy it to the system clipboard with one click via ClipboardService and see the feedback hint.",
-      "primaryLabel": "Text to copy",
-      "numericLabel": "Success hint duration (ms)",
-      "optionLabel": "Copy trigger",
+      "title": "Komponen dan direktif salin papan klip (copy-button / [dui-clipboard] / ClipboardService)",
+      "subtitle": "Masukkan teks atau potongan kode apa saja, salin ke papan klip sistem dengan sekali klik lewat ClipboardService dan lihat pesan umpan balik.",
+      "primaryLabel": "Teks yang akan disalin",
+      "numericLabel": "Durasi pesan sukses (ms)",
+      "optionLabel": "Pemicu penyalinan",
       "options": {
-        "0": "copy-button component",
-        "1": "[dui-clipboard] directive"
+        "0": "copy-button komponen",
+        "1": "[dui-clipboard] direktif"
       },
-      "toggleLabel": "Show Tooltip bubble after copying",
+      "toggleLabel": "Tampilkan gelembung Tooltip setelah menyalin",
       "actions": {
         "copy": {
-          "label": "Copy to clipboard now"
+          "label": "Salin ke papan klip sekarang"
         },
         "clear": {
-          "label": "Clear copy buffer"
+          "label": "Kosongkan buffer salinan"
         }
       }
     },
     "common/colorpicker--common": {
-      "title": "Color picker core and alpha channel controls (color-alpha / color-checkboard / Color)",
-      "subtitle": "Adjust the HEX, RGB and Alpha channels in real time, preview the blended color on a checkerboard transparent background and inspect the ColorEvent output.",
-      "primaryLabel": "Currently picked color (HEX)",
-      "numericLabel": "Alpha opacity (%)",
-      "optionLabel": "Color space format",
-      "toggleLabel": "Show transparent checkerboard pattern (color-checkboard)",
+      "title": "Inti pemilih warna dan kontrol kanal alfa (color-alpha / color-checkboard / Color)",
+      "subtitle": "Sesuaikan kanal HEX, RGB, dan Alpha secara real-time, pratinjau hasil campuran warna di atas latar papan catur transparan, dan periksa keluaran ColorEvent.",
+      "primaryLabel": "Warna terpilih saat ini (HEX)",
+      "numericLabel": "Opasitas Alpha (%)",
+      "optionLabel": "Format ruang warna",
+      "toggleLabel": "Tampilkan pola papan catur transparan (color-checkboard)",
       "actions": {
         "sample1": {
-          "label": "Apply tech blue #1976D2"
+          "label": "Terapkan biru teknologi #1976D2"
         },
         "sample2": {
-          "label": "Apply emerald green #00897B"
+          "label": "Terapkan hijau zamrud #00897B"
         },
         "sample3": {
-          "label": "Apply amber orange #FB8C00"
+          "label": "Terapkan jingga ambar #FB8C00"
         }
       }
     },
     "common/colorpicker--components": {
-      "title": "Multi-style color picker panel set (color-chrome / color-circle / color-sketch)",
-      "subtitle": "Switch between Chrome, Circle, Compact, Github, Swatches and other picker panel styles, with the palette and input fields linked in real time.",
-      "primaryLabel": "Primary color value (HEX)",
-      "numericLabel": "Hue angle Hue (°)",
-      "optionLabel": "Picker panel style",
-      "toggleLabel": "Disable alpha channel adjustment (disableAlpha)",
+      "title": "Set panel pemilih warna multi-gaya (color-chrome / color-circle / color-sketch)",
+      "subtitle": "Beralih antar gaya panel pemilih seperti Chrome, Circle, Compact, Github, dan Swatches dengan palet dan bidang input yang tersinkronisasi real-time.",
+      "primaryLabel": "Nilai warna utama (HEX)",
+      "numericLabel": "Sudut rona Hue (°)",
+      "optionLabel": "Gaya panel pemilih",
+      "toggleLabel": "Nonaktifkan pengaturan kanal alfa (disableAlpha)",
       "actions": {
         "chrome": {
-          "label": "Switch to Chrome pro panel"
+          "label": "Beralih ke panel pro Chrome"
         },
         "circle": {
-          "label": "Switch to Circle swatches"
+          "label": "Beralih ke contoh warna Circle"
         }
       }
     },
     "common/directives": {
-      "title": "DOM mount condition directive ([duiIfOnDom])",
-      "subtitle": "Toggle in real time whether the host element is mounted in the actual DOM tree, and observe how DuiIfOnDomDirective controls the template rendering lifecycle.",
-      "primaryLabel": "Controlled view content",
-      "primaryDefault": "This node is rendered by [duiIfOnDom] only after it is mounted in the actual DOM tree",
-      "numericLabel": "DOM detection polling delay (ms)",
-      "optionLabel": "Mount container strategy",
+      "title": "Direktif kondisi pemasangan DOM ([duiIfOnDom])",
+      "subtitle": "Alihkan secara real-time apakah elemen host terpasang di pohon DOM nyata, lalu amati cara DuiIfOnDomDirective mengendalikan siklus hidup render templat.",
+      "primaryLabel": "Konten tampilan terkendali",
+      "primaryDefault": "Simpul ini hanya dirender oleh [duiIfOnDom] setelah terpasang di pohon DOM nyata",
+      "numericLabel": "Jeda polling deteksi DOM (ms)",
+      "optionLabel": "Strategi kontainer pemasangan",
       "options": {
-        "0": "Mount directly into the host container",
-        "1": "Deferred mount into Portal",
-        "2": "Unmount and destroy embedded view"
+        "0": "Pasang langsung ke kontainer host",
+        "1": "Pemasangan tertunda ke Portal",
+        "2": "Lepas dan hancurkan tampilan tertanam"
       },
-      "toggleLabel": "Node mounted in DOM (isOnDom)",
+      "toggleLabel": "Simpul terpasang di DOM (isOnDom)",
       "actions": {
         "mount": {
-          "label": "Mount node into DOM"
+          "label": "Pasang simpul ke DOM"
         },
         "unmount": {
-          "label": "Remove from DOM and clean up view"
+          "label": "Hapus dari DOM dan bersihkan tampilan"
         }
       }
     },
     "common/dnd": {
-      "title": "Drag-and-drop transfer directive suite ([dndDraggable] / [dndDropzone])",
-      "subtitle": "Try out data transfer between drag sources and drop zones interactively, with the allowed dropEffect (copy/move/link) and drag-handle control.",
-      "primaryLabel": "Drag transfer payload (dndData)",
-      "numericLabel": "Drag preview offset (px)",
-      "optionLabel": "Drop effect (EffectAllowed)",
-      "toggleLabel": "Allow dragging only via handle ([dndHandle])",
+      "title": "Rangkaian direktif seret dan lepas ([dndDraggable] / [dndDropzone])",
+      "subtitle": "Coba transfer data antar sumber seret dan zona lepas secara interaktif, lengkap dengan dropEffect yang diizinkan (copy/move/link) serta kontrol pegangan seret.",
+      "primaryLabel": "Muatan transfer seret (dndData)",
+      "numericLabel": "Offset pratinjau seret (px)",
+      "optionLabel": "Efek pelepasan (EffectAllowed)",
+      "toggleLabel": "Hanya izinkan menyeret lewat pegangan ([dndHandle])",
       "actions": {
         "dragstart": {
-          "label": "Simulate dndStart drag"
+          "label": "Simulasikan tarikan dndStart"
         },
         "drop": {
-          "label": "Run dndDrop to drop onto target zone"
+          "label": "Jalankan dndDrop ke zona target"
         }
       }
     },
     "common/dragselect": {
-      "title": "Box-select multi-selection workbench (DragSelect / boxIntersects)",
-      "subtitle": "Click or box-select multiple items in a grid of cards to test bounding-box collision detection (boxIntersects), invert selection and one-click clear.",
-      "primaryLabel": "Box-select filter selector",
-      "numericLabel": "Auto-scroll edge speed (px/frame)",
-      "optionLabel": "Selection overlay mode",
+      "title": "Meja uji pilih banyak dengan kotak seleksi (DragSelect / boxIntersects)",
+      "subtitle": "Klik atau seret kotak seleksi pada kisi kartu untuk menguji deteksi tabrakan kotak batas (boxIntersects), balik pilihan, dan hapus pilihan sekali klik.",
+      "primaryLabel": "Selektor filter kotak seleksi",
+      "numericLabel": "Kecepatan gulir otomatis tepi (px/frame)",
+      "optionLabel": "Mode tumpukan seleksi",
       "options": {
-        "0": "Replace selection (Replace)",
-        "1": "Add to selection (Shift+Add)",
-        "2": "Toggle (Toggle)"
+        "0": "Ganti seleksi (Replace)",
+        "1": "Tambahkan ke seleksi (Shift+Add)",
+        "2": "Alihkan (Toggle)"
       },
-      "toggleLabel": "Enable edge auto-scroll (autoScroll)",
+      "toggleLabel": "Aktifkan gulir otomatis tepi (autoScroll)",
       "actions": {
         "selectAll": {
-          "label": "Box-select all cards"
+          "label": "Pilih kotak semua kartu"
         },
         "invert": {
-          "label": "Invert current card selection"
+          "label": "Balik seleksi kartu saat ini"
         },
         "clear": {
-          "label": "Clear selection (clearSelection)"
+          "label": "Hapus seleksi (clearSelection)"
         }
       }
     },
     "common/dynamic": {
-      "title": "Dynamic component host (dui-dynamic-component)",
-      "subtitle": "Instantiate child components at runtime by component type or registered alias and inject context properties.",
-      "primaryLabel": "Dynamic component input title",
-      "primaryDefault": "Business plugin card assembled dynamically at runtime",
-      "numericLabel": "Instance refresh count",
-      "optionLabel": "Target dynamic component type",
-      "toggleLabel": "Keep state snapshot on destroy and rebuild",
+      "title": "Host komponen dinamis (dui-dynamic-component)",
+      "subtitle": "Instansiasi komponen anak saat runtime berdasarkan tipe komponen atau alias terdaftar, lalu suntikkan properti konteks.",
+      "primaryLabel": "Judul input komponen dinamis",
+      "primaryDefault": "Kartu plugin bisnis yang dirakit dinamis saat runtime",
+      "numericLabel": "Jumlah penyegaran instans",
+      "optionLabel": "Tipe komponen dinamis target",
+      "toggleLabel": "Pertahankan cuplikan status saat dihancurkan dan dibangun ulang",
       "actions": {
         "mount": {
-          "label": "Instantiate dynamic component"
+          "label": "Instansiasi komponen dinamis"
         },
         "update": {
-          "label": "Hot-update component input properties"
+          "label": "Perbarui properti input secara langsung"
         }
       }
     },
     "common/fileupload": {
-      "title": "File drag-and-drop upload and queue management ([duiFileDrop] / FileUploader / FileItem)",
-      "subtitle": "Add simulated files to the drop upload area and watch the upload queue progress, file size validation and completion callbacks in real time.",
-      "primaryLabel": "Upload server endpoint URL",
-      "numericLabel": "Max size per file (MB)",
-      "optionLabel": "Allowed MIME type filter",
+      "title": "Unggah berkas seret-lepas dan manajemen antrean ([duiFileDrop] / FileUploader / FileItem)",
+      "subtitle": "Tambahkan berkas simulasi ke area unggah seret-lepas dan pantau progres antrean unggahan, validasi ukuran berkas, serta callback selesai secara real-time.",
+      "primaryLabel": "URL endpoint server unggah",
+      "numericLabel": "Ukuran maks. per berkas (MB)",
+      "optionLabel": "Filter tipe MIME yang diizinkan",
       "options": {
-        "2": "*/* (all file types)"
+        "2": "*/* (semua jenis berkas)"
       },
-      "toggleLabel": "Start uploading automatically after drop (autoUpload)",
+      "toggleLabel": "Mulai mengunggah otomatis setelah dilepas (autoUpload)",
       "actions": {
         "addFile": {
-          "label": "Add simulated file to queue"
+          "label": "Tambahkan berkas simulasi ke antrean"
         },
         "uploadAll": {
-          "label": "Upload all queued files"
+          "label": "Unggah semua berkas dalam antrean"
         },
         "clearQueue": {
-          "label": "Clear upload queue"
+          "label": "Kosongkan antrean unggah"
         }
       }
     },
     "common/icon": {
-      "title": "Vector and font icon component (dui-icon / FontLoaderService)",
-      "subtitle": "Switch between Material font icons and custom vector icons in real time, and adjust the icon size, color token and rotation angle dynamically.",
-      "primaryLabel": "Icon name (Icon Name)",
-      "numericLabel": "Icon size (px)",
-      "optionLabel": "Built-in featured icons",
-      "toggleLabel": "Tint with theme accent color",
+      "title": "Komponen ikon vektor dan font (dui-icon / FontLoaderService)",
+      "subtitle": "Beralih antara ikon font Material dan ikon vektor kustom secara real-time, serta atur ukuran ikon, token warna, dan sudut rotasi secara dinamis.",
+      "primaryLabel": "Nama ikon (Icon Name)",
+      "numericLabel": "Ukuran ikon (px)",
+      "optionLabel": "Ikon unggulan bawaan",
+      "toggleLabel": "Warnai dengan warna aksen tema",
       "actions": {
         "switchIcon": {
-          "label": "Switch to next icon"
+          "label": "Beralih ke ikon berikutnya"
         },
         "loadFont": {
-          "label": "Trigger FontLoaderService"
+          "label": "Picu FontLoaderService"
         }
       }
     },
     "common/icon-sprite": {
-      "title": "SVG sprite symbol icons (svg-icon-sprite / [svgIconSpriteAttr])",
-      "subtitle": "Render vector icons from an SVG Sprite symbol table by symbolId, with dynamic viewBox, stroke and fill configuration.",
-      "numericLabel": "Render size (px)",
-      "optionLabel": "Sprite symbol preset",
-      "toggleLabel": "Inherit text color via currentColor",
+      "title": "Ikon simbol sprite SVG (svg-icon-sprite / [svgIconSpriteAttr])",
+      "subtitle": "Render ikon vektor dari tabel simbol SVG Sprite berdasarkan symbolId dengan pengaturan viewBox, goresan, dan isian secara dinamis.",
+      "numericLabel": "Ukuran render (px)",
+      "optionLabel": "Preset simbol Sprite",
+      "toggleLabel": "Warisi warna teks melalui currentColor",
       "actions": {
         "setPath": {
-          "label": "Update Sprite path configuration"
+          "label": "Perbarui konfigurasi jalur Sprite"
         },
         "render": {
-          "label": "Redraw <svg><use xlink:href=\"...\"></svg>"
+          "label": "Gambar ulang <svg><use xlink:href=\"...\"></svg>"
         }
       }
     },
     "common/iframe": {
-      "title": "Sandboxed iframe and safe pipe (dui-iframe / SafePipe)",
-      "subtitle": "Use SafePipe to turn an external or local document URL into a DomSanitizer-safe resource URL and preview it in a sandboxed container.",
-      "primaryLabel": "Embedded resource URL",
-      "numericLabel": "Viewport height (px)",
-      "optionLabel": "SafePipe trust level",
-      "toggleLabel": "Show loading skeleton and fullscreen button",
+      "title": "Iframe sandbox dan pipe aman (dui-iframe / SafePipe)",
+      "subtitle": "Gunakan SafePipe untuk mengubah URL dokumen eksternal atau lokal menjadi URL sumber daya aman DomSanitizer dan pratinjau di dalam kontainer sandbox.",
+      "primaryLabel": "URL sumber daya tertanam",
+      "numericLabel": "Tinggi viewport (px)",
+      "optionLabel": "Tingkat kepercayaan SafePipe",
+      "toggleLabel": "Tampilkan kerangka pemuatan dan tombol layar penuh",
       "actions": {
         "sanitize": {
-          "label": "Run SafePipe.transform()"
+          "label": "Jalankan SafePipe.transform()"
         },
         "reload": {
-          "label": "Reload Iframe view"
+          "label": "Muat ulang tampilan Iframe"
         }
       }
     },
     "common/inline-svg": {
-      "title": "Inline SVG async loading directive and component ([inlineSVG] / inline-svg)",
-      "subtitle": "Fetch an SVG file asynchronously and inject it inline into the DOM tree, with cache reuse, SVG attribute overrides and symbol wrapping.",
-      "primaryLabel": "SVG resource path",
-      "numericLabel": "SVG scaled width (px)",
-      "optionLabel": "Inline injection strategy",
-      "toggleLabel": "Enable in-memory SVG cache (cacheSVG)",
+      "title": "Direktif dan komponen pemuatan asinkron SVG sebaris ([inlineSVG] / inline-svg)",
+      "subtitle": "Ambil berkas SVG secara asinkron lalu suntikkan sebaris ke pohon DOM dengan penggunaan ulang cache, penimpaan atribut SVG, dan pembungkusan symbol.",
+      "primaryLabel": "Jalur sumber daya SVG",
+      "numericLabel": "Lebar skala SVG (px)",
+      "optionLabel": "Strategi penyuntikan sebaris",
+      "toggleLabel": "Aktifkan cache SVG dalam memori (cacheSVG)",
       "actions": {
         "inject": {
-          "label": "Run inline SVG injection"
+          "label": "Jalankan penyuntikan SVG sebaris"
         },
         "symbol": {
-          "label": "Call createSymbolSvg()"
+          "label": "Panggil createSymbolSvg()"
         }
       }
     },
     "common/keyboard": {
-      "title": "Global keyboard shortcut management and command binding (KeyboardShortcuts)",
-      "subtitle": "Test shortcut combination listening, the form-input focus pass-through rule (AllowIn) and shortcut conflict detection.",
-      "primaryLabel": "Currently listened shortcut combination",
-      "numericLabel": "Key chord window (ms)",
-      "optionLabel": "AllowIn scope",
+      "title": "Manajemen pintasan papan ketik global dan pengikatan perintah (KeyboardShortcuts)",
+      "subtitle": "Uji pendengaran kombinasi pintasan, aturan lolos fokus input formulir (AllowIn), serta deteksi konflik pintasan.",
+      "primaryLabel": "Kombinasi pintasan yang sedang didengarkan",
+      "numericLabel": "Jendela rangkaian tombol (ms)",
+      "optionLabel": "Cakupan AllowIn",
       "options": {
-        "0": "AllowIn.None (non-input elements only)"
+        "0": "AllowIn.None (khusus elemen non-input)"
       },
-      "toggleLabel": "Prevent browser default shortcut behavior (preventDefault)",
+      "toggleLabel": "Cegah perilaku pintasan bawaan peramban (preventDefault)",
       "actions": {
         "ctrlK": {
-          "label": "Simulate pressing Ctrl+Shift+K"
+          "label": "Simulasikan tekan Ctrl+Shift+K"
         },
         "ctrlS": {
-          "label": "Simulate pressing Ctrl+S to save"
+          "label": "Simulasikan tekan Ctrl+S untuk menyimpan"
         },
         "esc": {
-          "label": "Simulate pressing Escape to cancel"
+          "label": "Simulasikan tekan Escape untuk membatalkan"
         }
       }
     },
     "common/matcolorpicker": {
-      "title": "Material form-integrated color picker (color-picker)",
-      "subtitle": "A Material-style color picker with ControlValueAccessor two-way binding that embeds seamlessly into mat-form-field and dynamic forms.",
-      "primaryLabel": "Bound form color value",
-      "numericLabel": "Swatch grid columns",
-      "optionLabel": "Color value output format",
-      "toggleLabel": "Form control read-only/disabled state",
+      "title": "Pemilih warna terintegrasi formulir Material (color-picker)",
+      "subtitle": "Pemilih warna bergaya Material dengan pengikatan dua arah ControlValueAccessor yang menyatu mulus ke mat-form-field dan formulir dinamis.",
+      "primaryLabel": "Nilai warna formulir terikat",
+      "numericLabel": "Jumlah kolom kisi contoh warna",
+      "optionLabel": "Format keluaran nilai warna",
+      "toggleLabel": "Status hanya-baca/nonaktif kontrol formulir",
       "actions": {
         "pickPrimary": {
-          "label": "Pick deep purple #7B1FA2"
+          "label": "Pilih ungu tua #7B1FA2"
         },
         "pickCyan": {
-          "label": "Pick cyan blue #0097A7"
+          "label": "Pilih biru sian #0097A7"
         }
       }
     },
     "common/media": {
-      "title": "Responsive media query service and directive (MediaService / [extMediaToggle])",
-      "subtitle": "Simulate different viewport width breakpoints (xs / sm / md / lg / xl) and observe how MediaService and [extMediaToggle] switch styles.",
-      "primaryLabel": "Responsive style class to toggle",
-      "numericLabel": "Simulated viewport width (px)",
-      "optionLabel": "Media query breakpoint preset",
-      "toggleLabel": "Apply extended style class automatically when the breakpoint matches",
+      "title": "Layanan dan direktif kueri media responsif (MediaService / [extMediaToggle])",
+      "subtitle": "Simulasikan berbagai breakpoint lebar viewport (xs / sm / md / lg / xl) dan amati pergantian gaya oleh MediaService serta [extMediaToggle].",
+      "primaryLabel": "Kelas gaya responsif yang dialihkan",
+      "numericLabel": "Lebar viewport simulasi (px)",
+      "optionLabel": "Preset breakpoint kueri media",
+      "toggleLabel": "Terapkan kelas gaya tambahan otomatis saat breakpoint cocok",
       "actions": {
         "desktop": {
-          "label": "Switch to desktop viewport (1440px)"
+          "label": "Beralih ke viewport desktop (1440px)"
         },
         "mobile": {
-          "label": "Switch to mobile viewport (375px)"
+          "label": "Beralih ke viewport seluler (375px)"
         }
       }
     },
     "common/message": {
-      "title": "Inline message banner component (dui-message / [duiMessageContainer])",
-      "subtitle": "Switch the message type, icon, title and description dynamically, and test the collapsible details and close callbacks.",
-      "primaryLabel": "Message banner body",
-      "primaryDefault": "Data sync completed: 128 wellbore trajectory records updated, no conflicts.",
-      "numericLabel": "Message padding (px)",
-      "optionLabel": "Message severity (color / icon)",
+      "title": "Komponen spanduk pesan sebaris (dui-message / [duiMessageContainer])",
+      "subtitle": "Ganti jenis pesan, ikon, judul, dan deskripsi secara dinamis, lalu uji detail yang dapat dilipat serta callback tutup.",
+      "primaryLabel": "Isi spanduk pesan",
+      "primaryDefault": "Sinkronisasi data selesai: 128 rekaman lintasan lubang sumur diperbarui, tanpa konflik.",
+      "numericLabel": "Padding pesan (px)",
+      "optionLabel": "Tingkat keparahan pesan (color / icon)",
       "options": {
-        "0": "info (information)",
-        "1": "success (operation succeeded)",
-        "2": "warning (risk warning)",
-        "3": "error (error alert)"
+        "0": "info (informasi)",
+        "1": "success (operasi berhasil)",
+        "2": "warning (peringatan risiko)",
+        "3": "error (peringatan galat)"
       },
-      "toggleLabel": "Show action buttons and expandable details",
+      "toggleLabel": "Tampilkan tombol aksi dan detail yang dapat dibuka",
       "actions": {
         "toggle": {
-          "label": "Expand/collapse message details"
+          "label": "Bentangkan/lipat detail pesan"
         },
         "close": {
-          "label": "Close current message banner"
+          "label": "Tutup spanduk pesan saat ini"
         }
       }
     },
     "common/notifications": {
-      "title": "Unread message badge component (dui-notification-count)",
-      "subtitle": "Increase or decrease the notification count in real time, and configure the maximum limit (limit) and the horizontal/vertical badge anchor position.",
-      "primaryLabel": "Associated host module name",
-      "primaryDefault": "Live alert center",
-      "numericLabel": "Current unread notification count (count)",
-      "optionLabel": "Badge position (positionX / positionY)",
+      "title": "Komponen lencana pesan belum dibaca (dui-notification-count)",
+      "subtitle": "Tambah atau kurangi hitungan notifikasi secara real-time, lalu atur batas maksimum (limit) serta posisi jangkar lencana horizontal/vertikal.",
+      "primaryLabel": "Nama modul host terkait",
+      "primaryDefault": "Pusat peringatan langsung",
+      "numericLabel": "Jumlah notifikasi belum dibaca (count)",
+      "optionLabel": "Posisi lencana (positionX / positionY)",
       "options": {
-        "0": "after + above (top right)",
-        "1": "before + above (top left)",
-        "2": "after + below (bottom right)",
-        "3": "before + below (bottom left)"
+        "0": "after + above (kanan atas)",
+        "1": "before + above (kiri atas)",
+        "2": "after + below (kanan bawah)",
+        "3": "before + below (kiri bawah)"
       },
-      "toggleLabel": "Show 99+ when over 99 (DEFAULT_NOTIFICATION_LIMIT)",
+      "toggleLabel": "Tampilkan 99+ jika melebihi 99 (DEFAULT_NOTIFICATION_LIMIT)",
       "actions": {
         "inc": {
-          "label": "Unread +5"
+          "label": "Belum dibaca +5"
         },
         "overflow": {
-          "label": "Set to 120 (test the limit truncation)"
+          "label": "Atur ke 120 (uji pemotongan batas limit)"
         },
         "zero": {
-          "label": "Mark all as read (reset to zero)"
+          "label": "Tandai semua sudah dibaca (atur ke nol)"
         }
       }
     },
     "common/password": {
-      "title": "Password show/hide toggle control (toggle-password)",
-      "subtitle": "Interactively test the password field's show/hide toggle button, real-time password strength evaluation and masked display.",
-      "primaryLabel": "Current password input",
-      "numericLabel": "Minimum secure length",
-      "optionLabel": "Password validation policy",
+      "title": "Kontrol alih tampilkan/sembunyikan kata sandi (toggle-password)",
+      "subtitle": "Uji secara interaktif tombol tampilkan/sembunyikan pada kolom kata sandi, evaluasi kekuatan kata sandi real-time, dan tampilan tersamarkan.",
+      "primaryLabel": "Input kata sandi saat ini",
+      "numericLabel": "Panjang aman minimum",
+      "optionLabel": "Kebijakan validasi kata sandi",
       "options": {
-        "0": "High security (upper/lower case + digits + symbols)",
-        "1": "Standard (letters + digits)",
-        "2": "Length check only"
+        "0": "Keamanan tinggi (huruf besar/kecil + angka + simbol)",
+        "1": "Standar (huruf + angka)",
+        "2": "Pemeriksaan panjang saja"
       },
-      "toggleLabel": "Show plaintext password (showPassword)",
+      "toggleLabel": "Tampilkan kata sandi teks biasa (showPassword)",
       "actions": {
         "toggleVis": {
-          "label": "Toggle plain/masked state"
+          "label": "Alihkan status teks biasa/tersamarkan"
         },
         "genStrong": {
-          "label": "Generate random strong password"
+          "label": "Buat kata sandi kuat acak"
         }
       }
     },
     "common/perfect-scrollbar": {
-      "title": "Custom lightweight scroll container (perfect-scrollbar)",
-      "subtitle": "Test virtual-list scrollbar geometry calculation (Geometry), smooth scrolling to top/bottom and the native-scroll fallback directive.",
-      "primaryLabel": "Scroll row item prefix",
-      "primaryDefault": "Formation logging sample data segment #",
-      "numericLabel": "Total rendered rows",
-      "optionLabel": "Scroll mode",
+      "title": "Kontainer gulir ringan kustom (perfect-scrollbar)",
+      "subtitle": "Uji perhitungan geometri bilah gulir daftar virtual (Geometry), gulir halus ke atas/bawah, serta direktif cadangan gulir bawaan.",
+      "primaryLabel": "Awalan item baris gulir",
+      "primaryDefault": "Segmen data sampel logging formasi #",
+      "numericLabel": "Total baris yang dirender",
+      "optionLabel": "Mode gulir",
       "options": {
-        "0": "Custom styled scrollbar",
-        "1": "[forceNativeScrolling] native scrolling",
-        "2": "Vertical scrolling only (suppressScrollX)"
+        "0": "Bilah gulir bergaya kustom",
+        "1": "[forceNativeScrolling] gulir bawaan",
+        "2": "Hanya gulir vertikal (suppressScrollX)"
       },
-      "toggleLabel": "Auto-hide idle scrollbar",
+      "toggleLabel": "Sembunyikan otomatis bilah gulir saat diam",
       "actions": {
         "scrollTop": {
-          "label": "Smooth scroll to top (scrollToTop)"
+          "label": "Gulir halus ke atas (scrollToTop)"
         },
         "scrollBottom": {
-          "label": "Smooth scroll to bottom (scrollToBottom)"
+          "label": "Gulir halus ke bawah (scrollToBottom)"
         }
       }
     },
     "common/popover": {
-      "title": "Floating popover card component (popover / [popoverTarget])",
-      "subtitle": "Switch the popover direction, trigger mode (click / hover) and offset spacing, and preview the popover content in real time.",
-      "primaryLabel": "Popover title and description",
-      "primaryDefault": "Node health: CPU 28% · Memory 4.2GB · Latency 11ms",
-      "numericLabel": "Popup animation duration (ms)",
-      "optionLabel": "Popup alignment",
+      "title": "Komponen kartu popover mengambang (popover / [popoverTarget])",
+      "subtitle": "Ganti arah popover, mode pemicu (click / hover), dan jarak offset, lalu pratinjau konten popover secara real-time.",
+      "primaryLabel": "Judul dan deskripsi Popover",
+      "primaryDefault": "Kesehatan simpul: CPU 28% · Memori 4.2GB · Latensi 11ms",
+      "numericLabel": "Durasi animasi muncul (ms)",
+      "optionLabel": "Perataan kemunculan",
       "options": {
-        "0": "below (open below)",
-        "1": "above (open above)",
-        "2": "before (open to the left)",
-        "3": "after (open to the right)"
+        "0": "below (buka di bawah)",
+        "1": "above (buka di atas)",
+        "2": "before (buka di kiri)",
+        "3": "after (buka di kanan)"
       },
-      "toggleLabel": "Popover panel currently open (isOpen)",
+      "toggleLabel": "Panel Popover sedang terbuka (isOpen)",
       "actions": {
         "open": {
-          "label": "Open Popover"
+          "label": "Buka Popover"
         },
         "close": {
-          "label": "Close Popover"
+          "label": "Tutup Popover"
         }
       }
     },
     "common/print": {
-      "title": "Local-area print directive and service (button[duiPrint] / PrintService)",
-      "subtitle": "Configure the print target DOM selector, custom print header title and extra stylesheets, and preview the structure of the partial print output.",
-      "primaryLabel": "Print report title (printTitle)",
-      "primaryDefault": "2026 annual production well pattern development metrics summary report",
-      "numericLabel": "Print page margin (mm)",
-      "optionLabel": "Paper orientation and size",
+      "title": "Direktif dan layanan cetak area lokal (button[duiPrint] / PrintService)",
+      "subtitle": "Konfigurasi selektor DOM target cetak, judul tajuk cetak kustom, dan lembar gaya tambahan, lalu pratinjau struktur keluaran cetak parsial.",
+      "primaryLabel": "Judul laporan cetak (printTitle)",
+      "primaryDefault": "Laporan ringkasan metrik pengembangan pola sumur produksi tahunan 2026",
+      "numericLabel": "Margin halaman cetak (mm)",
+      "optionLabel": "Orientasi dan ukuran kertas",
       "options": {
-        "0": "A4 Portrait",
-        "1": "A4 Landscape",
-        "2": "A3 wide-format report"
+        "0": "A4 Potret",
+        "1": "A4 Lanskap",
+        "2": "Laporan format lebar A3"
       },
-      "toggleLabel": "Reuse host global stylesheets (useExistingCss)",
+      "toggleLabel": "Gunakan ulang lembar gaya global host (useExistingCss)",
       "actions": {
         "preview": {
-          "label": "Generate print preview snapshot"
+          "label": "Buat cuplikan pratinjau cetak"
         },
         "exportHtml": {
-          "label": "Inspect print document HTML"
+          "label": "Periksa HTML dokumen cetak"
         }
       }
     },
     "common/resize-element": {
-      "title": "Element drag-resize directive ([duiResizable] / [duiResizeHandle])",
-      "subtitle": "Drag the slider or click a preset size to adjust the width and height of the controlled container, and output BoundingRectangle and Edges change events in real time.",
-      "primaryLabel": "Resizable panel title",
-      "primaryDefault": "Drag the borders or the slider to resize the container dynamically",
-      "numericLabel": "Current panel width (px)",
-      "optionLabel": "Active resize edges (Edges)",
+      "title": "Direktif ubah ukuran elemen dengan seret ([duiResizable] / [duiResizeHandle])",
+      "subtitle": "Seret penggeser atau klik ukuran preset untuk mengatur lebar dan tinggi kontainer terkendali, lalu tampilkan event perubahan BoundingRectangle dan Edges secara real-time.",
+      "primaryLabel": "Judul panel dapat diubah ukurannya",
+      "primaryDefault": "Seret tepi atau penggeser untuk mengubah ukuran kontainer secara dinamis",
+      "numericLabel": "Lebar panel saat ini (px)",
+      "optionLabel": "Tepi ubah ukuran aktif (Edges)",
       "options": {
-        "0": "right + bottom (bottom-right corner)",
-        "1": "all (all four edges)",
-        "2": "right only (horizontal stretch only)",
-        "3": "bottom only (vertical stretch only)"
+        "0": "right + bottom (sudut kanan bawah)",
+        "1": "all (keempat sisi)",
+        "2": "right only (rentang horizontal saja)",
+        "3": "bottom only (rentang vertikal saja)"
       },
-      "toggleLabel": "Show grid snap guides",
+      "toggleLabel": "Tampilkan garis bantu lekat kisi",
       "actions": {
         "compact": {
-          "label": "Set compact size (240×140)"
+          "label": "Atur ukuran ringkas (240×140)"
         },
         "wide": {
-          "label": "Set widescreen size (520×220)"
+          "label": "Atur ukuran layar lebar (520×220)"
         }
       }
     },
     "common/screenfull": {
-      "title": "Browser fullscreen control service (ScreenfullService)",
-      "subtitle": "Call ScreenfullService to make the page or a given workspace container enter/exit fullscreen mode.",
-      "primaryLabel": "Target fullscreen container selector",
-      "numericLabel": "Fullscreen transition delay (ms)",
-      "optionLabel": "Fullscreen action",
+      "title": "Layanan kontrol layar penuh peramban (ScreenfullService)",
+      "subtitle": "Panggil ScreenfullService untuk membuat halaman atau kontainer ruang kerja tertentu masuk/keluar dari mode layar penuh.",
+      "primaryLabel": "Selektor kontainer layar penuh target",
+      "numericLabel": "Jeda transisi layar penuh (ms)",
+      "optionLabel": "Aksi layar penuh",
       "options": {
-        "0": "toggle() toggle fullscreen",
-        "1": "request() request fullscreen",
-        "2": "exit() exit fullscreen"
+        "0": "toggle() alihkan layar penuh",
+        "1": "request() minta layar penuh",
+        "2": "exit() keluar dari layar penuh"
       },
-      "toggleLabel": "Simulate being in fullscreen immersive state (isFullscreen)",
+      "toggleLabel": "Simulasikan berada dalam mode layar penuh imersif (isFullscreen)",
       "actions": {
         "toggleFs": {
-          "label": "Run ScreenfullService.toggle()"
+          "label": "Jalankan ScreenfullService.toggle()"
         },
         "exitFs": {
-          "label": "Exit fullscreen mode"
+          "label": "Keluar dari mode layar penuh"
         }
       }
     },
     "common/scrollbar": {
-      "title": "Responsive virtual and custom scrollbar component (ng-scrollbar)",
-      "subtitle": "Configure the scrollbar track appearance, visibility policy, asynchronous size-change detection (AsyncDetection) and position jumps.",
-      "primaryLabel": "Viewport content label",
-      "primaryDefault": "High-density data stream log monitoring window",
-      "numericLabel": "Scroll track thickness (px)",
-      "optionLabel": "Scrollbar display timing (visibility)",
+      "title": "Komponen bilah gulir virtual dan kustom responsif (ng-scrollbar)",
+      "subtitle": "Konfigurasi tampilan jalur bilah gulir, kebijakan visibilitas, deteksi perubahan ukuran asinkron (AsyncDetection), dan lompatan posisi.",
+      "primaryLabel": "Label konten viewport",
+      "primaryDefault": "Jendela pemantauan log aliran data berdensitas tinggi",
+      "numericLabel": "Ketebalan jalur gulir (px)",
+      "optionLabel": "Waktu tampilan bilah gulir (visibility)",
       "options": {
-        "0": "hover (show on hover)",
-        "1": "always (always visible)",
-        "2": "native (native look)"
+        "0": "hover (tampil saat diarahkan)",
+        "1": "always (selalu terlihat)",
+        "2": "native (tampilan bawaan)"
       },
-      "toggleLabel": "Enable async size detection of the external viewport ([asyncDetection])",
+      "toggleLabel": "Aktifkan deteksi ukuran asinkron viewport eksternal ([asyncDetection])",
       "actions": {
         "scrollToTop": {
-          "label": "Scroll to first row"
+          "label": "Gulir ke baris pertama"
         },
         "scrollToEnd": {
-          "label": "Scroll to last log"
+          "label": "Gulir ke log terakhir"
         }
       }
     },
     "common/stop-propagation": {
-      "title": "DOM event bubbling interception directive ([duiStopPropagation] / [duiStopDropPropagation])",
-      "subtitle": "Click the inner button to test event bubbling interception, and compare how the parent container responds with [duiStopPropagation] on and off.",
-      "primaryLabel": "Inner controlled button text",
-      "primaryDefault": "Click me ([duiStopPropagation] attached)",
-      "numericLabel": "Intercepted bubble count",
-      "optionLabel": "Intercepted event type",
-      "toggleLabel": "Enable event bubbling interception (stopPropagation)",
+      "title": "Direktif pencegatan bubbling event DOM ([duiStopPropagation] / [duiStopDropPropagation])",
+      "subtitle": "Klik tombol bagian dalam untuk menguji pencegatan bubbling event, dan bandingkan respons kontainer induk saat [duiStopPropagation] aktif maupun nonaktif.",
+      "primaryLabel": "Teks tombol terkendali bagian dalam",
+      "primaryDefault": "Klik saya ([duiStopPropagation] terpasang)",
+      "numericLabel": "Jumlah bubbling yang dicegat",
+      "optionLabel": "Jenis event yang dicegat",
+      "toggleLabel": "Aktifkan pencegatan bubbling event (stopPropagation)",
       "actions": {
         "innerClick": {
-          "label": "Click inner button (test interception)"
+          "label": "Klik tombol dalam (uji pencegatan)"
         },
         "outerClick": {
-          "label": "Click outer parent container directly"
+          "label": "Klik langsung kontainer induk luar"
         }
       }
     },
     "common/trigger": {
-      "title": "Popup trigger bridge contract (TriggerPopup)",
-      "subtitle": "Manage open/close state synchronization and focus restoration between a trigger button and its target popup panel (Popup / Menu / Dialog).",
-      "primaryLabel": "Associated popup panel ID",
-      "numericLabel": "Trigger debounce delay (ms)",
-      "optionLabel": "Trigger interaction mode",
+      "title": "Kontrak jembatan pemicu popup (TriggerPopup)",
+      "subtitle": "Kelola sinkronisasi status buka/tutup dan pemulihan fokus antara tombol pemicu dan panel popup target (Popup / Menu / Dialog).",
+      "primaryLabel": "ID panel popup terkait",
+      "numericLabel": "Jeda debounce pemicu (ms)",
+      "optionLabel": "Mode interaksi pemicu",
       "options": {
-        "0": "click toggle",
-        "1": "mouseenter open on hover",
-        "2": "focus open on focus"
+        "0": "click alihkan buka/tutup",
+        "1": "mouseenter buka saat diarahkan",
+        "2": "focus buka saat fokus"
       },
-      "toggleLabel": "Trigger is currently active (active)",
+      "toggleLabel": "Pemicu sedang aktif (active)",
       "actions": {
         "triggerOpen": {
-          "label": "Trigger TriggerPopup.open()"
+          "label": "Picu TriggerPopup.open()"
         },
         "triggerClose": {
-          "label": "Trigger TriggerPopup.close()"
+          "label": "Picu TriggerPopup.close()"
         }
       }
     },
     "core/angular2parse": {
-      "title": "Angular expression lexer and parser (angular2parse / _ParseAST)",
-      "subtitle": "Enter any dynamic binding expression to parse the lexical token stream and AST nodes in real time and evaluate it against a context object.",
-      "primaryLabel": "Expression to parse (Expression)",
-      "primaryDefault": "user.role === \"admin\" && metrics.count > 10 ? \"Authorized\" : \"Restricted\"",
-      "numericLabel": "Context variable metrics.count",
-      "optionLabel": "AST parse mode",
+      "title": "Lekser dan pengurai ekspresi Angular (angular2parse / _ParseAST)",
+      "subtitle": "Masukkan ekspresi pengikatan dinamis apa saja untuk mengurai aliran token leksikal dan simpul AST secara real-time lalu mengevaluasinya terhadap objek konteks.",
+      "primaryLabel": "Ekspresi untuk diurai (Expression)",
+      "primaryDefault": "user.role === \"admin\" && metrics.count > 10 ? \"Diizinkan\" : \"Dibatasi\"",
+      "numericLabel": "Variabel konteks metrics.count",
+      "optionLabel": "Mode penguraian AST",
       "options": {
-        "0": "parseBinding (property binding)",
-        "1": "parseAction (event action)",
-        "2": "parseInterpolation (interpolation expression)",
-        "3": "lex (lexical tokenization)"
+        "0": "parseBinding (pengikatan properti)",
+        "1": "parseAction (aksi event)",
+        "2": "parseInterpolation (ekspresi interpolasi)",
+        "3": "lex (tokenisasi leksikal)"
       },
-      "toggleLabel": "Set context user.role to \"admin\"",
+      "toggleLabel": "Atur konteks user.role menjadi \"admin\"",
       "actions": {
         "parse": {
-          "label": "Parse expression AST"
+          "label": "Urai AST ekspresi"
         },
         "eval": {
-          "label": "Evaluate against current context"
+          "label": "Evaluasi terhadap konteks saat ini"
         }
       }
     },
     "core/animation": {
-      "title": "Material standard animation curves and duration constants (AnimationCurves / AnimationDurations)",
-      "subtitle": "Compare the motion trajectories of the standard easing curves (STANDARD_CURVE / DECELERATION_CURVE / ACCELERATION_CURVE / SHARP_CURVE).",
-      "primaryLabel": "Motion slider label",
-      "primaryDefault": "AnimationCurves easing trajectory live comparison",
-      "numericLabel": "Transition duration (ms)",
-      "optionLabel": "AnimationCurves preset curve",
-      "toggleLabel": "Use COMPLEX transition duration (375ms)",
+      "title": "Kurva animasi standar Material dan konstanta durasi (AnimationCurves / AnimationDurations)",
+      "subtitle": "Bandingkan lintasan gerak kurva easing standar (STANDARD_CURVE / DECELERATION_CURVE / ACCELERATION_CURVE / SHARP_CURVE).",
+      "primaryLabel": "Label penggeser gerak",
+      "primaryDefault": "Perbandingan langsung lintasan easing AnimationCurves",
+      "numericLabel": "Durasi transisi (ms)",
+      "optionLabel": "Kurva preset AnimationCurves",
+      "toggleLabel": "Gunakan durasi transisi COMPLEX (375ms)",
       "actions": {
         "runCurve": {
-          "label": "Trigger easing trajectory comparison"
+          "label": "Picu perbandingan lintasan easing"
         }
       }
     },
     "core/auth": {
-      "title": "Unified identity authentication and route guard services (AuthService / AuthGuard / AuthBearerInterceptor)",
-      "subtitle": "Simulate user login token issuance, SSO role permission validation (AuthGuardSsoRoleService) and automatic Bearer header injection.",
-      "primaryLabel": "Current login username / role",
-      "numericLabel": "Token remaining validity (minutes)",
-      "optionLabel": "Route guard validation policy",
+      "title": "Layanan autentikasi identitas terpadu dan penjaga rute (AuthService / AuthGuard / AuthBearerInterceptor)",
+      "subtitle": "Simulasikan penerbitan token masuk pengguna, validasi izin peran SSO (AuthGuardSsoRoleService), dan penyuntikan header Bearer otomatis.",
+      "primaryLabel": "Nama pengguna / peran masuk saat ini",
+      "numericLabel": "Sisa masa berlaku token (menit)",
+      "optionLabel": "Kebijakan validasi penjaga rute",
       "options": {
-        "0": "AuthenticatedGuard (logged-in check)",
-        "1": "AuthGuardSsoRoleService (SSO role check)",
-        "2": "AuthBearerInterceptor (inject Authorization header)"
+        "0": "AuthenticatedGuard (cek status masuk)",
+        "1": "AuthGuardSsoRoleService (cek peran SSO)",
+        "2": "AuthBearerInterceptor (suntikkan header Authorization)"
       },
-      "toggleLabel": "Current session is authenticated (isAuthenticated)",
+      "toggleLabel": "Sesi saat ini terautentikasi (isAuthenticated)",
       "actions": {
         "login": {
-          "label": "Issue simulated JWT token"
+          "label": "Terbitkan token JWT simulasi"
         },
         "checkGuard": {
-          "label": "Run AuthGuard.canActivate()"
+          "label": "Jalankan AuthGuard.canActivate()"
         },
         "logout": {
-          "label": "Sign out current session token"
+          "label": "Keluar dan hapus token sesi saat ini"
         }
       }
     },
     "core/auth--lock": {
-      "title": "Idle session lock screen protection component (lock-dialog / LockscreenSaverModule)",
-      "subtitle": "Simulate automatic lock on session timeout, unlocking the workbench with a passcode and USER_STATUS_CODES state transitions.",
-      "primaryLabel": "Unlock passcode",
-      "numericLabel": "Idle auto-lock threshold (seconds)",
-      "optionLabel": "User session status code (USER_STATUS_CODES)",
+      "title": "Komponen perlindungan layar kunci sesi diam (lock-dialog / LockscreenSaverModule)",
+      "subtitle": "Simulasikan kunci otomatis saat sesi kedaluwarsa, membuka kunci meja kerja dengan kode sandi, serta transisi status USER_STATUS_CODES.",
+      "primaryLabel": "Kode sandi pembuka kunci",
+      "numericLabel": "Ambang kunci otomatis saat diam (detik)",
+      "optionLabel": "Kode status sesi pengguna (USER_STATUS_CODES)",
       "options": {
-        "0": "ACTIVE (online)",
-        "1": "IDLE (idle waiting)",
-        "2": "LOCKED (screen locked)",
-        "3": "EXPIRED (credential expired)"
+        "0": "ACTIVE (daring)",
+        "1": "IDLE (menunggu diam)",
+        "2": "LOCKED (layar terkunci)",
+        "3": "EXPIRED (kredensial kedaluwarsa)"
       },
-      "toggleLabel": "Currently in lock screen protection",
+      "toggleLabel": "Saat ini dalam perlindungan layar kunci",
       "actions": {
         "lockNow": {
-          "label": "Lock workbench now (LockscreenDialog)"
+          "label": "Kunci meja kerja sekarang (LockscreenDialog)"
         },
         "unlock": {
-          "label": "Verify passcode and unlock"
+          "label": "Verifikasi kode sandi dan buka kunci"
         }
       }
     },
     "core/behaviors": {
-      "title": "Component common behavior Mixin composer (mixinDisabled / mixinControlValueAccessor)",
-      "subtitle": "Use TypeScript Mixin factories to quickly mix the disabled state, disableRipple ripple control and form value accessor capability into custom components.",
-      "primaryLabel": "Mixed-in component instance value (value)",
-      "numericLabel": "Change detection trigger count",
-      "optionLabel": "Composed Mixin capabilities",
-      "toggleLabel": "Disable component interaction (disabled = true)",
+      "title": "Penyusun Mixin perilaku umum komponen (mixinDisabled / mixinControlValueAccessor)",
+      "subtitle": "Gunakan pabrik Mixin TypeScript untuk memadukan status disabled, kontrol riak disableRipple, dan akses nilai formulir ke komponen kustom dengan cepat.",
+      "primaryLabel": "Nilai instans komponen terpadu (value)",
+      "numericLabel": "Jumlah pemicuan deteksi perubahan",
+      "optionLabel": "Kemampuan Mixin yang disusun",
+      "toggleLabel": "Nonaktifkan interaksi komponen (disabled = true)",
       "actions": {
         "writeVal": {
-          "label": "Call writeValue()"
+          "label": "Panggil writeValue()"
         },
         "toggleDis": {
-          "label": "Toggle disabled mixin property"
+          "label": "Alihkan properti mixin disabled"
         }
       }
     },
     "core/cache": {
-      "title": "In-memory object collection and key-value cache management (Collection / MixedCollection / BaseObject)",
-      "subtitle": "Add, remove, update and query entries in an in-memory Collection interactively, and test index lookup, custom sorting and eviction policies.",
-      "primaryLabel": "Cache key / value (Key=Value)",
-      "numericLabel": "Collection capacity limit",
-      "optionLabel": "Collection operation method",
-      "toggleLabel": "Allow overwriting cache keys with the same name (allowFunctions)",
+      "title": "Koleksi objek dalam memori dan manajemen cache kunci-nilai (Collection / MixedCollection / BaseObject)",
+      "subtitle": "Tambah, hapus, perbarui, dan kueri entri di Collection dalam memori secara interaktif, lalu uji pencarian indeks, pengurutan kustom, dan kebijakan pengusiran.",
+      "primaryLabel": "Kunci / nilai cache (Key=Value)",
+      "numericLabel": "Batas kapasitas koleksi",
+      "optionLabel": "Metode operasi koleksi",
+      "toggleLabel": "Izinkan menimpa kunci cache bernama sama (allowFunctions)",
       "actions": {
         "putCache": {
-          "label": "Write cache entry (add)"
+          "label": "Tulis entri cache (add)"
         },
         "sortCache": {
-          "label": "Sort collection lexicographically"
+          "label": "Urutkan koleksi secara leksikografis"
         },
         "clearCache": {
-          "label": "Clear in-memory collection (clear)"
+          "label": "Kosongkan koleksi memori (clear)"
         }
       }
     },
     "core/color": {
-      "title": "Color math and lightness conversion engine (Color / clamp01 / boundAlpha)",
-      "subtitle": "Use the Color class to convert between RGB/HSL/HSV/HEX, compute perceived brightness (getBrightness / isDark) and blend colors.",
-      "primaryLabel": "Input source color value",
-      "numericLabel": "Lightness adjustment percentage (%)",
-      "optionLabel": "Color conversion algorithm",
+      "title": "Mesin matematika warna dan konversi kecerahan (Color / clamp01 / boundAlpha)",
+      "subtitle": "Gunakan kelas Color untuk konversi antar RGB/HSL/HSV/HEX, menghitung kecerahan persepsi (getBrightness / isDark), dan mencampur warna.",
+      "primaryLabel": "Nilai warna sumber input",
+      "numericLabel": "Persentase penyesuaian kecerahan (%)",
+      "optionLabel": "Algoritma konversi warna",
       "options": {
-        "0": "lighten(amount) lighten",
-        "1": "darken(amount) darken",
-        "2": "saturate(amount) saturate",
-        "3": "spin(deg) hue rotation",
-        "4": "complement() complementary color"
+        "0": "lighten(amount) cerahkan",
+        "1": "darken(amount) gelapkan",
+        "2": "saturate(amount) tingkatkan saturasi",
+        "3": "spin(deg) putar rona",
+        "4": "complement() warna komplementer"
       },
-      "toggleLabel": "Normalize Alpha to [0, 1] (boundAlpha)",
+      "toggleLabel": "Normalisasi Alpha ke [0, 1] (boundAlpha)",
       "actions": {
         "lighten": {
-          "label": "Run Color.lighten(15)"
+          "label": "Jalankan Color.lighten(15)"
         },
         "darken": {
-          "label": "Run Color.darken(15)"
+          "label": "Jalankan Color.darken(15)"
         },
         "complement": {
-          "label": "Compute complementary color (complement)"
+          "label": "Hitung warna komplementer (complement)"
         }
       }
     },
     "core/config": {
-      "title": "Multi-source app configuration loading and merging service (ConfigService / ConfigMergeLoader)",
-      "subtitle": "Demonstrate the deep merge of static default configuration with remote HTTP configuration (ConfigHttpLoader), path-based reads and runtime hot changes.",
-      "primaryLabel": "Configuration query path (Key Path)",
-      "numericLabel": "HTTP request timeout (ms)",
-      "optionLabel": "Loader type (ConfigLoader)",
+      "title": "Layanan pemuatan dan penggabungan konfigurasi multi-sumber (ConfigService / ConfigMergeLoader)",
+      "subtitle": "Demonstrasikan penggabungan mendalam antara konfigurasi bawaan statis dan konfigurasi HTTP jarak jauh (ConfigHttpLoader), pembacaan jalur, dan perubahan langsung saat runtime.",
+      "primaryLabel": "Jalur kueri konfigurasi (Key Path)",
+      "numericLabel": "Batas waktu permintaan HTTP (ms)",
+      "optionLabel": "Tipe pemuat (ConfigLoader)",
       "options": {
-        "0": "ConfigMergeLoader (multi-source merge)",
-        "1": "ConfigHttpLoader (remote JSON)",
-        "2": "ConfigStaticLoader (inline object)"
+        "0": "ConfigMergeLoader (gabung multi-sumber)",
+        "1": "ConfigHttpLoader (JSON jarak jauh)",
+        "2": "ConfigStaticLoader (objek sebaris)"
       },
-      "toggleLabel": "Enable strict configuration validation for production",
+      "toggleLabel": "Aktifkan validasi konfigurasi ketat untuk produksi",
       "actions": {
         "getCfg": {
-          "label": "Read configuration item getSettings()"
+          "label": "Baca item konfigurasi getSettings()"
         },
         "mergeCfg": {
-          "label": "Merge runtime override configuration"
+          "label": "Gabungkan penimpaan konfigurasi runtime"
         }
       }
     },
     "core/cookie": {
-      "title": "Browser cookie serialization and storage management (Cookie / CookieStorage / CookieSerializer)",
-      "subtitle": "Visually set, read, serialize and clear browser cookie key-values with expiry and path scope.",
-      "primaryLabel": "Cookie key-value pair",
-      "numericLabel": "Expiry (expires, in days)",
-      "optionLabel": "SameSite security policy",
-      "toggleLabel": "Enable automatic JSON serialization (CookieSerializer)",
+      "title": "Serialisasi cookie peramban dan manajemen penyimpanan (Cookie / CookieStorage / CookieSerializer)",
+      "subtitle": "Atur, baca, serialisasi, dan hapus pasangan kunci-nilai cookie peramban beserta masa berlaku dan cakupan jalur secara visual.",
+      "primaryLabel": "Pasangan kunci-nilai Cookie",
+      "numericLabel": "Masa berlaku (expires, dalam hari)",
+      "optionLabel": "Kebijakan keamanan SameSite",
+      "toggleLabel": "Aktifkan serialisasi JSON otomatis (CookieSerializer)",
       "actions": {
         "setCookie": {
-          "label": "Write Cookie.set()"
+          "label": "Tulis Cookie.set()"
         },
         "getCookie": {
-          "label": "Read Cookie.getAll()"
+          "label": "Baca Cookie.getAll()"
         },
         "delCookie": {
-          "label": "Delete specified Cookie"
+          "label": "Hapus Cookie tertentu"
         }
       }
     },
     "core/crypt": {
-      "title": "Front-end encoding and hash digest service (base64 / crypt / encrypt)",
-      "subtitle": "Enter any plaintext string to compute the Base64 encode/decode result and the MD5/SHA hash digest signature in real time.",
-      "primaryLabel": "Plaintext to encode/encrypt",
-      "numericLabel": "Key iteration rounds",
-      "optionLabel": "Algorithm mode",
+      "title": "Layanan penyandian frontend dan ringkasan hash (base64 / crypt / encrypt)",
+      "subtitle": "Masukkan string teks biasa apa saja untuk menghitung hasil penyandian/dekode Base64 dan tanda tangan ringkasan hash MD5/SHA secara real-time.",
+      "primaryLabel": "Teks biasa untuk disandikan/dienkripsi",
+      "numericLabel": "Jumlah putaran iterasi kunci",
+      "optionLabel": "Mode algoritma",
       "options": {
-        "1": "crypt.strToHex hex encoding",
-        "2": "encrypt hash digest generation"
+        "1": "crypt.strToHex penyandian heksadesimal",
+        "2": "encrypt pembuatan ringkasan hash"
       },
-      "toggleLabel": "Output uppercase hex signature",
+      "toggleLabel": "Keluarkan tanda tangan hex dalam huruf besar",
       "actions": {
         "encode64": {
-          "label": "Run base64.encode()"
+          "label": "Jalankan base64.encode()"
         },
         "decode64": {
-          "label": "Run base64.decode()"
+          "label": "Jalankan base64.decode()"
         },
         "hash": {
-          "label": "Generate encrypted digest signature"
+          "label": "Hasilkan tanda tangan ringkasan terenkripsi"
         }
       }
     },
     "core/decorators": {
-      "title": "Property decorators and input type coercion (coerceBoolean / coerceNumber / coerceCssPixelValue)",
-      "subtitle": "Test the utility functions that automatically convert Angular component input property types, safely turning strings/empty values into booleans, numbers, CSS pixel values or arrays.",
-      "primaryLabel": "Raw input string value",
-      "numericLabel": "Fallback default number (fallback)",
-      "optionLabel": "Coercion function (Coercion Utility)",
-      "toggleLabel": "Mark property as enumerable (@enumerable(true))",
+      "title": "Dekorator properti dan koersi tipe input (coerceBoolean / coerceNumber / coerceCssPixelValue)",
+      "subtitle": "Uji fungsi utilitas yang otomatis mengonversi tipe properti input komponen Angular, mengubah string/nilai kosong secara aman menjadi boolean, angka, nilai piksel CSS, atau larik.",
+      "primaryLabel": "Nilai string input mentah",
+      "numericLabel": "Angka bawaan cadangan (fallback)",
+      "optionLabel": "Fungsi koersi (Coercion Utility)",
+      "toggleLabel": "Tandai properti sebagai dapat dienumerasi (@enumerable(true))",
       "actions": {
         "pixel": {
-          "label": "Convert to CSS pixel value"
+          "label": "Konversi ke nilai piksel CSS"
         },
         "bool": {
-          "label": "Convert to boolean"
+          "label": "Konversi ke boolean"
         },
         "array": {
-          "label": "Convert to string array"
+          "label": "Konversi ke larik string"
         }
       }
     },
     "core/dynamic": {
-      "title": "Dynamic component mounting and safe URL pipe (dui-dynamic / SafeurlPipe)",
-      "subtitle": "Combine DynamicComponent and SafeurlPipe to render runtime components and trusted external resources dynamically.",
-      "primaryLabel": "Dynamic template/resource identifier",
-      "numericLabel": "Component input refresh interval (seconds)",
-      "optionLabel": "Mount mode",
+      "title": "Pemasangan komponen dinamis dan pipe URL aman (dui-dynamic / SafeurlPipe)",
+      "subtitle": "Padukan DynamicComponent dan SafeurlPipe untuk merender komponen runtime serta sumber daya eksternal tepercaya secara dinamis.",
+      "primaryLabel": "Pengidentifikasi templat/sumber daya dinamis",
+      "numericLabel": "Interval penyegaran input komponen (detik)",
+      "optionLabel": "Mode pemasangan",
       "options": {
-        "0": "DynamicComponent component host",
-        "1": "SafeurlPipe resource sanitization"
+        "0": "DynamicComponent host komponen",
+        "1": "SafeurlPipe sanitasi sumber daya"
       },
-      "toggleLabel": "Destroy the old instance automatically when switching components",
+      "toggleLabel": "Hancurkan instans lama otomatis saat berpindah komponen",
       "actions": {
         "renderDyn": {
-          "label": "Mount dui-dynamic component"
+          "label": "Pasang komponen dui-dynamic"
         },
         "safeUrl": {
-          "label": "Convert safe URL"
+          "label": "Konversi URL aman"
         }
       }
     },
     "core/form": {
-      "title": "Low-level form model mapping and deep-clone utilities (assignModelValue / assignFieldValue / clone)",
-      "subtitle": "Demonstrate two-way path assignment, clearing and deep cloning between complex nested JSON data models and a reactive FormGroup control tree.",
-      "primaryLabel": "Model property path (Property Path)",
-      "numericLabel": "Target value to assign",
-      "optionLabel": "Low-level form operation function",
-      "toggleLabel": "Broadcast value change after assignment (emitEvent)",
+      "title": "Pemetaan model formulir tingkat rendah dan utilitas kloning mendalam (assignModelValue / assignFieldValue / clone)",
+      "subtitle": "Demonstrasikan penetapan jalur dua arah, pengosongan, dan kloning mendalam antara model data JSON bersarang kompleks dan pohon kontrol FormGroup reaktif.",
+      "primaryLabel": "Jalur properti model (Property Path)",
+      "numericLabel": "Nilai target untuk ditetapkan",
+      "optionLabel": "Fungsi operasi formulir tingkat rendah",
+      "toggleLabel": "Siarkan perubahan nilai setelah penetapan (emitEvent)",
       "actions": {
         "assign": {
-          "label": "Run assignModelValue()"
+          "label": "Jalankan assignModelValue()"
         },
         "clone": {
-          "label": "Run deep clone clone()"
+          "label": "Jalankan kloning mendalam clone()"
         },
         "clearCtrl": {
-          "label": "Run clearControl()"
+          "label": "Jalankan clearControl()"
         }
       }
     },
     "core/index": {
-      "title": "Core runtime base class, focus monitoring and text direction directives (ComponentBase / [cdkMonitorElementFocus] / [dir])",
-      "subtitle": "Try the ComponentBase auto-unsubscribe base class, focus origin detection (mouse / keyboard / touch) and the LTR/RTL bidirectional text layout directive.",
-      "primaryLabel": "Bidirectional layout preview text",
-      "primaryDefault": "DotOS Core Runtime Infrastructure",
-      "numericLabel": "CSS transform offset X (px)",
-      "optionLabel": "Text layout direction ([dir])",
+      "title": "Kelas dasar runtime inti, pemantauan fokus, dan direktif arah teks (ComponentBase / [cdkMonitorElementFocus] / [dir])",
+      "subtitle": "Coba kelas dasar berhenti berlangganan otomatis ComponentBase, deteksi asal fokus (mouse / keyboard / touch), dan direktif tata letak teks dua arah LTR/RTL.",
+      "primaryLabel": "Teks pratinjau tata letak dua arah",
+      "primaryDefault": "DotOS Core Runtime Infrastructure · Infrastruktur Runtime Inti",
+      "numericLabel": "Offset transformasi CSS X (px)",
+      "optionLabel": "Arah tata letak teks ([dir])",
       "options": {
-        "0": "ltr (left to right)",
-        "1": "rtl (right to left)"
+        "0": "ltr (kiri ke kanan)",
+        "1": "rtl (kanan ke kiri)"
       },
-      "toggleLabel": "Enable subtree focus monitoring ([cdkMonitorSubtreeFocus])",
+      "toggleLabel": "Aktifkan pemantauan fokus subpohon ([cdkMonitorSubtreeFocus])",
       "actions": {
         "transform": {
-          "label": "Call applyCssTransform()"
+          "label": "Panggil applyCssTransform()"
         },
         "flipDir": {
-          "label": "Toggle LTR / RTL direction"
+          "label": "Alihkan arah LTR / RTL"
         }
       }
     },
     "core/media": {
-      "title": "Core viewport breakpoint and device orientation service (MediaService / MediaBreakpoints / MediaOrientation)",
-      "subtitle": "Query the MediaBreakpoints responsive breakpoint table and the screen orientation (LANDSCAPE / PORTRAIT) in real time.",
-      "primaryLabel": "Current media query expression",
-      "numericLabel": "Current simulated window width (px)",
-      "optionLabel": "Screen orientation (MediaOrientation)",
+      "title": "Layanan breakpoint viewport inti dan orientasi perangkat (MediaService / MediaBreakpoints / MediaOrientation)",
+      "subtitle": "Kueri tabel breakpoint responsif MediaBreakpoints dan orientasi layar (LANDSCAPE / PORTRAIT) secara real-time.",
+      "primaryLabel": "Ekspresi kueri media saat ini",
+      "numericLabel": "Lebar jendela simulasi saat ini (px)",
+      "optionLabel": "Orientasi layar (MediaOrientation)",
       "options": {
-        "0": "MediaOrientation.LANDSCAPE (landscape)",
-        "1": "MediaOrientation.PORTRAIT (portrait)"
+        "0": "MediaOrientation.LANDSCAPE (lanskap)",
+        "1": "MediaOrientation.PORTRAIT (potret)"
       },
-      "toggleLabel": "Subscribe to the live window resize notification stream",
+      "toggleLabel": "Berlangganan aliran notifikasi resize jendela langsung",
       "actions": {
         "checkBp": {
-          "label": "Detect current Media breakpoint"
+          "label": "Deteksi breakpoint Media saat ini"
         },
         "orient": {
-          "label": "Toggle landscape/portrait simulation"
+          "label": "Alihkan simulasi lanskap/potret"
         }
       }
     },
     "core/meta": {
-      "title": "Page SEO and head Meta tag management service (MetaService / MetaGuard)",
-      "subtitle": "Dynamically update the browser document.title, OpenGraph properties and page description tags according to the currently active route configuration.",
-      "primaryLabel": "Page title (pageTitle)",
-      "primaryDefault": "Interactive component workbench - DotOS DUI Documentation Center",
-      "numericLabel": "Meta key-value count",
-      "optionLabel": "MetaService operation",
-      "toggleLabel": "Append application name suffix automatically (applicationName)",
+      "title": "Layanan manajemen SEO halaman dan tag Meta kepala (MetaService / MetaGuard)",
+      "subtitle": "Perbarui document.title peramban, properti OpenGraph, dan tag deskripsi halaman secara dinamis sesuai konfigurasi rute yang sedang aktif.",
+      "primaryLabel": "Judul halaman (pageTitle)",
+      "primaryDefault": "Meja kerja komponen interaktif - Pusat Dokumentasi DotOS DUI",
+      "numericLabel": "Jumlah pasangan kunci-nilai Meta",
+      "optionLabel": "Operasi MetaService",
+      "toggleLabel": "Tambahkan akhiran nama aplikasi secara otomatis (applicationName)",
       "actions": {
         "setTitle": {
-          "label": "Update page Title"
+          "label": "Perbarui Title halaman"
         },
         "setOg": {
-          "label": "Write OpenGraph Meta tags"
+          "label": "Tulis tag Meta OpenGraph"
         }
       }
     },
     "core/mobx": {
-      "title": "MobX reactive state auto-tracking directives ([mobxAutorun] / [mobxReaction] / computed)",
-      "subtitle": "Trigger an @action to change observable state, and watch @computed derived properties recompute and the [mobxAutorun] view refresh on demand.",
-      "primaryLabel": "Observable state name",
-      "numericLabel": "Current Observable counter value",
-      "optionLabel": "Reactive directive mode",
+      "title": "Direktif pelacakan otomatis status reaktif MobX ([mobxAutorun] / [mobxReaction] / computed)",
+      "subtitle": "Picu @action untuk mengubah status observable, lalu amati perhitungan ulang properti turunan @computed dan penyegaran tampilan [mobxAutorun] sesuai kebutuhan.",
+      "primaryLabel": "Nama status Observable",
+      "numericLabel": "Nilai penghitung Observable saat ini",
+      "optionLabel": "Mode direktif reaktif",
       "options": {
-        "0": "[mobxAutorun] auto-tracked re-render",
-        "1": "[mobxReaction] watch a specific derived value",
-        "2": "@computed cached computed property"
+        "0": "[mobxAutorun] render ulang terlacak otomatis",
+        "1": "[mobxReaction] pantau nilai turunan tertentu",
+        "2": "@computed properti terhitung bercache"
       },
-      "toggleLabel": "Enable change detection performance logging",
+      "toggleLabel": "Aktifkan pencatatan kinerja deteksi perubahan",
       "actions": {
         "incAction": {
-          "label": "Run @action to increment state"
+          "label": "Jalankan @action untuk menambah status"
         },
         "reaction": {
-          "label": "Trigger mobxReaction side effect"
+          "label": "Picu efek samping mobxReaction"
         }
       }
     },
     "core/position": {
-      "title": "2D coordinate positioning and grid snapping computation (IPoint / IPositionState / defaultGrid)",
-      "subtitle": "Adjust the anchor point (x, y) coordinates and grid snap step (defaultGrid), and preview the coordinate correction under the boundary constraint (defaultBound) in real time.",
-      "primaryLabel": "Positioning anchor identifier",
-      "numericLabel": "Grid snap step (px)",
-      "optionLabel": "Positioning alignment reference",
+      "title": "Penempatan koordinat 2D dan perhitungan lekat kisi (IPoint / IPositionState / defaultGrid)",
+      "subtitle": "Sesuaikan koordinat titik jangkar (x, y) dan langkah lekat kisi (defaultGrid), lalu pratinjau koreksi koordinat di bawah batasan tepi (defaultBound) secara real-time.",
+      "primaryLabel": "Pengidentifikasi jangkar posisi",
+      "numericLabel": "Langkah lekat kisi (px)",
+      "optionLabel": "Referensi perataan posisi",
       "options": {
-        "0": "top-left (top-left origin)",
-        "1": "center (center aligned)",
-        "2": "bottom-right (bottom-right aligned)"
+        "0": "top-left (titik asal kiri atas)",
+        "1": "center (rata tengah)",
+        "2": "bottom-right (rata kanan bawah)"
       },
-      "toggleLabel": "Enable container boundary overflow constraint (defaultBound)",
+      "toggleLabel": "Aktifkan batasan luapan tepi kontainer (defaultBound)",
       "actions": {
         "snapGrid": {
-          "label": "Run grid coordinate alignment"
+          "label": "Jalankan perataan koordinat kisi"
         },
         "resetPos": {
-          "label": "Reset coordinates to origin (0, 0)"
+          "label": "Atur ulang koordinat ke titik asal (0, 0)"
         }
       }
     },
     "core/services": {
-      "title": "Common base services and dynamic component resolver (DynamicComponentResolver / DynamicComponentMapper)",
-      "subtitle": "Register and resolve dynamic component factories by string type name, and manage service instances shared across modules.",
-      "primaryLabel": "Register component alias (Alias)",
-      "numericLabel": "Registered mapping table capacity",
-      "optionLabel": "Resolver operation",
-      "toggleLabel": "Cache resolved component factory references",
+      "title": "Layanan dasar umum dan penyelesai komponen dinamis (DynamicComponentResolver / DynamicComponentMapper)",
+      "subtitle": "Daftarkan dan selesaikan pabrik komponen dinamis berdasarkan nama tipe string, serta kelola instans layanan bersama lintas modul.",
+      "primaryLabel": "Daftarkan alias komponen (Alias)",
+      "numericLabel": "Kapasitas tabel pemetaan terdaftar",
+      "optionLabel": "Operasi penyelesai",
+      "toggleLabel": "Cache referensi pabrik komponen yang telah diselesaikan",
       "actions": {
         "register": {
-          "label": "Register component mapping"
+          "label": "Daftarkan pemetaan komponen"
         },
         "resolve": {
-          "label": "Resolve component type by name"
+          "label": "Selesaikan tipe komponen berdasarkan nama"
         }
       }
     },
     "core/storage": {
-      "title": "Namespaced local storage service (LocalStorageService)",
-      "subtitle": "Read and write localStorage / sessionStorage safely under a unified prefix namespace, with change event broadcasting (ILocalStorageEvent).",
-      "primaryLabel": "Storage key name (Storage Key)",
-      "numericLabel": "Stored key-value pair count",
-      "optionLabel": "Underlying storage engine (storageType)",
+      "title": "Layanan penyimpanan lokal dengan namespace (LocalStorageService)",
+      "subtitle": "Baca dan tulis localStorage / sessionStorage secara aman di bawah namespace awalan terpadu dengan penyiaran event perubahan (ILocalStorageEvent).",
+      "primaryLabel": "Nama kunci penyimpanan (Storage Key)",
+      "numericLabel": "Jumlah pasangan kunci-nilai tersimpan",
+      "optionLabel": "Mesin penyimpanan dasar (storageType)",
       "options": {
-        "0": "localStorage (persistent storage)",
-        "1": "sessionStorage (session-level storage)"
+        "0": "localStorage (penyimpanan persisten)",
+        "1": "sessionStorage (penyimpanan tingkat sesi)"
       },
-      "toggleLabel": "Notify across components on write/delete (INotifyOptions)",
+      "toggleLabel": "Beri tahu lintas komponen saat tulis/hapus (INotifyOptions)",
       "actions": {
         "setItem": {
-          "label": "Run localStorageService.set()"
+          "label": "Jalankan localStorageService.set()"
         },
         "keys": {
-          "label": "List all keys in the current namespace"
+          "label": "Daftar semua kunci di namespace saat ini"
         },
         "clearAll": {
-          "label": "Clear stored items under the current prefix"
+          "label": "Hapus item tersimpan di bawah awalan saat ini"
         }
       }
     },
     "form/card": {
-      "title": "Form group card container (form-card)",
-      "subtitle": "Gather complex form fields by business module into a collapsible card container with a title, subtitle and header action area.",
-      "primaryLabel": "Form card title",
-      "primaryDefault": "Drilling engineering basic parameter configuration",
-      "numericLabel": "Form field columns in the card",
-      "optionLabel": "Card elevation shadow level",
+      "title": "Kontainer kartu grup formulir (form-card)",
+      "subtitle": "Kelompokkan bidang formulir kompleks menurut modul bisnis ke dalam kontainer kartu yang dapat dilipat dengan judul, subjudul, dan area aksi tajuk.",
+      "primaryLabel": "Judul kartu formulir",
+      "primaryDefault": "Konfigurasi parameter dasar rekayasa pengeboran",
+      "numericLabel": "Jumlah kolom bidang formulir dalam kartu",
+      "optionLabel": "Tingkat bayangan elevasi kartu",
       "options": {
-        "0": "outlined (outlined card)",
-        "1": "elevation-1 (light shadow)",
-        "2": "elevation-4 (floating shadow)"
+        "0": "outlined (kartu bergaris tepi)",
+        "1": "elevation-1 (bayangan ringan)",
+        "2": "elevation-4 (bayangan mengambang)"
       },
-      "toggleLabel": "Allow collapsing form group content",
+      "toggleLabel": "Izinkan pelipatan konten grup formulir",
       "actions": {
         "validateCard": {
-          "label": "Validate current group card fields"
+          "label": "Validasi bidang kartu grup saat ini"
         },
         "resetCard": {
-          "label": "Reset group card defaults"
+          "label": "Atur ulang nilai bawaan kartu grup"
         }
       }
     },
     "form/date": {
-      "title": "Date form field component (date-field)",
-      "subtitle": "A date input control with format mask, minimum/maximum date range limits and two-way model binding.",
-      "primaryLabel": "Currently selected date value",
-      "numericLabel": "Selectable year span",
-      "optionLabel": "Date display format",
+      "title": "Komponen bidang tanggal formulir (date-field)",
+      "subtitle": "Kontrol input tanggal dengan masker format, batasan rentang tanggal minimum/maksimum, dan pengikatan model dua arah.",
+      "primaryLabel": "Nilai tanggal terpilih saat ini",
+      "numericLabel": "Rentang tahun yang dapat dipilih",
+      "optionLabel": "Format tampilan tanggal",
       "options": {
-        "3": "YYYY-MM-DD"
+        "3": "DD MMMM YYYY"
       },
-      "toggleLabel": "Enable date range required validation (required)",
+      "toggleLabel": "Aktifkan validasi wajib rentang tanggal (required)",
       "actions": {
         "today": {
-          "label": "Set to today's date"
+          "label": "Atur ke tanggal hari ini"
         },
         "nextMonth": {
-          "label": "Postpone by 30 days"
+          "label": "Tunda 30 hari"
         }
       }
     },
     "form/date--adapter": {
-      "title": "Datetime adapter abstraction and native implementation (DatetimeAdapter / NativeDatetimeAdapter)",
-      "subtitle": "Use DatetimeAdapter for date arithmetic, year/month/day/hour/minute/second extraction, ISO8601 parsing and localized formatting.",
-      "primaryLabel": "Enter an ISO datetime string",
-      "numericLabel": "Add/subtract day offset (addCalendarDays)",
-      "optionLabel": "MAT_NATIVE_DATETIME_FORMATS format item",
-      "toggleLabel": "Output in 24-hour format",
+      "title": "Abstraksi adaptor tanggal-waktu dan implementasi asli (DatetimeAdapter / NativeDatetimeAdapter)",
+      "subtitle": "Gunakan DatetimeAdapter untuk aritmetika tanggal, ekstraksi tahun/bulan/hari/jam/menit/detik, penguraian ISO8601, dan pemformatan lokal.",
+      "primaryLabel": "Masukkan string tanggal-waktu ISO",
+      "numericLabel": "Offset tambah/kurang hari (addCalendarDays)",
+      "optionLabel": "Item format MAT_NATIVE_DATETIME_FORMATS",
+      "toggleLabel": "Keluarkan dalam format 24 jam",
       "actions": {
         "formatDate": {
-          "label": "Call adapter.format()"
+          "label": "Panggil adapter.format()"
         },
         "addDays": {
-          "label": "Run addCalendarDays(+7)"
+          "label": "Jalankan addCalendarDays(+7)"
         }
       }
     },
     "form/date--moment": {
-      "title": "Moment.js datetime adapter (MomentDatetimeAdapter / MatMomentDatetimeModule)",
-      "subtitle": "Provides strict-mode date parsing, multilingual timezone formatting and custom MAT_MOMENT_DATETIME_FORMATS based on Moment.js.",
-      "primaryLabel": "Moment format template",
-      "numericLabel": "UTC timezone offset (hours)",
-      "optionLabel": "Active locale (Locale)",
+      "title": "Adaptor tanggal-waktu Moment.js (MomentDatetimeAdapter / MatMomentDatetimeModule)",
+      "subtitle": "Menyediakan penguraian tanggal mode ketat, pemformatan zona waktu multibahasa, dan MAT_MOMENT_DATETIME_FORMATS kustom berbasis Moment.js.",
+      "primaryLabel": "Templat format Moment",
+      "numericLabel": "Offset zona waktu UTC (jam)",
+      "optionLabel": "Lokal aktif (Locale)",
       "options": {
-        "0": "zh-cn (Simplified Chinese)",
-        "2": "ja (Japanese)"
+        "0": "zh-cn (Mandarin Sederhana)",
+        "2": "ja (Bahasa Jepang)"
       },
-      "toggleLabel": "Enable strict-mode parsing (useStrict)",
+      "toggleLabel": "Aktifkan penguraian mode ketat (useStrict)",
       "actions": {
         "momentFmt": {
-          "label": "Format current time with template"
+          "label": "Format waktu saat ini dengan templat"
         },
         "switchLocale": {
-          "label": "Switch Moment locale pack"
+          "label": "Ganti paket lokal Moment"
         }
       }
     },
     "form/date--picker": {
-      "title": "Calendar and clock dial datetime picker (mat-datetimepicker / mat-clock)",
-      "subtitle": "Supports single date selection, linked date and time, a minute-step dial (CLOCK_TICK_RADIUS) and start/end range selection.",
-      "primaryLabel": "Currently selected datetime",
-      "numericLabel": "Clock minute step interval (minuteInterval)",
-      "optionLabel": "Picker mode (type)",
+      "title": "Pemilih tanggal dan waktu dengan kalender dan dial jam (mat-datetimepicker / mat-clock)",
+      "subtitle": "Mendukung pemilihan tanggal tunggal, tautan tanggal dan waktu, dial langkah menit (CLOCK_TICK_RADIUS), serta pemilihan rentang mulai/selesai.",
+      "primaryLabel": "Tanggal-waktu terpilih saat ini",
+      "numericLabel": "Interval langkah menit jam (minuteInterval)",
+      "optionLabel": "Mode pemilih (type)",
       "options": {
-        "0": "datetime (date + time dial)",
-        "1": "date (calendar only)",
-        "2": "time (clock dial only)",
-        "3": "month (month selection)"
+        "0": "datetime (tanggal + dial waktu)",
+        "1": "date (kalender saja)",
+        "2": "time (dial jam saja)",
+        "3": "month (pemilihan bulan)"
       },
-      "toggleLabel": "Open calendar panel in popup mode",
+      "toggleLabel": "Buka panel kalender dalam mode popup",
       "actions": {
         "openPicker": {
-          "label": "Open datetime picker"
+          "label": "Buka pemilih tanggal-waktu"
         },
         "selectHour": {
-          "label": "Set dial to 16:45"
+          "label": "Atur dial ke 16:45"
         }
       }
     },
     "form/range": {
-      "title": "Numeric range and date range form controls (number-range-field / date-range-field)",
-      "subtitle": "Two-way bind a { begin, end } range structure, with automatic lower <= upper bound validation and isRangeValue type-guard checks.",
-      "primaryLabel": "Range field label",
-      "primaryDefault": "Well depth measurement interval (m)",
-      "numericLabel": "Range upper limit (end)",
-      "optionLabel": "Range control type",
+      "title": "Kontrol formulir rentang angka dan rentang tanggal (number-range-field / date-range-field)",
+      "subtitle": "Pengikatan dua arah struktur rentang { begin, end } dengan validasi otomatis batas bawah <= batas atas serta pemeriksaan tipe isRangeValue.",
+      "primaryLabel": "Label bidang rentang",
+      "primaryDefault": "Interval pengukuran kedalaman sumur (m)",
+      "numericLabel": "Batas atas rentang (end)",
+      "optionLabel": "Jenis kontrol rentang",
       "options": {
-        "0": "number-range-field (numeric range)",
-        "1": "date-range-field (date range)"
+        "0": "number-range-field (rentang angka)",
+        "1": "date-range-field (rentang tanggal)"
       },
-      "toggleLabel": "Swap inverted start/end bounds automatically",
+      "toggleLabel": "Tukar otomatis batas mulai/selesai yang terbalik",
       "actions": {
         "checkRange": {
-          "label": "Validate isRangeValue(val)"
+          "label": "Validasi isRangeValue(val)"
         },
         "widenRange": {
-          "label": "Expand range to [1000, 4500]"
+          "label": "Perluas rentang ke [1000, 4500]"
         }
       }
     },
     "form/toggle-select": {
-      "title": "Segmented toggle header component (toggle-header / toggle-option)",
-      "subtitle": "Quickly switch single/multi-select filters as pill-style segmented buttons or a tab bar, with horizontal overflow scroll buttons.",
-      "primaryLabel": "Currently selected item identifier",
-      "numericLabel": "Segment option spacing (px)",
-      "optionLabel": "ToggleHeader appearance mode (appearance)",
+      "title": "Komponen tajuk alih bersegmen (toggle-header / toggle-option)",
+      "subtitle": "Alihkan filter pilih tunggal/ganda dengan cepat dalam bentuk tombol segmen pil atau bilah tab, lengkap dengan tombol gulir luapan horizontal.",
+      "primaryLabel": "Pengidentifikasi item terpilih saat ini",
+      "numericLabel": "Jarak antar opsi segmen (px)",
+      "optionLabel": "Mode tampilan ToggleHeader (appearance)",
       "options": {
-        "0": "realtime-telemetry (real-time telemetry)",
-        "1": "history-trend (historical trend)",
-        "2": "alarm-log (alarm log)",
-        "3": "device-topology (topology view)"
+        "0": "realtime-telemetry (telemetri real-time)",
+        "1": "history-trend (tren historis)",
+        "2": "alarm-log (log alarm)",
+        "3": "device-topology (tampilan topologi)"
       },
-      "toggleLabel": "Show horizontal scroll arrows on both sides",
+      "toggleLabel": "Tampilkan panah gulir horizontal di kedua sisi",
       "actions": {
         "selectNext": {
-          "label": "Switch to next segment"
+          "label": "Beralih ke segmen berikutnya"
         },
         "scrollRight": {
-          "label": "Scroll option bar horizontally"
+          "label": "Gulir bilah opsi secara horizontal"
         }
       }
     },
     "net/index": {
-      "title": "HTTP interceptor chain and global request loading indicator (http-loader / CacheInterceptor / HeaderInterceptor)",
-      "subtitle": "Simulate sending HTTP requests and observe HeaderInterceptor injecting the auth header, CacheInterceptor cache hits and the HttpLoaderComponent progress bar working together.",
-      "primaryLabel": "Simulated request API path",
-      "numericLabel": "Simulated network round-trip time (ms)",
-      "optionLabel": "Active interceptor node",
+      "title": "Rantai pencegat HTTP dan indikator muat permintaan global (http-loader / CacheInterceptor / HeaderInterceptor)",
+      "subtitle": "Simulasikan pengiriman permintaan HTTP dan amati kerja sama HeaderInterceptor menyuntikkan header autentikasi, hit cache CacheInterceptor, dan bilah progres HttpLoaderComponent.",
+      "primaryLabel": "Jalur API permintaan simulasi",
+      "numericLabel": "Waktu bolak-balik jaringan simulasi (ms)",
+      "optionLabel": "Simpul pencegat aktif",
       "options": {
-        "0": "HeaderInterceptor (inject request header)",
-        "1": "CacheInterceptor (GET response cache)",
-        "2": "ErrorInterceptor (unified error conversion)"
+        "0": "HeaderInterceptor (suntikkan header permintaan)",
+        "1": "CacheInterceptor (cache respons GET)",
+        "2": "ErrorInterceptor (konversi galat terpadu)"
       },
-      "toggleLabel": "Show top http-loader progress bar",
+      "toggleLabel": "Tampilkan bilah progres http-loader di atas",
       "actions": {
         "sendReq": {
-          "label": "Send simulated HTTP request"
+          "label": "Kirim permintaan HTTP simulasi"
         },
         "hitCache": {
-          "label": "Trigger CacheInterceptor cache hit"
+          "label": "Picu hit cache CacheInterceptor"
         },
         "simError": {
-          "label": "Simulate a 503 error and trigger ErrorInterceptor"
+          "label": "Simulasikan galat 503 dan picu ErrorInterceptor"
         }
       }
     },
     "ui/color-button": {
-      "title": "Popup color picker button (colorpicker-button)",
-      "subtitle": "Combine a compact color indicator button with a popup palette, suited to toolbar font color, background fill and layer coloring.",
-      "primaryLabel": "Button's currently bound color value",
-      "numericLabel": "Swatch preview corner radius (px)",
-      "optionLabel": "Preset palette theme",
+      "title": "Tombol pemilih warna popup (colorpicker-button)",
+      "subtitle": "Menggabungkan tombol indikator warna ringkas dengan palet popup, cocok untuk warna huruf bilah alat, isian latar belakang, dan pewarnaan lapisan.",
+      "primaryLabel": "Nilai warna terikat tombol saat ini",
+      "numericLabel": "Radius sudut pratinjau contoh warna (px)",
+      "optionLabel": "Tema palet preset",
       "options": {
-        "0": "#E53935 (vermilion)",
-        "1": "#1E88E5 (sea blue)",
-        "2": "#43A047 (emerald)",
-        "3": "#FB8C00 (bright orange)",
-        "4": "#8E24AA (violet)"
+        "0": "#E53935 (merah vermilion)",
+        "1": "#1E88E5 (biru laut)",
+        "2": "#43A047 (hijau zamrud)",
+        "3": "#FB8C00 (jingga cerah)",
+        "4": "#8E24AA (ungu violet)"
       },
-      "toggleLabel": "Show HEX color value text label",
+      "toggleLabel": "Tampilkan label teks nilai warna HEX",
       "actions": {
         "pickColor": {
-          "label": "Open palette and switch color"
+          "label": "Buka palet dan ganti warna"
         }
       }
     },
     "ui/toolbar": {
-      "title": "Application toolbar and flexible spacing layout (dui-toolbar / tbspacer / tbfill / divider)",
-      "subtitle": "Combine toolbar action buttons, fixed spacing (tbspacer), flexible filler (tbfill) and vertical dividers (divider) to build a desktop-grade toolbar.",
-      "primaryLabel": "Toolbar title text",
-      "primaryDefault": "Seismic section interpretation workbench v2.4",
-      "numericLabel": "Toolbar button spacing (px)",
-      "optionLabel": "Toolbar theme color (color)",
+      "title": "Bilah alat aplikasi dan tata letak spasi fleksibel (dui-toolbar / tbspacer / tbfill / divider)",
+      "subtitle": "Padukan tombol aksi bilah alat, spasi tetap (tbspacer), pengisi fleksibel (tbfill), dan pembatas vertikal (divider) untuk membangun bilah alat setara desktop.",
+      "primaryLabel": "Teks judul bilah alat",
+      "primaryDefault": "Meja kerja interpretasi penampang seismik v2.4",
+      "numericLabel": "Jarak tombol bilah alat (px)",
+      "optionLabel": "Warna tema bilah alat (color)",
       "options": {
-        "2": "default (light gray surface)",
-        "3": "dark (dark immersive)"
+        "2": "default (permukaan abu-abu terang)",
+        "3": "dark (gelap imersif)"
       },
-      "toggleLabel": "Enable tbfill flexible right-aligned action area",
+      "toggleLabel": "Aktifkan area aksi rata kanan fleksibel tbfill",
       "actions": {
         "clickTool": {
-          "label": "Click toolbar \"Save workspace\"",
-          "payload": "toolbar.itemClick({ id: \"save\", text: \"Save workspace\" })"
+          "label": "Klik bilah alat \"Simpan ruang kerja\"",
+          "payload": "toolbar.itemClick({ id: \"save\", text: \"Simpan ruang kerja\" })"
         },
         "toggleDiv": {
-          "label": "Insert/remove divider"
+          "label": "Sisipkan/hapus pembatas divider"
         }
       }
     },
     "util/index": {
-      "title": "Common utility functions, Base64 and object diff (util / Base64 / Change)",
-      "subtitle": "Test shallow/deep comparison, object property change set computation (ChangeItem / ChangeType), UUID generation and user activity monitoring (ActivityService) in real time.",
-      "primaryLabel": "Enter test string / JSON",
-      "numericLabel": "Idle inactivity detection threshold (seconds)",
-      "optionLabel": "Utility capability mode",
+      "title": "Fungsi utilitas umum, Base64, dan diff objek (util / Base64 / Change)",
+      "subtitle": "Uji perbandingan dangkal/mendalam, perhitungan kumpulan perubahan properti objek (ChangeItem / ChangeType), pembuatan UUID, dan pemantauan aktivitas pengguna (ActivityService) secara real-time.",
+      "primaryLabel": "Masukkan string uji / JSON",
+      "numericLabel": "Ambang deteksi ketidakaktifan (detik)",
+      "optionLabel": "Mode kemampuan utilitas",
       "options": {
-        "0": "Base64 encode/decode",
-        "1": "Object ChangeDiff comparison",
-        "2": "ActivityService activity state tracking"
+        "0": "Penyandian/dekode Base64",
+        "1": "Perbandingan ChangeDiff objek",
+        "2": "Pelacakan status aktif ActivityService"
       },
-      "toggleLabel": "Ignore whitespace differences",
+      "toggleLabel": "Abaikan perbedaan karakter spasi",
       "actions": {
         "diffObj": {
-          "label": "Compute object property differences (Change)"
+          "label": "Hitung perbedaan properti objek (Change)"
         },
         "activity": {
-          "label": "Reset ActivityService timer"
+          "label": "Atur ulang pewaktu ActivityService"
         }
       }
     },
     "util/jpeg": {
-      "title": "Pure TypeScript JPEG image codec (encode / decode)",
-      "subtitle": "Encode an RGBA pixel matrix directly into a JPEG binary stream in the browser, or decode the JPEG header width, height and color channel information.",
-      "primaryLabel": "Test image color block description",
-      "primaryDefault": "64×64 gradient test color chart (RGBA Raw Buffer)",
-      "numericLabel": "JPEG compression quality (Quality 1-100)",
-      "optionLabel": "Pixel sampling mode",
+      "title": "Kodek gambar JPEG TypeScript murni (encode / decode)",
+      "subtitle": "Sandikan matriks piksel RGBA langsung menjadi aliran biner JPEG di peramban, atau dekode lebar, tinggi, dan informasi kanal warna tajuk JPEG.",
+      "primaryLabel": "Deskripsi blok warna gambar uji",
+      "primaryDefault": "Bagan warna uji gradien 64×64 (RGBA Raw Buffer)",
+      "numericLabel": "Kualitas kompresi JPEG (Quality 1-100)",
+      "optionLabel": "Mode pengambilan sampel piksel",
       "options": {
-        "0": "4:4:4 lossless chroma",
-        "1": "4:2:0 standard compression",
-        "2": "Grayscale single-channel preview"
+        "0": "4:4:4 kroma tanpa rugi",
+        "1": "4:2:0 kompresi standar",
+        "2": "Pratinjau kanal tunggal skala abu-abu"
       },
-      "toggleLabel": "Generate DataURL preview after encoding",
+      "toggleLabel": "Hasilkan pratinjau DataURL setelah penyandian",
       "actions": {
         "encodeJpg": {
-          "label": "Run encode(rawImageData, quality)"
+          "label": "Jalankan encode(rawImageData, quality)"
         },
         "decodeJpg": {
-          "label": "Run decode(jpegBytes)"
+          "label": "Jalankan decode(jpegBytes)"
         }
       }
     },
     "util/pipes": {
-      "title": "Complete set of high-frequency data formatting pipes (bytes / camelCaseToDash / DecimalNumber / digits)",
-      "subtitle": "Enter any raw number, byte count or camelCase identifier and view the output of 20+ built-in Angular pipes in real time.",
-      "primaryLabel": "Input string (for camelCaseToDash / truncate)",
-      "numericLabel": "Input byte count / number (for bytes / DecimalNumber)",
-      "optionLabel": "Featured pipe to demo",
+      "title": "Kumpulan lengkap pipe pemformatan data frekuensi tinggi (bytes / camelCaseToDash / DecimalNumber / digits)",
+      "subtitle": "Masukkan angka mentah, jumlah byte, atau pengidentifikasi camelCase apa saja lalu lihat keluaran 20+ pipe Angular bawaan secara real-time.",
+      "primaryLabel": "String input (untuk camelCaseToDash / truncate)",
+      "numericLabel": "Jumlah byte / angka input (untuk bytes / DecimalNumber)",
+      "optionLabel": "Pipe unggulan untuk didemokan",
       "options": {
-        "0": "bytes (byte size conversion)",
-        "1": "camelCaseToDash (camelCase to kebab-case)",
-        "2": "DecimalNumber (thousands separators and decimals)",
-        "3": "digits (zero-pad numbers)"
+        "0": "bytes (konversi ukuran byte)",
+        "1": "camelCaseToDash (camelCase ke kebab-case)",
+        "2": "DecimalNumber (pemisah ribuan dan desimal)",
+        "3": "digits (penambahan nol di depan angka)"
       },
-      "toggleLabel": "Keep two decimal places",
+      "toggleLabel": "Pertahankan dua angka desimal",
       "actions": {
         "runBytes": {
-          "label": "Run bytes pipe conversion"
+          "label": "Jalankan konversi pipe bytes"
         },
         "runDash": {
-          "label": "Run camelCaseToDash conversion"
+          "label": "Jalankan konversi camelCaseToDash"
         }
       }
     },
     "ux/avatar": {
-      "title": "Smart initials and image avatar component (dui-avatar / AvatarService)",
-      "subtitle": "Automatically extract Chinese and Western initials from a user name and match a high-contrast background palette (defaultColors), with rounded shape and badge overlay support.",
-      "primaryLabel": "User name / display name",
-      "primaryDefault": "Zhang Wei",
-      "numericLabel": "Avatar size (px)",
-      "optionLabel": "Avatar background color preset",
+      "title": "Komponen avatar inisial cerdas dan gambar (dui-avatar / AvatarService)",
+      "subtitle": "Ekstrak otomatis inisial Mandarin dan Barat dari nama pengguna lalu pasangkan dengan palet latar kontras tinggi (defaultColors), mendukung bentuk bulat dan hamparan lencana.",
+      "primaryLabel": "Nama pengguna / nama tampilan",
+      "primaryDefault": "张伟 (Zhang Wei)",
+      "numericLabel": "Ukuran avatar (px)",
+      "optionLabel": "Preset warna latar avatar",
       "options": {
-        "0": "#1976D2 (deep sea blue)",
-        "1": "#00897B (turquoise green)",
-        "2": "#8E24AA (crystal purple)",
-        "3": "#E65100 (sunset orange)",
-        "4": "#C62828 (coral red)"
+        "0": "#1976D2 (biru laut dalam)",
+        "1": "#00897B (hijau pirus)",
+        "2": "#8E24AA (ungu kristal)",
+        "3": "#E65100 (jingga senja)",
+        "4": "#C62828 (merah koral)"
       },
-      "toggleLabel": "Use round avatar style (round)",
+      "toggleLabel": "Gunakan gaya avatar bulat (round)",
       "actions": {
         "nextUser": {
-          "label": "Switch to English name example"
+          "label": "Beralih ke contoh nama Inggris"
         },
         "zhUser": {
-          "label": "Switch to Chinese name example",
+          "label": "Beralih ke contoh nama Tionghoa",
           "payload": "name = \"李明轩\" -> initials \"李\""
         }
       }
     },
     "ux/iconpicker": {
-      "title": "Form icon picker field (icon-picker-field)",
-      "subtitle": "Search and pick icons in a popup categorized grid, with two-way form binding and live icon preview.",
-      "primaryLabel": "Currently selected icon name",
-      "numericLabel": "Picker preview size (px)",
-      "optionLabel": "Candidate icon library",
-      "toggleLabel": "Allow clearing the selected icon (clearable)",
+      "title": "Bidang pemilih ikon formulir (icon-picker-field)",
+      "subtitle": "Cari dan pilih ikon dalam kisi berkategori popup, lengkap dengan pengikatan formulir dua arah dan pratinjau ikon langsung.",
+      "primaryLabel": "Nama ikon terpilih saat ini",
+      "numericLabel": "Ukuran pratinjau pemilih (px)",
+      "optionLabel": "Pustaka ikon kandidat",
+      "toggleLabel": "Izinkan mengosongkan ikon terpilih (clearable)",
       "actions": {
         "pickIcon": {
-          "label": "Select currently highlighted icon"
+          "label": "Pilih ikon yang sedang disorot"
         }
       }
     },
     "ux/index": {
-      "title": "UX extension suite and code editor (td-code-editor / icon-picker-field / ExtUxModule)",
-      "subtitle": "A composite UX extension entry that integrates the code editor component (ExtCodeEditorComponent) and the icon picker.",
-      "primaryLabel": "Editor initial code line",
-      "primaryDefault": "const wellDepth = 3850; // unit: meters (m)",
-      "numericLabel": "Editor font size (fontSize px)",
-      "optionLabel": "Syntax highlighting language",
-      "toggleLabel": "Show line numbers and code folding gutter",
+      "title": "Paket ekstensi UX dan editor kode (td-code-editor / icon-picker-field / ExtUxModule)",
+      "subtitle": "Titik masuk ekstensi UX gabungan yang mengintegrasikan komponen editor kode (ExtCodeEditorComponent) dan pemilih ikon.",
+      "primaryLabel": "Baris kode awal editor",
+      "primaryDefault": "const wellDepth = 3850; // satuan: meter (m)",
+      "numericLabel": "Ukuran huruf editor (fontSize px)",
+      "optionLabel": "Bahasa sorotan sintaks",
+      "toggleLabel": "Tampilkan nomor baris dan jalur lipat kode",
       "actions": {
         "formatCode": {
-          "label": "Format code buffer"
+          "label": "Format buffer kode"
         }
       }
     },
     "ux/line-style": {
-      "title": "Engineering drawing line style and width selector (line-style-field / line-size-field)",
-      "subtitle": "A visual selector for vector line styles (solid, dashed, dash-dot) and pixel line widths for CAD / GIS / geological section drawings.",
-      "primaryLabel": "Track curve name",
-      "primaryDefault": "GR natural gamma ray log curve",
-      "numericLabel": "Line thickness (line-size px)",
-      "optionLabel": "Line style (stroke-dasharray)",
+      "title": "Pemilih gaya garis dan lebar garis gambar teknik (line-style-field / line-size-field)",
+      "subtitle": "Pemilih visual gaya garis vektor (solid, putus-putus, garis-titik) dan lebar garis piksel untuk gambar CAD / GIS / penampang geologi.",
+      "primaryLabel": "Nama kurva lintasan",
+      "primaryDefault": "Kurva log sinar gama alami GR",
+      "numericLabel": "Ketebalan garis (line-size px)",
+      "optionLabel": "Gaya garis (stroke-dasharray)",
       "options": {
-        "0": "solid (solid line)",
-        "1": "dashed (standard dashed 8,4)",
-        "2": "dotted (dotted 2,4)",
-        "3": "dash-dot (dash-dot 10,4,2,4)"
+        "0": "solid (garis utuh)",
+        "1": "dashed (putus-putus standar 8,4)",
+        "2": "dotted (bertitik 2,4)",
+        "3": "dash-dot (garis-titik 10,4,2,4)"
       },
-      "toggleLabel": "Enable rounded line caps (stroke-linecap: round)",
+      "toggleLabel": "Aktifkan ujung garis membulat (stroke-linecap: round)",
       "actions": {
         "applyDash": {
-          "label": "Switch to dash-dot style"
+          "label": "Beralih ke gaya garis-titik"
         },
         "thickLine": {
-          "label": "Increase line width to 5px"
+          "label": "Pertebal garis hingga 5px"
         }
       }
     },
     "ux/link-preview": {
-      "title": "Hyperlink rich-media summary card preview (link-preview / LinkPreviewCacheService)",
-      "subtitle": "Parse a hyperlink's OpenGraph metadata (title, site description, thumbnail identifier) and render a rich-media preview card.",
-      "primaryLabel": "Preview card title (og:title)",
-      "primaryDefault": "@dotos1/dui enterprise Angular component library technical architecture white paper",
-      "numericLabel": "Maximum summary characters displayed",
-      "optionLabel": "Target site source",
+      "title": "Pratinjau kartu ringkasan kaya media tautan (link-preview / LinkPreviewCacheService)",
+      "subtitle": "Urai metadata OpenGraph tautan (judul, deskripsi situs, pengidentifikasi gambar mini) dan render kartu pratinjau kaya media.",
+      "primaryLabel": "Judul kartu pratinjau (og:title)",
+      "primaryDefault": "Buku putih arsitektur teknis pustaka komponen Angular perusahaan @dotos1/dui",
+      "numericLabel": "Jumlah maks. karakter ringkasan ditampilkan",
+      "optionLabel": "Sumber situs target",
       "options": {
-        "0": "docs.dotos.cn · Technical documentation center",
-        "1": "git.dotos.cn · Code repository",
-        "2": "cloud.dotos.cn · Smart cloud console"
+        "0": "docs.dotos.cn · Pusat dokumentasi teknis",
+        "1": "git.dotos.cn · Repositori kode",
+        "2": "cloud.dotos.cn · Konsol cloud cerdas"
       },
-      "toggleLabel": "Enable LinkPreviewCacheService cache reuse",
+      "toggleLabel": "Aktifkan penggunaan ulang cache LinkPreviewCacheService",
       "actions": {
         "fetchOg": {
-          "label": "Parse link OpenGraph metadata"
+          "label": "Urai metadata OpenGraph tautan"
         }
       }
     },
     "ux/multi-window": {
-      "title": "Cross-browser-window communication and multi-screen collaboration service (MultiWindowService / AppWindow)",
-      "subtitle": "Manage the registry of split-screen child windows across multiple monitors (KnownAppWindow), with point-to-point or broadcast message bus communication (MessageType).",
-      "primaryLabel": "Cross-window broadcast message body",
-      "numericLabel": "Online collaborating child windows",
-      "optionLabel": "Message event type (MessageType)",
+      "title": "Komunikasi lintas jendela peramban dan layanan kolaborasi multi-layar (MultiWindowService / AppWindow)",
+      "subtitle": "Kelola registri jendela anak layar terpisah di berbagai monitor (KnownAppWindow) dengan komunikasi bus pesan titik-ke-titik atau siaran (MessageType).",
+      "primaryLabel": "Isi pesan siaran lintas jendela",
+      "numericLabel": "Jendela anak kolaborasi daring",
+      "optionLabel": "Jenis event pesan (MessageType)",
       "options": {
-        "0": "MESSAGE (business data sync)",
-        "1": "PING (heartbeat check)",
-        "2": "WINDOW_GOT_FOCUS (focus activated)",
-        "3": "CLOSE (remotely close window)"
+        "0": "MESSAGE (sinkronisasi data bisnis)",
+        "1": "PING (pemeriksaan detak jantung)",
+        "2": "WINDOW_GOT_FOCUS (fokus aktif)",
+        "3": "CLOSE (tutup jendela jarak jauh)"
       },
-      "toggleLabel": "Automatically clean up lost/timed-out child windows",
+      "toggleLabel": "Bersihkan otomatis jendela anak yang terputus/habis waktu",
       "actions": {
         "broadcast": {
-          "label": "Broadcast message to all split-screen windows"
+          "label": "Siarkan pesan ke semua jendela layar terpisah"
         },
         "spawnWin": {
-          "label": "Register new collaborating child window",
-          "payload": "multiWindowService.registerWindow({ id: \"win-seismic-3d\", name: \"3D seismic interpretation screen\" })"
+          "label": "Daftarkan jendela anak kolaborasi baru",
+          "payload": "multiWindowService.registerWindow({ id: \"win-seismic-3d\", name: \"Layar interpretasi seismik 3D\" })"
         }
       }
     },
     "ux/query-builder": {
-      "title": "Visual compound condition query builder (query-builder)",
-      "subtitle": "Drag and combine AND / OR logic groups and field comparison rules to generate structured query trees and SQL / JSON filter expressions in real time.",
-      "primaryLabel": "Query condition target value",
-      "numericLabel": "Depth filter threshold (m)",
-      "optionLabel": "Logic combination (condition)",
+      "title": "Pembuat kueri kondisi majemuk visual (query-builder)",
+      "subtitle": "Seret dan gabungkan grup logika AND / OR serta aturan perbandingan bidang untuk menghasilkan pohon kueri terstruktur dan ekspresi filter SQL / JSON secara real-time.",
+      "primaryLabel": "Nilai target kondisi kueri",
+      "numericLabel": "Ambang filter kedalaman (m)",
+      "optionLabel": "Kombinasi logika (condition)",
       "options": {
-        "0": "AND (all must match)",
-        "1": "OR (any matches)"
+        "0": "AND (semua harus cocok)",
+        "1": "OR (salah satu cocok)"
       },
-      "toggleLabel": "Include nested sub-query condition group (Nested RuleSet)",
+      "toggleLabel": "Sertakan grup kondisi sub-kueri bersarang (Nested RuleSet)",
       "actions": {
         "addRule": {
-          "label": "Add field filter rule (Add Rule)"
+          "label": "Tambah aturan filter bidang (Add Rule)"
         },
         "addGroup": {
-          "label": "Add nested condition group (Add Group)"
+          "label": "Tambah grup kondisi bersarang (Add Group)"
         }
       }
     },
     "ux/windows": {
-      "title": "Desktop-grade floating window manager and drag directives (os-window / [osDraggable] / [osAppendToBody])",
-      "subtitle": "Create multitasking floating windows that can be freely dragged, minimized, maximized, stacked on top (z-index) and mounted to the body.",
-      "primaryLabel": "Currently active floating window title",
-      "primaryDefault": "Single-well composite column chart analysis window #01",
-      "numericLabel": "Window coordinate offset X (px)",
-      "optionLabel": "Window state control",
+      "title": "Pengelola jendela mengambang setara desktop dan direktif seret (os-window / [osDraggable] / [osAppendToBody])",
+      "subtitle": "Buat jendela mengambang multitugas yang dapat diseret bebas, diperkecil, dimaksimalkan, ditumpuk paling depan (z-index), dan dipasang ke body.",
+      "primaryLabel": "Judul jendela mengambang aktif saat ini",
+      "primaryDefault": "Jendela analisis diagram kolom komposit sumur tunggal #01",
+      "numericLabel": "Offset koordinat jendela X (px)",
+      "optionLabel": "Kontrol status jendela",
       "options": {
-        "0": "normal (standard floating window)",
-        "1": "maximized (maximized to fill)",
-        "2": "minimized (minimized to the taskbar)"
+        "0": "normal (jendela mengambang standar)",
+        "1": "maximized (dimaksimalkan penuh)",
+        "2": "minimized (diperkecil ke bilah tugas)"
       },
-      "toggleLabel": "Mount to document.body ([osAppendToBody])",
+      "toggleLabel": "Pasang ke document.body ([osAppendToBody])",
       "actions": {
         "createWin": {
-          "label": "New floating window",
-          "payload": "windowManager.open({ title: \"New analysis window\", width: 480, height: 320 })"
+          "label": "Jendela mengambang baru",
+          "payload": "windowManager.open({ title: \"Jendela analisis baru\", width: 480, height: 320 })"
         },
         "bringFront": {
-          "label": "Bring current window to front (bringToFront)"
+          "label": "Bawa jendela saat ini ke depan (bringToFront)"
         },
         "toggleMax": {
-          "label": "Toggle window maximized state"
+          "label": "Alihkan status maksimalkan jendela"
         }
       }
     },
     "_default": {
-      "title": "{{importPath}} interactive demo workbench",
-      "subtitle": "Adjust the component input parameters below, trigger output events or method calls, and generate copyable TypeScript / HTML code snippets in sync.",
-      "primaryLabel": "Example input text",
-      "primaryDefault": "{{importPath}} live interactive demo",
-      "numericLabel": "Parameter value control",
-      "optionLabel": "Preset configuration mode",
-      "toggleLabel": "Enable enhanced interaction mode",
+      "title": "Meja uji demo interaktif {{importPath}}",
+      "subtitle": "Sesuaikan parameter input komponen di bawah, picu event output atau pemanggilan metode, dan hasilkan potongan kode TypeScript / HTML siap salin secara sinkron.",
+      "primaryLabel": "Teks input contoh",
+      "primaryDefault": "Demo interaktif langsung {{importPath}}",
+      "numericLabel": "Kontrol nilai parameter",
+      "optionLabel": "Mode konfigurasi preset",
+      "toggleLabel": "Aktifkan mode interaksi ditingkatkan",
       "actions": {
         "invoke": {
-          "label": "Trigger example interaction action"
+          "label": "Picu aksi interaksi contoh"
         },
         "reset": {
-          "label": "Reset parameter state"
+          "label": "Atur ulang status parameter"
         }
       }
     }

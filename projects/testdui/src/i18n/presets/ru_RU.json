@@ -1,1469 +1,1469 @@
 {
   "PRESETS": {
     "base/index": {
-      "title": "Runtime base class and DOM helpers workbench (Base / DOM Helpers)",
-      "subtitle": "Test the Base class lifecycle, DOM class add/remove (addClass/removeClass) and attribute-binding helpers in real time.",
-      "primaryLabel": "Target element class list",
-      "numericLabel": "Throttle interval (ms)",
-      "optionLabel": "DOM operation function",
-      "toggleLabel": "Enable automatic cleanup of event bindings (BoundOptions)",
+      "title": "Стенд базового класса среды выполнения и DOM-утилит (Base / DOM Helpers)",
+      "subtitle": "Тестируйте в реальном времени жизненный цикл базового класса Base, добавление/удаление DOM-классов (addClass/removeClass) и вспомогательные функции привязки атрибутов.",
+      "primaryLabel": "Список классов целевого элемента",
+      "numericLabel": "Интервал троттлинга (ms)",
+      "optionLabel": "Функция операции с DOM",
+      "toggleLabel": "Включить автоочистку привязок событий (BoundOptions)",
       "actions": {
         "addClass": {
-          "label": "Run addClass()"
+          "label": "Выполнить addClass()"
         },
         "attrs": {
-          "label": "Inject attributes()"
+          "label": "Внедрить attributes()"
         },
         "emit": {
-          "label": "Trigger BaseEventArgs"
+          "label": "Вызвать BaseEventArgs"
         }
       }
     },
     "common/animations": {
-      "title": "Built-in animation trigger playground (duiAnimations)",
-      "subtitle": "Switch between rotate, bounce, fade in/out, collapse and shake animation triggers in real time, and tune the duration and easing curve.",
-      "primaryLabel": "Animation preview card text",
-      "primaryDefault": "@dotos1/dui/common/animations dynamic transition preview",
-      "numericLabel": "Animation duration (ms)",
-      "optionLabel": "Animation trigger (Trigger)",
-      "toggleLabel": "Loop the animation",
+      "title": "Площадка встроенных триггеров анимации (duiAnimations)",
+      "subtitle": "Переключайте в реальном времени триггеры поворота, отскока, плавного появления/исчезновения, сворачивания и дрожания, настраивая длительность и кривую ускорения.",
+      "primaryLabel": "Текст карточки предпросмотра анимации",
+      "primaryDefault": "Динамический предпросмотр переходов @dotos1/dui/common/animations",
+      "numericLabel": "Длительность анимации (ms)",
+      "optionLabel": "Триггер анимации (Trigger)",
+      "toggleLabel": "Зациклить анимацию",
       "actions": {
         "play": {
-          "label": "Play current animation"
+          "label": "Воспроизвести текущую анимацию"
         },
         "bounce": {
-          "label": "Trigger Bounce"
+          "label": "Запустить Bounce"
         },
         "collapse": {
-          "label": "Toggle Collapse state"
+          "label": "Переключить состояние Collapse"
         }
       }
     },
     "common/backdrop": {
-      "title": "Modal backdrop interaction demo (dui-backdrop)",
-      "subtitle": "Adjust the backdrop opacity, background blur and click-through behavior dynamically, and observe the overlay and click events in real time.",
-      "primaryLabel": "Backdrop hint text",
-      "primaryDefault": "Click the backdrop area or the close button in the top-right corner to return to the main view",
-      "numericLabel": "Backdrop opacity (%)",
-      "optionLabel": "Backdrop color mode",
-      "toggleLabel": "Show backdrop (visible)",
+      "title": "Интерактивный пример модальной подложки (dui-backdrop)",
+      "subtitle": "Динамически настраивайте непрозрачность подложки, размытие фона и пропуск кликов, наблюдая эффект наложения и события клика в реальном времени.",
+      "primaryLabel": "Текст подсказки подложки",
+      "primaryDefault": "Нажмите на область подложки или кнопку закрытия в правом верхнем углу, чтобы вернуться к основному виду",
+      "numericLabel": "Непрозрачность подложки (%)",
+      "optionLabel": "Цветовой режим подложки",
+      "toggleLabel": "Показать подложку (visible)",
       "actions": {
         "show": {
-          "label": "Open backdrop"
+          "label": "Открыть подложку"
         },
         "hide": {
-          "label": "Close backdrop"
+          "label": "Закрыть подложку"
         },
         "click": {
-          "label": "Simulate backdrop click"
+          "label": "Симулировать клик по подложке"
         }
       }
     },
     "common/carousel": {
-      "title": "Carousel interaction workbench (mat-carousel / mat-carousel-slide)",
-      "subtitle": "Switch carousel slides interactively, adjust the autoplay interval, indicator position and transition easing.",
-      "primaryLabel": "Current slide title",
-      "primaryDefault": "Smart oilfield digital twin visualization platform",
-      "numericLabel": "Autoplay interval (ms)",
-      "optionLabel": "Carousel theme color",
-      "toggleLabel": "Enable autoplay (autoplay)",
+      "title": "Интерактивный стенд карусели (mat-carousel / mat-carousel-slide)",
+      "subtitle": "Интерактивно переключайте слайды карусели, настраивайте интервал автопрокрутки, положение индикаторов и кривую перехода.",
+      "primaryLabel": "Заголовок текущего слайда",
+      "primaryDefault": "Платформа визуализации цифрового двойника умного месторождения",
+      "numericLabel": "Интервал автопрокрутки (ms)",
+      "optionLabel": "Цветовая тема карусели",
+      "toggleLabel": "Включить автопрокрутку (autoplay)",
       "actions": {
         "prev": {
-          "label": "Previous (previous)"
+          "label": "Предыдущий (previous)"
         },
         "next": {
-          "label": "Next (next)"
+          "label": "Следующий (next)"
         },
         "slide0": {
-          "label": "Jump to first slide"
+          "label": "Перейти к первому слайду"
         }
       }
     },
     "common/clickout": {
-      "title": "Outside-click detection directive ([clickOutside])",
-      "subtitle": "Click inside or outside the controlled container to verify the event capture and filtering logic of ClickOutsideDirective in real time.",
-      "primaryLabel": "Protected overlay title",
-      "primaryDefault": "Clicking anywhere outside the container triggers the clickOutside event",
-      "numericLabel": "Listener delay threshold (ms)",
-      "optionLabel": "Listened event type",
-      "toggleLabel": "Enable close on outside click ([attachOutsideOnClick])",
+      "title": "Директива определения клика снаружи ([clickOutside])",
+      "subtitle": "Кликайте внутри или снаружи управляемого контейнера, чтобы в реальном времени проверить захват и фильтрацию событий в ClickOutsideDirective.",
+      "primaryLabel": "Заголовок защищённого оверлея",
+      "primaryDefault": "Клик в любой точке вне контейнера вызывает событие clickOutside",
+      "numericLabel": "Порог задержки прослушивания (ms)",
+      "optionLabel": "Отслеживаемый тип события",
+      "toggleLabel": "Закрывать при клике снаружи ([attachOutsideOnClick])",
       "actions": {
         "inside": {
-          "label": "Click inside the container (does not close)"
+          "label": "Клик внутри контейнера (не закрывает)"
         },
         "outside": {
-          "label": "Simulate click outside the container (fires the event)"
+          "label": "Симулировать клик вне контейнера (вызывает событие)"
         }
       }
     },
     "common/clipboard": {
-      "title": "Clipboard copy component and directive (copy-button / [dui-clipboard] / ClipboardService)",
-      "subtitle": "Enter any text or code snippet, copy it to the system clipboard with one click via ClipboardService and see the feedback hint.",
-      "primaryLabel": "Text to copy",
-      "numericLabel": "Success hint duration (ms)",
-      "optionLabel": "Copy trigger",
+      "title": "Компонент и директива копирования в буфер обмена (copy-button / [dui-clipboard] / ClipboardService)",
+      "subtitle": "Введите любой текст или фрагмент кода, скопируйте его в системный буфер обмена одним кликом через ClipboardService и просмотрите уведомление.",
+      "primaryLabel": "Текст для копирования",
+      "numericLabel": "Длительность подсказки об успехе (ms)",
+      "optionLabel": "Способ запуска копирования",
       "options": {
-        "0": "copy-button component",
-        "1": "[dui-clipboard] directive"
+        "0": "copy-button компонент",
+        "1": "[dui-clipboard] директива"
       },
-      "toggleLabel": "Show Tooltip bubble after copying",
+      "toggleLabel": "Показывать всплывающую подсказку Tooltip после копирования",
       "actions": {
         "copy": {
-          "label": "Copy to clipboard now"
+          "label": "Скопировать в буфер обмена"
         },
         "clear": {
-          "label": "Clear copy buffer"
+          "label": "Очистить буфер копирования"
         }
       }
     },
     "common/colorpicker--common": {
-      "title": "Color picker core and alpha channel controls (color-alpha / color-checkboard / Color)",
-      "subtitle": "Adjust the HEX, RGB and Alpha channels in real time, preview the blended color on a checkerboard transparent background and inspect the ColorEvent output.",
-      "primaryLabel": "Currently picked color (HEX)",
-      "numericLabel": "Alpha opacity (%)",
-      "optionLabel": "Color space format",
-      "toggleLabel": "Show transparent checkerboard pattern (color-checkboard)",
+      "title": "Ядро палитры цветов и элементы альфа-канала (color-alpha / color-checkboard / Color)",
+      "subtitle": "Настраивайте каналы HEX, RGB и Alpha в реальном времени, просматривайте итоговый цвет на шахматном прозрачном фоне и изучайте вывод ColorEvent.",
+      "primaryLabel": "Текущий выбранный цвет (HEX)",
+      "numericLabel": "Непрозрачность Alpha (%)",
+      "optionLabel": "Формат цветового пространства",
+      "toggleLabel": "Показать шахматный фон прозрачности (color-checkboard)",
       "actions": {
         "sample1": {
-          "label": "Apply tech blue #1976D2"
+          "label": "Применить техно-синий #1976D2"
         },
         "sample2": {
-          "label": "Apply emerald green #00897B"
+          "label": "Применить изумрудный #00897B"
         },
         "sample3": {
-          "label": "Apply amber orange #FB8C00"
+          "label": "Применить янтарный #FB8C00"
         }
       }
     },
     "common/colorpicker--components": {
-      "title": "Multi-style color picker panel set (color-chrome / color-circle / color-sketch)",
-      "subtitle": "Switch between Chrome, Circle, Compact, Github, Swatches and other picker panel styles, with the palette and input fields linked in real time.",
-      "primaryLabel": "Primary color value (HEX)",
-      "numericLabel": "Hue angle Hue (°)",
-      "optionLabel": "Picker panel style",
-      "toggleLabel": "Disable alpha channel adjustment (disableAlpha)",
+      "title": "Набор панелей выбора цвета в разных стилях (color-chrome / color-circle / color-sketch)",
+      "subtitle": "Переключайтесь между стилями панелей Chrome, Circle, Compact, Github, Swatches и другими с синхронным обновлением палитры и полей ввода.",
+      "primaryLabel": "Основное значение цвета (HEX)",
+      "numericLabel": "Угол оттенка Hue (°)",
+      "optionLabel": "Стиль панели выбора цвета",
+      "toggleLabel": "Отключить настройку альфа-канала (disableAlpha)",
       "actions": {
         "chrome": {
-          "label": "Switch to Chrome pro panel"
+          "label": "Переключить на профессиональную панель Chrome"
         },
         "circle": {
-          "label": "Switch to Circle swatches"
+          "label": "Переключить на круглые образцы Circle"
         }
       }
     },
     "common/directives": {
-      "title": "DOM mount condition directive ([duiIfOnDom])",
-      "subtitle": "Toggle in real time whether the host element is mounted in the actual DOM tree, and observe how DuiIfOnDomDirective controls the template rendering lifecycle.",
-      "primaryLabel": "Controlled view content",
-      "primaryDefault": "This node is rendered by [duiIfOnDom] only after it is mounted in the actual DOM tree",
-      "numericLabel": "DOM detection polling delay (ms)",
-      "optionLabel": "Mount container strategy",
+      "title": "Директива условия монтирования в DOM ([duiIfOnDom])",
+      "subtitle": "Переключайте в реальном времени состояние монтирования хост-элемента в реальном дереве DOM и наблюдайте, как DuiIfOnDomDirective управляет жизненным циклом рендеринга шаблона.",
+      "primaryLabel": "Содержимое управляемого представления",
+      "primaryDefault": "Этот узел рендерится директивой [duiIfOnDom] только после монтирования в реальное дерево DOM",
+      "numericLabel": "Задержка опроса обнаружения DOM (ms)",
+      "optionLabel": "Стратегия контейнера монтирования",
       "options": {
-        "0": "Mount directly into the host container",
-        "1": "Deferred mount into Portal",
-        "2": "Unmount and destroy embedded view"
+        "0": "Монтировать напрямую в хост-контейнер",
+        "1": "Отложенное монтирование в Portal",
+        "2": "Размонтировать и уничтожить встроенное представление"
       },
-      "toggleLabel": "Node mounted in DOM (isOnDom)",
+      "toggleLabel": "Узел смонтирован в DOM (isOnDom)",
       "actions": {
         "mount": {
-          "label": "Mount node into DOM"
+          "label": "Смонтировать узел в DOM"
         },
         "unmount": {
-          "label": "Remove from DOM and clean up view"
+          "label": "Удалить из DOM и очистить представление"
         }
       }
     },
     "common/dnd": {
-      "title": "Drag-and-drop transfer directive suite ([dndDraggable] / [dndDropzone])",
-      "subtitle": "Try out data transfer between drag sources and drop zones interactively, with the allowed dropEffect (copy/move/link) and drag-handle control.",
-      "primaryLabel": "Drag transfer payload (dndData)",
-      "numericLabel": "Drag preview offset (px)",
-      "optionLabel": "Drop effect (EffectAllowed)",
-      "toggleLabel": "Allow dragging only via handle ([dndHandle])",
+      "title": "Набор директив перетаскивания ([dndDraggable] / [dndDropzone])",
+      "subtitle": "Интерактивно проверьте передачу данных между источником перетаскивания и зоной сброса, допустимый dropEffect (copy/move/link) и управление захватом за ручку.",
+      "primaryLabel": "Передаваемые при перетаскивании данные (dndData)",
+      "numericLabel": "Смещение предпросмотра перетаскивания (px)",
+      "optionLabel": "Эффект сброса (EffectAllowed)",
+      "toggleLabel": "Разрешить перетаскивание только за ручку ([dndHandle])",
       "actions": {
         "dragstart": {
-          "label": "Simulate dndStart drag"
+          "label": "Симулировать начало перетаскивания dndStart"
         },
         "drop": {
-          "label": "Run dndDrop to drop onto target zone"
+          "label": "Выполнить dndDrop в целевую зону"
         }
       }
     },
     "common/dragselect": {
-      "title": "Box-select multi-selection workbench (DragSelect / boxIntersects)",
-      "subtitle": "Click or box-select multiple items in a grid of cards to test bounding-box collision detection (boxIntersects), invert selection and one-click clear.",
-      "primaryLabel": "Box-select filter selector",
-      "numericLabel": "Auto-scroll edge speed (px/frame)",
-      "optionLabel": "Selection overlay mode",
+      "title": "Стенд множественного выделения рамкой (DragSelect / boxIntersects)",
+      "subtitle": "Выделяйте кликом или рамкой несколько карточек в сетке для проверки пересечения ограничивающих рамок (boxIntersects), инверсии выделения и быстрого сброса.",
+      "primaryLabel": "Селектор фильтра выделения рамкой",
+      "numericLabel": "Скорость автопрокрутки у края (px/frame)",
+      "optionLabel": "Режим наложения выделения",
       "options": {
-        "0": "Replace selection (Replace)",
-        "1": "Add to selection (Shift+Add)",
-        "2": "Toggle (Toggle)"
+        "0": "Заменить выделение (Replace)",
+        "1": "Добавить к выделению (Shift+Add)",
+        "2": "Переключить (Toggle)"
       },
-      "toggleLabel": "Enable edge auto-scroll (autoScroll)",
+      "toggleLabel": "Включить автопрокрутку у краёв (autoScroll)",
       "actions": {
         "selectAll": {
-          "label": "Box-select all cards"
+          "label": "Выделить рамкой все карточки"
         },
         "invert": {
-          "label": "Invert current card selection"
+          "label": "Инвертировать выделение карточек"
         },
         "clear": {
-          "label": "Clear selection (clearSelection)"
+          "label": "Сбросить выделение (clearSelection)"
         }
       }
     },
     "common/dynamic": {
-      "title": "Dynamic component host (dui-dynamic-component)",
-      "subtitle": "Instantiate child components at runtime by component type or registered alias and inject context properties.",
-      "primaryLabel": "Dynamic component input title",
-      "primaryDefault": "Business plugin card assembled dynamically at runtime",
-      "numericLabel": "Instance refresh count",
-      "optionLabel": "Target dynamic component type",
-      "toggleLabel": "Keep state snapshot on destroy and rebuild",
+      "title": "Хост динамических компонентов (dui-dynamic-component)",
+      "subtitle": "Динамически создавайте дочерние компоненты во время выполнения по типу компонента или зарегистрированному псевдониму с внедрением контекстных свойств.",
+      "primaryLabel": "Входной заголовок динамического компонента",
+      "primaryDefault": "Карточка бизнес-плагина, собранная динамически во время выполнения",
+      "numericLabel": "Счётчик обновлений экземпляра",
+      "optionLabel": "Тип целевого динамического компонента",
+      "toggleLabel": "Сохранять снимок состояния при пересоздании",
       "actions": {
         "mount": {
-          "label": "Instantiate dynamic component"
+          "label": "Создать экземпляр динамического компонента"
         },
         "update": {
-          "label": "Hot-update component input properties"
+          "label": "Обновить входные свойства на лету"
         }
       }
     },
     "common/fileupload": {
-      "title": "File drag-and-drop upload and queue management ([duiFileDrop] / FileUploader / FileItem)",
-      "subtitle": "Add simulated files to the drop upload area and watch the upload queue progress, file size validation and completion callbacks in real time.",
-      "primaryLabel": "Upload server endpoint URL",
-      "numericLabel": "Max size per file (MB)",
-      "optionLabel": "Allowed MIME type filter",
+      "title": "Загрузка файлов перетаскиванием и управление очередью ([duiFileDrop] / FileUploader / FileItem)",
+      "subtitle": "Добавляйте тестовые файлы в зону загрузки перетаскиванием и отслеживайте в реальном времени прогресс очереди, проверку размера и колбэки завершения.",
+      "primaryLabel": "URL конечной точки загрузки",
+      "numericLabel": "Макс. размер одного файла (MB)",
+      "optionLabel": "Фильтр допустимых MIME-типов",
       "options": {
-        "2": "*/* (all file types)"
+        "2": "*/* (все типы файлов)"
       },
-      "toggleLabel": "Start uploading automatically after drop (autoUpload)",
+      "toggleLabel": "Автоматически начинать загрузку после сброса (autoUpload)",
       "actions": {
         "addFile": {
-          "label": "Add simulated file to queue"
+          "label": "Добавить тестовый файл в очередь"
         },
         "uploadAll": {
-          "label": "Upload all queued files"
+          "label": "Загрузить все файлы из очереди"
         },
         "clearQueue": {
-          "label": "Clear upload queue"
+          "label": "Очистить очередь загрузки"
         }
       }
     },
     "common/icon": {
-      "title": "Vector and font icon component (dui-icon / FontLoaderService)",
-      "subtitle": "Switch between Material font icons and custom vector icons in real time, and adjust the icon size, color token and rotation angle dynamically.",
-      "primaryLabel": "Icon name (Icon Name)",
-      "numericLabel": "Icon size (px)",
-      "optionLabel": "Built-in featured icons",
-      "toggleLabel": "Tint with theme accent color",
+      "title": "Компонент векторных и шрифтовых иконок (dui-icon / FontLoaderService)",
+      "subtitle": "Переключайтесь в реальном времени между шрифтовыми иконками Material и пользовательскими векторными иконками, динамически меняя размер, цветовой токен и угол поворота.",
+      "primaryLabel": "Имя иконки (Icon Name)",
+      "numericLabel": "Размер иконки (px)",
+      "optionLabel": "Встроенные избранные иконки",
+      "toggleLabel": "Окрасить в акцентный цвет темы",
       "actions": {
         "switchIcon": {
-          "label": "Switch to next icon"
+          "label": "Переключить на следующую иконку"
         },
         "loadFont": {
-          "label": "Trigger FontLoaderService"
+          "label": "Вызвать FontLoaderService"
         }
       }
     },
     "common/icon-sprite": {
-      "title": "SVG sprite symbol icons (svg-icon-sprite / [svgIconSpriteAttr])",
-      "subtitle": "Render vector icons from an SVG Sprite symbol table by symbolId, with dynamic viewBox, stroke and fill configuration.",
-      "numericLabel": "Render size (px)",
-      "optionLabel": "Sprite symbol preset",
-      "toggleLabel": "Inherit text color via currentColor",
+      "title": "Символьные иконки из SVG-спрайта (svg-icon-sprite / [svgIconSpriteAttr])",
+      "subtitle": "Отрисовывайте векторные иконки из таблицы символов SVG Sprite по symbolId с динамической настройкой viewBox, обводки и заливки.",
+      "numericLabel": "Размер отрисовки (px)",
+      "optionLabel": "Пресет символа Sprite",
+      "toggleLabel": "Наследовать цвет текста через currentColor",
       "actions": {
         "setPath": {
-          "label": "Update Sprite path configuration"
+          "label": "Обновить путь к Sprite"
         },
         "render": {
-          "label": "Redraw <svg><use xlink:href=\"...\"></svg>"
+          "label": "Перерисовать <svg><use xlink:href=\"...\"></svg>"
         }
       }
     },
     "common/iframe": {
-      "title": "Sandboxed iframe and safe pipe (dui-iframe / SafePipe)",
-      "subtitle": "Use SafePipe to turn an external or local document URL into a DomSanitizer-safe resource URL and preview it in a sandboxed container.",
-      "primaryLabel": "Embedded resource URL",
-      "numericLabel": "Viewport height (px)",
-      "optionLabel": "SafePipe trust level",
-      "toggleLabel": "Show loading skeleton and fullscreen button",
+      "title": "Песочница iframe и безопасный пайп (dui-iframe / SafePipe)",
+      "subtitle": "Используйте SafePipe для преобразования внешнего или локального URL документа в безопасный ресурс DomSanitizer и его предпросмотра в изолированном контейнере.",
+      "primaryLabel": "URL встраиваемого ресурса",
+      "numericLabel": "Высота области просмотра (px)",
+      "optionLabel": "Уровень доверия SafePipe",
+      "toggleLabel": "Показывать скелетон загрузки и кнопку полноэкранного режима",
       "actions": {
         "sanitize": {
-          "label": "Run SafePipe.transform()"
+          "label": "Выполнить SafePipe.transform()"
         },
         "reload": {
-          "label": "Reload Iframe view"
+          "label": "Перезагрузить область Iframe"
         }
       }
     },
     "common/inline-svg": {
-      "title": "Inline SVG async loading directive and component ([inlineSVG] / inline-svg)",
-      "subtitle": "Fetch an SVG file asynchronously and inject it inline into the DOM tree, with cache reuse, SVG attribute overrides and symbol wrapping.",
-      "primaryLabel": "SVG resource path",
-      "numericLabel": "SVG scaled width (px)",
-      "optionLabel": "Inline injection strategy",
-      "toggleLabel": "Enable in-memory SVG cache (cacheSVG)",
+      "title": "Директива и компонент асинхронного встраивания SVG ([inlineSVG] / inline-svg)",
+      "subtitle": "Асинхронно загружайте SVG-файл и встраивайте его непосредственно в DOM-дерево с кэшированием, переопределением атрибутов SVG и обёрткой symbol.",
+      "primaryLabel": "Путь к SVG-ресурсу",
+      "numericLabel": "Масштабируемая ширина SVG (px)",
+      "optionLabel": "Стратегия встроенной инъекции",
+      "toggleLabel": "Включить кэш SVG в памяти (cacheSVG)",
       "actions": {
         "inject": {
-          "label": "Run inline SVG injection"
+          "label": "Выполнить инъекцию встроенного SVG"
         },
         "symbol": {
-          "label": "Call createSymbolSvg()"
+          "label": "Вызвать createSymbolSvg()"
         }
       }
     },
     "common/keyboard": {
-      "title": "Global keyboard shortcut management and command binding (KeyboardShortcuts)",
-      "subtitle": "Test shortcut combination listening, the form-input focus pass-through rule (AllowIn) and shortcut conflict detection.",
-      "primaryLabel": "Currently listened shortcut combination",
-      "numericLabel": "Key chord window (ms)",
-      "optionLabel": "AllowIn scope",
+      "title": "Глобальное управление горячими клавишами и привязка команд (KeyboardShortcuts)",
+      "subtitle": "Тестируйте прослушивание комбинаций клавиш, правила пропуска при фокусе в полях формы (AllowIn) и обнаружение конфликтов сочетаний.",
+      "primaryLabel": "Текущее отслеживаемое сочетание клавиш",
+      "numericLabel": "Окно последовательности нажатий (ms)",
+      "optionLabel": "Область действия AllowIn",
       "options": {
-        "0": "AllowIn.None (non-input elements only)"
+        "0": "AllowIn.None (только вне полей ввода)"
       },
-      "toggleLabel": "Prevent browser default shortcut behavior (preventDefault)",
+      "toggleLabel": "Блокировать стандартное сочетание браузера (preventDefault)",
       "actions": {
         "ctrlK": {
-          "label": "Simulate pressing Ctrl+Shift+K"
+          "label": "Симулировать нажатие Ctrl+Shift+K"
         },
         "ctrlS": {
-          "label": "Simulate pressing Ctrl+S to save"
+          "label": "Симулировать нажатие Ctrl+S (сохранить)"
         },
         "esc": {
-          "label": "Simulate pressing Escape to cancel"
+          "label": "Симулировать нажатие Escape (отмена)"
         }
       }
     },
     "common/matcolorpicker": {
-      "title": "Material form-integrated color picker (color-picker)",
-      "subtitle": "A Material-style color picker with ControlValueAccessor two-way binding that embeds seamlessly into mat-form-field and dynamic forms.",
-      "primaryLabel": "Bound form color value",
-      "numericLabel": "Swatch grid columns",
-      "optionLabel": "Color value output format",
-      "toggleLabel": "Form control read-only/disabled state",
+      "title": "Выбор цвета с интеграцией в формы Material (color-picker)",
+      "subtitle": "Выбор цвета в стиле Material с двусторонней привязкой ControlValueAccessor, легко встраиваемый в mat-form-field и динамические формы.",
+      "primaryLabel": "Привязанное значение цвета формы",
+      "numericLabel": "Число столбцов сетки образцов",
+      "optionLabel": "Формат вывода значения цвета",
+      "toggleLabel": "Режим «только чтение» / отключение элемента формы",
       "actions": {
         "pickPrimary": {
-          "label": "Pick deep purple #7B1FA2"
+          "label": "Выбрать тёмно-фиолетовый #7B1FA2"
         },
         "pickCyan": {
-          "label": "Pick cyan blue #0097A7"
+          "label": "Выбрать бирюзово-синий #0097A7"
         }
       }
     },
     "common/media": {
-      "title": "Responsive media query service and directive (MediaService / [extMediaToggle])",
-      "subtitle": "Simulate different viewport width breakpoints (xs / sm / md / lg / xl) and observe how MediaService and [extMediaToggle] switch styles.",
-      "primaryLabel": "Responsive style class to toggle",
-      "numericLabel": "Simulated viewport width (px)",
-      "optionLabel": "Media query breakpoint preset",
-      "toggleLabel": "Apply extended style class automatically when the breakpoint matches",
+      "title": "Сервис и директива адаптивных медиазапросов (MediaService / [extMediaToggle])",
+      "subtitle": "Симулируйте различные брейкпоинты ширины окна (xs / sm / md / lg / xl) и наблюдайте переключение стилей через MediaService и [extMediaToggle].",
+      "primaryLabel": "Переключаемый адаптивный CSS-класс",
+      "numericLabel": "Симулируемая ширина области просмотра (px)",
+      "optionLabel": "Пресет брейкпоинта медиазапроса",
+      "toggleLabel": "Автоматически применять расширенный класс при совпадении брейкпоинта",
       "actions": {
         "desktop": {
-          "label": "Switch to desktop viewport (1440px)"
+          "label": "Переключить на десктопную ширину (1440px)"
         },
         "mobile": {
-          "label": "Switch to mobile viewport (375px)"
+          "label": "Переключить на мобильную ширину (375px)"
         }
       }
     },
     "common/message": {
-      "title": "Inline message banner component (dui-message / [duiMessageContainer])",
-      "subtitle": "Switch the message type, icon, title and description dynamically, and test the collapsible details and close callbacks.",
-      "primaryLabel": "Message banner body",
-      "primaryDefault": "Data sync completed: 128 wellbore trajectory records updated, no conflicts.",
-      "numericLabel": "Message padding (px)",
-      "optionLabel": "Message severity (color / icon)",
+      "title": "Встроенный баннер сообщений (dui-message / [duiMessageContainer])",
+      "subtitle": "Динамически переключайте тип сообщения, иконку, заголовок и описание, проверяйте сворачиваемые подробности и колбэки закрытия.",
+      "primaryLabel": "Текст баннера сообщения",
+      "primaryDefault": "Синхронизация данных завершена: обновлено 128 записей траектории ствола скважины, конфликтов нет.",
+      "numericLabel": "Внутренний отступ сообщения (px)",
+      "optionLabel": "Уровень важности сообщения (color / icon)",
       "options": {
-        "0": "info (information)",
-        "1": "success (operation succeeded)",
-        "2": "warning (risk warning)",
-        "3": "error (error alert)"
+        "0": "info (информация)",
+        "1": "success (операция выполнена)",
+        "2": "warning (предупреждение о риске)",
+        "3": "error (оповещение об ошибке)"
       },
-      "toggleLabel": "Show action buttons and expandable details",
+      "toggleLabel": "Показывать кнопки действий и раскрываемые подробности",
       "actions": {
         "toggle": {
-          "label": "Expand/collapse message details"
+          "label": "Развернуть/свернуть подробности сообщения"
         },
         "close": {
-          "label": "Close current message banner"
+          "label": "Закрыть текущий баннер сообщения"
         }
       }
     },
     "common/notifications": {
-      "title": "Unread message badge component (dui-notification-count)",
-      "subtitle": "Increase or decrease the notification count in real time, and configure the maximum limit (limit) and the horizontal/vertical badge anchor position.",
-      "primaryLabel": "Associated host module name",
-      "primaryDefault": "Live alert center",
-      "numericLabel": "Current unread notification count (count)",
-      "optionLabel": "Badge position (positionX / positionY)",
+      "title": "Бейдж счётчика непрочитанных уведомлений (dui-notification-count)",
+      "subtitle": "Увеличивайте и уменьшайте счётчик уведомлений в реальном времени, настраивайте порог ограничения (limit) и горизонтальную/вертикальную привязку бейджа.",
+      "primaryLabel": "Имя связанного хост-модуля",
+      "primaryDefault": "Центр оперативных оповещений",
+      "numericLabel": "Текущее число непрочитанных уведомлений (count)",
+      "optionLabel": "Позиция бейджа (positionX / positionY)",
       "options": {
-        "0": "after + above (top right)",
-        "1": "before + above (top left)",
-        "2": "after + below (bottom right)",
-        "3": "before + below (bottom left)"
+        "0": "after + above (справа сверху)",
+        "1": "before + above (слева сверху)",
+        "2": "after + below (справа снизу)",
+        "3": "before + below (слева снизу)"
       },
-      "toggleLabel": "Show 99+ when over 99 (DEFAULT_NOTIFICATION_LIMIT)",
+      "toggleLabel": "Показывать 99+ при превышении 99 (DEFAULT_NOTIFICATION_LIMIT)",
       "actions": {
         "inc": {
-          "label": "Unread +5"
+          "label": "Непрочитанные +5"
         },
         "overflow": {
-          "label": "Set to 120 (test the limit truncation)"
+          "label": "Задать 120 (проверка ограничения limit)"
         },
         "zero": {
-          "label": "Mark all as read (reset to zero)"
+          "label": "Отметить все как прочитанные (сброс в 0)"
         }
       }
     },
     "common/password": {
-      "title": "Password show/hide toggle control (toggle-password)",
-      "subtitle": "Interactively test the password field's show/hide toggle button, real-time password strength evaluation and masked display.",
-      "primaryLabel": "Current password input",
-      "numericLabel": "Minimum secure length",
-      "optionLabel": "Password validation policy",
+      "title": "Переключатель показа/скрытия пароля (toggle-password)",
+      "subtitle": "Интерактивно тестируйте кнопку показа/скрытия пароля, оценку его надёжности в реальном времени и маскированный вывод.",
+      "primaryLabel": "Текущий введённый пароль",
+      "numericLabel": "Минимальная безопасная длина",
+      "optionLabel": "Политика проверки пароля",
       "options": {
-        "0": "High security (upper/lower case + digits + symbols)",
-        "1": "Standard (letters + digits)",
-        "2": "Length check only"
+        "0": "Высокая надёжность (верхний/нижний регистр + цифры + символы)",
+        "1": "Стандартная (буквы + цифры)",
+        "2": "Только проверка длины"
       },
-      "toggleLabel": "Show plaintext password (showPassword)",
+      "toggleLabel": "Показывать пароль открытым текстом (showPassword)",
       "actions": {
         "toggleVis": {
-          "label": "Toggle plain/masked state"
+          "label": "Переключить открытый/скрытый вид"
         },
         "genStrong": {
-          "label": "Generate random strong password"
+          "label": "Сгенерировать надёжный случайный пароль"
         }
       }
     },
     "common/perfect-scrollbar": {
-      "title": "Custom lightweight scroll container (perfect-scrollbar)",
-      "subtitle": "Test virtual-list scrollbar geometry calculation (Geometry), smooth scrolling to top/bottom and the native-scroll fallback directive.",
-      "primaryLabel": "Scroll row item prefix",
-      "primaryDefault": "Formation logging sample data segment #",
-      "numericLabel": "Total rendered rows",
-      "optionLabel": "Scroll mode",
+      "title": "Лёгкий настраиваемый контейнер прокрутки (perfect-scrollbar)",
+      "subtitle": "Тестируйте расчёт геометрии полосы прокрутки виртуального списка (Geometry), плавную прокрутку вверх/вниз и директиву отката к нативной прокрутке.",
+      "primaryLabel": "Префикс строки прокрутки",
+      "primaryDefault": "Сегмент данных геофизического каротажа #",
+      "numericLabel": "Общее число отрисованных строк",
+      "optionLabel": "Режим прокрутки",
       "options": {
-        "0": "Custom styled scrollbar",
-        "1": "[forceNativeScrolling] native scrolling",
-        "2": "Vertical scrolling only (suppressScrollX)"
+        "0": "Настраиваемая стилизованная полоса прокрутки",
+        "1": "[forceNativeScrolling] нативная прокрутка",
+        "2": "Только вертикальная прокрутка (suppressScrollX)"
       },
-      "toggleLabel": "Auto-hide idle scrollbar",
+      "toggleLabel": "Автоскрытие полосы прокрутки при простое",
       "actions": {
         "scrollTop": {
-          "label": "Smooth scroll to top (scrollToTop)"
+          "label": "Плавно прокрутить вверх (scrollToTop)"
         },
         "scrollBottom": {
-          "label": "Smooth scroll to bottom (scrollToBottom)"
+          "label": "Плавно прокрутить вниз (scrollToBottom)"
         }
       }
     },
     "common/popover": {
-      "title": "Floating popover card component (popover / [popoverTarget])",
-      "subtitle": "Switch the popover direction, trigger mode (click / hover) and offset spacing, and preview the popover content in real time.",
-      "primaryLabel": "Popover title and description",
-      "primaryDefault": "Node health: CPU 28% · Memory 4.2GB · Latency 11ms",
-      "numericLabel": "Popup animation duration (ms)",
-      "optionLabel": "Popup alignment",
+      "title": "Всплывающая карточка-поповер (popover / [popoverTarget])",
+      "subtitle": "Переключайте направление раскрытия поповера, режим активации (click / hover) и смещение, просматривая содержимое карточки в реальном времени.",
+      "primaryLabel": "Заголовок и описание Popover",
+      "primaryDefault": "Состояние узла: CPU 28% · Память 4.2GB · Задержка 11ms",
+      "numericLabel": "Длительность анимации появления (ms)",
+      "optionLabel": "Выравнивание раскрытия",
       "options": {
-        "0": "below (open below)",
-        "1": "above (open above)",
-        "2": "before (open to the left)",
-        "3": "after (open to the right)"
+        "0": "below (раскрывать снизу)",
+        "1": "above (раскрывать сверху)",
+        "2": "before (раскрывать слева)",
+        "3": "after (раскрывать справа)"
       },
-      "toggleLabel": "Popover panel currently open (isOpen)",
+      "toggleLabel": "Панель Popover сейчас открыта (isOpen)",
       "actions": {
         "open": {
-          "label": "Open Popover"
+          "label": "Открыть Popover"
         },
         "close": {
-          "label": "Close Popover"
+          "label": "Закрыть Popover"
         }
       }
     },
     "common/print": {
-      "title": "Local-area print directive and service (button[duiPrint] / PrintService)",
-      "subtitle": "Configure the print target DOM selector, custom print header title and extra stylesheets, and preview the structure of the partial print output.",
-      "primaryLabel": "Print report title (printTitle)",
-      "primaryDefault": "2026 annual production well pattern development metrics summary report",
-      "numericLabel": "Print page margin (mm)",
-      "optionLabel": "Paper orientation and size",
+      "title": "Директива и сервис локальной печати (button[duiPrint] / PrintService)",
+      "subtitle": "Настраивайте DOM-селектор области печати, заголовок печатного документа и дополнительные таблицы стилей, просматривая структуру фрагмента для печати.",
+      "primaryLabel": "Заголовок печатного отчёта (printTitle)",
+      "primaryDefault": "Сводный годовой отчёт по показателям разработки сетки добывающих скважин за 2026 год",
+      "numericLabel": "Поля печатной страницы (mm)",
+      "optionLabel": "Ориентация и формат бумаги",
       "options": {
-        "0": "A4 Portrait",
-        "1": "A4 Landscape",
-        "2": "A3 wide-format report"
+        "0": "A4 Книжная",
+        "1": "A4 Альбомная",
+        "2": "A3 широкоформатный отчёт"
       },
-      "toggleLabel": "Reuse host global stylesheets (useExistingCss)",
+      "toggleLabel": "Переиспользовать глобальные стили хоста (useExistingCss)",
       "actions": {
         "preview": {
-          "label": "Generate print preview snapshot"
+          "label": "Сформировать снимок предпросмотра печати"
         },
         "exportHtml": {
-          "label": "Inspect print document HTML"
+          "label": "Просмотреть HTML печатного документа"
         }
       }
     },
     "common/resize-element": {
-      "title": "Element drag-resize directive ([duiResizable] / [duiResizeHandle])",
-      "subtitle": "Drag the slider or click a preset size to adjust the width and height of the controlled container, and output BoundingRectangle and Edges change events in real time.",
-      "primaryLabel": "Resizable panel title",
-      "primaryDefault": "Drag the borders or the slider to resize the container dynamically",
-      "numericLabel": "Current panel width (px)",
-      "optionLabel": "Active resize edges (Edges)",
+      "title": "Директива изменения размера перетаскиванием ([duiResizable] / [duiResizeHandle])",
+      "subtitle": "Перетаскивайте ползунок или выбирайте пресет размера для изменения ширины и высоты контейнера, отслеживая события BoundingRectangle и Edges в реальном времени.",
+      "primaryLabel": "Заголовок изменяемой панели",
+      "primaryDefault": "Перетащите границы или ползунок для динамического изменения размера контейнера",
+      "numericLabel": "Текущая ширина панели (px)",
+      "optionLabel": "Активные грани изменения размера (Edges)",
       "options": {
-        "0": "right + bottom (bottom-right corner)",
-        "1": "all (all four edges)",
-        "2": "right only (horizontal stretch only)",
-        "3": "bottom only (vertical stretch only)"
+        "0": "right + bottom (правый нижний угол)",
+        "1": "all (все четыре стороны)",
+        "2": "right only (только по горизонтали)",
+        "3": "bottom only (только по вертикали)"
       },
-      "toggleLabel": "Show grid snap guides",
+      "toggleLabel": "Показать направляющие привязки к сетке",
       "actions": {
         "compact": {
-          "label": "Set compact size (240×140)"
+          "label": "Задать компактный размер (240×140)"
         },
         "wide": {
-          "label": "Set widescreen size (520×220)"
+          "label": "Задать широкий размер (520×220)"
         }
       }
     },
     "common/screenfull": {
-      "title": "Browser fullscreen control service (ScreenfullService)",
-      "subtitle": "Call ScreenfullService to make the page or a given workspace container enter/exit fullscreen mode.",
-      "primaryLabel": "Target fullscreen container selector",
-      "numericLabel": "Fullscreen transition delay (ms)",
-      "optionLabel": "Fullscreen action",
+      "title": "Сервис управления полноэкранным режимом браузера (ScreenfullService)",
+      "subtitle": "Вызывайте ScreenfullService для входа и выхода из полноэкранного режима всей страницы или выбранного контейнера рабочей области.",
+      "primaryLabel": "Селектор целевого полноэкранного контейнера",
+      "numericLabel": "Задержка перехода в полноэкранный режим (ms)",
+      "optionLabel": "Действие полноэкранного режима",
       "options": {
-        "0": "toggle() toggle fullscreen",
-        "1": "request() request fullscreen",
-        "2": "exit() exit fullscreen"
+        "0": "toggle() переключить полноэкранный режим",
+        "1": "request() запросить полноэкранный режим",
+        "2": "exit() выйти из полноэкранного режима"
       },
-      "toggleLabel": "Simulate being in fullscreen immersive state (isFullscreen)",
+      "toggleLabel": "Симулировать полноэкранный режим (isFullscreen)",
       "actions": {
         "toggleFs": {
-          "label": "Run ScreenfullService.toggle()"
+          "label": "Выполнить ScreenfullService.toggle()"
         },
         "exitFs": {
-          "label": "Exit fullscreen mode"
+          "label": "Выйти из полноэкранного режима"
         }
       }
     },
     "common/scrollbar": {
-      "title": "Responsive virtual and custom scrollbar component (ng-scrollbar)",
-      "subtitle": "Configure the scrollbar track appearance, visibility policy, asynchronous size-change detection (AsyncDetection) and position jumps.",
-      "primaryLabel": "Viewport content label",
-      "primaryDefault": "High-density data stream log monitoring window",
-      "numericLabel": "Scroll track thickness (px)",
-      "optionLabel": "Scrollbar display timing (visibility)",
+      "title": "Адаптивный виртуальный и кастомный скроллбар (ng-scrollbar)",
+      "subtitle": "Настраивайте внешний вид трека прокрутки, политику видимости, асинхронное отслеживание изменения размеров (AsyncDetection) и переходы к позиции.",
+      "primaryLabel": "Метка содержимого области просмотра",
+      "primaryDefault": "Окно мониторинга плотного потока журналов данных",
+      "numericLabel": "Толщина полосы прокрутки (px)",
+      "optionLabel": "Режим отображения полосы прокрутки (visibility)",
       "options": {
-        "0": "hover (show on hover)",
-        "1": "always (always visible)",
-        "2": "native (native look)"
+        "0": "hover (показывать при наведении)",
+        "1": "always (всегда видна)",
+        "2": "native (нативный вид)"
       },
-      "toggleLabel": "Enable async size detection of the external viewport ([asyncDetection])",
+      "toggleLabel": "Включить асинхронное определение размера внешнего контейнера ([asyncDetection])",
       "actions": {
         "scrollToTop": {
-          "label": "Scroll to first row"
+          "label": "Прокрутить к первой строке"
         },
         "scrollToEnd": {
-          "label": "Scroll to last log"
+          "label": "Прокрутить к последней записи журнала"
         }
       }
     },
     "common/stop-propagation": {
-      "title": "DOM event bubbling interception directive ([duiStopPropagation] / [duiStopDropPropagation])",
-      "subtitle": "Click the inner button to test event bubbling interception, and compare how the parent container responds with [duiStopPropagation] on and off.",
-      "primaryLabel": "Inner controlled button text",
-      "primaryDefault": "Click me ([duiStopPropagation] attached)",
-      "numericLabel": "Intercepted bubble count",
-      "optionLabel": "Intercepted event type",
-      "toggleLabel": "Enable event bubbling interception (stopPropagation)",
+      "title": "Директива перехвата всплытия DOM-событий ([duiStopPropagation] / [duiStopDropPropagation])",
+      "subtitle": "Нажимайте на внутреннюю кнопку для проверки перехвата всплытия событий и сравнивайте реакцию родительского контейнера при включённой и отключённой [duiStopPropagation].",
+      "primaryLabel": "Текст внутренней управляемой кнопки",
+      "primaryDefault": "Нажмите на меня (прикреплена [duiStopPropagation])",
+      "numericLabel": "Число перехваченных всплытий",
+      "optionLabel": "Перехватываемый тип события",
+      "toggleLabel": "Включить перехват всплытия событий (stopPropagation)",
       "actions": {
         "innerClick": {
-          "label": "Click inner button (test interception)"
+          "label": "Кликнуть внутреннюю кнопку (проверка перехвата)"
         },
         "outerClick": {
-          "label": "Click outer parent container directly"
+          "label": "Кликнуть напрямую внешний родительский контейнер"
         }
       }
     },
     "common/trigger": {
-      "title": "Popup trigger bridge contract (TriggerPopup)",
-      "subtitle": "Manage open/close state synchronization and focus restoration between a trigger button and its target popup panel (Popup / Menu / Dialog).",
-      "primaryLabel": "Associated popup panel ID",
-      "numericLabel": "Trigger debounce delay (ms)",
-      "optionLabel": "Trigger interaction mode",
+      "title": "Контракт моста триггера всплывающих панелей (TriggerPopup)",
+      "subtitle": "Управляйте синхронизацией состояния открытия/закрытия и возвратом фокуса между кнопкой-триггером и целевой панелью (Popup / Menu / Dialog).",
+      "primaryLabel": "ID связанной всплывающей панели",
+      "numericLabel": "Задержка антидребезга триггера (ms)",
+      "optionLabel": "Режим активации триггера",
       "options": {
-        "0": "click toggle",
-        "1": "mouseenter open on hover",
-        "2": "focus open on focus"
+        "0": "click переключение кликом",
+        "1": "mouseenter раскрытие при наведении",
+        "2": "focus раскрытие при фокусе"
       },
-      "toggleLabel": "Trigger is currently active (active)",
+      "toggleLabel": "Триггер сейчас активен (active)",
       "actions": {
         "triggerOpen": {
-          "label": "Trigger TriggerPopup.open()"
+          "label": "Вызвать TriggerPopup.open()"
         },
         "triggerClose": {
-          "label": "Trigger TriggerPopup.close()"
+          "label": "Вызвать TriggerPopup.close()"
         }
       }
     },
     "core/angular2parse": {
-      "title": "Angular expression lexer and parser (angular2parse / _ParseAST)",
-      "subtitle": "Enter any dynamic binding expression to parse the lexical token stream and AST nodes in real time and evaluate it against a context object.",
-      "primaryLabel": "Expression to parse (Expression)",
-      "primaryDefault": "user.role === \"admin\" && metrics.count > 10 ? \"Authorized\" : \"Restricted\"",
-      "numericLabel": "Context variable metrics.count",
-      "optionLabel": "AST parse mode",
+      "title": "Лексер и парсер выражений Angular (angular2parse / _ParseAST)",
+      "subtitle": "Введите любое выражение динамической привязки, чтобы в реальном времени разобрать поток токенов и узлы AST, а затем вычислить его в контексте объекта.",
+      "primaryLabel": "Разбираемое выражение (Expression)",
+      "primaryDefault": "user.role === \"admin\" && metrics.count > 10 ? \"Авторизовано\" : \"Ограничено\"",
+      "numericLabel": "Контекстная переменная metrics.count",
+      "optionLabel": "Режим разбора AST",
       "options": {
-        "0": "parseBinding (property binding)",
-        "1": "parseAction (event action)",
-        "2": "parseInterpolation (interpolation expression)",
-        "3": "lex (lexical tokenization)"
+        "0": "parseBinding (привязка свойства)",
+        "1": "parseAction (действие события)",
+        "2": "parseInterpolation (выражение интерполяции)",
+        "3": "lex (лексический анализ)"
       },
-      "toggleLabel": "Set context user.role to \"admin\"",
+      "toggleLabel": "Задать в контексте user.role = \"admin\"",
       "actions": {
         "parse": {
-          "label": "Parse expression AST"
+          "label": "Разобрать AST выражения"
         },
         "eval": {
-          "label": "Evaluate against current context"
+          "label": "Вычислить в текущем контексте"
         }
       }
     },
     "core/animation": {
-      "title": "Material standard animation curves and duration constants (AnimationCurves / AnimationDurations)",
-      "subtitle": "Compare the motion trajectories of the standard easing curves (STANDARD_CURVE / DECELERATION_CURVE / ACCELERATION_CURVE / SHARP_CURVE).",
-      "primaryLabel": "Motion slider label",
-      "primaryDefault": "AnimationCurves easing trajectory live comparison",
-      "numericLabel": "Transition duration (ms)",
-      "optionLabel": "AnimationCurves preset curve",
-      "toggleLabel": "Use COMPLEX transition duration (375ms)",
+      "title": "Стандартные кривые анимации и константы длительности Material (AnimationCurves / AnimationDurations)",
+      "subtitle": "Сравнивайте траектории движения стандартных кривых ускорения (STANDARD_CURVE / DECELERATION_CURVE / ACCELERATION_CURVE / SHARP_CURVE).",
+      "primaryLabel": "Метка ползунка движения",
+      "primaryDefault": "Сравнение траекторий кривых AnimationCurves в реальном времени",
+      "numericLabel": "Длительность перехода (ms)",
+      "optionLabel": "Пресет кривой AnimationCurves",
+      "toggleLabel": "Использовать длительность COMPLEX (375ms)",
       "actions": {
         "runCurve": {
-          "label": "Trigger easing trajectory comparison"
+          "label": "Запустить сравнение кривых ускорения"
         }
       }
     },
     "core/auth": {
-      "title": "Unified identity authentication and route guard services (AuthService / AuthGuard / AuthBearerInterceptor)",
-      "subtitle": "Simulate user login token issuance, SSO role permission validation (AuthGuardSsoRoleService) and automatic Bearer header injection.",
-      "primaryLabel": "Current login username / role",
-      "numericLabel": "Token remaining validity (minutes)",
-      "optionLabel": "Route guard validation policy",
+      "title": "Сервисы единой аутентификации и защитников маршрутов (AuthService / AuthGuard / AuthBearerInterceptor)",
+      "subtitle": "Симулируйте выдачу токена входа, проверку SSO-ролей (AuthGuardSsoRoleService) и автоматическую подстановку заголовка Bearer.",
+      "primaryLabel": "Текущее имя пользователя / роль",
+      "numericLabel": "Остаток срока действия токена (мин)",
+      "optionLabel": "Политика проверки защитника маршрута",
       "options": {
-        "0": "AuthenticatedGuard (logged-in check)",
-        "1": "AuthGuardSsoRoleService (SSO role check)",
-        "2": "AuthBearerInterceptor (inject Authorization header)"
+        "0": "AuthenticatedGuard (проверка входа)",
+        "1": "AuthGuardSsoRoleService (проверка роли SSO)",
+        "2": "AuthBearerInterceptor (внедрение заголовка Authorization)"
       },
-      "toggleLabel": "Current session is authenticated (isAuthenticated)",
+      "toggleLabel": "Текущая сессия аутентифицирована (isAuthenticated)",
       "actions": {
         "login": {
-          "label": "Issue simulated JWT token"
+          "label": "Выпустить тестовый JWT-токен"
         },
         "checkGuard": {
-          "label": "Run AuthGuard.canActivate()"
+          "label": "Выполнить AuthGuard.canActivate()"
         },
         "logout": {
-          "label": "Sign out current session token"
+          "label": "Аннулировать токен текущей сессии"
         }
       }
     },
     "core/auth--lock": {
-      "title": "Idle session lock screen protection component (lock-dialog / LockscreenSaverModule)",
-      "subtitle": "Simulate automatic lock on session timeout, unlocking the workbench with a passcode and USER_STATUS_CODES state transitions.",
-      "primaryLabel": "Unlock passcode",
-      "numericLabel": "Idle auto-lock threshold (seconds)",
-      "optionLabel": "User session status code (USER_STATUS_CODES)",
+      "title": "Компонент блокировки экрана при простое сессии (lock-dialog / LockscreenSaverModule)",
+      "subtitle": "Симулируйте автоблокировку при тайм-ауте сессии, разблокировку рабочей области по коду доступа и переходы состояний USER_STATUS_CODES.",
+      "primaryLabel": "Код разблокировки",
+      "numericLabel": "Порог автоблокировки при простое (сек)",
+      "optionLabel": "Код статуса сессии пользователя (USER_STATUS_CODES)",
       "options": {
-        "0": "ACTIVE (online)",
-        "1": "IDLE (idle waiting)",
-        "2": "LOCKED (screen locked)",
-        "3": "EXPIRED (credential expired)"
+        "0": "ACTIVE (в сети)",
+        "1": "IDLE (ожидание при простое)",
+        "2": "LOCKED (экран заблокирован)",
+        "3": "EXPIRED (учётные данные истекли)"
       },
-      "toggleLabel": "Currently in lock screen protection",
+      "toggleLabel": "Сейчас активна блокировка экрана",
       "actions": {
         "lockNow": {
-          "label": "Lock workbench now (LockscreenDialog)"
+          "label": "Заблокировать рабочую область (LockscreenDialog)"
         },
         "unlock": {
-          "label": "Verify passcode and unlock"
+          "label": "Проверить код и разблокировать"
         }
       }
     },
     "core/behaviors": {
-      "title": "Component common behavior Mixin composer (mixinDisabled / mixinControlValueAccessor)",
-      "subtitle": "Use TypeScript Mixin factories to quickly mix the disabled state, disableRipple ripple control and form value accessor capability into custom components.",
-      "primaryLabel": "Mixed-in component instance value (value)",
-      "numericLabel": "Change detection trigger count",
-      "optionLabel": "Composed Mixin capabilities",
-      "toggleLabel": "Disable component interaction (disabled = true)",
+      "title": "Компоновщик общих миксинов поведения компонентов (mixinDisabled / mixinControlValueAccessor)",
+      "subtitle": "Используйте фабрики TypeScript Mixin для быстрого добавления состояния disabled, управления эффектом disableRipple и доступа к значению формы в пользовательские компоненты.",
+      "primaryLabel": "Значение экземпляра компонента с миксином (value)",
+      "numericLabel": "Количество срабатываний обнаружения изменений",
+      "optionLabel": "Подключённые возможности Mixin",
+      "toggleLabel": "Отключить взаимодействие компонента (disabled = true)",
       "actions": {
         "writeVal": {
-          "label": "Call writeValue()"
+          "label": "Вызвать writeValue()"
         },
         "toggleDis": {
-          "label": "Toggle disabled mixin property"
+          "label": "Переключить свойство миксина disabled"
         }
       }
     },
     "core/cache": {
-      "title": "In-memory object collection and key-value cache management (Collection / MixedCollection / BaseObject)",
-      "subtitle": "Add, remove, update and query entries in an in-memory Collection interactively, and test index lookup, custom sorting and eviction policies.",
-      "primaryLabel": "Cache key / value (Key=Value)",
-      "numericLabel": "Collection capacity limit",
-      "optionLabel": "Collection operation method",
-      "toggleLabel": "Allow overwriting cache keys with the same name (allowFunctions)",
+      "title": "Коллекция объектов в памяти и кэш ключ-значение (Collection / MixedCollection / BaseObject)",
+      "subtitle": "Интерактивно добавляйте, удаляйте, обновляйте и ищите записи в коллекции Collection в памяти, проверяйте индексный поиск, пользовательскую сортировку и политики вытеснения.",
+      "primaryLabel": "Ключ / значение кэша (Key=Value)",
+      "numericLabel": "Лимит вместимости коллекции",
+      "optionLabel": "Метод операции с коллекцией",
+      "toggleLabel": "Разрешить перезапись ключей с тем же именем (allowFunctions)",
       "actions": {
         "putCache": {
-          "label": "Write cache entry (add)"
+          "label": "Записать элемент в кэш (add)"
         },
         "sortCache": {
-          "label": "Sort collection lexicographically"
+          "label": "Отсортировать коллекцию лексикографически"
         },
         "clearCache": {
-          "label": "Clear in-memory collection (clear)"
+          "label": "Очистить коллекцию в памяти (clear)"
         }
       }
     },
     "core/color": {
-      "title": "Color math and lightness conversion engine (Color / clamp01 / boundAlpha)",
-      "subtitle": "Use the Color class to convert between RGB/HSL/HSV/HEX, compute perceived brightness (getBrightness / isDark) and blend colors.",
-      "primaryLabel": "Input source color value",
-      "numericLabel": "Lightness adjustment percentage (%)",
-      "optionLabel": "Color conversion algorithm",
+      "title": "Движок цветовой математики и преобразования яркости (Color / clamp01 / boundAlpha)",
+      "subtitle": "Используйте класс Color для конвертации между RGB/HSL/HSV/HEX, расчёта воспринимаемой яркости (getBrightness / isDark) и смешивания цветов.",
+      "primaryLabel": "Исходное значение цвета",
+      "numericLabel": "Процент коррекции светлоты (%)",
+      "optionLabel": "Алгоритм преобразования цвета",
       "options": {
-        "0": "lighten(amount) lighten",
-        "1": "darken(amount) darken",
-        "2": "saturate(amount) saturate",
-        "3": "spin(deg) hue rotation",
-        "4": "complement() complementary color"
+        "0": "lighten(amount) осветление",
+        "1": "darken(amount) затемнение",
+        "2": "saturate(amount) повышение насыщенности",
+        "3": "spin(deg) поворот оттенка",
+        "4": "complement() комплементарный цвет"
       },
-      "toggleLabel": "Normalize Alpha to [0, 1] (boundAlpha)",
+      "toggleLabel": "Нормализовать Alpha в [0, 1] (boundAlpha)",
       "actions": {
         "lighten": {
-          "label": "Run Color.lighten(15)"
+          "label": "Выполнить Color.lighten(15)"
         },
         "darken": {
-          "label": "Run Color.darken(15)"
+          "label": "Выполнить Color.darken(15)"
         },
         "complement": {
-          "label": "Compute complementary color (complement)"
+          "label": "Вычислить комплементарный цвет (complement)"
         }
       }
     },
     "core/config": {
-      "title": "Multi-source app configuration loading and merging service (ConfigService / ConfigMergeLoader)",
-      "subtitle": "Demonstrate the deep merge of static default configuration with remote HTTP configuration (ConfigHttpLoader), path-based reads and runtime hot changes.",
-      "primaryLabel": "Configuration query path (Key Path)",
-      "numericLabel": "HTTP request timeout (ms)",
-      "optionLabel": "Loader type (ConfigLoader)",
+      "title": "Сервис загрузки и объединения конфигурации из нескольких источников (ConfigService / ConfigMergeLoader)",
+      "subtitle": "Демонстрация глубокого слияния статической конфигурации по умолчанию с удалённой HTTP-конфигурацией (ConfigHttpLoader), чтения по пути и горячего обновления во время выполнения.",
+      "primaryLabel": "Путь запроса конфигурации (Key Path)",
+      "numericLabel": "Тайм-аут HTTP-запроса (ms)",
+      "optionLabel": "Тип загрузчика (ConfigLoader)",
       "options": {
-        "0": "ConfigMergeLoader (multi-source merge)",
-        "1": "ConfigHttpLoader (remote JSON)",
-        "2": "ConfigStaticLoader (inline object)"
+        "0": "ConfigMergeLoader (объединение источников)",
+        "1": "ConfigHttpLoader (удалённый JSON)",
+        "2": "ConfigStaticLoader (встроенный объект)"
       },
-      "toggleLabel": "Enable strict configuration validation for production",
+      "toggleLabel": "Включить строгую проверку конфигурации для production",
       "actions": {
         "getCfg": {
-          "label": "Read configuration item getSettings()"
+          "label": "Прочитать параметр getSettings()"
         },
         "mergeCfg": {
-          "label": "Merge runtime override configuration"
+          "label": "Объединить переопределение конфигурации во время выполнения"
         }
       }
     },
     "core/cookie": {
-      "title": "Browser cookie serialization and storage management (Cookie / CookieStorage / CookieSerializer)",
-      "subtitle": "Visually set, read, serialize and clear browser cookie key-values with expiry and path scope.",
-      "primaryLabel": "Cookie key-value pair",
-      "numericLabel": "Expiry (expires, in days)",
-      "optionLabel": "SameSite security policy",
-      "toggleLabel": "Enable automatic JSON serialization (CookieSerializer)",
+      "title": "Сериализация и управление хранением Cookie браузера (Cookie / CookieStorage / CookieSerializer)",
+      "subtitle": "Наглядно задавайте, считывайте, сериализуйте и удаляйте пары ключ-значение Cookie браузера со сроком действия и областью пути.",
+      "primaryLabel": "Пара ключ-значение Cookie",
+      "numericLabel": "Срок действия (expires, в днях)",
+      "optionLabel": "Политика безопасности SameSite",
+      "toggleLabel": "Включить автосериализацию JSON (CookieSerializer)",
       "actions": {
         "setCookie": {
-          "label": "Write Cookie.set()"
+          "label": "Записать Cookie.set()"
         },
         "getCookie": {
-          "label": "Read Cookie.getAll()"
+          "label": "Прочитать Cookie.getAll()"
         },
         "delCookie": {
-          "label": "Delete specified Cookie"
+          "label": "Удалить указанный Cookie"
         }
       }
     },
     "core/crypt": {
-      "title": "Front-end encoding and hash digest service (base64 / crypt / encrypt)",
-      "subtitle": "Enter any plaintext string to compute the Base64 encode/decode result and the MD5/SHA hash digest signature in real time.",
-      "primaryLabel": "Plaintext to encode/encrypt",
-      "numericLabel": "Key iteration rounds",
-      "optionLabel": "Algorithm mode",
+      "title": "Фронтенд-сервис кодирования и хэш-дайджестов (base64 / crypt / encrypt)",
+      "subtitle": "Введите произвольную строку открытого текста для расчёта кодирования/декодирования Base64 и хэш-подписи MD5/SHA в реальном времени.",
+      "primaryLabel": "Открытый текст для кодирования/шифрования",
+      "numericLabel": "Число раундов итерации ключа",
+      "optionLabel": "Режим алгоритма",
       "options": {
-        "1": "crypt.strToHex hex encoding",
-        "2": "encrypt hash digest generation"
+        "1": "crypt.strToHex шестнадцатеричное кодирование",
+        "2": "encrypt генерация хэш-дайджеста"
       },
-      "toggleLabel": "Output uppercase hex signature",
+      "toggleLabel": "Выводить hex-подпись в верхнем регистре",
       "actions": {
         "encode64": {
-          "label": "Run base64.encode()"
+          "label": "Выполнить base64.encode()"
         },
         "decode64": {
-          "label": "Run base64.decode()"
+          "label": "Выполнить base64.decode()"
         },
         "hash": {
-          "label": "Generate encrypted digest signature"
+          "label": "Сгенерировать зашифрованный дайджест"
         }
       }
     },
     "core/decorators": {
-      "title": "Property decorators and input type coercion (coerceBoolean / coerceNumber / coerceCssPixelValue)",
-      "subtitle": "Test the utility functions that automatically convert Angular component input property types, safely turning strings/empty values into booleans, numbers, CSS pixel values or arrays.",
-      "primaryLabel": "Raw input string value",
-      "numericLabel": "Fallback default number (fallback)",
-      "optionLabel": "Coercion function (Coercion Utility)",
-      "toggleLabel": "Mark property as enumerable (@enumerable(true))",
+      "title": "Декораторы свойств и приведение типов входных данных (coerceBoolean / coerceNumber / coerceCssPixelValue)",
+      "subtitle": "Тестируйте утилиты автоматического приведения типов входных свойств компонентов Angular, безопасно преобразующие строки/пустые значения в булевы, числа, CSS-пиксели или массивы.",
+      "primaryLabel": "Исходная входная строка",
+      "numericLabel": "Резервное число по умолчанию (fallback)",
+      "optionLabel": "Функция приведения типа (Coercion Utility)",
+      "toggleLabel": "Пометить свойство как перечислимое (@enumerable(true))",
       "actions": {
         "pixel": {
-          "label": "Convert to CSS pixel value"
+          "label": "Преобразовать в CSS-значение в пикселях"
         },
         "bool": {
-          "label": "Convert to boolean"
+          "label": "Преобразовать в булево значение"
         },
         "array": {
-          "label": "Convert to string array"
+          "label": "Преобразовать в массив строк"
         }
       }
     },
     "core/dynamic": {
-      "title": "Dynamic component mounting and safe URL pipe (dui-dynamic / SafeurlPipe)",
-      "subtitle": "Combine DynamicComponent and SafeurlPipe to render runtime components and trusted external resources dynamically.",
-      "primaryLabel": "Dynamic template/resource identifier",
-      "numericLabel": "Component input refresh interval (seconds)",
-      "optionLabel": "Mount mode",
+      "title": "Динамическое монтирование компонентов и пайп безопасных URL (dui-dynamic / SafeurlPipe)",
+      "subtitle": "Объединяйте DynamicComponent и SafeurlPipe для динамического рендеринга компонентов во время выполнения и доверенных внешних ресурсов.",
+      "primaryLabel": "Идентификатор динамического шаблона/ресурса",
+      "numericLabel": "Интервал обновления входов компонента (сек)",
+      "optionLabel": "Режим монтирования",
       "options": {
-        "0": "DynamicComponent component host",
-        "1": "SafeurlPipe resource sanitization"
+        "0": "DynamicComponent хост компонента",
+        "1": "SafeurlPipe очистка ресурса"
       },
-      "toggleLabel": "Destroy the old instance automatically when switching components",
+      "toggleLabel": "Автоматически уничтожать старый экземпляр при переключении компонентов",
       "actions": {
         "renderDyn": {
-          "label": "Mount dui-dynamic component"
+          "label": "Смонтировать компонент dui-dynamic"
         },
         "safeUrl": {
-          "label": "Convert safe URL"
+          "label": "Преобразовать в безопасный URL"
         }
       }
     },
     "core/form": {
-      "title": "Low-level form model mapping and deep-clone utilities (assignModelValue / assignFieldValue / clone)",
-      "subtitle": "Demonstrate two-way path assignment, clearing and deep cloning between complex nested JSON data models and a reactive FormGroup control tree.",
-      "primaryLabel": "Model property path (Property Path)",
-      "numericLabel": "Target value to assign",
-      "optionLabel": "Low-level form operation function",
-      "toggleLabel": "Broadcast value change after assignment (emitEvent)",
+      "title": "Низкоуровневое сопоставление модели формы и глубокое клонирование (assignModelValue / assignFieldValue / clone)",
+      "subtitle": "Демонстрация двустороннего присваивания по пути, очистки и глубокого клонирования между сложными вложенными JSON-моделями и реактивным деревом FormGroup.",
+      "primaryLabel": "Путь свойства модели (Property Path)",
+      "numericLabel": "Присваиваемое целевое значение",
+      "optionLabel": "Низкоуровневая функция операции с формой",
+      "toggleLabel": "Отправлять событие изменения после присваивания (emitEvent)",
       "actions": {
         "assign": {
-          "label": "Run assignModelValue()"
+          "label": "Выполнить assignModelValue()"
         },
         "clone": {
-          "label": "Run deep clone clone()"
+          "label": "Выполнить глубокое клонирование clone()"
         },
         "clearCtrl": {
-          "label": "Run clearControl()"
+          "label": "Выполнить clearControl()"
         }
       }
     },
     "core/index": {
-      "title": "Core runtime base class, focus monitoring and text direction directives (ComponentBase / [cdkMonitorElementFocus] / [dir])",
-      "subtitle": "Try the ComponentBase auto-unsubscribe base class, focus origin detection (mouse / keyboard / touch) and the LTR/RTL bidirectional text layout directive.",
-      "primaryLabel": "Bidirectional layout preview text",
-      "primaryDefault": "DotOS Core Runtime Infrastructure",
-      "numericLabel": "CSS transform offset X (px)",
-      "optionLabel": "Text layout direction ([dir])",
+      "title": "Базовый класс ядра, мониторинг фокуса и директивы направления текста (ComponentBase / [cdkMonitorElementFocus] / [dir])",
+      "subtitle": "Испытайте базовый класс автоотписки ComponentBase, определение источника фокуса (mouse / keyboard / touch) и директиву двунаправленной вёрстки LTR/RTL.",
+      "primaryLabel": "Текст предпросмотра двунаправленной вёрстки",
+      "primaryDefault": "DotOS Core Runtime Infrastructure · Базовая инфраструктура среды выполнения",
+      "numericLabel": "Смещение CSS-трансформации X (px)",
+      "optionLabel": "Направление текста ([dir])",
       "options": {
-        "0": "ltr (left to right)",
-        "1": "rtl (right to left)"
+        "0": "ltr (слева направо)",
+        "1": "rtl (справа налево)"
       },
-      "toggleLabel": "Enable subtree focus monitoring ([cdkMonitorSubtreeFocus])",
+      "toggleLabel": "Включить мониторинг фокуса поддерева ([cdkMonitorSubtreeFocus])",
       "actions": {
         "transform": {
-          "label": "Call applyCssTransform()"
+          "label": "Вызвать applyCssTransform()"
         },
         "flipDir": {
-          "label": "Toggle LTR / RTL direction"
+          "label": "Переключить направление LTR / RTL"
         }
       }
     },
     "core/media": {
-      "title": "Core viewport breakpoint and device orientation service (MediaService / MediaBreakpoints / MediaOrientation)",
-      "subtitle": "Query the MediaBreakpoints responsive breakpoint table and the screen orientation (LANDSCAPE / PORTRAIT) in real time.",
-      "primaryLabel": "Current media query expression",
-      "numericLabel": "Current simulated window width (px)",
-      "optionLabel": "Screen orientation (MediaOrientation)",
+      "title": "Сервис брейкпоинтов области просмотра и ориентации устройства (MediaService / MediaBreakpoints / MediaOrientation)",
+      "subtitle": "Запрашивайте в реальном времени таблицу адаптивных брейкпоинтов MediaBreakpoints и ориентацию экрана (LANDSCAPE / PORTRAIT).",
+      "primaryLabel": "Текущее выражение медиазапроса",
+      "numericLabel": "Текущая симулируемая ширина окна (px)",
+      "optionLabel": "Ориентация экрана (MediaOrientation)",
       "options": {
-        "0": "MediaOrientation.LANDSCAPE (landscape)",
-        "1": "MediaOrientation.PORTRAIT (portrait)"
+        "0": "MediaOrientation.LANDSCAPE (альбомная)",
+        "1": "MediaOrientation.PORTRAIT (портретная)"
       },
-      "toggleLabel": "Subscribe to the live window resize notification stream",
+      "toggleLabel": "Подписаться на поток уведомлений resize окна",
       "actions": {
         "checkBp": {
-          "label": "Detect current Media breakpoint"
+          "label": "Определить текущий брейкпоинт Media"
         },
         "orient": {
-          "label": "Toggle landscape/portrait simulation"
+          "label": "Переключить симуляцию альбомной/портретной ориентации"
         }
       }
     },
     "core/meta": {
-      "title": "Page SEO and head Meta tag management service (MetaService / MetaGuard)",
-      "subtitle": "Dynamically update the browser document.title, OpenGraph properties and page description tags according to the currently active route configuration.",
-      "primaryLabel": "Page title (pageTitle)",
-      "primaryDefault": "Interactive component workbench - DotOS DUI Documentation Center",
-      "numericLabel": "Meta key-value count",
-      "optionLabel": "MetaService operation",
-      "toggleLabel": "Append application name suffix automatically (applicationName)",
+      "title": "Сервис SEO страницы и управления Meta-тегами заголовка (MetaService / MetaGuard)",
+      "subtitle": "Динамически обновляйте document.title браузера, свойства OpenGraph и мета-описания страницы в соответствии с активной конфигурацией маршрута.",
+      "primaryLabel": "Заголовок страницы (pageTitle)",
+      "primaryDefault": "Интерактивный стенд компонентов — Центр документации DotOS DUI",
+      "numericLabel": "Количество пар ключ-значение Meta",
+      "optionLabel": "Операция MetaService",
+      "toggleLabel": "Автоматически добавлять суффикс имени приложения (applicationName)",
       "actions": {
         "setTitle": {
-          "label": "Update page Title"
+          "label": "Обновить Title страницы"
         },
         "setOg": {
-          "label": "Write OpenGraph Meta tags"
+          "label": "Записать Meta-теги OpenGraph"
         }
       }
     },
     "core/mobx": {
-      "title": "MobX reactive state auto-tracking directives ([mobxAutorun] / [mobxReaction] / computed)",
-      "subtitle": "Trigger an @action to change observable state, and watch @computed derived properties recompute and the [mobxAutorun] view refresh on demand.",
-      "primaryLabel": "Observable state name",
-      "numericLabel": "Current Observable counter value",
-      "optionLabel": "Reactive directive mode",
+      "title": "Директивы автоотслеживания реактивного состояния MobX ([mobxAutorun] / [mobxReaction] / computed)",
+      "subtitle": "Вызывайте @action для изменения наблюдаемого состояния и следите за пересчётом производных свойств @computed и выборочным обновлением [mobxAutorun].",
+      "primaryLabel": "Имя состояния Observable",
+      "numericLabel": "Текущее значение счётчика Observable",
+      "optionLabel": "Режим реактивной директивы",
       "options": {
-        "0": "[mobxAutorun] auto-tracked re-render",
-        "1": "[mobxReaction] watch a specific derived value",
-        "2": "@computed cached computed property"
+        "0": "[mobxAutorun] автоотслеживаемая перерисовка",
+        "1": "[mobxReaction] отслеживание конкретного производного значения",
+        "2": "@computed кэшируемое вычисляемое свойство"
       },
-      "toggleLabel": "Enable change detection performance logging",
+      "toggleLabel": "Включить журнал производительности обнаружения изменений",
       "actions": {
         "incAction": {
-          "label": "Run @action to increment state"
+          "label": "Выполнить @action для инкремента состояния"
         },
         "reaction": {
-          "label": "Trigger mobxReaction side effect"
+          "label": "Вызвать побочный эффект mobxReaction"
         }
       }
     },
     "core/position": {
-      "title": "2D coordinate positioning and grid snapping computation (IPoint / IPositionState / defaultGrid)",
-      "subtitle": "Adjust the anchor point (x, y) coordinates and grid snap step (defaultGrid), and preview the coordinate correction under the boundary constraint (defaultBound) in real time.",
-      "primaryLabel": "Positioning anchor identifier",
-      "numericLabel": "Grid snap step (px)",
-      "optionLabel": "Positioning alignment reference",
+      "title": "2D-позиционирование координат и привязка к сетке (IPoint / IPositionState / defaultGrid)",
+      "subtitle": "Настраивайте координаты опорной точки (x, y) и шаг сетки (defaultGrid), просматривая в реальном времени коррекцию координат в рамках ограничения границ (defaultBound).",
+      "primaryLabel": "Идентификатор точки привязки",
+      "numericLabel": "Шаг привязки к сетке (px)",
+      "optionLabel": "Ориентир выравнивания позиции",
       "options": {
-        "0": "top-left (top-left origin)",
-        "1": "center (center aligned)",
-        "2": "bottom-right (bottom-right aligned)"
+        "0": "top-left (начало в верхнем левом углу)",
+        "1": "center (выравнивание по центру)",
+        "2": "bottom-right (выравнивание по нижнему правому углу)"
       },
-      "toggleLabel": "Enable container boundary overflow constraint (defaultBound)",
+      "toggleLabel": "Включить ограничение выхода за границы контейнера (defaultBound)",
       "actions": {
         "snapGrid": {
-          "label": "Run grid coordinate alignment"
+          "label": "Выровнять координаты по сетке"
         },
         "resetPos": {
-          "label": "Reset coordinates to origin (0, 0)"
+          "label": "Сбросить координаты в начало (0, 0)"
         }
       }
     },
     "core/services": {
-      "title": "Common base services and dynamic component resolver (DynamicComponentResolver / DynamicComponentMapper)",
-      "subtitle": "Register and resolve dynamic component factories by string type name, and manage service instances shared across modules.",
-      "primaryLabel": "Register component alias (Alias)",
-      "numericLabel": "Registered mapping table capacity",
-      "optionLabel": "Resolver operation",
-      "toggleLabel": "Cache resolved component factory references",
+      "title": "Общие базовые сервисы и резолвер динамических компонентов (DynamicComponentResolver / DynamicComponentMapper)",
+      "subtitle": "Регистрируйте и разрешайте фабрики динамических компонентов по строковому имени типа и управляйте общими экземплярами сервисов между модулями.",
+      "primaryLabel": "Регистрируемый псевдоним компонента (Alias)",
+      "numericLabel": "Ёмкость зарегистрированной таблицы сопоставления",
+      "optionLabel": "Операция резолвера",
+      "toggleLabel": "Кэшировать ссылки на разрешённые фабрики компонентов",
       "actions": {
         "register": {
-          "label": "Register component mapping"
+          "label": "Зарегистрировать сопоставление компонента"
         },
         "resolve": {
-          "label": "Resolve component type by name"
+          "label": "Разрешить тип компонента по имени"
         }
       }
     },
     "core/storage": {
-      "title": "Namespaced local storage service (LocalStorageService)",
-      "subtitle": "Read and write localStorage / sessionStorage safely under a unified prefix namespace, with change event broadcasting (ILocalStorageEvent).",
-      "primaryLabel": "Storage key name (Storage Key)",
-      "numericLabel": "Stored key-value pair count",
-      "optionLabel": "Underlying storage engine (storageType)",
+      "title": "Сервис локального хранилища с пространством имён (LocalStorageService)",
+      "subtitle": "Безопасно читайте и записывайте localStorage / sessionStorage с единым префиксом пространства имён и рассылкой событий изменения (ILocalStorageEvent).",
+      "primaryLabel": "Имя ключа хранилища (Storage Key)",
+      "numericLabel": "Количество сохранённых пар ключ-значение",
+      "optionLabel": "Базовый движок хранилища (storageType)",
       "options": {
-        "0": "localStorage (persistent storage)",
-        "1": "sessionStorage (session-level storage)"
+        "0": "localStorage (постоянное хранилище)",
+        "1": "sessionStorage (сессионное хранилище)"
       },
-      "toggleLabel": "Notify across components on write/delete (INotifyOptions)",
+      "toggleLabel": "Оповещать между компонентами при записи/удалении (INotifyOptions)",
       "actions": {
         "setItem": {
-          "label": "Run localStorageService.set()"
+          "label": "Выполнить localStorageService.set()"
         },
         "keys": {
-          "label": "List all keys in the current namespace"
+          "label": "Показать все ключи текущего пространства имён"
         },
         "clearAll": {
-          "label": "Clear stored items under the current prefix"
+          "label": "Очистить элементы с текущим префиксом"
         }
       }
     },
     "form/card": {
-      "title": "Form group card container (form-card)",
-      "subtitle": "Gather complex form fields by business module into a collapsible card container with a title, subtitle and header action area.",
-      "primaryLabel": "Form card title",
-      "primaryDefault": "Drilling engineering basic parameter configuration",
-      "numericLabel": "Form field columns in the card",
-      "optionLabel": "Card elevation shadow level",
+      "title": "Контейнер-карточка группировки формы (form-card)",
+      "subtitle": "Объединяйте сложные поля формы по бизнес-модулям в сворачиваемую карточку с заголовком, подзаголовком и областью действий в шапке.",
+      "primaryLabel": "Заголовок карточки формы",
+      "primaryDefault": "Базовая конфигурация параметров буровых работ",
+      "numericLabel": "Число столбцов полей формы в карточке",
+      "optionLabel": "Уровень тени карточки",
       "options": {
-        "0": "outlined (outlined card)",
-        "1": "elevation-1 (light shadow)",
-        "2": "elevation-4 (floating shadow)"
+        "0": "outlined (карточка с контуром)",
+        "1": "elevation-1 (лёгкая тень)",
+        "2": "elevation-4 (выраженная тень)"
       },
-      "toggleLabel": "Allow collapsing form group content",
+      "toggleLabel": "Разрешить сворачивание группы полей формы",
       "actions": {
         "validateCard": {
-          "label": "Validate current group card fields"
+          "label": "Проверить поля текущей карточки"
         },
         "resetCard": {
-          "label": "Reset group card defaults"
+          "label": "Сбросить значения карточки по умолчанию"
         }
       }
     },
     "form/date": {
-      "title": "Date form field component (date-field)",
-      "subtitle": "A date input control with format mask, minimum/maximum date range limits and two-way model binding.",
-      "primaryLabel": "Currently selected date value",
-      "numericLabel": "Selectable year span",
-      "optionLabel": "Date display format",
+      "title": "Компонент поля даты формы (date-field)",
+      "subtitle": "Поле ввода даты с маской формата, ограничениями минимальной/максимальной даты и двусторонней привязкой модели.",
+      "primaryLabel": "Текущее выбранное значение даты",
+      "numericLabel": "Доступный диапазон лет",
+      "optionLabel": "Формат отображения даты",
       "options": {
-        "3": "YYYY-MM-DD"
+        "3": "DD MMMM YYYY г."
       },
-      "toggleLabel": "Enable date range required validation (required)",
+      "toggleLabel": "Включить обязательную проверку диапазона дат (required)",
       "actions": {
         "today": {
-          "label": "Set to today's date"
+          "label": "Установить сегодняшнюю дату"
         },
         "nextMonth": {
-          "label": "Postpone by 30 days"
+          "label": "Сместить на 30 дней вперёд"
         }
       }
     },
     "form/date--adapter": {
-      "title": "Datetime adapter abstraction and native implementation (DatetimeAdapter / NativeDatetimeAdapter)",
-      "subtitle": "Use DatetimeAdapter for date arithmetic, year/month/day/hour/minute/second extraction, ISO8601 parsing and localized formatting.",
-      "primaryLabel": "Enter an ISO datetime string",
-      "numericLabel": "Add/subtract day offset (addCalendarDays)",
-      "optionLabel": "MAT_NATIVE_DATETIME_FORMATS format item",
-      "toggleLabel": "Output in 24-hour format",
+      "title": "Абстракция адаптера даты/времени и нативная реализация (DatetimeAdapter / NativeDatetimeAdapter)",
+      "subtitle": "Используйте DatetimeAdapter для арифметики дат, извлечения года/месяца/дня/часа/минуты/секунды, разбора ISO8601 и локализованного форматирования.",
+      "primaryLabel": "Введите строку даты/времени ISO",
+      "numericLabel": "Смещение в днях (addCalendarDays)",
+      "optionLabel": "Элемент формата MAT_NATIVE_DATETIME_FORMATS",
+      "toggleLabel": "Выводить в 24-часовом формате",
       "actions": {
         "formatDate": {
-          "label": "Call adapter.format()"
+          "label": "Вызвать adapter.format()"
         },
         "addDays": {
-          "label": "Run addCalendarDays(+7)"
+          "label": "Выполнить addCalendarDays(+7)"
         }
       }
     },
     "form/date--moment": {
-      "title": "Moment.js datetime adapter (MomentDatetimeAdapter / MatMomentDatetimeModule)",
-      "subtitle": "Provides strict-mode date parsing, multilingual timezone formatting and custom MAT_MOMENT_DATETIME_FORMATS based on Moment.js.",
-      "primaryLabel": "Moment format template",
-      "numericLabel": "UTC timezone offset (hours)",
-      "optionLabel": "Active locale (Locale)",
+      "title": "Адаптер даты и времени Moment.js (MomentDatetimeAdapter / MatMomentDatetimeModule)",
+      "subtitle": "Обеспечивает строгий разбор дат, многоязычное форматирование часовых поясов и пользовательский MAT_MOMENT_DATETIME_FORMATS на базе Moment.js.",
+      "primaryLabel": "Шаблон формата Moment",
+      "numericLabel": "Смещение часового пояса UTC (часы)",
+      "optionLabel": "Активная локаль (Locale)",
       "options": {
-        "0": "zh-cn (Simplified Chinese)",
-        "2": "ja (Japanese)"
+        "0": "zh-cn (упрощённый китайский)",
+        "2": "ja (японский)"
       },
-      "toggleLabel": "Enable strict-mode parsing (useStrict)",
+      "toggleLabel": "Включить строгий режим разбора (useStrict)",
       "actions": {
         "momentFmt": {
-          "label": "Format current time with template"
+          "label": "Отформатировать текущее время по шаблону"
         },
         "switchLocale": {
-          "label": "Switch Moment locale pack"
+          "label": "Переключить локаль Moment"
         }
       }
     },
     "form/date--picker": {
-      "title": "Calendar and clock dial datetime picker (mat-datetimepicker / mat-clock)",
-      "subtitle": "Supports single date selection, linked date and time, a minute-step dial (CLOCK_TICK_RADIUS) and start/end range selection.",
-      "primaryLabel": "Currently selected datetime",
-      "numericLabel": "Clock minute step interval (minuteInterval)",
-      "optionLabel": "Picker mode (type)",
+      "title": "Выбор даты и времени с календарём и циферблатом (mat-datetimepicker / mat-clock)",
+      "subtitle": "Поддерживает выбор одной даты, связанный выбор даты и времени, циферблат с шагом минут (CLOCK_TICK_RADIUS) и выбор диапазона начала/окончания.",
+      "primaryLabel": "Текущая выбранная дата и время",
+      "numericLabel": "Шаг минут циферблата (minuteInterval)",
+      "optionLabel": "Режим выбора (type)",
       "options": {
-        "0": "datetime (date + time dial)",
-        "1": "date (calendar only)",
-        "2": "time (clock dial only)",
-        "3": "month (month selection)"
+        "0": "datetime (дата + циферблат)",
+        "1": "date (только календарь)",
+        "2": "time (только циферблат)",
+        "3": "month (выбор месяца)"
       },
-      "toggleLabel": "Open calendar panel in popup mode",
+      "toggleLabel": "Открывать панель календаря во всплывающем окне",
       "actions": {
         "openPicker": {
-          "label": "Open datetime picker"
+          "label": "Открыть выбор даты и времени"
         },
         "selectHour": {
-          "label": "Set dial to 16:45"
+          "label": "Установить циферблат на 16:45"
         }
       }
     },
     "form/range": {
-      "title": "Numeric range and date range form controls (number-range-field / date-range-field)",
-      "subtitle": "Two-way bind a { begin, end } range structure, with automatic lower <= upper bound validation and isRangeValue type-guard checks.",
-      "primaryLabel": "Range field label",
-      "primaryDefault": "Well depth measurement interval (m)",
-      "numericLabel": "Range upper limit (end)",
-      "optionLabel": "Range control type",
+      "title": "Элементы формы числового диапазона и диапазона дат (number-range-field / date-range-field)",
+      "subtitle": "Двусторонняя привязка структуры { begin, end } с автоматической проверкой нижней <= верхней границы и проверкой типа isRangeValue.",
+      "primaryLabel": "Метка поля диапазона",
+      "primaryDefault": "Интервал замера глубины скважины (m)",
+      "numericLabel": "Верхняя граница диапазона (end)",
+      "optionLabel": "Тип элемента диапазона",
       "options": {
-        "0": "number-range-field (numeric range)",
-        "1": "date-range-field (date range)"
+        "0": "number-range-field (числовой диапазон)",
+        "1": "date-range-field (диапазон дат)"
       },
-      "toggleLabel": "Swap inverted start/end bounds automatically",
+      "toggleLabel": "Автоматически менять местами перевёрнутые границы",
       "actions": {
         "checkRange": {
-          "label": "Validate isRangeValue(val)"
+          "label": "Проверить isRangeValue(val)"
         },
         "widenRange": {
-          "label": "Expand range to [1000, 4500]"
+          "label": "Расширить диапазон до [1000, 4500]"
         }
       }
     },
     "form/toggle-select": {
-      "title": "Segmented toggle header component (toggle-header / toggle-option)",
-      "subtitle": "Quickly switch single/multi-select filters as pill-style segmented buttons or a tab bar, with horizontal overflow scroll buttons.",
-      "primaryLabel": "Currently selected item identifier",
-      "numericLabel": "Segment option spacing (px)",
-      "optionLabel": "ToggleHeader appearance mode (appearance)",
+      "title": "Сегментированный заголовок-переключатель (toggle-header / toggle-option)",
+      "subtitle": "Быстро переключайте одиночные и множественные фильтры в виде капсульных сегментных кнопок или панели вкладок с кнопками горизонтальной прокрутки.",
+      "primaryLabel": "Идентификатор текущего выбранного элемента",
+      "numericLabel": "Отступ между сегментами (px)",
+      "optionLabel": "Внешний вид ToggleHeader (appearance)",
       "options": {
-        "0": "realtime-telemetry (real-time telemetry)",
-        "1": "history-trend (historical trend)",
-        "2": "alarm-log (alarm log)",
-        "3": "device-topology (topology view)"
+        "0": "realtime-telemetry (телеметрия в реальном времени)",
+        "1": "history-trend (исторический тренд)",
+        "2": "alarm-log (журнал тревог)",
+        "3": "device-topology (топология устройств)"
       },
-      "toggleLabel": "Show horizontal scroll arrows on both sides",
+      "toggleLabel": "Показывать стрелки горизонтальной прокрутки по бокам",
       "actions": {
         "selectNext": {
-          "label": "Switch to next segment"
+          "label": "Переключиться на следующий сегмент"
         },
         "scrollRight": {
-          "label": "Scroll option bar horizontally"
+          "label": "Прокрутить панель опций по горизонтали"
         }
       }
     },
     "net/index": {
-      "title": "HTTP interceptor chain and global request loading indicator (http-loader / CacheInterceptor / HeaderInterceptor)",
-      "subtitle": "Simulate sending HTTP requests and observe HeaderInterceptor injecting the auth header, CacheInterceptor cache hits and the HttpLoaderComponent progress bar working together.",
-      "primaryLabel": "Simulated request API path",
-      "numericLabel": "Simulated network round-trip time (ms)",
-      "optionLabel": "Active interceptor node",
+      "title": "Цепочка HTTP-интерцепторов и глобальный индикатор загрузки (http-loader / CacheInterceptor / HeaderInterceptor)",
+      "subtitle": "Симулируйте отправку HTTP-запросов и наблюдайте совместную работу внедрения заголовка авторизации HeaderInterceptor, попаданий в кэш CacheInterceptor и индикатора HttpLoaderComponent.",
+      "primaryLabel": "Путь симулируемого API-запроса",
+      "numericLabel": "Симулируемое время отклика сети (ms)",
+      "optionLabel": "Активный узел интерцептора",
       "options": {
-        "0": "HeaderInterceptor (inject request header)",
-        "1": "CacheInterceptor (GET response cache)",
-        "2": "ErrorInterceptor (unified error conversion)"
+        "0": "HeaderInterceptor (внедрение заголовка запроса)",
+        "1": "CacheInterceptor (кэш GET-ответов)",
+        "2": "ErrorInterceptor (единое преобразование ошибок)"
       },
-      "toggleLabel": "Show top http-loader progress bar",
+      "toggleLabel": "Показывать верхний индикатор прогресса http-loader",
       "actions": {
         "sendReq": {
-          "label": "Send simulated HTTP request"
+          "label": "Отправить симулированный HTTP-запрос"
         },
         "hitCache": {
-          "label": "Trigger CacheInterceptor cache hit"
+          "label": "Симулировать попадание в кэш CacheInterceptor"
         },
         "simError": {
-          "label": "Simulate a 503 error and trigger ErrorInterceptor"
+          "label": "Симулировать ошибку 503 и вызвать ErrorInterceptor"
         }
       }
     },
     "ui/color-button": {
-      "title": "Popup color picker button (colorpicker-button)",
-      "subtitle": "Combine a compact color indicator button with a popup palette, suited to toolbar font color, background fill and layer coloring.",
-      "primaryLabel": "Button's currently bound color value",
-      "numericLabel": "Swatch preview corner radius (px)",
-      "optionLabel": "Preset palette theme",
+      "title": "Кнопка с всплывающей палитрой цветов (colorpicker-button)",
+      "subtitle": "Сочетает компактную кнопку-индикатор цвета со всплывающей палитрой для цвета шрифта, заливки фона и окрашивания слоёв на панели инструментов.",
+      "primaryLabel": "Текущий привязанный цвет кнопки",
+      "numericLabel": "Радиус скругления образца цвета (px)",
+      "optionLabel": "Пресет палитры",
       "options": {
-        "0": "#E53935 (vermilion)",
-        "1": "#1E88E5 (sea blue)",
-        "2": "#43A047 (emerald)",
-        "3": "#FB8C00 (bright orange)",
-        "4": "#8E24AA (violet)"
+        "0": "#E53935 (киноварный)",
+        "1": "#1E88E5 (морской синий)",
+        "2": "#43A047 (изумрудный)",
+        "3": "#FB8C00 (ярко-оранжевый)",
+        "4": "#8E24AA (фиолетовый)"
       },
-      "toggleLabel": "Show HEX color value text label",
+      "toggleLabel": "Показывать текстовую метку HEX-кода цвета",
       "actions": {
         "pickColor": {
-          "label": "Open palette and switch color"
+          "label": "Открыть палитру и сменить цвет"
         }
       }
     },
     "ui/toolbar": {
-      "title": "Application toolbar and flexible spacing layout (dui-toolbar / tbspacer / tbfill / divider)",
-      "subtitle": "Combine toolbar action buttons, fixed spacing (tbspacer), flexible filler (tbfill) and vertical dividers (divider) to build a desktop-grade toolbar.",
-      "primaryLabel": "Toolbar title text",
-      "primaryDefault": "Seismic section interpretation workbench v2.4",
-      "numericLabel": "Toolbar button spacing (px)",
-      "optionLabel": "Toolbar theme color (color)",
+      "title": "Панель инструментов приложения и гибкая раскладка отступов (dui-toolbar / tbspacer / tbfill / divider)",
+      "subtitle": "Комбинируйте кнопки действий, фиксированные отступы (tbspacer), гибкий заполнитель (tbfill) и вертикальные разделители (divider) для создания десктопной панели инструментов.",
+      "primaryLabel": "Текст заголовка панели инструментов",
+      "primaryDefault": "Стенд интерпретации сейсмических разрезов v2.4",
+      "numericLabel": "Интервал между кнопками панели (px)",
+      "optionLabel": "Цветовая тема панели (color)",
       "options": {
-        "2": "default (light gray surface)",
-        "3": "dark (dark immersive)"
+        "2": "default (светло-серая поверхность)",
+        "3": "dark (тёмный иммерсивный)"
       },
-      "toggleLabel": "Enable tbfill flexible right-aligned action area",
+      "toggleLabel": "Включить гибкую правую область действий tbfill",
       "actions": {
         "clickTool": {
-          "label": "Click toolbar \"Save workspace\"",
-          "payload": "toolbar.itemClick({ id: \"save\", text: \"Save workspace\" })"
+          "label": "Нажать на панели «Сохранить рабочую область»",
+          "payload": "toolbar.itemClick({ id: \"save\", text: \"Сохранить рабочую область\" })"
         },
         "toggleDiv": {
-          "label": "Insert/remove divider"
+          "label": "Вставить/удалить разделитель divider"
         }
       }
     },
     "util/index": {
-      "title": "Common utility functions, Base64 and object diff (util / Base64 / Change)",
-      "subtitle": "Test shallow/deep comparison, object property change set computation (ChangeItem / ChangeType), UUID generation and user activity monitoring (ActivityService) in real time.",
-      "primaryLabel": "Enter test string / JSON",
-      "numericLabel": "Idle inactivity detection threshold (seconds)",
-      "optionLabel": "Utility capability mode",
+      "title": "Общие утилиты, Base64 и сравнение отличий объектов (util / Base64 / Change)",
+      "subtitle": "Тестируйте в реальном времени поверхностное/глубокое сравнение, расчёт изменений свойств объекта (ChangeItem / ChangeType), генерацию UUID и мониторинг активности пользователя (ActivityService).",
+      "primaryLabel": "Введите тестовую строку / JSON",
+      "numericLabel": "Порог определения бездействия (сек)",
+      "optionLabel": "Режим утилит",
       "options": {
-        "0": "Base64 encode/decode",
-        "1": "Object ChangeDiff comparison",
-        "2": "ActivityService activity state tracking"
+        "0": "Кодирование/декодирование Base64",
+        "1": "Сравнение отличий объекта ChangeDiff",
+        "2": "Отслеживание активности ActivityService"
       },
-      "toggleLabel": "Ignore whitespace differences",
+      "toggleLabel": "Игнорировать различия в пробельных символах",
       "actions": {
         "diffObj": {
-          "label": "Compute object property differences (Change)"
+          "label": "Вычислить отличия свойств объекта (Change)"
         },
         "activity": {
-          "label": "Reset ActivityService timer"
+          "label": "Сбросить таймер ActivityService"
         }
       }
     },
     "util/jpeg": {
-      "title": "Pure TypeScript JPEG image codec (encode / decode)",
-      "subtitle": "Encode an RGBA pixel matrix directly into a JPEG binary stream in the browser, or decode the JPEG header width, height and color channel information.",
-      "primaryLabel": "Test image color block description",
-      "primaryDefault": "64×64 gradient test color chart (RGBA Raw Buffer)",
-      "numericLabel": "JPEG compression quality (Quality 1-100)",
-      "optionLabel": "Pixel sampling mode",
+      "title": "Кодек JPEG на чистом TypeScript (encode / decode)",
+      "subtitle": "Кодируйте матрицу RGBA-пикселей напрямую в бинарный поток JPEG в браузере или декодируйте ширину, высоту и цветовые каналы из заголовка JPEG.",
+      "primaryLabel": "Описание тестового цветового блока",
+      "primaryDefault": "Градиентная тестовая цветовая карта 64×64 (RGBA Raw Buffer)",
+      "numericLabel": "Качество сжатия JPEG (Quality 1-100)",
+      "optionLabel": "Режим дискретизации пикселей",
       "options": {
-        "0": "4:4:4 lossless chroma",
-        "1": "4:2:0 standard compression",
-        "2": "Grayscale single-channel preview"
+        "0": "4:4:4 цветность без потерь",
+        "1": "4:2:0 стандартное сжатие",
+        "2": "Одноканальный предпросмотр в оттенках серого"
       },
-      "toggleLabel": "Generate DataURL preview after encoding",
+      "toggleLabel": "Генерировать предпросмотр DataURL после кодирования",
       "actions": {
         "encodeJpg": {
-          "label": "Run encode(rawImageData, quality)"
+          "label": "Выполнить encode(rawImageData, quality)"
         },
         "decodeJpg": {
-          "label": "Run decode(jpegBytes)"
+          "label": "Выполнить decode(jpegBytes)"
         }
       }
     },
     "util/pipes": {
-      "title": "Complete set of high-frequency data formatting pipes (bytes / camelCaseToDash / DecimalNumber / digits)",
-      "subtitle": "Enter any raw number, byte count or camelCase identifier and view the output of 20+ built-in Angular pipes in real time.",
-      "primaryLabel": "Input string (for camelCaseToDash / truncate)",
-      "numericLabel": "Input byte count / number (for bytes / DecimalNumber)",
-      "optionLabel": "Featured pipe to demo",
+      "title": "Полный набор популярных пайпов форматирования данных (bytes / camelCaseToDash / DecimalNumber / digits)",
+      "subtitle": "Введите любое исходное число, объём в байтах или идентификатор в camelCase и наблюдайте вывод более 20 встроенных Angular-пайпов в реальном времени.",
+      "primaryLabel": "Входная строка (для camelCaseToDash / truncate)",
+      "numericLabel": "Входной размер в байтах / число (для bytes / DecimalNumber)",
+      "optionLabel": "Демонстрируемый пайп",
       "options": {
-        "0": "bytes (byte size conversion)",
-        "1": "camelCaseToDash (camelCase to kebab-case)",
-        "2": "DecimalNumber (thousands separators and decimals)",
-        "3": "digits (zero-pad numbers)"
+        "0": "bytes (перевод размера в байтах)",
+        "1": "camelCaseToDash (camelCase в kebab-case)",
+        "2": "DecimalNumber (разделители тысяч и десятичные знаки)",
+        "3": "digits (дополнение числа нулями)"
       },
-      "toggleLabel": "Keep two decimal places",
+      "toggleLabel": "Сохранять два знака после запятой",
       "actions": {
         "runBytes": {
-          "label": "Run bytes pipe conversion"
+          "label": "Выполнить преобразование пайпом bytes"
         },
         "runDash": {
-          "label": "Run camelCaseToDash conversion"
+          "label": "Выполнить преобразование camelCaseToDash"
         }
       }
     },
     "ux/avatar": {
-      "title": "Smart initials and image avatar component (dui-avatar / AvatarService)",
-      "subtitle": "Automatically extract Chinese and Western initials from a user name and match a high-contrast background palette (defaultColors), with rounded shape and badge overlay support.",
-      "primaryLabel": "User name / display name",
-      "primaryDefault": "Zhang Wei",
-      "numericLabel": "Avatar size (px)",
-      "optionLabel": "Avatar background color preset",
+      "title": "Компонент умных инициалов и графического аватара (dui-avatar / AvatarService)",
+      "subtitle": "Автоматически извлекает китайские и латинские инициалы из имени пользователя и подбирает контрастную палитру фона (defaultColors) с поддержкой скругления и бейджей.",
+      "primaryLabel": "Имя пользователя / отображаемое имя",
+      "primaryDefault": "Чжан Вэй (Zhang Wei)",
+      "numericLabel": "Размер аватара (px)",
+      "optionLabel": "Пресет цвета фона аватара",
       "options": {
-        "0": "#1976D2 (deep sea blue)",
-        "1": "#00897B (turquoise green)",
-        "2": "#8E24AA (crystal purple)",
-        "3": "#E65100 (sunset orange)",
-        "4": "#C62828 (coral red)"
+        "0": "#1976D2 (глубокий морской синий)",
+        "1": "#00897B (бирюзово-зелёный)",
+        "2": "#8E24AA (кристально-фиолетовый)",
+        "3": "#E65100 (закатный оранжевый)",
+        "4": "#C62828 (кораллово-красный)"
       },
-      "toggleLabel": "Use round avatar style (round)",
+      "toggleLabel": "Использовать круглый стиль аватара (round)",
       "actions": {
         "nextUser": {
-          "label": "Switch to English name example"
+          "label": "Переключить на пример английского имени"
         },
         "zhUser": {
-          "label": "Switch to Chinese name example",
+          "label": "Переключить на пример китайского имени",
           "payload": "name = \"李明轩\" -> initials \"李\""
         }
       }
     },
     "ux/iconpicker": {
-      "title": "Form icon picker field (icon-picker-field)",
-      "subtitle": "Search and pick icons in a popup categorized grid, with two-way form binding and live icon preview.",
-      "primaryLabel": "Currently selected icon name",
-      "numericLabel": "Picker preview size (px)",
-      "optionLabel": "Candidate icon library",
-      "toggleLabel": "Allow clearing the selected icon (clearable)",
+      "title": "Поле формы выбора иконки (icon-picker-field)",
+      "subtitle": "Ищите и выбирайте иконки во всплывающей сетке по категориям с двусторонней привязкой формы и мгновенным предпросмотром.",
+      "primaryLabel": "Имя текущей выбранной иконки",
+      "numericLabel": "Размер предпросмотра в окне выбора (px)",
+      "optionLabel": "Библиотека доступных иконок",
+      "toggleLabel": "Разрешить очистку выбранной иконки (clearable)",
       "actions": {
         "pickIcon": {
-          "label": "Select currently highlighted icon"
+          "label": "Выбрать текущую выделенную иконку"
         }
       }
     },
     "ux/index": {
-      "title": "UX extension suite and code editor (td-code-editor / icon-picker-field / ExtUxModule)",
-      "subtitle": "A composite UX extension entry that integrates the code editor component (ExtCodeEditorComponent) and the icon picker.",
-      "primaryLabel": "Editor initial code line",
-      "primaryDefault": "const wellDepth = 3850; // unit: meters (m)",
-      "numericLabel": "Editor font size (fontSize px)",
-      "optionLabel": "Syntax highlighting language",
-      "toggleLabel": "Show line numbers and code folding gutter",
+      "title": "Набор UX-расширений и редактор кода (td-code-editor / icon-picker-field / ExtUxModule)",
+      "subtitle": "Комплексная точка входа UX-расширений, объединяющая компонент редактора кода (ExtCodeEditorComponent) и выбор иконок.",
+      "primaryLabel": "Начальная строка кода в редакторе",
+      "primaryDefault": "const wellDepth = 3850; // ед. изм.: метры (m)",
+      "numericLabel": "Размер шрифта редактора (fontSize px)",
+      "optionLabel": "Язык подсветки синтаксиса",
+      "toggleLabel": "Показывать номера строк и область сворачивания кода",
       "actions": {
         "formatCode": {
-          "label": "Format code buffer"
+          "label": "Отформатировать буфер кода"
         }
       }
     },
     "ux/line-style": {
-      "title": "Engineering drawing line style and width selector (line-style-field / line-size-field)",
-      "subtitle": "A visual selector for vector line styles (solid, dashed, dash-dot) and pixel line widths for CAD / GIS / geological section drawings.",
-      "primaryLabel": "Track curve name",
-      "primaryDefault": "GR natural gamma ray log curve",
-      "numericLabel": "Line thickness (line-size px)",
-      "optionLabel": "Line style (stroke-dasharray)",
+      "title": "Выбор типа и толщины линий для инженерной графики (line-style-field / line-size-field)",
+      "subtitle": "Визуальный селектор векторных типов линий (сплошная, пунктирная, штрихпунктирная) и толщины в пикселях для чертежей CAD / GIS и геологических разрезов.",
+      "primaryLabel": "Название кривой трека",
+      "primaryDefault": "Кривая каротажа естественной гамма-активности GR",
+      "numericLabel": "Толщина линии (line-size px)",
+      "optionLabel": "Тип линии (stroke-dasharray)",
       "options": {
-        "0": "solid (solid line)",
-        "1": "dashed (standard dashed 8,4)",
-        "2": "dotted (dotted 2,4)",
-        "3": "dash-dot (dash-dot 10,4,2,4)"
+        "0": "solid (сплошная линия)",
+        "1": "dashed (стандартный пунктир 8,4)",
+        "2": "dotted (точечная 2,4)",
+        "3": "dash-dot (штрихпунктирная 10,4,2,4)"
       },
-      "toggleLabel": "Enable rounded line caps (stroke-linecap: round)",
+      "toggleLabel": "Включить скруглённые концы линий (stroke-linecap: round)",
       "actions": {
         "applyDash": {
-          "label": "Switch to dash-dot style"
+          "label": "Переключить на штрихпунктирный стиль"
         },
         "thickLine": {
-          "label": "Increase line width to 5px"
+          "label": "Увеличить толщину линии до 5px"
         }
       }
     },
     "ux/link-preview": {
-      "title": "Hyperlink rich-media summary card preview (link-preview / LinkPreviewCacheService)",
-      "subtitle": "Parse a hyperlink's OpenGraph metadata (title, site description, thumbnail identifier) and render a rich-media preview card.",
-      "primaryLabel": "Preview card title (og:title)",
-      "primaryDefault": "@dotos1/dui enterprise Angular component library technical architecture white paper",
-      "numericLabel": "Maximum summary characters displayed",
-      "optionLabel": "Target site source",
+      "title": "Предпросмотр мультимедийной карточки-анонса ссылки (link-preview / LinkPreviewCacheService)",
+      "subtitle": "Разбирает метаданные OpenGraph гиперссылки (заголовок, описание сайта, идентификатор миниатюры) и отображает карточку предпросмотра.",
+      "primaryLabel": "Заголовок карточки предпросмотра (og:title)",
+      "primaryDefault": "Техническая архитектура корпоративной библиотеки Angular-компонентов @dotos1/dui",
+      "numericLabel": "Максимум отображаемых символов анонса",
+      "optionLabel": "Целевой источник сайта",
       "options": {
-        "0": "docs.dotos.cn · Technical documentation center",
-        "1": "git.dotos.cn · Code repository",
-        "2": "cloud.dotos.cn · Smart cloud console"
+        "0": "docs.dotos.cn · Центр технической документации",
+        "1": "git.dotos.cn · Репозиторий кода",
+        "2": "cloud.dotos.cn · Консоль умного облака"
       },
-      "toggleLabel": "Enable LinkPreviewCacheService cache reuse",
+      "toggleLabel": "Включить переиспользование кэша LinkPreviewCacheService",
       "actions": {
         "fetchOg": {
-          "label": "Parse link OpenGraph metadata"
+          "label": "Разобрать метаданные OpenGraph ссылки"
         }
       }
     },
     "ux/multi-window": {
-      "title": "Cross-browser-window communication and multi-screen collaboration service (MultiWindowService / AppWindow)",
-      "subtitle": "Manage the registry of split-screen child windows across multiple monitors (KnownAppWindow), with point-to-point or broadcast message bus communication (MessageType).",
-      "primaryLabel": "Cross-window broadcast message body",
-      "numericLabel": "Online collaborating child windows",
-      "optionLabel": "Message event type (MessageType)",
+      "title": "Межоконная связь браузера и многоэкранная совместная работа (MultiWindowService / AppWindow)",
+      "subtitle": "Управляйте реестром разделённых дочерних окон на нескольких мониторах (KnownAppWindow) с поддержкой адресной и широковещательной шины сообщений (MessageType).",
+      "primaryLabel": "Текст широковещательного межоконного сообщения",
+      "numericLabel": "Активных дочерних окон в совместной работе",
+      "optionLabel": "Тип события сообщения (MessageType)",
       "options": {
-        "0": "MESSAGE (business data sync)",
-        "1": "PING (heartbeat check)",
-        "2": "WINDOW_GOT_FOCUS (focus activated)",
-        "3": "CLOSE (remotely close window)"
+        "0": "MESSAGE (синхронизация бизнес-данных)",
+        "1": "PING (проверка пульса соединения)",
+        "2": "WINDOW_GOT_FOCUS (активация фокуса)",
+        "3": "CLOSE (удалённое закрытие окна)"
       },
-      "toggleLabel": "Automatically clean up lost/timed-out child windows",
+      "toggleLabel": "Автоматически очищать потерянные/просроченные дочерние окна",
       "actions": {
         "broadcast": {
-          "label": "Broadcast message to all split-screen windows"
+          "label": "Разослать сообщение всем дочерним окнам"
         },
         "spawnWin": {
-          "label": "Register new collaborating child window",
-          "payload": "multiWindowService.registerWindow({ id: \"win-seismic-3d\", name: \"3D seismic interpretation screen\" })"
+          "label": "Зарегистрировать новое совместное дочернее окно",
+          "payload": "multiWindowService.registerWindow({ id: \"win-seismic-3d\", name: \"Экран 3D-сейсмоинтерпретации\" })"
         }
       }
     },
     "ux/query-builder": {
-      "title": "Visual compound condition query builder (query-builder)",
-      "subtitle": "Drag and combine AND / OR logic groups and field comparison rules to generate structured query trees and SQL / JSON filter expressions in real time.",
-      "primaryLabel": "Query condition target value",
-      "numericLabel": "Depth filter threshold (m)",
-      "optionLabel": "Logic combination (condition)",
+      "title": "Визуальный конструктор составных условий запроса (query-builder)",
+      "subtitle": "Перетаскивайте и комбинируйте логические группы AND / OR и правила сравнения полей, формируя структурированные деревья запросов и фильтры SQL / JSON в реальном времени.",
+      "primaryLabel": "Целевое значение условия запроса",
+      "numericLabel": "Порог фильтрации глубины (m)",
+      "optionLabel": "Логическая комбинация (condition)",
       "options": {
-        "0": "AND (all must match)",
-        "1": "OR (any matches)"
+        "0": "AND (должны выполняться все)",
+        "1": "OR (достаточно любого)"
       },
-      "toggleLabel": "Include nested sub-query condition group (Nested RuleSet)",
+      "toggleLabel": "Включить вложенную группу подзапроса (Nested RuleSet)",
       "actions": {
         "addRule": {
-          "label": "Add field filter rule (Add Rule)"
+          "label": "Добавить правило фильтрации поля (Add Rule)"
         },
         "addGroup": {
-          "label": "Add nested condition group (Add Group)"
+          "label": "Добавить вложенную группу условий (Add Group)"
         }
       }
     },
     "ux/windows": {
-      "title": "Desktop-grade floating window manager and drag directives (os-window / [osDraggable] / [osAppendToBody])",
-      "subtitle": "Create multitasking floating windows that can be freely dragged, minimized, maximized, stacked on top (z-index) and mounted to the body.",
-      "primaryLabel": "Currently active floating window title",
-      "primaryDefault": "Single-well composite column chart analysis window #01",
-      "numericLabel": "Window coordinate offset X (px)",
-      "optionLabel": "Window state control",
+      "title": "Десктопный менеджер плавающих окон и директивы перетаскивания (os-window / [osDraggable] / [osAppendToBody])",
+      "subtitle": "Создавайте многозадачные плавающие окна с свободным перетаскиванием, сворачиванием, разворачиванием, выводом на передний план (z-index) и монтированием в body.",
+      "primaryLabel": "Заголовок текущего активного плавающего окна",
+      "primaryDefault": "Окно анализа сводного разреза одиночной скважины #01",
+      "numericLabel": "Смещение координаты окна X (px)",
+      "optionLabel": "Управление состоянием окна",
       "options": {
-        "0": "normal (standard floating window)",
-        "1": "maximized (maximized to fill)",
-        "2": "minimized (minimized to the taskbar)"
+        "0": "normal (стандартное плавающее окно)",
+        "1": "maximized (развёрнуто на весь экран)",
+        "2": "minimized (свёрнуто на панель задач)"
       },
-      "toggleLabel": "Mount to document.body ([osAppendToBody])",
+      "toggleLabel": "Монтировать в document.body ([osAppendToBody])",
       "actions": {
         "createWin": {
-          "label": "New floating window",
-          "payload": "windowManager.open({ title: \"New analysis window\", width: 480, height: 320 })"
+          "label": "Новое плавающее окно",
+          "payload": "windowManager.open({ title: \"Новое окно анализа\", width: 480, height: 320 })"
         },
         "bringFront": {
-          "label": "Bring current window to front (bringToFront)"
+          "label": "Вывести текущее окно на передний план (bringToFront)"
         },
         "toggleMax": {
-          "label": "Toggle window maximized state"
+          "label": "Переключить разворачивание окна"
         }
       }
     },
     "_default": {
-      "title": "{{importPath}} interactive demo workbench",
-      "subtitle": "Adjust the component input parameters below, trigger output events or method calls, and generate copyable TypeScript / HTML code snippets in sync.",
-      "primaryLabel": "Example input text",
-      "primaryDefault": "{{importPath}} live interactive demo",
-      "numericLabel": "Parameter value control",
-      "optionLabel": "Preset configuration mode",
-      "toggleLabel": "Enable enhanced interaction mode",
+      "title": "Интерактивный демонстрационный стенд {{importPath}}",
+      "subtitle": "Настраивайте входные параметры компонента ниже, вызывайте выходные события или методы и синхронно получайте готовые к копированию фрагменты TypeScript / HTML.",
+      "primaryLabel": "Текст примера ввода",
+      "primaryDefault": "Живая интерактивная демонстрация {{importPath}}",
+      "numericLabel": "Управление значением параметра",
+      "optionLabel": "Пресет режима конфигурации",
+      "toggleLabel": "Включить расширенный режим взаимодействия",
       "actions": {
         "invoke": {
-          "label": "Trigger example interaction action"
+          "label": "Вызвать демонстрационное действие"
         },
         "reset": {
-          "label": "Reset parameter state"
+          "label": "Сбросить состояние параметров"
         }
       }
     }
