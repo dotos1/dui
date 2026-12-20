@@ -141,9 +141,8 @@ jobs:
           NODE_AUTH_TOKEN: ${{ secrets.DOTOS_PKG_TOKEN || secrets.GITHUB_TOKEN }}  # 组织级读包令牌：GITHUB_TOKEN 读不了别的仓库发布的 @dotos1/* 包（401）
 
       - name: Install Dependencies
-        uses: dotos1/dotos-ops/.github/actions/yarn-install@master
-        with:
-          args: --prefer-offline
+        # 缓存损坏时清本实例缓存并重试一次（脚本副本见 .github/scripts；公开仓库不能引用私有仓库 dotos-ops 的动作）
+        run: bash .github/scripts/yarn-install-retry.sh --prefer-offline
 
       - name: 类型检查门（G-TSC，103 个入口点）
         run: npm run gate:tsc
