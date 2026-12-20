@@ -101,5 +101,7 @@ export class AppModule {
     public readonly translation: TranslationService) {
     ServiceLocator.injector = injector;
     translation.addTranslationFolder('public', 'i18n');
+    // 交互示例场景预设文案（module-example-presets.ts），按语种单独成文件
+    translation.addTranslationFolder('presets', 'i18n');
   }
 }
