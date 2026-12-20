@@ -19,6 +19,11 @@ import { AuthLoader } from './auth.loader';
 import { LocalStorageService } from '@dotos1/dui/core/storage';
 
 /**
+ * Constant/variable `REMEMBER_ME_COOKIE_KEY` defining remember me cookie key in `src/core/auth`.
+ * @zh 常量/变量 `REMEMBER_ME_COOKIE_KEY`，定义 `src/core/auth` 中的REMEMBERMECookie键。
+ */
+const REMEMBER_ME_COOKIE_KEY = 'DOTOS_REMEMBER_ME';
+/**
  * Injectable Angular service `AuthService` managing auth service state and operations in `src/core/auth`.
  * @zh 可注入的 Angular 服务 `AuthService`，管理 `src/core/auth` 中的认证服务状态与业务操作。
  */
@@ -231,7 +236,7 @@ export class AuthService {
    * @param username - username parameter (`string`) / 用户名参数（`string`）
    * @param password - password parameter (`string`) / 密码参数（`string`）
    * @param ticket - ticket parameter (`string`) / ticket参数（`string`）
-   * @param rememberMe - 已弃用，仅保留签名兼容，不再写任何 Cookie / deprecated, ignored
+   * @param rememberMe - 已弃用，忽略；登录后只写会话级标记（关浏览器即失效）/ deprecated, ignored
    */
   login(username: string, password: string, ticket: string, rememberMe: boolean = false) {
     this._login(username, password, ticket).then((response) => {
@@ -243,6 +248,7 @@ export class AuthService {
          }).subscribe({
           next: (data: { success?; message? }) => {
             if(data.success){
+              this.saveSessionLoginMarker();
               this.onLogin.next(response);
             }else{
               this.logout();
@@ -265,6 +271,7 @@ export class AuthService {
           }
          });
       } else {
+        this.saveSessionLoginMarker();
         this.onLogin.next(response);
       }
     }, (err) => {
@@ -377,6 +384,9 @@ export class AuthService {
    * @returns Result of type `boolean` / 类型为 `boolean` 的返回值
    */
   isLoggedIn(): boolean {
+    if (!this.isOauth() && this.cookie.isEnabled() && !this.isRememberMeSet()) {
+      return false;
+    }
     if (this.isOauth()) {
       return this.oauth2Auth.isLoggedIn();
     } else {
@@ -496,13 +506,21 @@ export class AuthService {
   }
 
   /**
-   * Executes `isRememberMeSet`; kept for compatibility only. 平台已去掉「记住我」，恒为 false（旧 DOTOS_REMEMBER_ME Cookie 存在也忽略）。
-   * @zh 兼容保留；不再读取 `DOTOS_REMEMBER_ME`。
-   * @returns always `false` / 恒为 `false`
-   * @deprecated 记住登录由服务端 HttpOnly Cookie `DOTOS_RM` 实现，前端不再参与。
+   * 写「本次浏览器会话已登录」标记：会话级 Cookie（不带过期时间，关浏览器即消失）。
+   * 平台已去掉「记住我」，这里不再写 30 天有效的版本；手机主屏幕应用的保持登录由服务端 HttpOnly Cookie `DOTOS_RM` 负责。
+   * @zh 写会话级登录标记，桌面「关浏览器即退出」在前端靠它判断。
+   */
+  private saveSessionLoginMarker(): void {
+    this.cookie.setItem(REMEMBER_ME_COOKIE_KEY, '1', null, null);
+  }
+
+  /**
+   * 本次浏览器会话是否已登录（读会话级标记；名字沿用旧称以兼容调用方）。
+   * @zh 读会话级登录标记 `DOTOS_REMEMBER_ME`，关浏览器后不存在。
+   * @returns Result of type `boolean` / 类型为 `boolean` 的返回值
    */
   isRememberMeSet(): boolean {
-    return false;
+    return (this.cookie.getItem(REMEMBER_ME_COOKIE_KEY) !== null);
   }
 
   /**

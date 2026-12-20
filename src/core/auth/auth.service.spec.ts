@@ -27,3 +27,24 @@ describe('AuthService.login OAuth 失败(b8c5e5c 复核)', () => {
     expect(got[0].reason).toBe('TWO_FA_REQUIRED');
   });
 });
+
+/**
+ * 平台已去掉「记住我」（12-18）：登录后只写会话级标记，rememberMe 传什么都不写带过期时间的 Cookie。
+ */
+describe('AuthService.login 会话级登录标记', () => {
+  for (const rememberMe of [true, false]) {
+    it(`rememberMe=${rememberMe} 也只写会话级标记（无过期时间）`, async () => {
+      const calls: unknown[][] = [];
+      const self = Object.create(AuthService.prototype) as AuthService;
+      Object.assign(self, {
+        onLogin: new Subject<unknown>(),
+        _login: () => Promise.resolve({ success: true }),
+        isOauth: () => false,
+        cookie: { setItem: (...args: unknown[]) => { calls.push(args); } },
+      });
+      self.login('u', 'p', 't', rememberMe);
+      await new Promise((r) => setTimeout(r, 10));
+      expect(calls).toEqual([['DOTOS_REMEMBER_ME', '1', null, null]]);
+    });
+  }
+});
