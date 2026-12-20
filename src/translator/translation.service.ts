@@ -226,6 +226,9 @@ export class TranslationService {
   async  loadTranslation(lang: string, fallback?: string) {
     await this.translate.getTranslation(lang).subscribe(
       () => {
+        // 真正切到哪个语言（含加载失败后退回的 fallback）就按它同步方向：
+        // changeLang 只按「请求的」语言设过方向，退回时若不重设，会出现中文词条配 rtl（R6）
+        this.applyDocumentDirection(lang);
         this.translate.use(lang);
         this.onTranslationChanged(lang);
       },
