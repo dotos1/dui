@@ -22,6 +22,7 @@
 
 ### 修复
 
+- 性能（B26）：`CookieStorage` 读取加「微任务内缓存」。变更检测每轮会读几百次 `document.cookie` 并解析（盆地演化页打开后 cookie 相关约占主线程 4–12%），现在同一同步段内只读一次；缓存在当前微任务结束即失效，登录 / 切语言 / 退出 / 服务端 Set-Cookie 发生在其它任务，下次读取一定是新值；本类的 `addCookie` / `removeCookie` 立即失效；新增 `CookieStorage.invalidateCache()` 供直接写 `document.cookie` 的代码调用。`getCookies()` 返回副本。未发包、未改版本号。
 - 去掉硬编码英文兜底：`AuthService` 的 `'Server error'`（两处）改走 i18n；表单选项服务（select / field）的 `'Error'` 改走 i18n。`AuthService` 登录失败兜底不再显示 Angular 的 `err.message`。
 
 ## 8.0.2

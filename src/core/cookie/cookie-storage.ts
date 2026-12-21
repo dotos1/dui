@@ -15,6 +15,9 @@ import { CookieSerializer } from './cookie-serializer';
  */
 export class CookieStorage {
 
+    /** 当前微任务内有效的解析缓存；null 表示未缓存。 / Parse cache valid within the current microtask; null when empty. */
+    private static cache: Cookie[] | null = null;
+
     /**
      * Executes `isEnabled` to handle is enabled.
      * @zh 执行 `isEnabled`，用于是否为已启用。
@@ -35,7 +38,7 @@ export class CookieStorage {
 	 * @returns Result of type `Cookie` / 类型为 `Cookie` 的返回值
 	 */
 	public static getCookie(cookieKey: string): Cookie | undefined {
-          const cookies: Cookie[] = CookieStorage.getCookies();
+          const cookies: Cookie[] = CookieStorage.readCached();
           for (const cookie of cookies) {
               if (cookie.key === cookieKey) {
                   return cookie;
@@ -49,14 +52,42 @@ export class CookieStorage {
    * @returns Result of type `Cookie[]` / 类型为 `Cookie[]` 的返回值
    */
   public static getCookies(): Cookie[] {
-		return CookieSerializer.deserializeCookieArray(document.cookie);
+		return CookieStorage.readCached().slice();
    }
+
+  /**
+   * 丢弃解析缓存，下次读取重新读 `document.cookie`。本类的写入会自动调用；绕过本类直接写 `document.cookie` 的代码，写完后调一次。
+   * Drops the parse cache so the next read re-reads `document.cookie`. Writes through this class call it automatically; call it after writing `document.cookie` directly.
+   */
+  public static invalidateCache(): void {
+		CookieStorage.cache = null;
+  }
+
+  /**
+   * 读取并缓存解析结果：变更检测每个周期会读几百次 cookie，每次读 `document.cookie` 并解析开销很大。缓存只活到当前微任务结束，所以
+   * 同一同步段内（一轮变更检测）只读一次，而登录、切语言、退出、服务端 Set-Cookie 等发生在其它任务里，下一个任务读到的一定是新值。
+   * Reads and caches the parsed cookies. Change detection reads cookies hundreds of times per cycle; the cache lives only until the end of the current microtask, so it is read once per synchronous run and any change made by another task (login, language switch, logout, server Set-Cookie) is seen by the next task.
+   * @returns 解析后的 Cookie 数组（内部共享，勿修改） / Parsed cookies (shared, do not mutate)
+   */
+  private static readCached(): Cookie[] {
+		if (CookieStorage.cache === null) {
+			CookieStorage.cache = CookieSerializer.deserializeCookieArray(document.cookie);
+			const clear = (): void => { CookieStorage.cache = null; };
+			if (typeof queueMicrotask === 'function') {
+				queueMicrotask(clear);
+			} else {
+				void Promise.resolve().then(clear);
+			}
+		}
+		return CookieStorage.cache;
+  }
   /**
    * Executes `addCookie` to handle add cookie.
    * @zh 执行 `addCookie`，用于添加Cookie。
    * @param cookie - cookie parameter (`Cookie`) / Cookie参数（`Cookie`）
    */
   public static addCookie(cookie: Cookie): void {
+		CookieStorage.cache = null;
 		const secure = cookie.secure === true || CookieStorage.isHttpsPage();
 		document.cookie = CookieSerializer.serializeCookie(secure ? { ...cookie, secure: true } : cookie);
   }
@@ -85,6 +116,7 @@ export class CookieStorage {
 			path: target.path,
 			domain: target.domain
 		};
+		CookieStorage.cache = null;
 		document.cookie = CookieSerializer.serializeCookie(expired);
   }
 
@@ -103,7 +135,7 @@ export class CookieStorage {
       if (cookieKey.constructor === Cookie) {
                 return CookieStorage.hasCookie((cookieKey as Cookie).key);
       }
-	     for (const cookie of CookieStorage.getCookies()) {
+	     for (const cookie of CookieStorage.readCached()) {
 				if (cookie.key === cookieKey) {
 					return true;
 				}

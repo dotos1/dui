@@ -71,3 +71,59 @@ describe('CookieStorage 写入选项', () => {
     expect(written[1]).toContain('expires=Thu, 01 Jan 1970');
   });
 });
+
+
+describe('CookieStorage 读缓存（B26）', () => {
+  let raw: string;
+  let reads: number;
+
+  beforeEach(() => {
+    raw = 'a=1; b=2';
+    reads = 0;
+    CookieStorage.invalidateCache();
+    Object.defineProperty(document, 'cookie', {
+      configurable: true,
+      get: () => { reads++; return raw; },
+      set: (v: string) => { raw = v.split(';')[0]; }
+    });
+  });
+
+  afterEach(() => {
+    CookieStorage.invalidateCache();
+    Reflect.deleteProperty(document, 'cookie');
+  });
+
+  it('同一同步段内多次读取只读一次 document.cookie', () => {
+    for (let i = 0; i < 500; i++) {
+      CookieStorage.getCookie('a');
+      CookieStorage.hasCookie('b');
+      CookieStorage.getCookies();
+    }
+    expect(reads).toBe(1);
+    expect(CookieStorage.getCookie('a')?.value).toBe('1');
+  });
+
+  it('下一个任务读到外部改动后的新值', async () => {
+    expect(CookieStorage.getCookie('a')?.value).toBe('1');
+    raw = 'a=9';
+    await Promise.resolve();
+    await Promise.resolve();
+    expect(CookieStorage.getCookie('a')?.value).toBe('9');
+    expect(reads).toBe(2);
+  });
+
+  it('经本类写入或删除后同步读到新值', () => {
+    expect(CookieStorage.hasCookie('a')).toBe(true);
+    CookieStorage.removeCookie('a');
+    raw = 'b=2';
+    expect(CookieStorage.hasCookie('a')).toBe(false);
+    CookieStorage.addCookie({ key: 'c', value: '3' });
+    raw = 'b=2; c=3';
+    expect(CookieStorage.getCookie('c')?.value).toBe('3');
+  });
+
+  it('返回的数组是副本，改它不影响缓存', () => {
+    CookieStorage.getCookies().length = 0;
+    expect(CookieStorage.getCookies().length).toBe(2);
+  });
+});
