@@ -72,14 +72,26 @@ export class CookieStorage {
   private static readCached(): Cookie[] {
 		if (CookieStorage.cache === null) {
 			CookieStorage.cache = CookieSerializer.deserializeCookieArray(document.cookie);
-			const clear = (): void => { CookieStorage.cache = null; };
-			if (typeof queueMicrotask === 'function') {
-				queueMicrotask(clear);
-			} else {
-				void Promise.resolve().then(clear);
-			}
+			CookieStorage.scheduleClear();
 		}
 		return CookieStorage.cache;
+  }
+
+  /**
+   * 在当前微任务队列末尾清缓存。必须用 zone.js 打补丁之前的原生 `queueMicrotask`：打过补丁的会在 Angular zone 里登记微任务，
+   * 触发 onMicrotaskEmpty → 变更检测 → 又读 cookie → 又登记微任务，形成死循环（实测会卡死页面）。
+   * Clears the cache at the end of the current microtask queue. Must use the native `queueMicrotask` saved before zone.js patches it: the patched one registers a microtask inside the Angular zone, which triggers onMicrotaskEmpty, change detection, another cookie read and another microtask, looping forever (observed to freeze the page).
+   */
+  private static scheduleClear(): void {
+		const clear = (): void => { CookieStorage.cache = null; };
+		const native: unknown = Reflect.get(globalThis, '__zone_symbol__queueMicrotask');
+		if (typeof native === 'function') {
+			Reflect.apply(native, globalThis, [clear]);
+		} else if (typeof queueMicrotask === 'function') {
+			queueMicrotask(clear);
+		} else {
+			void Promise.resolve().then(clear);
+		}
   }
   /**
    * Executes `addCookie` to handle add cookie.

@@ -1,3 +1,4 @@
+import 'zone.js';
 import { Cookie } from './cookie';
 import { CookieStorage } from './cookie-storage';
 
@@ -125,5 +126,22 @@ describe('CookieStorage 读缓存（B26）', () => {
   it('返回的数组是副本，改它不影响缓存', () => {
     CookieStorage.getCookies().length = 0;
     expect(CookieStorage.getCookies().length).toBe(2);
+  });
+
+  it('不在当前 zone 里登记微任务（否则 Angular 变更检测读 cookie 会死循环）', () => {
+    let microtasks = 0;
+    const zone = Zone.current.fork({
+      name: 'b26-probe',
+      onScheduleTask: (delegate, current, target, task) => {
+        if (task.type === 'microTask') { microtasks++; }
+        return delegate.scheduleTask(target, task);
+      }
+    });
+    zone.run(() => {
+      CookieStorage.invalidateCache();
+      CookieStorage.getCookie('a');
+      CookieStorage.getCookie('b');
+    });
+    expect(microtasks).toBe(0);
   });
 });
