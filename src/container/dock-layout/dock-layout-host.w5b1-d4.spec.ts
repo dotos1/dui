@@ -3,22 +3,26 @@ import { ItemType } from './utils/types';
 
 type HostArgs = ConstructorParameters<typeof DockLayoutHostComponent>;
 
+function stub<T>(members: object): T {
+  return Object.assign(Object.create(null), members);
+}
+
 function createHost() {
   const calls: string[] = [];
   const el = document.createElement('div');
   document.body.appendChild(el);
   const host = new DockLayoutHostComponent(
-    { instant: (key: string) => key } as unknown as HostArgs[0],
-    { nativeElement: el } as unknown as HostArgs[1],
-    { attachView: () => calls.push('attach'), detachView: () => calls.push('detach') } as unknown as HostArgs[2],
-    { refreshTheme: () => undefined } as unknown as HostArgs[3],
-    {
+    stub<HostArgs[0]>({ instant: (key: string) => key }),
+    stub<HostArgs[1]>({ nativeElement: el }),
+    stub<HostArgs[2]>({ attachView: () => calls.push('attach'), detachView: () => calls.push('detach') }),
+    stub<HostArgs[3]>({ refreshTheme: () => undefined }),
+    stub<HostArgs[4]>({
       createComponent: () => ({
         hostView: { rootNodes: [document.createElement('span')] },
         instance: { parent: { dispose: () => calls.push('dispose') } },
         destroy: () => calls.push('destroy'),
       }),
-    } as unknown as HostArgs[4],
+    }),
   );
   host.dockLayout.loadLayout({
     root: {
