@@ -259,14 +259,14 @@ export class TranslateLoaderService implements TranslateLoader {
       if (batch.length > 0) {
         const subscription = forkJoin(batch).subscribe({
           next: () => {
-            if (hasFailures) {
+            const fullTranslation = this.getFullTranslationJSON(lang);
+            // 个别组件包缺该语种文件是常态：只要还有词条就照常使用，不能因为一个 404 让整个界面退回默认语言。
+            // 一条词条都没有才算失败，由上层走回退语言。
+            if (hasFailures && Object.keys(fullTranslation).length === 0) {
               observer.error('Failed to load some resources');
               return;
             }
-            const fullTranslation = this.getFullTranslationJSON(lang);
-            if (fullTranslation) {
-              observer.next(fullTranslation);
-            }
+            observer.next(fullTranslation);
             observer.complete();
           },
           error: () => {

@@ -37,17 +37,7 @@ export class TreeNode implements ITreeNode {
    * @zh 进行中的 `loadNodeChildren` Promise，用于并发去重。
    */
   private _loadingPromise: Promise<void> | null = null;
-  /**
-   * Guards against duplicate immediate `loadNodeChildren` calls after initial MobX auto-load.
-   * @zh 抑制初始 MobX 自动展开加载后的紧随重复触发。
-   */
-  private _pendingRedundantAutoLoad = false;
-  /**
-   * Timestamp when the initial MobX auto-load started.
-   * @zh 初始 MobX 自动展开加载的启动时间戳。
-   */
-  private _autoLoadAt = 0;
-  
+
   /**
    * Gets the current is hidden (`isHidden: boolean`).
    * @zh 获取当前是否为隐藏（`isHidden: boolean`）。
@@ -709,39 +699,12 @@ export class TreeNode implements ITreeNode {
    * Executes `loadNodeChildren` to handle load node children.
    * @zh 执行 `loadNodeChildren`，用于加载节点子级列表。
    */
-  loadNodeChildren() {
-    if (
-      this._pendingRedundantAutoLoad &&
-      this.children !== undefined &&
-      Date.now() - this._autoLoadAt <= 50
-    ) {
-      this._pendingRedundantAutoLoad = false;
-      return Promise.resolve();
-    }
-    return this._startLoadNodeChildren(false);
-  }
-
-  /**
-   * Starts or deduplicates async loading of child nodes with disposal and staleness checks.
-   * @zh 启动或去重异步加载子节点，并在回调前校验节点未销毁且为最新请求。
-   * @param fromInitialExpand - from initial expand parameter (`boolean`) / 是否由初始展开自动触发（`boolean`）
-   * @returns Result of type `Promise<void>` / 类型为 `Promise<void>` 的返回值
-   */
-  private _startLoadNodeChildren(fromInitialExpand: boolean): Promise<void> {
+  loadNodeChildren(): Promise<void> {
     if (this._disposed || !this.treeModel || !this.options?.getChildren) {
       return Promise.resolve();
     }
     if (this._loadingPromise) {
-      if (!fromInitialExpand) {
-        this._pendingRedundantAutoLoad = false;
-      }
       return this._loadingPromise;
-    }
-    if (fromInitialExpand) {
-      this._pendingRedundantAutoLoad = true;
-      this._autoLoadAt = Date.now();
-    } else {
-      this._pendingRedundantAutoLoad = false;
     }
 
     const seq = ++this._loadSeq;
@@ -768,6 +731,8 @@ export class TreeNode implements ITreeNode {
         if (this._disposed || seq !== this._loadSeq || !this.treeModel) {
           return;
         }
+        // 先放开去重标记再发事件：监听方在回调里再次刷新时应当真的重新请求
+        this._loadingPromise = null;
         this.fireEvent({
           eventName: TREE_EVENTS.loadNodeChildren,
           node: this
@@ -901,10 +866,7 @@ export class TreeNode implements ITreeNode {
       () => this.isExpanded,
       (isExpanded) => {
         if (!this._disposed && !this.children && this.hasChildren && isExpanded) {
-          const fromInitialExpand = Boolean(
-            this.data && this.treeModel && this.data[this.options.isExpandedField]
-          );
-          void this._startLoadNodeChildren(fromInitialExpand);
+          void this.loadNodeChildren();
         }
       },
       { fireImmediately: true }
@@ -923,7 +885,6 @@ export class TreeNode implements ITreeNode {
     this._disposed = true;
     this._loadSeq++;
     this._loadingPromise = null;
-    this._pendingRedundantAutoLoad = false;
 
     if (this.children) {
       this.children.forEach((child) => child.dispose());

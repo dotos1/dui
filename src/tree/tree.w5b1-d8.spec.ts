@@ -3,7 +3,7 @@
  * @zh 树组件与节点模型回归单测（Wave 5B-1 Batch D8: S18-02, S18-03, S18-04）。
  */
 
-import { ChangeDetectorRef, ElementRef, Injector, NgZone, runInInjectionContext } from '@angular/core';
+import { ChangeDetectorRef, ElementRef, EventEmitter, Injector, NgZone, runInInjectionContext } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { autorun } from 'mobx';
 import { LocalStorageService } from '@dotos1/dui/core/storage';
@@ -187,7 +187,8 @@ describe('Tree fixes (W5B1-D8: S18-02, S18-03, S18-04)', () => {
         await Promise.resolve();
       }
 
-      expect(loadCalls).toBe(1);
+      // 展开时节点自动加载一次，loadPath 自己再试一次，到此为止
+      expect(loadCalls).toBe(2);
       tree.ngOnDestroy();
     });
 
@@ -425,6 +426,25 @@ describe('Tree fixes (W5B1-D8: S18-02, S18-03, S18-04)', () => {
       expect(snapshots[snapshots.length - 1].childCount).toBe(0);
 
       stopAutorun();
+      model.dispose();
+    });
+
+    it('加载完成事件里再次刷新会重新请求，不被去重吞掉', async () => {
+      let calls = 0;
+      const getChildren = async () => [{ id: `c${++calls}`, name: 'c' }];
+      const model = createTreeModel(getChildren);
+      model.setData({ nodes: [{ id: 'root', name: 'Root', hasChildren: true }], options: { getChildren } });
+      const root = model.getNodeById('root');
+      model.setEvents({ loadNodeChildren: new EventEmitter(), event: new EventEmitter() });
+      let again: Promise<void> | undefined;
+      const sub = model.subscribe('loadNodeChildren', () => {
+        again ??= root.loadNodeChildren();
+      });
+      await root.loadNodeChildren();
+      await again;
+      sub.unsubscribe();
+      expect(calls).toBe(2);
+      expect(model.getNodeById('c2')).toBeDefined();
       model.dispose();
     });
 

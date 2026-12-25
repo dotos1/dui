@@ -436,4 +436,71 @@ describe('Translator services (W5B1-D8: S17-01 ~ S17-04)', () => {
       expect(svc.instant('SAVE')).toBe('保存');
     });
   });
+
+  describe('终审补充：正常现场不能因个别文件缺失或时序变化而坏', () => {
+    const cookie = (lang: string) => {
+      document.cookie = `localex=${lang}; path=/`;
+    };
+
+    it('某个组件包缺英文文件时，仍用其余英文词条，不退回中文', async () => {
+      const http = createHttpStub((url: string) => {
+        if (url.includes('/dui/en_US.json')) {
+          return throwError(() => ({ status: 404 }));
+        }
+        if (url.includes('/en_US.json')) {
+          return of({ SAVE: 'Save' });
+        }
+        return of({ SAVE: '保存', ONLY_DUI: '仅中文' });
+      });
+      const loader = new TranslateLoaderService(http);
+      const translate = createTranslateService(loader);
+      translate.getBrowserCultureLang = () => 'en';
+      const svc = new TranslationService(translate, loader, [
+        { name: 'app', source: 'i18n' },
+        { name: 'dui', source: 'i18n' },
+      ]);
+      await Promise.resolve();
+      expect(translate.currentLang).toBe('en_US');
+      expect(svc.instant('SAVE')).toBe('Save');
+      expect(svc.instant('ONLY_DUI')).toBe('仅中文');
+    });
+
+    for (const lang of ['zh_CN', 'en_US']) it(`${lang}：词典未到时 currentLang 已正确，到达后发 onTranslationChange`, () => {
+      cookie(lang);
+      const dict$ = new Subject<Record<string, string>>();
+      const loader = new TranslateLoaderService(createHttpStub((url) => (url.includes(`/${lang}.json`) ? dict$ : of({}))));
+      const translate = createTranslateService(loader);
+      const seen: unknown[] = [];
+      translate.onTranslationChange.subscribe((e) => seen.push(e));
+      const svc = new TranslationService(translate, loader, [{ name: 'app', source: 'i18n' }]);
+      expect(translate.currentLang).toBe(lang);
+      expect(seen).toEqual([]);
+      dict$.next({ SAVE: 'x' });
+      dict$.complete();
+      expect(seen).toEqual([{ lang, translations: { SAVE: 'x' } }]);
+      expect(svc.instant('SAVE')).toBe('x');
+    });
+
+    it('词典已缓存时 changeLang 返回后立即取到新语言', () => {
+      cookie('zh_CN');
+      const loader = new TranslateLoaderService(createHttpStub((url) => of({ SAVE: url.includes('en_US') ? 'Save' : '保存' })));
+      const svc = new TranslationService(createTranslateService(loader), loader, [{ name: 'app', source: 'i18n' }]);
+      expect(svc.instant('SAVE')).toBe('保存');
+      svc.changeLang('en_US');
+      expect(svc.instant('SAVE')).toBe('Save');
+    });
+
+    it('当前语言加载失败时 get() 不抛错，按现有词典返回', () => {
+      const fail$ = new Subject<Record<string, string>>();
+      const translate = createTranslateService({ getTranslation: () => fail$ });
+      translate.use('fr_FR');
+      translate.currentLang = 'fr_FR';
+      const seen: unknown[] = [];
+      let err: unknown;
+      translate.get('SAVE').subscribe({ next: (v) => seen.push(v), error: (e) => (err = e) });
+      fail$.error(new Error('down'));
+      expect(err).toBeUndefined();
+      expect(seen).toEqual(['SAVE']);
+    });
+  });
 });

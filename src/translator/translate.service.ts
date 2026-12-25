@@ -6,7 +6,7 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 import { EventEmitter, Inject, Injectable, InjectionToken } from "@angular/core";
 import { concat, forkJoin, isObservable, Observable, of, defer, ReplaySubject } from "rxjs";
-import { concatMap, map, share, switchMap, take } from "rxjs/operators";
+import { catchError, concatMap, map, share, switchMap, take } from "rxjs/operators";
 import { MissingTranslationHandler, MissingTranslationHandlerParams } from "./missing-translation-handler";
 import { TranslateCompiler } from "./translate.compiler";
 import { TranslateLoader } from "./translate.loader";
@@ -605,6 +605,8 @@ export class TranslateService {
     const currentPending = targetLang ? this._pendingTranslations[targetLang] : undefined;
     if (currentPending) {
       return currentPending.pipe(
+        // 加载失败时按现有词典（含默认语言）取值；translate 管道订阅时不带 error 处理，把错误抛出去会每个词条报一次未捕获异常
+        catchError(() => of(this.translations[this.currentLang])),
         concatMap((res) => {
           res = this.getParsedResult(res, key, interpolateParams);
           return isObservable(res) ? res : of(res);

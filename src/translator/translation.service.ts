@@ -6,7 +6,8 @@
 
 import { Inject, Injectable, InjectionToken, Optional } from '@angular/core';
 import { getLocaleDirection } from '@angular/common';
-import { firstValueFrom, Observable } from 'rxjs';
+import { Observable } from 'rxjs';
+import { take } from 'rxjs/operators';
 import { CookieStorage } from '@dotos1/dui/core/cookie';
 import { TranslateService } from './translate.service';
 import { TranslateLoaderService } from './translate-loader.service';
@@ -109,12 +110,16 @@ export class TranslationService {
       }
     }
 
-    translate.setDefaultLang(this.defaultLang);
-
-    if (hasProviders && this.userLang && this.userLang !== this.defaultLang) {
+    if (hasProviders) {
+      // 词典还在路上时 currentLang / defaultLang 就要是对的：请求头语言、品牌名、日期格式等在启动时只读一次。
+      translate.currentLang = this.userLang;
+      translate.defaultLang = this.defaultLang;
       this.applyDocumentDirection(this.userLang);
+      // 走 loadTranslation 而不是 use：加载完要发 onTranslationChange，页面标题、桌面等靠它刷新。
       void this.loadTranslation(this.userLang, this.defaultLang);
+      translate.setDefaultLang(this.defaultLang);
     } else {
+      translate.setDefaultLang(this.defaultLang);
       this.use(this.userLang);
     }
   }
@@ -282,25 +287,32 @@ export class TranslationService {
    * @param fallback - fallback parameter (`string`) / 回退语言参数（`string`）
    * @param epoch - epoch parameter (`number`) / 语言切换世代号（`number`）
    */
-  private async _loadTranslationWithEpoch(lang: string, fallback: string | undefined, epoch: number): Promise<void> {
-    try {
-      await firstValueFrom(this.translate.getTranslation(lang));
-      if (epoch !== this._langEpoch) {
-        return;
-      }
-      // 真正切到哪个语言（含加载失败后退回的 fallback）就按它同步方向：
-      // changeLang 只按「请求的」语言设过方向，退回时若不重设，会出现中文词条配 rtl（R6）
-      this.applyDocumentDirection(lang);
-      this.translate.use(lang);
-      this.onTranslationChanged(lang);
-    } catch {
-      if (epoch !== this._langEpoch) {
-        return;
-      }
-      if (fallback && fallback !== lang) {
-        await this._loadTranslationWithEpoch(fallback, undefined, epoch);
-      }
-    }
+  private _loadTranslationWithEpoch(lang: string, fallback: string | undefined, epoch: number): Promise<void> {
+    // 在订阅回调里同步切换：词典已缓存时，changeLang() 返回后立即 instant() 就要拿到新语言。
+    return new Promise<void>((resolve) => {
+      this.translate.getTranslation(lang).pipe(take(1)).subscribe({
+        next: () => {
+          if (epoch === this._langEpoch) {
+            // 真正切到哪个语言（含加载失败后退回的 fallback）就按它同步方向：
+            // changeLang 只按「请求的」语言设过方向，退回时若不重设，会出现中文词条配 rtl（R6）
+            this.applyDocumentDirection(lang);
+            this.translate.use(lang);
+            this.onTranslationChanged(lang);
+          }
+          resolve();
+        },
+        error: () => {
+          // 并发加载多个目录时，别的目录可能已经把该语言加载好了，这时不退回
+          const loaded = Object.keys(this.translate.translations?.[lang] ?? {}).length > 0;
+          if (epoch === this._langEpoch && !loaded && fallback && fallback !== lang) {
+            this._loadTranslationWithEpoch(fallback, undefined, epoch).then(resolve);
+          } else {
+            resolve();
+          }
+        },
+        complete: () => resolve(),
+      });
+    });
   }
 
 
