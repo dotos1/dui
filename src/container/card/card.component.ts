@@ -6,6 +6,7 @@
 import { ChangeDetectionStrategy, ChangeDetectorRef, Component, Injector, Input, OnChanges, SimpleChanges, ViewChild, ViewContainerRef, ViewEncapsulation } from '@angular/core';
 import { MatPaginator } from '@angular/material/paginator';
 import { ComponentBase, Dui, DuiConfig, DuiStyle } from '@dotos1/dui/core';
+import { MixedCollection } from '@dotos1/dui/core/cache';
 import { PageEvent } from '@angular/material/paginator';
 import { TranslateService } from '@dotos1/dui/translator';
 import {concat,isUndefined,isString}  from 'lodash-es';
@@ -415,11 +416,43 @@ export class DuiCardComponent extends Container implements OnChanges{
 
 
   /**
+   * Unmounted button components created when their toolbar `ViewContainerRef` is not yet rendered.
+   * @zh 工具栏 `ViewContainerRef` 尚未渲染时创建的未挂载按钮组件列表，供重新初始化或销毁时统一释放。
+   */
+  private _unmountedButtons: ComponentBase[] = [];
+
+  /**
+   * Destroys all unmounted button components and clears the tracking list.
+   * @zh 销毁全部尚未挂载到视图容器的按钮组件实例并清空追踪列表。
+   */
+  private _destroyUnmountedButtons(): void {
+    for (const btn of this._unmountedButtons) {
+      if (btn?.reference && typeof btn.reference.destroy === 'function') {
+        btn.reference.destroy();
+      }
+      if (typeof btn?.destroy === 'function') {
+        btn.destroy();
+      }
+    }
+    this._unmountedButtons = [];
+  }
+
+  /**
    * Executes `init` to handle init.
    * @zh 执行 `init`，用于初始化。
    * @param config - config parameter (`DuiCardConfig`) / 配置参数（`DuiCardConfig`）
    */
   override init(config?: DuiCardConfig): void {
+    this._destroyUnmountedButtons();
+    if (this.xtype === 'card') {
+      if (this.items instanceof MixedCollection) {
+        this.removeAll(true);
+        delete this.items;
+      }
+      if (this.viewContainer) {
+        this.viewContainer.clear();
+      }
+    }
     this.buttons=[];
     this.ltButtons=[];
     this.rtButtons=[];
@@ -446,6 +479,24 @@ export class DuiCardComponent extends Container implements OnChanges{
     if (this.items && this.xtype === 'card') {
       this.addConfiguredItems();
     }
+  }
+
+  /**
+   * Executes `beforeDestroy` to handle before destroy.
+   * @zh 执行 `beforeDestroy`，用于销毁前清理未挂载按钮并调用基类清理。
+   */
+  override beforeDestroy(): void {
+    this._destroyUnmountedButtons();
+    super.beforeDestroy();
+  }
+
+  /**
+   * Executes `onDestroy` to handle on destroy.
+   * @zh 执行 `onDestroy`，用于组件销毁时释放未挂载按钮并调用基类钩子。
+   */
+  override onDestroy(): void {
+    this._destroyUnmountedButtons();
+    super.onDestroy();
   }
 
 
@@ -514,7 +565,9 @@ export class DuiCardComponent extends Container implements OnChanges{
           }
         }
       }
-      this.applyDefaults(c);
+      if (c) {
+        this.applyDefaults(c);
+      }
     } else {
       c = this.createComponent(button);
     }
@@ -560,11 +613,16 @@ export class DuiCardComponent extends Container implements OnChanges{
    */
   private _addButton(container: ViewContainerRef, buttons: ComponentBase[], config: DuiCardButton): void {
     const component: ComponentBase = this.lookupButton(config);
+    if (!component) {
+      return;
+    }
     component.ownerCt = this;
     const index = buttons.length;
     buttons.push(component);
     if (container != undefined) {
       container.insert(component.reference.hostView, index);
+    } else {
+      this._unmountedButtons.push(component);
     }
   }
 

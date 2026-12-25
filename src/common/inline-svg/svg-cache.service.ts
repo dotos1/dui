@@ -20,6 +20,12 @@ import { parseSanitizedSvg } from '@dotos1/dui/base';
 })
 export class SVGCacheService {
   /**
+   * Maximum number of entries retained in each static LRU cache (`_cache` and `_imageCache`).
+   * @zh 静态 LRU 缓存（`_cache` 与 `_imageCache`）的最大容量上限。
+   */
+  public static readonly MAX_CACHE_SIZE: number = 256;
+
+  /**
    * Property `_cache` (`Map<string, SVGElement>`) storing cache.
    * @zh 属性 `_cache`（类型：`Map<string, SVGElement>`），用于存储或配置缓存。
    */
@@ -105,8 +111,13 @@ export class SVGCacheService {
    */
   getImage(url: string, resolveImageUrl: boolean, cache: boolean = true) {
     const imageUrl = (resolveImageUrl ? this.getAbsoluteUrl(url) : url).replace(/#.+$/, '');
-    if (cache && SVGCacheService._imageCache.has(imageUrl)) {
-      return of(SVGCacheService._imageCache.get(imageUrl));
+    if (!cache) {
+      return this._http.get(imageUrl, { responseType: 'text' });
+    }
+    if (SVGCacheService._imageCache.has(imageUrl)) {
+      const cached: unknown = SVGCacheService._imageCache.get(imageUrl);
+      SVGCacheService._touchCacheEntry(SVGCacheService._imageCache, imageUrl, cached);
+      return of(cached);
     }
     if (SVGCacheService._imageInProgressReqs.has(imageUrl)) {
       return SVGCacheService._imageInProgressReqs.get(imageUrl);
@@ -118,7 +129,7 @@ export class SVGCacheService {
         }),
         share(),
         map((res: string) => {
-          SVGCacheService._imageCache.set(imageUrl, res);
+          SVGCacheService._setCacheEntry(SVGCacheService._imageCache, imageUrl, res);
           return res;
         })
       );
@@ -134,8 +145,15 @@ export class SVGCacheService {
     const svgUrl = (resolveSVGUrl
       ? this.getAbsoluteUrl(url)
       : url).replace(/#.+$/, '');
-    if (cache && SVGCacheService._cache.has(svgUrl)) {
-      return of(this._cloneSVG(SVGCacheService._cache.get(svgUrl)));
+    if (!cache) {
+      return this._http.get(svgUrl, { responseType: 'text' }).pipe(
+        map((svgText: string) => this._svgElementFromString(svgText))
+      );
+    }
+    if (SVGCacheService._cache.has(svgUrl)) {
+      const cached = SVGCacheService._cache.get(svgUrl);
+      SVGCacheService._touchCacheEntry(SVGCacheService._cache, svgUrl, cached);
+      return of(this._cloneSVG(cached));
     }
 
     if (SVGCacheService._inProgressReqs.has(svgUrl)) {
@@ -148,14 +166,47 @@ export class SVGCacheService {
         }),
         share(),
         map((svgText: string) => {
-
           const svgEl = this._svgElementFromString(svgText);
-          SVGCacheService._cache.set(svgUrl, svgEl);
+          SVGCacheService._setCacheEntry(SVGCacheService._cache, svgUrl, svgEl);
           return this._cloneSVG(svgEl);
         })
       );
     SVGCacheService._inProgressReqs.set(svgUrl, req);
     return req;
+  }
+
+  /**
+   * Inserts or updates an entry in a bounded LRU `Map`, evicting the least-recently-used entry when full.
+   * @zh 向有界 LRU `Map` 写入或更新缓存项；当超出容量上限时淘汰最久未使用的条目。
+   * @param store - store parameter (`Map<string, T>`) / 缓存容器参数（`Map<string, T>`）
+   * @param key - key parameter (`string`) / 缓存键参数（`string`）
+   * @param value - value parameter (`T`) / 缓存值参数（`T`）
+   */
+  private static _setCacheEntry<T>(store: Map<string, T>, key: string, value: T): void {
+    if (store.has(key)) {
+      store.delete(key);
+    } else {
+      while (store.size >= SVGCacheService.MAX_CACHE_SIZE) {
+        const oldest: IteratorResult<string> = store.keys().next();
+        if (oldest.done) {
+          break;
+        }
+        store.delete(oldest.value);
+      }
+    }
+    store.set(key, value);
+  }
+
+  /**
+   * Refreshes an existing entry's recency order in the LRU `Map`.
+   * @zh 刷新已命中缓存在 LRU `Map` 中的最近使用顺序。
+   * @param store - store parameter (`Map<string, T>`) / 缓存容器参数（`Map<string, T>`）
+   * @param key - key parameter (`string`) / 缓存键参数（`string`）
+   * @param value - value parameter (`T`) / 缓存值参数（`T`）
+   */
+  private static _touchCacheEntry<T>(store: Map<string, T>, key: string, value: T): void {
+    store.delete(key);
+    store.set(key, value);
   }
 
   /**

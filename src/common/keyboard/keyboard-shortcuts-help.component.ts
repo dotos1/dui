@@ -44,75 +44,45 @@ const scrollAbleKeys = new Map([
  * Constant/variable `preventDefault` defining prevent default in `src/common/keyboard`.
  * @zh 常量/变量 `preventDefault`，定义 `src/common/keyboard` 中的阻止默认默认。
  */
-const preventDefault = (ignore: string) => (e) => {
-    const modal = e.target.closest(ignore);
-    if (modal) {
+const preventDefault = (ignore: string): EventListener => (e: Event): void => {
+    const event = e || window.event;
+    if (!event) {
         return;
     }
-    e = e || window.event;
-    if (e.preventDefault) {
-        e.preventDefault();
+    const target = event.target;
+    const element = target instanceof Element
+        ? target
+        : (target instanceof Node ? target.parentElement : null);
+    if (element && element.closest(ignore)) {
+        return;
     }
-    e.returnValue = false;
+    if (event.preventDefault) {
+        event.preventDefault();
+    }
+    event.returnValue = false;
 };
 
 /**
  * Constant/variable `preventDefaultForScrollKeys` defining prevent default for scroll keys in `src/common/keyboard`.
  * @zh 常量/变量 `preventDefaultForScrollKeys`，定义 `src/common/keyboard` 中的阻止默认默认用于滚动键列表。
  */
-const preventDefaultForScrollKeys = (e) => {
-    if (!scrollAbleKeys.has(e.keyCode)) {
+const preventDefaultForScrollKeys = (e: KeyboardEvent): boolean => {
+    const event = e || (window.event as KeyboardEvent | undefined);
+    if (!event || !scrollAbleKeys.has(event.keyCode)) {
         return true;
     }
-    e = e || window.event;
-    if (e.preventDefault) {
-        e.preventDefault();
+    if (event.preventDefault) {
+        event.preventDefault();
     }
-    e.returnValue = false;
+    event.returnValue = false;
     return false;
 };
 
 /**
- * Constant/variable `scrollEvents` defining scroll events in `src/common/keyboard`.
- * @zh 常量/变量 `scrollEvents`，定义 `src/common/keyboard` 中的滚动事件集合。
+ * Constant/variable `SCROLL_EVENT_NAMES` defining scroll event names in `src/common/keyboard`.
+ * @zh 常量/变量 `SCROLL_EVENT_NAMES`，定义需要拦截的页面滚动事件名列表。
  */
-let scrollEvents = [
-    { name: "wheel", callback: null },
-    { name: "touchmove", callback: null },
-    { name: "DOMMouseScroll", callback: null }
-];
-
-
-/**
- * Constant/variable `disableScroll` defining disable scroll in `src/common/keyboard`.
- * @zh 常量/变量 `disableScroll`，定义 `src/common/keyboard` 中的禁用滚动。
- */
-const disableScroll = (ignore: string) => {
-    scrollEvents = scrollEvents.map((event) => {
-        const callback = preventDefault(ignore);
-        window.addEventListener(event.name, callback, { passive: false });
-        return {
-            ...event,
-            callback
-        };
-    });
-    window.addEventListener("keydown", preventDefaultForScrollKeys);
-};
-
-/**
- * Constant/variable `enableScroll` defining enable scroll in `src/common/keyboard`.
- * @zh 常量/变量 `enableScroll`，定义 `src/common/keyboard` 中的启用滚动。
- */
-const enableScroll = () => {
-    scrollEvents = scrollEvents.map((event) => {
-        window.removeEventListener(event.name, event.callback);
-        return {
-            ...event,
-            callback: null
-        };
-    });
-    window.removeEventListener("keydown", preventDefaultForScrollKeys);
-};
+const SCROLL_EVENT_NAMES: readonly string[] = ["wheel", "touchmove", "DOMMouseScroll"];
 
 
 /**
@@ -327,13 +297,49 @@ export class KeyboardShortcutsHelpComponent implements OnInit, OnDestroy, OnChan
 
 
     /**
+     * Property `_scrollListeners` storing per-instance window scroll/keydown listeners for reliable cleanup.
+     * @zh 属性 `_scrollListeners`，保存当前组件实例注册在 `window` 上的滚动与方向键拦截监听器，确保成对解绑且多实例互不覆盖。
+     */
+    private _scrollListeners: Array<{ name: string; callback: EventListener }> = [];
+
+    /**
+     * Registers per-instance scroll-blocking listeners on `window` after cleaning up any previous listeners.
+     * @zh 在清理旧监听后为当前实例向 `window` 注册滚动拦截监听器。
+     * @param ignore - CSS selector inside which scrolling remains allowed (`string`) / 允许滚动的容器选择器（`string`）
+     */
+    private _disableScroll(ignore: string): void {
+        this._enableScroll();
+        for (const name of SCROLL_EVENT_NAMES) {
+            const callback = preventDefault(ignore);
+            window.addEventListener(name, callback, { passive: false });
+            this._scrollListeners.push({ name, callback });
+        }
+        const keydownCallback: EventListener = (e: Event) => {
+            preventDefaultForScrollKeys(e as KeyboardEvent);
+        };
+        window.addEventListener("keydown", keydownCallback);
+        this._scrollListeners.push({ name: "keydown", callback: keydownCallback });
+    }
+
+    /**
+     * Unregisters all scroll-blocking listeners previously registered by this component instance.
+     * @zh 解绑当前组件实例注册的全部 `window` 滚动拦截监听器。
+     */
+    private _enableScroll(): void {
+        for (const listener of this._scrollListeners) {
+            window.removeEventListener(listener.name, listener.callback);
+        }
+        this._scrollListeners = [];
+    }
+
+    /**
      * Shows the help panel (attaching it to `document.body` via a portal).
      * @zh 显示帮助面板（通过 portal 将其附加到 `document.body`）。
      */
     reveal(): KeyboardShortcutsHelpComponent {
         this.hide();
         if (this.disableScrolling) {
-            disableScroll(`.${this.className}`);
+            this._disableScroll(`.${this.className}`);
         }
         const portal = new TemplatePortal(this.template, this.viewContainer);
         this.bodyPortalHost.attach(portal);
@@ -355,9 +361,7 @@ export class KeyboardShortcutsHelpComponent implements OnInit, OnDestroy, OnChan
      * @zh 隐藏帮助面板（将其从 DOM 中分离）。
      */
     hide(): KeyboardShortcutsHelpComponent {
-        if (this.disableScrolling) {
-            enableScroll();
-        }
+        this._enableScroll();
         if (!this.bodyPortalHost.hasAttached()) {
             return this;
         }

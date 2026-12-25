@@ -3,7 +3,7 @@
  * @zh 模块文件 `src/common/scrollbar/thumb/thumb-adapter.ts`，提供thumb适配器相关的定义与实现。
  */
 
-import { Directive, inject, effect, untracked } from '@angular/core';
+import { Directive, inject, effect, untracked, EffectCleanupRegisterFn } from '@angular/core';
 import { Observable, of, fromEvent, map, takeUntil, tap, switchMap } from 'rxjs';
 import {
   ScrollbarDragging,
@@ -111,13 +111,17 @@ export abstract class ThumbAdapter extends PointerEventsAdapter {
    * @zh 创建 `ThumbAdapter` 实例，并初始化其依赖项与内部状态。
    */
   constructor() {
-    effect(() => {
+    effect((onCleanup: EffectCleanupRegisterFn) => {
       const script: ScrollTimelineFunc = this.manager.scrollTimelinePolyfill();
       untracked(() => {
         if (script && !this._animation) {
           this._animation = startPolyfill(script, this.nativeElement, this.cmp.viewport.nativeElement, this.control.axis);
         }
-      })
+      });
+      onCleanup(() => {
+        this._animation?.cancel();
+        this._animation = null;
+      });
     });
     super();
   }
