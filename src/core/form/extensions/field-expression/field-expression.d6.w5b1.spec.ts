@@ -1,6 +1,6 @@
 /**
- * @fileoverview Regression tests for Batch D6 Items 3 & 4 (T3_ts_dui-S11-07, T3_ts_dui-S11-02): FieldExpressionExtension try/finally recovery & safe AST expression evaluator.
- * @zh Batch D6 第 3、4 项（T3_ts_dui-S11-07、T3_ts_dui-S11-02）回归测试：验证异常后锁与树校验恢复以及无 Function 构造器的安全表达式求值器。
+ * @fileoverview Regression tests for Batch D6 Item 3 (T3_ts_dui-S11-07): FieldExpressionExtension try/finally recovery, plus full support for developer-authored string expressions.
+ * @zh Batch D6 第 3 项（T3_ts_dui-S11-07）回归测试：验证异常后锁与树校验恢复，以及开发人员写的字符串表达式完整可用。
  */
 
 import { FormControl, FormGroup } from '@angular/forms';
@@ -9,68 +9,23 @@ import { FieldConfigCache } from '../../models';
 import { FieldExpressionExtension } from './field-expression';
 import { evalStringExpression } from './utils';
 
-describe('evalStringExpression safe AST evaluator (D6 T3_ts_dui-S11-02)', () => {
-  const origConsoleError = console.error;
+describe('evalStringExpression（开发人员在元数据里写的显隐、禁用、联动表达式）', () => {
+  const args = ['model', 'formState', 'field'];
+  const run = (expression: string, ...values: unknown[]): unknown =>
+    (evalStringExpression(expression, args) as (...a: unknown[]) => unknown)(...values);
 
-  beforeEach(() => {
-    console.error = () => undefined;
+  it('现场库里的真实写法结果不变', () => {
+    expect(run("model.meter_type!='Venturi'||model.meter_type!='Orifice'", { meter_type: 'Venturi' })).toBe(true);
+    expect(run("model.facility_parameter!='boolean'", { facility_parameter: 'boolean' })).toBe(false);
+    expect(run('model.group_type!="1" || model.layer_type=="3d-tiles"', { group_type: '1', layer_type: 'wms' })).toBe(false);
   });
 
-  afterEach(() => {
-    console.error = origConsoleError;
-  });
-
-  it('positive: evaluates declarative boolean, comparison, ternary, arithmetic, safe methods, and FormControl getters', () => {
-    const fn1 = evalStringExpression("model.role === 'admin' && !formState.readonly", ['model', 'formState', 'field']);
-    expect(typeof fn1).toBe('function');
-    expect(fn1?.({ role: 'admin' }, { readonly: false }, {})).toBe(true);
-    expect(fn1?.({ role: 'guest' }, { readonly: false }, {})).toBe(false);
-
-    const fn2 = evalStringExpression("model.age >= 18 ? 'adult' : 'minor'", ['model', 'formState', 'field']);
-    expect(fn2?.({ age: 20 }, {}, {})).toBe('adult');
-    expect(fn2?.({ age: 12 }, {}, {})).toBe('minor');
-
-    const fn3 = evalStringExpression("model.tags?.includes('vip') || model.name?.trim().toLowerCase() === 'alice'", ['model']);
-    expect(fn3?.({ tags: ['vip'], name: 'Bob' })).toBe(true);
-    expect(fn3?.({ tags: [], name: '  Alice  ' })).toBe(true);
-    expect(fn3?.({ tags: [], name: 'Bob' })).toBe(false);
-
-    const fn4 = evalStringExpression('Math.max(Number(model.count), 10) + 5', ['model']);
-    expect(fn4?.({ count: '3' })).toBe(15);
-
-    const ctrl = new FormControl('', () => ({ required: true }));
-    const fn5 = evalStringExpression('field.formControl.invalid', ['model', 'formState', 'field']);
-    expect(fn5?.({}, {}, { formControl: ctrl })).toBe(true);
-  });
-
-  it('negative: blocks arbitrary JS execution, global access, prototype escape, and side effects', () => {
-    const payloads = [
-      'window.alert(1)',
-      'document.cookie',
-      'localStorage.getItem("access_token")',
-      'globalThis.pwned = true',
-      "Function('return 1')()",
-      "eval('1 + 1')",
-      "this.constructor.constructor('return 1')()",
-      '(() => 1)()',
-      '(function(){ return 1; })()',
-      'model.name = "hacked"',
-      'new Date()',
-      '`${model.name}`',
-      'model.constructor',
-      'model.__proto__',
-    ];
-
-    for (const payload of payloads) {
-      const compiled = evalStringExpression(payload, ['model', 'formState', 'field']);
-      expect(compiled).toBeUndefined();
-    }
-
-    // Dynamic bracket lookup for blocked prototype properties must return undefined at runtime
-    const dynProto = evalStringExpression("model['con' + 'structor']", ['model']);
-    expect(dynProto?.({})).toBeUndefined();
-    const dynProto2 = evalStringExpression("model['__pro' + 'to__']", ['model']);
-    expect(dynProto2?.({})).toBeUndefined();
+  it('方法调用、箭头函数、模板字符串等完整 JS 写法照常能用', () => {
+    expect(run('model.rows.some(r => r.id === 2)', { rows: [{ id: 1 }, { id: 2 }] })).toBe(true);
+    expect(run('field.form.get("type").value === "a"', {}, {}, { form: new FormGroup({ type: new FormControl('a') }) })).toBe(true);
+    expect(run("model.code.replace('-', '')", { code: 'a-1' })).toBe('a1');
+    expect(run('`${model.a}-${model.b}`', { a: 1, b: 2 })).toBe('1-2');
+    expect(run('model.day > new Date(2026, 0, 1)', { day: new Date(2026, 0, 2) })).toBe(true);
   });
 });
 
@@ -149,7 +104,7 @@ describe('FieldExpressionExtension error recovery (D6 T3_ts_dui-S11-07)', () => 
     expect(childB.hide).toBe(true);
   });
 
-  it('positive: evaluates valid string hideExpression and safely handles blocked string expression on child field', () => {
+  it('positive: evaluates valid string hideExpression and treats a syntactically broken string expression as false on child field', () => {
     const origConsoleError = console.error;
     console.error = () => undefined;
     try {
@@ -175,7 +130,7 @@ describe('FieldExpressionExtension error recovery (D6 T3_ts_dui-S11-07)', () => 
         form,
         formControl: form.get('blockedField'),
         hooks: {},
-        hideExpression: 'window.alert(1)',
+        hideExpression: 'model.(',
         expressionProperties: {},
       };
 

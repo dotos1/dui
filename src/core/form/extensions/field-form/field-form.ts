@@ -22,11 +22,21 @@ import { of } from 'rxjs';
  */
 export class FieldFormExtension implements FormExtension {
   /**
+   * Property `root` (`FieldConfigCache`) storing the field whose build is currently in progress.
+   * @zh 属性 `root`（类型：`FieldConfigCache`），用于存储正在进行的这次构建的起点字段。
+   */
+  private root: FieldConfigCache | null = null;
+
+  /**
    * Executes `prePopulate` to handle pre populate.
    * @zh 执行 `prePopulate`，用于prePopulate。
    * @param field - field parameter (`FieldConfigCache`) / 字段参数（`FieldConfigCache`）
    */
   prePopulate(field: FieldConfigCache) {
+    // 上一次构建中途抛错会留下旧的 root；当前字段不在它下面，就说明已是另一次构建
+    if (!this.root || !field.parent || !this.isWithin(field, this.root)) {
+      this.root = field;
+    }
     if (field.parent) {
       Object.defineProperty(field, 'form', {
         get: () => field.parent.formControl,
@@ -52,14 +62,10 @@ export class FieldFormExtension implements FormExtension {
    * @param field - field parameter (`FieldConfigCache`) / 字段参数（`FieldConfigCache`）
    */
   postPopulate(field: FieldConfigCache) {
-    if (
-      field.parent &&
-      (!field.parent.formControl ||
-        field.parent.formControl.validator === null ||
-        field.parent.formControl.asyncValidator === null)
-    ) {
+    if (field.parent && this.root !== field) {
       return;
     }
+    this.root = null;
     const fieldsToUpdate = this.setValidators(field);
     if (fieldsToUpdate.length === 0) {
       return;
@@ -70,6 +76,21 @@ export class FieldFormExtension implements FormExtension {
       (field.form as unknown as { _updateTreeValidity? })._updateTreeValidity?.();
     }
   }
+  /**
+   * Executes `isWithin` to check whether `field` is `root` itself or one of its descendants.
+   * @zh 执行 `isWithin`，判断 `field` 是否就是 `root` 或位于其下级。
+   * @param field - field parameter (`FieldConfigCache`) / 字段参数（`FieldConfigCache`）
+   * @param root - root parameter (`FieldConfigCache`) / 起点字段参数（`FieldConfigCache`）
+   * @returns Result of type `boolean` / 类型为 `boolean` 的返回值
+   */
+  private isWithin(field: FieldConfigCache, root: FieldConfigCache): boolean {
+    let current: FieldConfigCache | undefined = field;
+    while (current && current !== root) {
+      current = current.parent;
+    }
+    return current === root;
+  }
+
   /**
    * Executes `addFormControl` to handle add form control.
    * @zh 执行 `addFormControl`，用于添加表单表单控件。

@@ -112,4 +112,41 @@ describe('FieldFormExtension singleton resilience (D6 T3_ts_dui-S11-08)', () => 
     expect(addedChild.formControl.validator).not.toBeNull();
     expect(addedChild.formControl.invalid).toBe(true);
   });
+
+  it('同一 FormGroup 重建时，新增字段在整棵树建完后才统一校验（不在中途逐个触发）', () => {
+    const ext = new FieldFormExtension();
+    const form = new FormGroup({});
+    const child = (name: string): FieldConfigCache => ({ name, _validators: [Validators.required], _asyncValidators: [] });
+    const build = (field: FieldConfigCache): void => {
+      ext.prePopulate(field);
+      ext.onPopulate(field);
+      (field.fieldGroup || []).forEach(build);
+      ext.postPopulate(field);
+    };
+    build(makeFieldTree(form, {}, [child('a')]));
+
+    const seen: string[] = [];
+    form.valueChanges.subscribe(() => seen.push(Object.keys(form.controls).join(',')));
+    build(makeFieldTree(form, {}, [child('a'), child('b'), child('c')]));
+
+    expect(seen.length).toBeGreaterThan(0);
+    expect(seen.every((names) => names === 'a,b,c')).toBe(true);
+    expect(form.get('c').errors).toEqual({ required: true });
+  });
+
+  it('根表单的校验器被清掉后，动态新增的字段仍能挂上校验', () => {
+    const ext = new FieldFormExtension();
+    const form = new FormGroup({});
+    const root = makeFieldTree(form, {}, []);
+    ext.prePopulate(root);
+    ext.onPopulate(root);
+    ext.postPopulate(root);
+    form.clearValidators();
+
+    const added: FieldConfigCache = { name: 'x', parent: root, model: {}, modelOptions: {}, _validators: [Validators.required], _asyncValidators: [] };
+    ext.prePopulate(added);
+    ext.onPopulate(added);
+    ext.postPopulate(added);
+    expect(added.formControl.errors).toEqual({ required: true });
+  });
 });
