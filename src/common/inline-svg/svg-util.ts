@@ -60,15 +60,22 @@ export function createSymbolSvg(
  * @param attrs - attrs parameter (`string[]`) / 属性集合参数（`string[]`）
  */
 export function removeAttributes(element: Element, attrs: Array<string>): void {
+  if (!element || !attrs || attrs.length === 0) {
+    return;
+  }
   for (let i = 0; i < attrs.length; i++) {
-    const elAttr = element.getAttribute(attrs[i]);
-    if (elAttr) {
+    if (element.hasAttribute(attrs[i])) {
       element.removeAttribute(attrs[i]);
     }
   }
   const innerEls = element.getElementsByTagName('*');
   for (let i = 0; i < innerEls.length; i++) {
-    removeAttributes(innerEls[i], attrs);
+    const innerEl = innerEls[i];
+    for (let j = 0; j < attrs.length; j++) {
+      if (innerEl.hasAttribute(attrs[j])) {
+        innerEl.removeAttribute(attrs[j]);
+      }
+    }
   }
 }
 

@@ -21,10 +21,10 @@ import {KeyboardShortcutsService} from './keyboard-shortcuts.service';
 export class KeyboardShortcutsDirective implements OnDestroy, OnChanges {
 
     /**
-     * Property `clearIds` (`any`) storing clear ids.
-     * @zh 属性 `clearIds`（类型：`any`），用于存储或配置清空标识列表。
+     * Property `clearIds` (`string[]`) storing clear ids (default: `[]`).
+     * @zh 属性 `clearIds`（类型：`string[]`），用于存储或配置清空标识列表（默认值：`[]`）。
      */
-    private clearIds;
+    private clearIds: string[] = [];
 
     /**
      * The shortcut(s) to register, scoped to the host element (auto-allowed inside
@@ -39,22 +39,37 @@ export class KeyboardShortcutsDirective implements OnDestroy, OnChanges {
      */
     private _disabled = false;
 
+    /**
+     * Pending timer handle for deferred re-enable registration, cancelled on destroy/disable/re-change.
+     * @zh 启用时延迟注册快捷键的定时器句柄，在销毁、禁用或输入变更时取消。
+     */
+    private pendingTimer: ReturnType<typeof setTimeout> | null = null;
+
+    /**
+     * Tracks whether this directive has been destroyed.
+     * @zh 标记本指令是否已销毁。
+     */
+    private destroyed = false;
 
     /**
      * Disables (and unregisters) all shortcuts when set to `true`.
      * @zh 设为 `true` 时禁用（并注销）全部快捷键。
      */
-    @Input() set disabled(value) {
-        this._disabled = value;
-        if (this.clearIds) {
-            this.keyboard.remove(this.clearIds);
+    @Input() set disabled(value: boolean) {
+        this._disabled = !!value;
+        this.cancelPendingTimer();
+        this.clearRegisteredShortcuts();
+        if (this._disabled || this.destroyed) {
+            return;
         }
-        setTimeout(() => {
-            if (value === false && this.ngKeyboardShortcuts) {
-                this.clearIds = this.keyboard.add(this.transformInput(this.ngKeyboardShortcuts));
+        this.pendingTimer = setTimeout(() => {
+            this.pendingTimer = null;
+            if (this.destroyed || this._disabled || !this.ngKeyboardShortcuts) {
+                return;
             }
+            this.clearRegisteredShortcuts();
+            this.clearIds = this.keyboard.add(this.transformInput(this.ngKeyboardShortcuts));
         });
-
     }
 
 
@@ -65,6 +80,28 @@ export class KeyboardShortcutsDirective implements OnDestroy, OnChanges {
      * @param el - Injected or initial el (`ElementRef<any>`) / 注入或传入的DOM元素（`ElementRef<any>`）
      */
     constructor(private keyboard: KeyboardShortcutsService, private el: ElementRef) {
+    }
+
+    /**
+     * Cancels any pending deferred registration timer.
+     * @zh 取消尚未执行的延迟注册定时器。
+     */
+    private cancelPendingTimer(): void {
+        if (this.pendingTimer !== null) {
+            clearTimeout(this.pendingTimer);
+            this.pendingTimer = null;
+        }
+    }
+
+    /**
+     * Removes all currently registered shortcut ids tracked by this directive.
+     * @zh 注销当前指令已注册并追踪的全部快捷键 ID。
+     */
+    private clearRegisteredShortcuts(): void {
+        if (this.clearIds && this.clearIds.length > 0) {
+            this.keyboard.remove(this.clearIds);
+            this.clearIds = [];
+        }
     }
 
     /**
@@ -86,10 +123,9 @@ export class KeyboardShortcutsDirective implements OnDestroy, OnChanges {
      * @zh Angular 生命周期钩子：在组件、指令或服务销毁前调用，用于释放订阅与清理资源。
      */
     ngOnDestroy() {
-        if (!this.clearIds) {
-            return;
-        }
-        this.keyboard.remove(this.clearIds);
+        this.destroyed = true;
+        this.cancelPendingTimer();
+        this.clearRegisteredShortcuts();
     }
 
 
@@ -99,11 +135,13 @@ export class KeyboardShortcutsDirective implements OnDestroy, OnChanges {
      * @param changes - changes parameter (`{ [propName: string]: SimpleChange<any>; }`) / 变更集合参数（`{ [propName: string]: SimpleChange<any>; }`）
      */
     ngOnChanges(changes: SimpleChanges) {
-        const {ngKeyboardShortcuts} = changes;
-        if (this.clearIds) {
-            this.keyboard.remove(this.clearIds);
+        const { ngKeyboardShortcuts } = changes;
+        if (!ngKeyboardShortcuts) {
+            return;
         }
-        if (!ngKeyboardShortcuts || !ngKeyboardShortcuts.currentValue) {
+        this.cancelPendingTimer();
+        this.clearRegisteredShortcuts();
+        if (this.destroyed || this._disabled || !ngKeyboardShortcuts.currentValue) {
             return;
         }
         this.clearIds = this.keyboard.add(this.transformInput(ngKeyboardShortcuts.currentValue));

@@ -16,7 +16,7 @@ import {
   SimpleChanges,
   OnChanges, ChangeDetectionStrategy
 } from '@angular/core';
-import { BehaviorSubject, forkJoin, fromEvent, Observable, ReplaySubject, Subject } from 'rxjs';
+import { BehaviorSubject, forkJoin, fromEvent, Subject } from 'rxjs';
 import { debounceTime, distinctUntilChanged, filter, map, takeUntil, tap } from 'rxjs/operators';
 import elementResizeDetectorMaker from 'element-resize-detector';
 import { IframeEvent, IframeEventName } from '../interfaces/iframe-event';
@@ -182,19 +182,16 @@ export class IframeComponent implements OnInit, OnChanges,AfterViewInit, OnDestr
 
   /**
    * @zh 内部使用，转发 iframe 内部的点击事件。
-   * @zh 内部使用，转发 iframe 内部的点击事件。
    */
-  $iframeClick: ReplaySubject<MouseEvent> = new ReplaySubject<MouseEvent>(1);
+  $iframeClick: Subject<MouseEvent> = new Subject<MouseEvent>();
   /**
    * @zh 内部使用，转发 iframe 内部的按键事件。
-   * @zh 内部使用，转发 iframe 内部的按键事件。
    */
-  $iframeKeyUp: ReplaySubject<KeyboardEvent> = new ReplaySubject<KeyboardEvent>(1);
+  $iframeKeyUp: Subject<KeyboardEvent> = new Subject<KeyboardEvent>();
   /**
    * @zh 内部使用，转发 iframe 内部的卸载事件。
-   * @zh 内部使用，转发 iframe 内部的卸载事件。
    */
-  $iframeUnload: ReplaySubject<BeforeUnloadEvent> = new ReplaySubject<BeforeUnloadEvent>(1);
+  $iframeUnload: Subject<BeforeUnloadEvent> = new Subject<BeforeUnloadEvent>();
   /**
    * Emits `true` while the iframe content/stylesheets are still loading, `false` once ready,
    * or `null` if loading failed (e.g. cross-origin error).
@@ -230,10 +227,22 @@ export class IframeComponent implements OnInit, OnChanges,AfterViewInit, OnDestr
    */
   elementResizeDetector: elementResizeDetectorMaker.Erd;
   /**
-   * Property `eventListeners` (`any[]`) storing event listeners (default: `[]`).
-   * @zh 属性 `eventListeners`（类型：`any[]`），用于存储或配置事件监听器列表（默认值：`[]`）。
+   * Property `eventListeners` (`(() => void)[]`) storing event listeners (default: `[]`).
+   * @zh 属性 `eventListeners`（类型：`(() => void)[]`），用于存储或配置事件监听器列表（默认值：`[]`）。
    */
-  private eventListeners = [];
+  private eventListeners: Array<() => void> = [];
+  /**
+   * Body element currently attached to `elementResizeDetector`, tracked separately so cleanup
+   * always targets the original element even if `iframeBody` changes.
+   * @zh 当前绑定到 `elementResizeDetector` 的 body 元素引用，确保卸载时始终作用于原目标元素。
+   */
+  private resizeDetectorBody: HTMLElement | null = null;
+  /**
+   * Emits whenever a new iframe load begins or the component destroys, cancelling in-flight
+   * stylesheet `forkJoin` subscriptions from prior loads.
+   * @zh 每次新的 iframe 加载开始或组件销毁时发出信号，取消上一次尚未完成的样式表加载订阅。
+   */
+  private $frameReset = new Subject<void>();
   /**
    * Property `$unsubscribe` (`Subject<unknown>`) storing unsubscribe (default: `new Subject()`).
    * @zh 属性 `$unsubscribe`（类型：`Subject<unknown>`），用于存储或配置取消订阅（默认值：`new Subject()`）。
@@ -323,38 +332,57 @@ export class IframeComponent implements OnInit, OnChanges,AfterViewInit, OnDestr
   /**
    * Executes `addStyleSheets` to handle add style sheets.
    * @zh 执行 `addStyleSheets`，用于添加样式Sheets。
-   * @param styleUrls - style urls parameter (`any`) / 样式链接列表参数（`any`）
+   * @param styleUrls - style urls parameter (`string[]`) / 样式链接列表参数（`string[]`）
    */
-  private addStyleSheets(styleUrls) {
+  private addStyleSheets(styleUrls: string[]) {
     if (styleUrls.length > 0) {
-
       // create placeholder for subjects
-      const loadSubjects: Array<Subject<string>> = [];
+      const loadSubjects: Array<Subject<{ url: string; loaded: boolean }>> = [];
 
       // loop through all style sheets...
-      styleUrls.map((styleUrl: string) => {
-
+      styleUrls.forEach((styleUrl: string) => {
         // create link element
-        const linkElement: HTMLElement = this.iframeDocument.createElement('link');
-        linkElement['rel'] = 'stylesheet';
-        linkElement['type'] = 'text/css';
-        linkElement['href'] = styleUrl;
+        const linkElement: HTMLLinkElement = this.iframeDocument.createElement('link');
+        linkElement.rel = 'stylesheet';
+        linkElement.type = 'text/css';
+        linkElement.href = styleUrl;
 
-        // create load subject that will emit once the stylesheet has loaded
-        const loadSubject: Subject<string> = new Subject<string>();
+        // create load subject that will emit once the stylesheet loads or fails
+        const loadSubject: Subject<{ url: string; loaded: boolean }> = new Subject<{ url: string; loaded: boolean }>();
         loadSubjects.push(loadSubject);
+        let settled = false;
 
         // listen to load event on link
         const stylesheetLoadListener = this.renderer.listen(linkElement, 'load', () => {
-          this.iframeBody.style.overflow = 'inherit';
+          if (settled) {
+            return true;
+          }
+          settled = true;
+          if (this.iframeBody) {
+            this.iframeBody.style.overflow = 'inherit';
+          }
           this.emitEvent('iframe-stylesheet-loaded', styleUrl);
-          loadSubject.next(styleUrl);
+          loadSubject.next({ url: styleUrl, loaded: true });
           loadSubject.complete();
           return true;
         });
 
-        // push listener to array so that we can remove them later
-        this.eventListeners.push(stylesheetLoadListener);
+        // listen to error event on link so a failed stylesheet never hangs $loading
+        const stylesheetErrorListener = this.renderer.listen(linkElement, 'error', () => {
+          if (settled) {
+            return true;
+          }
+          settled = true;
+          if (this.iframeBody) {
+            this.iframeBody.style.overflow = 'inherit';
+          }
+          loadSubject.next({ url: styleUrl, loaded: false });
+          loadSubject.complete();
+          return true;
+        });
+
+        // push listeners to array so that we can remove them later
+        this.eventListeners.push(stylesheetLoadListener, stylesheetErrorListener);
 
         // add link to iframe head
         this.iframeDocument.head.appendChild(linkElement);
@@ -365,13 +393,15 @@ export class IframeComponent implements OnInit, OnChanges,AfterViewInit, OnDestr
 
       forkJoin(loadSubjects)
         .pipe(
+          takeUntil(this.$frameReset),
           takeUntil(this.$unsubscribe)
         )
-        .subscribe(() => {
-          if (styleUrls.length > 1) {
-            this.emitEvent('iframe-all-stylesheets-loaded', styleUrls);
+        .subscribe((results) => {
+          const hasErrors = results.some((item) => !item.loaded);
+          if (!hasErrors && styleUrls.length > 1) {
+            this.emitEvent('iframe-all-stylesheets-loaded', styleUrls.join(','));
           }
-          this.$loading.next(false);
+          this.$loading.next(hasErrors ? null : false);
         });
     }
   }
@@ -392,14 +422,16 @@ export class IframeComponent implements OnInit, OnChanges,AfterViewInit, OnDestr
    * Executes `addElementResizeDetector` to handle add element resize detector.
    * @zh 执行 `addElementResizeDetector`，用于添加元素调整尺寸检测器。
    * @param body - body parameter (`HTMLElement`) / 主体参数（`HTMLElement`）
-   * @param style - style parameter (`any`) / 样式参数（`any`）
+   * @param style - style parameter (`CSSStyleDeclaration`) / 样式参数（`CSSStyleDeclaration`）
    */
-  private addElementResizeDetector(body: HTMLElement, style) {
+  private addElementResizeDetector(body: HTMLElement, style: CSSStyleDeclaration) {
+    this.removeElementResizeDetector();
     this.elementResizeDetector = elementResizeDetectorMaker({ strategy: 'scroll' });
+    this.resizeDetectorBody = body;
     this.elementResizeDetector.listenTo(body, () => {
       const offsetHeight = body.offsetHeight;
-      const marginTop = parseInt(style.getPropertyValue('margin-top'), 10);
-      const marginBottom = parseInt(style.getPropertyValue('margin-bottom'), 10);
+      const marginTop = parseInt(style.getPropertyValue('margin-top'), 10) || 0;
+      const marginBottom = parseInt(style.getPropertyValue('margin-bottom'), 10) || 0;
       const height = offsetHeight + marginTop + marginBottom;
       this.$bodyHeight.next(height);
     });
@@ -410,9 +442,35 @@ export class IframeComponent implements OnInit, OnChanges,AfterViewInit, OnDestr
    * @zh 执行 `removeElementResizeDetector`，用于移除元素调整尺寸检测器。
    */
   private removeElementResizeDetector() {
-    if (this.iframeBody && this.elementResizeDetector) {
-      this.elementResizeDetector.uninstall(this.iframeBody);
+    const detector = this.elementResizeDetector;
+    const targetBody = this.resizeDetectorBody || this.iframeBody;
+    this.elementResizeDetector = undefined;
+    this.resizeDetectorBody = null;
+    if (targetBody && detector) {
+      try {
+        detector.uninstall(targetBody);
+      } catch {
+        // Ignore uninstall failures if previous frame document is no longer accessible
+      }
     }
+  }
+
+  /**
+   * Releases per-load frame resources: cancels pending stylesheet joins, detaches all DOM
+   * listeners with error isolation, and unconditionally uninstalls the resize detector.
+   * @zh 释放单次 iframe 加载挂载的资源：取消未完成的样式表订阅、异常隔离地解绑全部 DOM 监听器，并无条件卸载尺寸检测器。
+   */
+  private cleanupFrameResources(): void {
+    this.$frameReset.next();
+    const listeners = this.eventListeners.splice(0, this.eventListeners.length);
+    for (const listener of listeners) {
+      try {
+        listener();
+      } catch {
+        // Cross-origin navigation may cause SecurityError when detaching previous listeners
+      }
+    }
+    this.removeElementResizeDetector();
   }
 
   /**
@@ -478,7 +536,9 @@ export class IframeComponent implements OnInit, OnChanges,AfterViewInit, OnDestr
       ).subscribe(() => {
         this.$loading.next(true);
         this.emitEvent('iframe-unloaded');
-        this.iframeBody.style.overflow = 'hidden';
+        if (this.iframeBody) {
+          this.iframeBody.style.overflow = 'hidden';
+        }
         this.cdr.detectChanges();
       });
 
@@ -487,6 +547,7 @@ export class IframeComponent implements OnInit, OnChanges,AfterViewInit, OnDestr
         takeUntil(this.$unsubscribe)
       )
       .subscribe(() => {
+        this.cleanupFrameResources();
         try {
           this.activeSource = iframe.contentWindow.location.href;
           this.iframeDocument = iframe.contentDocument;
@@ -533,6 +594,8 @@ export class IframeComponent implements OnInit, OnChanges,AfterViewInit, OnDestr
           );
           this.eventListeners.push(unloadListener);
         } catch (error) {
+          this.iframeDocument = undefined;
+          this.iframeBody = undefined;
           console.log('Event listeners and/or styles and resize listener could not be added due to a cross-origin frame error.');
           console.warn(error);
           this.$loading.next(null);
@@ -548,9 +611,14 @@ export class IframeComponent implements OnInit, OnChanges,AfterViewInit, OnDestr
   ngOnDestroy(): void {
     this.$unsubscribe.next(undefined);
     this.$unsubscribe.complete();
-    this.eventListeners.map((listener) => listener());
-    if (this.autoResize) {
-      this.removeElementResizeDetector();
-    }
+    this.cleanupFrameResources();
+    this.$frameReset.complete();
+    this.$iframeClick.complete();
+    this.$iframeKeyUp.complete();
+    this.$iframeUnload.complete();
+    this.$bodyHeight.complete();
+    this.$loading.complete();
+    this.iframeDocument = undefined;
+    this.iframeBody = undefined;
   }
 }
