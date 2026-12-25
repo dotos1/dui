@@ -603,7 +603,12 @@ export class ToggleHeaderComponent extends _ToggleBase implements OnInit, AfterV
       const viewLength = this.toggleGroupContainer.nativeElement.offsetWidth;
       const totalWidth = this.toggleGroup.nativeElement.scrollWidth;
       const isRtl = typeof document !== 'undefined' && document.documentElement.dir === 'rtl';
-      const {offsetLeft, offsetWidth} = (selectedToggleButton._buttonElement.nativeElement.offsetParent as HTMLElement);
+      const buttonParent = selectedToggleButton._buttonElement.nativeElement.offsetParent as HTMLElement | null;
+      // 容器隐藏（display:none）时没有 offsetParent，无法也不需要滚动
+      if (!buttonParent) {
+        return;
+      }
+      const {offsetLeft, offsetWidth} = buttonParent;
       const labelBeforePos = isFirst ? 0 : (isRtl ? totalWidth - offsetLeft - offsetWidth : offsetLeft);
       const labelAfterPos = isLast ? totalWidth : labelBeforePos + offsetWidth;
       const beforeVisiblePos = this.scrollDistance;
