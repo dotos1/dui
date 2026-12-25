@@ -28,7 +28,7 @@
  */
 const FORBIDDEN_TAGS = [
   'script', 'iframe', 'object', 'embed',
-  'base', 'meta', 'link', 'frame', 'frameset', 'applet',
+  'base', 'meta', 'frame', 'frameset', 'applet',
   // 惰性文档按「脚本关闭」解析 noscript/noembed/noframes,里面当标记;插回活文档
   // (脚本开启)时它们的内容按原始文本解析 —— 两次解析结果不同,
   // `<noscript><p title="</noscript><img onerror=…>">` 就是这样复活的(mXSS)。
@@ -62,23 +62,17 @@ const URL_ATTR_LOCAL_NAMES = new Set<string>([
 ]);
 
 /**
- * 能在运行时改写别的属性或触发事件的 SVG 动画元素（全部直接移除）。
- * @zh 能在运行时改写别的属性或触发事件的 SVG 动画元素（全部直接移除）。
+ * 能在运行时改写别的属性的 SVG 动画元素。只删改写链接 / 事件属性的，普通动画（旋转、描边、透明度）保留。
+ * @zh 能在运行时改写别的属性的 SVG 动画元素。只删改写链接 / 事件属性的，普通动画（旋转、描边、透明度）保留。
  */
-const SVG_ANIMATION_TAGS = ['animate', 'set', 'animatemotion', 'animatetransform', 'animatecolor', 'discard'];
-
-/**
- * SVG 动画元素的小写查找表。
- * @zh SVG 动画元素的小写查找表。
- */
-const SVG_ANIMATION_TAG_SET = new Set<string>(SVG_ANIMATION_TAGS);
+const SVG_ANIMATION_TAG_SET = new Set<string>(['animate', 'set', 'animatemotion', 'animatetransform', 'animatecolor']);
 
 /**
  * SVG / MathML 命名空间下禁止保留的原始文本与 mXSS 高危标签。
  * @zh SVG / MathML 命名空间下禁止保留的原始文本与 mXSS 高危标签。
  */
 const FOREIGN_RAW_TEXT_TAGS = new Set<string>([
-  'textarea', 'title', 'xmp', 'plaintext', 'annotation-xml',
+  'textarea', 'xmp', 'plaintext', 'annotation-xml',
 ]);
 
 /**
@@ -94,10 +88,16 @@ const SVG_NS = 'http://www.w3.org/2000/svg';
 const MATHML_NS = 'http://www.w3.org/1998/Math/MathML';
 
 /**
- * 允许的安全位图 data URI 白名单（不含可执行的 image/svg+xml 或 text/html）。
- * @zh 允许的安全位图 data URI 白名单（不含可执行的 image/svg+xml 或 text/html）。
+ * 能当文档或脚本执行的 data URI（html / xhtml / xml / svg / javascript）。图片、音视频、PDF、CSV 等不在内。
+ * @zh 能当文档或脚本执行的 data URI（html / xhtml / xml / svg / javascript）。图片、音视频、PDF、CSV 等不在内。
  */
-const SAFE_DATA_IMAGE_RE = /^data:image\/(?:png|jpe?g|gif|webp|bmp|x-icon|vnd\.microsoft\.icon|avif)(?:;charset=[a-z0-9-]+)?(?:;base64)?,/;
+const EXECUTABLE_DATA_RE = /^data:[^,]*(?:html|\bxml|\bxsl|script)/;
+
+/**
+ * 以图片方式加载 SVG 时，里面的脚本不会执行，所以这些元素上允许 `data:image/svg+xml`（二维码、图表常用）。
+ * @zh 以图片方式加载 SVG 时，里面的脚本不会执行，所以这些元素上允许 `data:image/svg+xml`（二维码、图表常用）。
+ */
+const IMAGE_ELEMENTS = new Set<string>(['img', 'image', 'feimage', 'video']);
 
 // 浏览器解析 URL 前会剔掉的空白与控制字符:`java\tscript:`、`\u0001javascript:`
 // 在浏览器眼里都是 javascript:。
@@ -122,10 +122,19 @@ export function isScriptUrl(value: string | null | undefined): boolean {
   if (v.startsWith('javascript:') || v.startsWith('vbscript:')) {
     return true;
   }
-  if (v.startsWith('data:')) {
-    return !SAFE_DATA_IMAGE_RE.test(v);
-  }
-  return false;
+  return EXECUTABLE_DATA_RE.test(v);
+}
+
+/**
+ * 是否是图片元素上的 `data:image/svg+xml` 地址。
+ * @zh 是否是图片元素上的 `data:image/svg+xml` 地址。
+ * @param el - el parameter (`Element`) / DOM元素参数（`Element`）
+ * @param value - value parameter (`string`) / URL 值参数（`string`）
+ * @returns Result of type `boolean` / 类型为 `boolean` 的返回值
+ */
+function isInertSvgImage(el: Element, value: string): boolean {
+  return IMAGE_ELEMENTS.has((el.localName || '').toLowerCase())
+    && /^data:image\/svg\+xml[;,]/i.test(value.replace(URL_IGNORED_CHARS, ''));
 }
 
 /**
@@ -155,23 +164,6 @@ function removeAttributeSafe(el: Element, attr: Attr): void {
 }
 
 /**
- * Executes `isUnsafeSrcset` to detect executable URLs inside a srcset attribute.
- * @zh 执行 `isUnsafeSrcset`，用于检测 srcset 属性中是否包含危险 URL。
- * @param value - value parameter (`string`) / srcset 属性值参数（`string`）
- * @returns Result of type `boolean` / 类型为 `boolean` 的返回值
- */
-function isUnsafeSrcset(value: string): boolean {
-  const candidates = value.split(',');
-  for (const candidate of candidates) {
-    const url = candidate.trim().split(/\s+/)[0];
-    if (url && isScriptUrl(url)) {
-      return true;
-    }
-  }
-  return false;
-}
-
-/**
  * Executes `cleanAttributes` to handle clean attributes.
  * @zh 执行 `cleanAttributes`，用于清理属性列表（按属性本地名与去前缀名校验）。
  * @param el - el parameter (`Element`) / DOM元素参数（`Element`）
@@ -188,14 +180,23 @@ function cleanAttributes(el: Element): void {
       removeAttributeSafe(el, attr);
     } else if (unprefixed === 'srcdoc') {
       removeAttributeSafe(el, attr);
-    } else if (unprefixed === 'srcset') {
-      if (isUnsafeSrcset(attr.value)) {
-        removeAttributeSafe(el, attr);
-      }
-    } else if (URL_ATTR_LOCAL_NAMES.has(unprefixed) && isScriptUrl(attr.value)) {
+    } else if (URL_ATTR_LOCAL_NAMES.has(unprefixed) && isScriptUrl(attr.value) && !isInertSvgImage(el, attr.value)) {
       removeAttributeSafe(el, attr);
     }
   }
+}
+
+/**
+ * 动画是否改写链接或事件属性。`<set attributeName="href" to="javascript:…">` 在点击时改写链接，静态属性检查看不到；
+ * 前缀可以是任意 XLink 别名（`x:href`），所以按去前缀的名字判断。
+ * @zh 动画是否改写链接或事件属性（按去掉命名空间前缀的 `attributeName` 判断）。
+ * @param el - el parameter (`Element`) / SVG 动画元素参数（`Element`）
+ * @returns Result of type `boolean` / 类型为 `boolean` 的返回值
+ */
+function isUnsafeAnimation(el: Element): boolean {
+  const target = (el.getAttribute('attributeName') || '').replace(URL_IGNORED_CHARS, '').toLowerCase();
+  const name = target.slice(target.lastIndexOf(':') + 1);
+  return name.startsWith('on') || URL_ATTR_LOCAL_NAMES.has(name);
 }
 
 /**
@@ -229,7 +230,7 @@ export function sanitizeDomTree(root: Element | Document | DocumentFragment, svg
     removeAll(root, tag);
   }
   // HTML 里不删 foreignObject:mermaid 这类图的文字标签靠它;它里面的内容照样
-  // 被下面逐个元素检查。内嵌在 HTML 里的 <svg> 动画元素则全部移除。
+  // 被下面逐个元素检查。内嵌在 HTML 里的 <svg> 动画元素也照样检查。
   const all: Element[] = Array.from(root.querySelectorAll('*'));
   if ((root as Element).attributes) {
     all.unshift(root as Element);
@@ -244,15 +245,17 @@ export function sanitizeDomTree(root: Element | Document | DocumentFragment, svg
     if (
       FORBIDDEN_TAG_SET.has(local)
       || (svg && SVG_FORBIDDEN_TAG_SET.has(local))
-      || SVG_ANIMATION_TAG_SET.has(local)
       || (isForeignNs && FOREIGN_RAW_TEXT_TAGS.has(local))
+      || (SVG_ANIMATION_TAG_SET.has(local) && isUnsafeAnimation(el))
+      // 样式表链接与 <style> 等价，保留；其它 link（import、preload、manifest 等）删除
+      || (local === 'link' && (el.getAttribute('rel') || '').trim().toLowerCase() !== 'stylesheet')
     ) {
       el.parentNode?.removeChild(el);
       continue;
     }
-    if (isForeignNs && local === 'style') {
-      // SVG/MathML 内的 <style> 允许保留样式文本，但禁止嵌套元素或 `</style` 逃逸以防 mXSS。
-      if (el.children.length > 0 || /<\/style/i.test(el.textContent || '')) {
+    if (isForeignNs && (local === 'style' || local === 'title')) {
+      // SVG/MathML 内的 <style> 与 <title>（图表的悬停提示）保留纯文本，禁止嵌套元素或结束标签逃逸以防 mXSS。
+      if (el.children.length > 0 || /<\/(?:style|title)/i.test(el.textContent || '')) {
         el.parentNode?.removeChild(el);
         continue;
       }
