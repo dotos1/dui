@@ -6,7 +6,7 @@
 import { EventEmitter } from '@angular/core';
 import { FileLikeObject } from './file-like-object';
 import { FileItem } from './file-item';
-import { FileType } from './file-type';
+import { isFileAllowedByType } from './file-type-match';
 
 /**
  * Executes `isFile` to handle is file.
@@ -697,8 +697,7 @@ export class FileUploader {
    * @returns Result of type `boolean` / 类型为 `boolean` 的返回值
    */
   public _fileTypeFilter(item: FileLikeObject): boolean {
-    return !(this.options.allowedFileType &&
-      this.options.allowedFileType.indexOf(FileType.getMimeClass(item)) === -1);
+    return isFileAllowedByType(item, this.options.allowedFileType);
   }
 
   /**
