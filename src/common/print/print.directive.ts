@@ -4,6 +4,7 @@
  */
 
 import { Directive, HostListener, Input } from '@angular/core';
+import { escapeHtml, escapeStyleContent, sanitizeStylesheetUrl } from './print-sanitize.w5b1-d3';
 /**
  * Attach to a clickable element to print the contents of another element (identified by
  * `printSectionId`) in a new popup window, optionally with custom styles/stylesheets.
@@ -56,9 +57,12 @@ export class PrintDirective {
    */
   @Input()
   set printStyle(values: { [key: string]: { [key: string]: string } }) {
-    for (let key in values) {
-      if (values.hasOwnProperty(key)) {
-        this._printStyle.push((key + JSON.stringify(values[key])).replace(/['"]+/g, ''));
+    this._printStyle = [];
+    if (values && typeof values === 'object') {
+      for (const key in values) {
+        if (Object.prototype.hasOwnProperty.call(values, key)) {
+          this._printStyle.push((key + JSON.stringify(values[key])).replace(/['"]+/g, ''));
+        }
       }
     }
     this.returnStyleValues();
@@ -69,7 +73,8 @@ export class PrintDirective {
    * @zh 根据累积的 `printStyle` 规则构建 `<style>` 标签标记。
    */
   public returnStyleValues() {
-    return `<style> ${this._printStyle.join(' ').replace(/,/g, ';')} </style>`;
+    const cssText = escapeStyleContent(this._printStyle.join(' ').replace(/,/g, ';'));
+    return `<style> ${cssText} </style>`;
   }
 
   /**
@@ -89,16 +94,16 @@ export class PrintDirective {
    */
   @Input()
   set styleSheetFile(cssList: string) {
-    let linkTagFn = function (cssFileName) {
-      return `<link rel="stylesheet" type="text/css" href="${cssFileName}">`;
+    this._styleSheetFile = '';
+    if (!cssList) {
+      return;
     }
-    if (cssList.indexOf(',') !== -1) {
-      const valueArr = cssList.split(',');
-      for (let val of valueArr) {
-        this._styleSheetFile = this._styleSheetFile + linkTagFn(val);
+    const valueArr = cssList.split(',');
+    for (const val of valueArr) {
+      const safeUrl = sanitizeStylesheetUrl(val);
+      if (safeUrl) {
+        this._styleSheetFile += `<link rel="stylesheet" type="text/css" href="${escapeHtml(safeUrl)}">`;
       }
-    } else {
-      this._styleSheetFile = linkTagFn(cssList);
     }
   }
 
@@ -171,12 +176,7 @@ export class PrintDirective {
     if (!popupWin) {
       return;
     }
-    const escapedTitle = (this.printTitle ? this.printTitle : "")
-      .replace(/&/g, '&amp;')
-      .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;')
-      .replace(/"/g, '&quot;')
-      .replace(/'/g, '&#39;');
+    const escapedTitle = escapeHtml(this.printTitle ? this.printTitle : '');
     popupWin.document.open();
     popupWin.document.write(`
       <html>

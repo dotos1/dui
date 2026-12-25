@@ -7,6 +7,8 @@ import { Component, effect, untracked, input, InputSignal, ChangeDetectionStrate
 import { Direction } from '@angular/cdk/bidi';
 import {
   Observable,
+  defer,
+  finalize,
   tap,
   delay,
   merge,
@@ -17,7 +19,7 @@ import {
   takeWhile,
   animationFrameScheduler
 } from 'rxjs';
-import { enableSelection, preventSelection, stopPropagation } from '../utils/common';
+import { stopPropagation } from '../utils/common';
 import { PointerEventsAdapter } from '../utils/pointer-events-adapter';
 
 /**
@@ -125,23 +127,27 @@ export class ScrollbarButton extends PointerEventsAdapter {
    */
   get pointerEvents(): Observable<PointerEvent> {
     const pointerDown$: Observable<PointerEvent> = fromEvent<PointerEvent>(this.nativeElement, 'pointerdown').pipe(
-      stopPropagation(),
-      preventSelection(this.document)
+      stopPropagation()
     );
-    const pointerUp$: Observable<PointerEvent> = fromEvent<PointerEvent>(this.document, 'pointerup', { passive: true }).pipe(
-      enableSelection(this.document)
-    );
-
+    const pointerUp$: Observable<PointerEvent> = fromEvent<PointerEvent>(this.document, 'pointerup', { passive: true });
+    const pointerCancel$: Observable<PointerEvent> = fromEvent<PointerEvent>(this.document, 'pointercancel', { passive: true });
     const pointerLeave$: Observable<PointerEvent> = fromEvent<PointerEvent>(this.nativeElement, 'pointerleave', { passive: true });
 
-    // Combine pointerup and pointerleave events into one stream
-    const pointerUpOrLeave$: Observable<PointerEvent> = merge(pointerUp$, pointerLeave$);
+    // Combine pointerup, pointercancel and pointerleave events into one stream
+    const pointerEnd$: Observable<PointerEvent> = merge(pointerUp$, pointerCancel$, pointerLeave$);
 
     return pointerDown$.pipe(
-      switchMap(() => this.firstScrollStep().pipe(
-        delay(this.afterFirstClickDelay),
-        switchMap(() => this.onOngoingPointerdown()),
-        takeUntil(pointerUpOrLeave$),
+      switchMap(() => defer(() => {
+        this.document.onselectstart = () => false;
+        return this.firstScrollStep().pipe(
+          delay(this.afterFirstClickDelay),
+          switchMap(() => this.onOngoingPointerdown()),
+          takeUntil(pointerEnd$)
+        );
+      }).pipe(
+        finalize(() => {
+          this.document.onselectstart = null;
+        })
       ))
     );
   }
