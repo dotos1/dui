@@ -1571,7 +1571,12 @@ export namespace LayoutConfig {
             ResolvedLayoutConfig.Dimensions.defaults.defaultMinItemHeightUnit,
         };
       } else {
-        return parseSize(translator,height, [SizeUnitEnum.Pixel],SizeUnitEnum.Pixel);
+        return parseSize(
+          translator,
+          height,
+          [SizeUnitEnum.Pixel],
+          typeof height === 'number' ? SizeUnitEnum.Pixel : undefined
+        );
       }
     }
 
@@ -1592,7 +1597,12 @@ export namespace LayoutConfig {
             ResolvedLayoutConfig.Dimensions.defaults.defaultMinItemWidthUnit,
         };
       } else {
-        return parseSize(translator,width, [SizeUnitEnum.Pixel],SizeUnitEnum.Pixel);
+        return parseSize(
+          translator,
+          width,
+          [SizeUnitEnum.Pixel],
+          typeof width === 'number' ? SizeUnitEnum.Pixel : undefined
+        );
       }
     }
   }
@@ -2132,20 +2142,26 @@ export interface UndefinableSizeWithUnit {
  */
 export function parseSize(
   translator:TranslateService,
-  sizeString,
+  sizeString: string | number,
   allowableSizeUnits: readonly SizeUnitEnum[],
   sizeUnit?:string
 ): SizeWithUnit {
-  let firstNonDigitPart:string
-  let size:number=0;
-  if(sizeUnit==undefined){
-    let result= splitStringAtFirstNonNumericChar(sizeString);
-    let digitsPart=result.numericPart;
-    firstNonDigitPart=result.firstNonNumericCharPart;
-    size = Number.parseInt(digitsPart, 10);
-  }else{
-    size=sizeString;
-    firstNonDigitPart=sizeUnit;
+  let firstNonDigitPart: string;
+  let size: number;
+  if (typeof sizeString === 'number') {
+    size = sizeString;
+    firstNonDigitPart = sizeUnit ?? '';
+  } else if (typeof sizeString === 'string') {
+    const result = splitStringAtFirstNonNumericChar(sizeString);
+    const digitsPart = result.numericPart;
+    firstNonDigitPart =
+      result.firstNonNumericCharPart !== ''
+        ? result.firstNonNumericCharPart
+        : (sizeUnit ?? '');
+    size = digitsPart === '' ? NaN : Number(digitsPart);
+  } else {
+    size = NaN;
+    firstNonDigitPart = sizeUnit ?? '';
   }
 
   if (isNaN(size)) {

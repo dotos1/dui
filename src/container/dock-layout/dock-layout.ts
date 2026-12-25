@@ -355,20 +355,38 @@ export class DockLayout extends VirtualLayout {
      * @zh 执行 `unbindComponent`，用于解绑组件。
      */
     override unbindComponent(container: ComponentContainer, virtual: boolean, component: ComponentContainer.Component | undefined): void {
-        const registeredComponent = this._registeredComponentMap.get(container);
-        if (registeredComponent === undefined) {
+        if (!this._registeredComponentMap.has(container)) {
             super.unbindComponent(container, virtual, component); // was not created from registration so use virtual unbind events
         } else {
-            const virtuableComponent = this._virtuableComponentMap.get(container);
-            if (virtuableComponent !== undefined) {
-                const componentRootElement = virtuableComponent.rootHtmlElement;
-                if (componentRootElement === undefined) {
-                    throw new AssertError('GLUC77743', container.title);
-                } else {
-                    this.container.removeChild(componentRootElement);
-                    this._virtuableComponentMap.delete(container);
+            try {
+                const virtuableComponent = this._virtuableComponentMap.get(container);
+                if (virtuableComponent !== undefined) {
+                    const componentRootElement = virtuableComponent.rootHtmlElement;
+                    if (componentRootElement === undefined) {
+                        throw new AssertError('GLUC77743', container.title);
+                    } else {
+                        if (componentRootElement.parentNode === this.container) {
+                            this.container.removeChild(componentRootElement);
+                        }
+                        this._virtuableComponentMap.delete(container);
+                    }
                 }
+            } finally {
+                this._registeredComponentMap.delete(container);
             }
+        }
+    }
+
+    /**
+     * Executes `destroy` to handle destroy.
+     * @zh 执行 `destroy`，用于销毁并清理组件映射缓存。
+     */
+    override destroy(): void {
+        try {
+            super.destroy();
+        } finally {
+            this._registeredComponentMap.clear();
+            this._virtuableComponentMap.clear();
         }
     }
 
