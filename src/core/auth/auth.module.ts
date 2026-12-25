@@ -14,6 +14,7 @@ import { AuthGuard } from './auth-guard.service';
 import { AuthService } from './auth.service';
 import { JwtHelperService } from './jwt-helper.service';
 import { AuthenticatedGuard } from './authenticated.guard';
+import { LoginGuard } from './login.guard';
 import { RegisterGuard } from './register.guard';
 import { AuthLoader } from './auth.loader';
 import { AuthStaticLoader } from './auth.loader';
@@ -72,13 +73,6 @@ export const AuthInterceptorProviders = [
   imports: [
     CommonModule,
     TranslateModule
-  ],
-  providers: [
-
-    {
-      provide: AuthLoader,
-      useFactory: (authFactory)
-    },
   ]
 })
 export class AuthModule {
@@ -102,6 +96,7 @@ export class AuthModule {
         JwtHelperService,
         RegisterGuard,
         AuthenticatedGuard,
+        LoginGuard,
         configuredProvider,
         provideHttpClient(
           withInterceptorsFromDi(),

@@ -127,7 +127,7 @@ export class TinyColor {
     this.b = rgb.b;
     this.a = rgb.a;
     this.roundA = Math.round(100 * this.a) / 100;
-    this.format = opts.format ? rgb.format:null;
+    this.format = (opts.format as ColorFormats) || (rgb.format as ColorFormats);
     this.gradientType = opts.gradientType;
 
     if (this.r < 1) {
@@ -429,13 +429,13 @@ export class TinyColor {
    * @zh 执行 `toString`，用于转换为字符串。
    */
   toString(format?: ColorFormats): string | false {
-    const formatSet = format;
-    format = format ? this.format:null;
+    const formatSet = Boolean(format);
+    format = format || this.format;
 
     let formattedString: string | false = false;
     const hasAlpha = this.a < 1 && this.a >= 0;
     const needsAlphaFormat =
-      !formatSet && hasAlpha && (format.startsWith('hex') || format === 'name');
+      !formatSet && hasAlpha && typeof format === 'string' && (format.startsWith('hex') || format === 'name');
 
     if (needsAlphaFormat) {
       // Special case for "transparent", all other non-alpha formats

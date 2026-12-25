@@ -297,7 +297,12 @@ export class Oauth2Auth  {
      */
     processJWTToken(jwt, nonceKey: string) {
         if (jwt) {
-            const jwtArray = jwt.split('.');
+            const jwtStr = typeof jwt === 'string' ? jwt : '';
+            const jwtArray = jwtStr ? jwtStr.split('.') : [];
+            if (jwtArray.length !== 3 || !jwtArray[0] || !jwtArray[1] || !jwtArray[2]) {
+                console.log('Invalid JWT format');
+                return undefined;
+            }
             const headerBase64 = this.padBase64(jwtArray[0]);
             const headerJson = this.b64DecodeUnicode(headerBase64);
             const header = JSON.parse(headerJson);
@@ -306,16 +311,27 @@ export class Oauth2Auth  {
             const payloadJson = this.b64DecodeUnicode(payloadBase64);
             const payload = JSON.parse(payloadJson);
 
-            const savedNonce = this.storage.get(nonceKey);
+            if (!header || typeof header !== 'object' || !payload || typeof payload !== 'object') {
+                return undefined;
+            }
+
+            const savedNonce = nonceKey ? this.storage.get(nonceKey) : null;
 
             if (!payload.sub) {
                 throw('Missing sub in JWT');
             }
 
-            if (payload.nonce !== savedNonce) {
+            if (typeof payload.exp !== 'number' || !Number.isFinite(payload.exp) || payload.exp * 1000 <= Date.now()) {
+                console.log('Expired or missing exp in JWT');
+                return undefined;
+            }
+
+            if (typeof savedNonce !== 'string' || savedNonce.length === 0 || payload.nonce !== savedNonce) {
                 console.log('Failing nonce JWT is not corresponding' + payload.nonce);
                 return undefined;
             }
+
+            this.storage.remove(nonceKey);
 
             return {
                 idToken: jwt,
@@ -757,10 +773,15 @@ export class Oauth2Auth  {
                     resolve(data);
                 },
                 (error) => {
-                    if (error.error && (error.status === 400 || error.status === 401)) {
-                        this.subject.next({type:'unauthorized',reason:error.error.error_description});
+                    const reason =
+                        error?.error?.error_description ||
+                        error?.error?.message ||
+                        error?.message ||
+                        'Unknown error';
+                    if (error && (error.status === 400 || error.status === 401)) {
+                        this.subject.next({ type: 'unauthorized', reason });
                     }
-                     reject({type:'unauthorized',reason:error.error.error_description});
+                    reject({ type: 'unauthorized', reason });
                 });
         });
         return promise;

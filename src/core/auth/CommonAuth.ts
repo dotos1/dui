@@ -49,15 +49,27 @@ export class CommonAuth  {
         this.setConfig();
     }
     /**
+     * Checks whether a ticket string is a Basic Auth credential (Base64-encoded username:password).
+     * @zh 检查票据字符串是否为 Basic Auth 凭据（含 Base64 编码的明文口令）。
+     * @param value - Candidate ticket value (`unknown`) / 待检查的票据值（`unknown`）
+     * @returns Result of type `boolean` / 类型为 `boolean` 的返回值
+     */
+    private isBasicAuthCredential(value: unknown): boolean {
+        return typeof value === 'string' && /^\s*Basic\s+/i.test(value);
+    }
+
+    /**
      * Executes `setConfig` to handle set config.
      * @zh 执行 `setConfig`，用于集合配置。
      */
     setConfig() {
         this.ticket = undefined;
-        if (this.config.getSettings('ticket')) {
-            this.setTicket(this.config.getSettings('ticket'));
-        } else if (this.storage.get('ticket')) {
-            this.setTicket(this.storage.get('ticket'));
+        const configTicket = this.config.getSettings('ticket');
+        const storageTicket = this.storage.get('ticket');
+        if (typeof configTicket === 'string' && configTicket) {
+            this.setTicket(configTicket);
+        } else if (typeof storageTicket === 'string' && storageTicket) {
+            this.setTicket(storageTicket);
         }
     }
 
@@ -130,11 +142,11 @@ export class CommonAuth  {
      */
     login(username: string, password: string, ticket: string) {
         this.authentications.basicAuth.username = username;
-        this.authentications.basicAuth.password = password;
+        this.authentications.basicAuth.password = null;
 
         const body = new HttpParams()
-        .set(`username`,  this.authentications.basicAuth.username)
-        .set(`password`, this.authentications.basicAuth.password)
+        .set(`username`, username)
+        .set(`password`, password)
         .set(`remember_me`, "true")
         .set(`lt`, ticket);
 
@@ -150,15 +162,51 @@ export class CommonAuth  {
                   headers:headers
                 }
             ).toPromise().then(
-                () => {
+                (response: {
+                  success?: boolean;
+                  ticket?: string;
+                  token?: string;
+                  entry?: { id?: string };
+                  message?: string;
+                  reason?: string;
+                  [key: string]: unknown;
+                } | boolean | null) => {
+                    this.authentications.basicAuth.password = null;
+                    const isFailedObject =
+                      response !== null &&
+                      typeof response === 'object' &&
+                      'success' in response &&
+                      response.success !== true;
+                    if (response === false || isFailedObject) {
+                        this.invalidateSession();
+                        this.saveUsername('');
+                        const errObj = response !== null && typeof response === 'object' ? response : {};
+                        const reason = errObj.reason || errObj.message || 'Login failed';
+                        reject({
+                          type: 'unauthorized',
+                          reason,
+                          ...errObj,
+                          success: false
+                        });
+                        return;
+                    }
                     this.saveUsername(username);
-                    let ticket = this.basicAuth(
-                      this.authentications.basicAuth.username,  this.authentications.basicAuth.password);
-                    this.setTicket(ticket);
-                    resolve(ticket);
+                    let sessionTicket = '';
+                    if (response !== null && typeof response === 'object') {
+                        if (typeof response.ticket === 'string' && response.ticket && !this.isBasicAuthCredential(response.ticket)) {
+                            sessionTicket = response.ticket;
+                        } else if (typeof response.token === 'string' && response.token && !this.isBasicAuthCredential(response.token)) {
+                            sessionTicket = response.token;
+                        } else if (typeof response.entry?.id === 'string' && response.entry.id && !this.isBasicAuthCredential(response.entry.id)) {
+                            sessionTicket = response.entry.id;
+                        }
+                    }
+                    const resolvedMarker = sessionTicket || 'session';
+                    this.setTicket(resolvedMarker);
+                    resolve(response !== null && typeof response === 'object' ? response : resolvedMarker);
                 },
                 (error) => {
-                    this.authentications.basicAuth.password = null;
+                    this.invalidateSession();
                     this.saveUsername('');
                     reject(error);
                 });
@@ -224,10 +272,22 @@ export class CommonAuth  {
      * @param ticket - ticket parameter (`string`) / ticket参数（`string`）
      */
     setTicket(ticket: string) {
+        if (this.isBasicAuthCredential(ticket)) {
+            this.authentications.basicAuth.ticket = null;
+            this.authentications.basicAuth.password = null;
+            this.config.setSetting('ticket', null);
+            this.storage.remove('ticket');
+            this.ticket = null;
+            return;
+        }
         this.authentications.basicAuth.ticket = ticket;
         this.authentications.basicAuth.password = null;
-        this.config.setSetting('ticket',ticket);
-        this.storage.set('ticket', ticket);
+        this.config.setSetting('ticket', ticket);
+        if (ticket) {
+            this.storage.set('ticket', ticket);
+        } else {
+            this.storage.remove('ticket');
+        }
         this.ticket = ticket;
     }
 
