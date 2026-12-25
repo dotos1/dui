@@ -184,11 +184,20 @@ export class ComponentItem extends ContentItem {
     toConfig(): ResolvedComponentItemConfig {
         const stateRequestEvent = this._container.stateRequestEvent;
         const state = stateRequestEvent === undefined ? this._container.state : stateRequestEvent();
-        let componentType='';
-        if(this.componentType['xtype']){
-            componentType=this.componentType['xtype'];
-        }else if(this.componentType['node']){
-            componentType=this.componentType['node'].tagName.toLowerCase()
+        let componentType: JsonValue;
+        if (typeof this.componentType === 'object' && this.componentType !== null && !Array.isArray(this.componentType)) {
+            const ctRecord = this.componentType as Record<string, unknown>;
+            const xtype = ctRecord['xtype'];
+            const node = ctRecord['node'];
+            if (typeof xtype === 'string' && xtype.length > 0) {
+                componentType = xtype;
+            } else if (node && typeof node === 'object' && typeof (node as { tagName?: unknown }).tagName === 'string') {
+                componentType = (node as { tagName: string }).tagName.toLowerCase();
+            } else {
+                componentType = ResolvedComponentItemConfig.copyComponentType(this.componentType);
+            }
+        } else {
+            componentType = ResolvedComponentItemConfig.copyComponentType(this.componentType);
         }
         const result: ResolvedComponentItemConfig = {
             type: ItemType.component,
@@ -203,8 +212,7 @@ export class ComponentItem extends ContentItem {
             reorderEnabled: this._reorderEnabled,
             title: this._title,
             header: ResolvedHeaderedItemConfig.Header.createCopy(this._headerConfig),
-            componentType:componentType,
-            // componentType: ResolvedComponentItemConfig.copyComponentType(this.componentType),
+            componentType,
             componentState: state,
         }
 

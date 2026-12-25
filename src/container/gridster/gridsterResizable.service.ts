@@ -69,6 +69,21 @@ export class GridsterResizable {
    */
   private updateGridFrame: number;
   /**
+   * Pending timeout handle created by `dragStartDelay`.
+   * @zh `dragStartDelay` 创建的延迟缩放定时器句柄。
+   */
+  private delayStartTimeout: ReturnType<typeof setTimeout> | undefined;
+  /**
+   * Unlisten callbacks registered during `dragStartDelay`.
+   * @zh `dragStartDelay` 注册的全局解绑回调集合。
+   */
+  private cancelDelayStartListeners: Array<() => void> = [];
+  /**
+   * Pending timeout handle created by `dragStop` for post-stop preview cleanup.
+   * @zh `dragStop` 创建的延迟预览清理定时器句柄。
+   */
+  private dragStopTimeout: ReturnType<typeof setTimeout> | undefined;
+  /**
    * Property `resizeEnabled` (`boolean`) storing resize enabled.
    * @zh 属性 `resizeEnabled`（类型：`boolean`），用于存储或配置调整尺寸已启用。
    */
@@ -222,7 +237,28 @@ export class GridsterResizable {
    * @zh 执行 `destroy`，用于销毁。
    */
   destroy(): void {
-    if (this.gridster.previewStyle) {
+    this.clearDelayStart();
+    if (this.dragStopTimeout !== undefined) {
+      clearTimeout(this.dragStopTimeout);
+      this.dragStopTimeout = undefined;
+    }
+    if (this.updateGridFrame !== undefined) {
+      cancelAnimationFrame(this.updateGridFrame);
+      this.updateGridFrame = undefined;
+    }
+    if (this.hasActiveDragListeners()) {
+      cancelScroll();
+      this.clearDragListeners();
+      if (this.gridsterItem && this.gridsterItem.renderer && this.gridsterItem.el) {
+        this.gridsterItem.renderer.removeClass(this.gridsterItem.el, 'gridster-item-resizing');
+      }
+      if (this.gridster) {
+        this.gridster.dragInProgress = false;
+        this.gridster.movingItem = null;
+      }
+    }
+    this.cleanupPush();
+    if (this.gridster && this.gridster.previewStyle) {
       this.gridster.previewStyle();
     }
     delete this.gridsterItem;
@@ -235,6 +271,9 @@ export class GridsterResizable {
    * @param e - e parameter (`any`) / e参数（`any`）
    */
   dragStart(e): void {
+    if (!this.gridster || !this.gridsterItem) {
+      return;
+    }
     if (e.which && e.which !== 1) {
       return;
     }
@@ -243,6 +282,7 @@ export class GridsterResizable {
     }
     e.stopPropagation();
     e.preventDefault();
+    this.clearDragListeners();
     this.dragFunction = this.dragMove.bind(this);
     this.dragStopFunction = this.dragStop.bind(this);
     this.zone.runOutsideAngular(() => {
@@ -353,6 +393,9 @@ export class GridsterResizable {
    * @param e - e parameter (`any`) / e参数（`any`）
    */
   dragMove(e): void {
+    if (!this.gridster || !this.gridsterItem) {
+      return;
+    }
     e.stopPropagation();
     e.preventDefault();
     GridsterUtils.checkTouchEvent(e);
@@ -372,8 +415,13 @@ export class GridsterResizable {
     }
     this.updateGridFrame = requestAnimationFrame(() => {
       this.updateGridFrame = undefined;
+      if (!this.gridster) {
+        return;
+      }
       this.zone.run(() => {
-        this.gridster.updateGrid();
+        if (this.gridster) {
+          this.gridster.updateGrid();
+        }
       });
     });
   }
@@ -391,13 +439,11 @@ export class GridsterResizable {
       this.updateGridFrame = undefined;
     }
     cancelScroll();
-    this.mousemove();
-    this.mouseup();
-    this.mouseleave();
-    this.cancelOnBlur();
-    this.touchmove();
-    this.touchend();
-    this.touchcancel();
+    this.clearDragListeners();
+    if (!this.gridster || !this.gridsterItem) {
+      this.cleanupPush();
+      return;
+    }
     this.gridster.dragInProgress = false;
     this.gridster.updateGrid();
     if (this.gridster.options.resizable && this.gridster.options.resizable.stop) {
@@ -406,8 +452,14 @@ export class GridsterResizable {
     } else {
       this.makeResize();
     }
-    setTimeout(() => {
-      this.gridsterItem.renderer.removeClass(this.gridsterItem.el, 'gridster-item-resizing');
+    if (this.dragStopTimeout !== undefined) {
+      clearTimeout(this.dragStopTimeout);
+    }
+    this.dragStopTimeout = setTimeout(() => {
+      this.dragStopTimeout = undefined;
+      if (this.gridsterItem && this.gridsterItem.renderer) {
+        this.gridsterItem.renderer.removeClass(this.gridsterItem.el, 'gridster-item-resizing');
+      }
       if (this.gridster) {
         this.gridster.movingItem = null;
         this.gridster.previewStyle();
@@ -420,17 +472,22 @@ export class GridsterResizable {
    * @zh 执行 `cancelResize`，用于取消调整尺寸。
    */
   cancelResize(): void {
+    if (!this.gridster || !this.gridsterItem) {
+      this.cleanupPush();
+      return;
+    }
     this.gridsterItem.$item.cols = this.gridsterItem.item.cols || 1;
     this.gridsterItem.$item.rows = this.gridsterItem.item.rows || 1;
     this.gridsterItem.$item.x = this.gridsterItem.item.x || 0;
     this.gridsterItem.$item.y = this.gridsterItem.item.y || 0;
     this.gridsterItem.setSize();
-    this.push.restoreItems();
-    this.pushResize.restoreItems();
-    this.push.destroy();
-    delete this.push;
-    this.pushResize.destroy();
-    delete this.pushResize;
+    if (this.push) {
+      this.push.restoreItems();
+    }
+    if (this.pushResize) {
+      this.pushResize.restoreItems();
+    }
+    this.cleanupPush();
   }
 
   /**
@@ -438,14 +495,19 @@ export class GridsterResizable {
    * @zh 执行 `makeResize`，用于生成调整尺寸。
    */
   makeResize(): void {
+    if (!this.gridster || !this.gridsterItem) {
+      this.cleanupPush();
+      return;
+    }
     this.gridsterItem.setSize();
     this.gridsterItem.checkItemChanges(this.gridsterItem.$item, this.gridsterItem.item);
-    this.push.setPushedItems();
-    this.pushResize.setPushedItems();
-    this.push.destroy();
-    delete this.push;
-    this.pushResize.destroy();
-    delete this.pushResize;
+    if (this.push) {
+      this.push.setPushedItems();
+    }
+    if (this.pushResize) {
+      this.pushResize.setPushedItems();
+    }
+    this.cleanupPush();
   }
 
   /**
@@ -634,37 +696,122 @@ export class GridsterResizable {
    * @param e - e parameter (`any`) / e参数（`any`）
    */
   dragStartDelay(e): void {
+    if (!this.gridster || !this.gridsterItem) {
+      return;
+    }
     GridsterUtils.checkTouchEvent(e);
     if (!this.gridster.$options.resizable.delayStart) {
       this.dragStart(e);
       return;
     }
-    const timeout = setTimeout(() => {
-      this.dragStart(e);
-      cancelDrag();
-    }, this.gridster.$options.resizable.delayStart);
-    const cancelMouse = this.gridsterItem.renderer.listen('document', 'mouseup', cancelDrag);
-    const cancelMouseLeave = this.gridsterItem.renderer.listen('document', 'mouseleave', cancelDrag);
-    const cancelOnBlur = this.gridsterItem.renderer.listen('window', 'blur', cancelDrag);
-    const cancelTouchMove = this.gridsterItem.renderer.listen('document', 'touchmove', cancelMove);
-    const cancelTouchEnd = this.gridsterItem.renderer.listen('document', 'touchend', cancelDrag);
-    const cancelTouchCancel = this.gridsterItem.renderer.listen('document', 'touchcancel', cancelDrag);
-
-    function cancelMove(eventMove) {
+    this.clearDelayStart();
+    const cancelDrag = (): void => {
+      this.clearDelayStart();
+    };
+    const cancelMove = (eventMove: { clientX?: number; clientY?: number }): void => {
       GridsterUtils.checkTouchEvent(eventMove);
-      if (Math.abs(eventMove.clientX - e.clientX) > 9 || Math.abs(eventMove.clientY - e.clientY) > 9) {
+      if (Math.abs((eventMove.clientX ?? 0) - e.clientX) > 9 || Math.abs((eventMove.clientY ?? 0) - e.clientY) > 9) {
         cancelDrag();
       }
-    }
+    };
+    this.delayStartTimeout = setTimeout(() => {
+      this.clearDelayStart();
+      if (!this.gridster || !this.gridsterItem) {
+        return;
+      }
+      this.dragStart(e);
+    }, this.gridster.$options.resizable.delayStart);
+    this.cancelDelayStartListeners = [
+      this.gridsterItem.renderer.listen('document', 'mouseup', cancelDrag),
+      this.gridsterItem.renderer.listen('document', 'mouseleave', cancelDrag),
+      this.gridsterItem.renderer.listen('window', 'blur', cancelDrag),
+      this.gridsterItem.renderer.listen('document', 'touchmove', cancelMove),
+      this.gridsterItem.renderer.listen('document', 'touchend', cancelDrag),
+      this.gridsterItem.renderer.listen('document', 'touchcancel', cancelDrag),
+    ];
+  }
 
-    function cancelDrag() {
-      clearTimeout(timeout);
-      cancelOnBlur();
-      cancelMouse();
-      cancelMouseLeave();
-      cancelTouchMove();
-      cancelTouchEnd();
-      cancelTouchCancel();
+  /**
+   * Clears any pending `dragStartDelay` timeout and unbinds its global listeners.
+   * @zh 清除待执行的延迟缩放定时器并解绑其全部全局监听器。
+   */
+  private clearDelayStart(): void {
+    if (this.delayStartTimeout !== undefined) {
+      clearTimeout(this.delayStartTimeout);
+      this.delayStartTimeout = undefined;
+    }
+    if (this.cancelDelayStartListeners.length > 0) {
+      const listeners = this.cancelDelayStartListeners;
+      this.cancelDelayStartListeners = [];
+      for (const unlisten of listeners) {
+        unlisten();
+      }
+    }
+  }
+
+  /**
+   * Returns whether any active resize global event listeners are currently attached.
+   * @zh 判断当前是否仍有活动缩放注册的全局事件监听器。
+   */
+  private hasActiveDragListeners(): boolean {
+    return Boolean(
+      this.cancelOnBlur ||
+      this.mousemove ||
+      this.mouseup ||
+      this.mouseleave ||
+      this.touchmove ||
+      this.touchend ||
+      this.touchcancel
+    );
+  }
+
+  /**
+   * Unbinds all active resize document/window event listeners and clears their references.
+   * @zh 解绑全部活动缩放的文档与窗口事件监听器并清空引用。
+   */
+  private clearDragListeners(): void {
+    if (this.cancelOnBlur) {
+      this.cancelOnBlur();
+      this.cancelOnBlur = undefined;
+    }
+    if (this.mousemove) {
+      this.mousemove();
+      this.mousemove = undefined;
+    }
+    if (this.mouseup) {
+      this.mouseup();
+      this.mouseup = undefined;
+    }
+    if (this.mouseleave) {
+      this.mouseleave();
+      this.mouseleave = undefined;
+    }
+    if (this.touchmove) {
+      this.touchmove();
+      this.touchmove = undefined;
+    }
+    if (this.touchend) {
+      this.touchend();
+      this.touchend = undefined;
+    }
+    if (this.touchcancel) {
+      this.touchcancel();
+      this.touchcancel = undefined;
+    }
+  }
+
+  /**
+   * Destroys active `GridsterPush` and `GridsterPushResize` helpers if present.
+   * @zh 销毁当前持有的 `GridsterPush` 与 `GridsterPushResize` 辅助实例。
+   */
+  private cleanupPush(): void {
+    if (this.push) {
+      this.push.destroy();
+      delete this.push;
+    }
+    if (this.pushResize) {
+      this.pushResize.destroy();
+      delete this.pushResize;
     }
   }
 
