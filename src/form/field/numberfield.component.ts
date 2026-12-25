@@ -322,21 +322,22 @@ export class NumberFieldComponent extends MatField implements AfterViewInit, OnD
       }
     });
 
-    if (modelCtrl?.valueChanges) {
-      modelCtrl.valueChanges.pipe(takeUntil(this._unitDestroy$)).subscribe((nativeVal) => {
-        if (this._syncing) {
-          return;
-        }
-        this._syncing = true;
-        try {
-          const displayVal = this._toDisplayValue(nativeVal);
-          this.field.inputValue = displayVal;
-          displayCtrl.setValue(displayVal, { emitEvent: false });
-        } finally {
-          this._syncing = false;
-        }
-      });
-    }
+    // 用控件级回调而不是 valueChanges / statusChanges：平台大量用 patchValue(v, { emitEvent: false }) 回填，
+    // 禁用也有不发事件的，走事件流会漏掉，输入框就停在旧值。
+    // Angular 没有公开的反注册方法，靠「是否仍是当前展示控件」判断失效。
+    modelCtrl?.registerOnChange((nativeVal: unknown) => {
+      if (this._syncing || this._displayControl !== displayCtrl) {
+        return;
+      }
+      const displayVal = this._toDisplayValue(nativeVal);
+      this.field.inputValue = displayVal;
+      displayCtrl.setValue(displayVal, { emitEvent: false });
+    });
+    modelCtrl?.registerOnDisabledChange((isDisabled: boolean) => {
+      if (this._displayControl === displayCtrl) {
+        isDisabled ? displayCtrl.disable({ emitEvent: false }) : displayCtrl.enable({ emitEvent: false });
+      }
+    });
 
     if (displayCtrl.events) {
       displayCtrl.events.pipe(takeUntil(this._unitDestroy$)).subscribe((event) => {
@@ -351,11 +352,6 @@ export class NumberFieldComponent extends MatField implements AfterViewInit, OnD
 
     if (modelCtrl?.statusChanges) {
       modelCtrl.statusChanges.pipe(takeUntil(this._unitDestroy$)).subscribe(() => {
-        if (modelCtrl.disabled && !displayCtrl.disabled) {
-          displayCtrl.disable({ emitEvent: false });
-        } else if (!modelCtrl.disabled && displayCtrl.disabled) {
-          displayCtrl.enable({ emitEvent: false });
-        }
         this.stateChanges.next();
       });
     }

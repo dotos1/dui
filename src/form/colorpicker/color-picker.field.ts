@@ -283,7 +283,8 @@ export class ColorPickerField<F extends FieldConfig = FieldConfig> extends Abstr
     }
     // this._mapInput.focus();
     // this._mapInput.ngDoCheck();
-    this.close();
+    // 这里不能关浮层：sketch / chrome 取色板在拖动、改 RGB 时每次变化都会调到这里，一关就没法连续调色。
+    // 点遮罩关闭；material 色板选定后自己调 host.close()。
   }
 
   /**

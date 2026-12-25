@@ -33,7 +33,7 @@ function createMockRenderer(): {
 }
 
 describe('FormAttributes (Wave 5B-1 D7 / T3_ts_dui-S13-01)', () => {
-  it('syncs all 11 uiAttributes from field to DOM and updates/removes on change', () => {
+  it('同步各属性到 DOM 并随变更更新/移除；maxLength 只走校验提示、不写 DOM', () => {
     const input = document.createElement('input');
     const { renderer, attrs } = createMockRenderer();
     const dir = new FormAttributes(renderer, new ElementRef(input), document);
@@ -58,7 +58,7 @@ describe('FormAttributes (Wave 5B-1 D7 / T3_ts_dui-S13-01)', () => {
     expect(attrs.get('required')).toBe('required');
     expect(attrs.get('pattern')).toBe('^[0-9]+$');
     expect(attrs.get('minLength')).toBe('1');
-    expect(attrs.get('maxLength')).toBe('5');
+    expect(attrs.has('maxLength')).toBe(false);
     expect(attrs.get('min')).toBe('0');
     expect(attrs.get('max')).toBe('100');
     expect(attrs.get('tabindex')).toBe('0');
@@ -74,7 +74,7 @@ describe('FormAttributes (Wave 5B-1 D7 / T3_ts_dui-S13-01)', () => {
     dir.ngDoCheck();
 
     expect(attrs.has('required')).toBe(false);
-    expect(attrs.get('maxLength')).toBe('10');
+    expect(attrs.has('maxLength')).toBe(false);
     expect(attrs.has('min')).toBe(false);
   });
 

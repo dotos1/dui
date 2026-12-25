@@ -75,6 +75,8 @@ function makeAdapter(): MockDateAdapter {
       const mm = pad(d.getMinutes());
       if (fmt === 'YYYY/MM/DD LT') return `${y}/${m}/${day} ${hh}:${mm}`;
       if (fmt === 'LT') return `${hh}:${mm}`;
+      if (fmt === 'YYYY-MM-DD HH:mm:ss') return `${y}-${m}-${day} ${hh}:${mm}:${pad(d.getSeconds())}`;
+      if (fmt === 'YYYY-MM-DD') return `${y}-${m}-${day}`;
       return `${y}/${m}/${day}`;
     },
   };
@@ -183,6 +185,18 @@ describe('DateFieldComponent lifecycle & change (Wave 5B-1 D7 / T3_ts_dui-S13-10
     expect(comp._changeDetectorRef.markForCheck).toHaveBeenCalledTimes(2);
   });
 
+  it('选一次日期 valueChanges 只发一次', () => {
+    const { comp, control, picker } = createDateFieldHarness('date', true);
+    comp.ngAfterContentInit();
+    const seen: unknown[] = [];
+    control.valueChanges.subscribe((v) => seen.push(v));
+    const dt = new Date(2026, 4, 10);
+    comp.change(dt); // 模板绑定
+    picker.selectedChanged.emit(dt);
+    expect(seen).toEqual([dt]);
+    expect(comp._onTouched).toHaveBeenCalled();
+  });
+
   it('formats datetime and time via DateAdapter without truncating time, and handles null/invalid safely', () => {
     const dt = new Date(2026, 4, 10, 14, 35, 0);
     const changeSpy = jasmine.createSpy('change');
@@ -191,14 +205,22 @@ describe('DateFieldComponent lifecycle & change (Wave 5B-1 D7 / T3_ts_dui-S13-10
     datetimeCase.comp.field['change'] = changeSpy;
     datetimeCase.comp.change(dt);
     expect(datetimeCase.comp.field['inputValue']).toBe('2026/05/10 14:35');
-    expect(changeSpy).toHaveBeenCalledWith(datetimeCase.comp.field, '2026/05/10 14:35');
+    expect(changeSpy).toHaveBeenCalledWith(datetimeCase.comp.field, '2026-05-10 14:35:00');
 
     changeSpy.calls.reset();
     const timeCase = createDateFieldHarness('time', true);
     timeCase.comp.field['change'] = changeSpy;
     timeCase.comp.change(dt);
     expect(timeCase.comp.field['inputValue']).toBe('14:35');
-    expect(changeSpy).toHaveBeenCalledWith(timeCase.comp.field, '14:35');
+    expect(changeSpy).toHaveBeenCalledWith(timeCase.comp.field, '2026-05-10 14:35:00');
+
+    // 纯日期：显示格式是 YYYY/MM/DD，回调仍是 YYYY-MM-DD
+    changeSpy.calls.reset();
+    const dateCase = createDateFieldHarness('date', true);
+    dateCase.comp.field['change'] = changeSpy;
+    dateCase.comp.change(dt);
+    expect(dateCase.comp.field['inputValue']).toBe('2026/05/10');
+    expect(changeSpy).toHaveBeenCalledWith(dateCase.comp.field, '2026-05-10');
 
     // Negative: null / invalid values do not crash or fire field.change
     changeSpy.calls.reset();

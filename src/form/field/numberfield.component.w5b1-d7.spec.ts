@@ -218,6 +218,14 @@ describe('NumberFieldComponent unit conversion (Wave 5B-1 D7 / T3_ts_dui-S14-05)
     expect(comp.inputControl.value).toBe(350);
     expect(comp.field.inputValue).toBe(350);
 
+    // 平台回填用 emitEvent: false，输入框同样要刷新；字符串数值照常显示、不改写模型
+    modelControl.patchValue(1.25, { emitEvent: false });
+    expect(comp.inputControl.value).toBe(125);
+    modelControl.disable({ emitEvent: false });
+    expect(comp.inputControl.disabled).toBe(true);
+    modelControl.enable({ emitEvent: false });
+    expect(comp.inputControl.disabled).toBe(false);
+
     // Clearing input writes null to native model
     comp.inputControl.setValue(null);
     expect(modelControl.value).toBeNull();

@@ -190,7 +190,7 @@ describe('ColorPickerField (Wave 5B-1 D7 / T3_ts_dui-S13-11)', () => {
     expect(comp._portal?.component).toBe(CompactComponent);
   });
 
-  it('_selectAndClose updates value, emits change, and closes popup', () => {
+  it('取色过程中（拖动会连续触发 _selectAndClose）浮层保持打开，值随之更新', () => {
     const changeSpy = jasmine.createSpy('change');
     const { comp, control, popupRef } = createColorPickerHarness({ change: changeSpy });
     comp.open();
@@ -202,7 +202,11 @@ describe('ColorPickerField (Wave 5B-1 D7 / T3_ts_dui-S13-11)', () => {
     expect(comp.field['inputValue']).toBe('#ff5500');
     expect(changeSpy).toHaveBeenCalledTimes(1);
     expect(changeSpy).toHaveBeenCalledWith(comp.field, '#ff5500');
+    comp._selectAndClose('#ff6600');
+    expect(control.value).toBe('#ff6600');
+    expect(comp.opened).toBe(true);
+    expect(popupRef.detach).not.toHaveBeenCalled();
+    comp.close();
     expect(comp.opened).toBe(false);
-    expect(popupRef.detach).toHaveBeenCalledTimes(1);
   });
 });

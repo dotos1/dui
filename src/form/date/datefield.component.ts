@@ -399,9 +399,8 @@ export class DateFieldComponent<D> extends MatField implements AfterContentInit,
     this._watchStateChanges();
     if (this.datetimepicker) {
       this._datepickerSubscription.unsubscribe();
-      this._datepickerSubscription = this.datetimepicker.selectedChanged.subscribe((selected: D) => {
-        this.value = selected;
-        this._cvaOnChange(selected);
+      // 取值由模板上的 (selectedChanged)=change($event) 写入；这里再写一次会让 valueChanges 多发一遍，联动请求翻倍
+      this._datepickerSubscription = this.datetimepicker.selectedChanged.subscribe(() => {
         this._onTouched();
         this.dateInput.emit(new MatDatetimepickerInputEvent(this));
         this.dateChange.emit(new MatDatetimepickerInputEvent(this));
@@ -441,7 +440,10 @@ export class DateFieldComponent<D> extends MatField implements AfterContentInit,
     this.field.inputValue = formatted;
     this.value = validDate;
     if (this.field.change && validDate) {
-      this.field.change(this.field, formatted);
+      // 回调参数是给程序用的固定格式，不能用显示格式（现场可配成 L、DD/MM/YYYY）；带时间的类型补上时间部分
+      const type: string = this.datetimepicker?.type || this.field.type || this.type;
+      const hasTime = type === 'datetime' || type === 'time';
+      this.field.change(this.field, this._dateAdapter.format(validDate, hasTime ? 'YYYY-MM-DD HH:mm:ss' : 'YYYY-MM-DD'));
     }
   }
 

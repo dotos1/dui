@@ -60,7 +60,8 @@ export class FormAttributes implements OnChanges, DoCheck, OnDestroy {
    * @zh 属性 `uiAttributes`（类型：`string[]`），用于存储或配置界面属性列表。
    */
   private uiAttributes = [
-    ...FORM_VALIDATORS,
+    // maxLength 不写成 DOM 属性：浏览器会把粘贴的超长内容悄悄截断，用户看不到「超过 N 个字符」的提示，存下去就丢字
+    ...FORM_VALIDATORS.filter((name) => name !== 'maxLength'),
     'tabindex',
     'placeholder',
     'readonly',
