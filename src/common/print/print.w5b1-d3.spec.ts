@@ -148,5 +148,21 @@ describe('PrintDirective & PrintService (W5B1-D3 / T3_ts_dui-S07-01 & S07-02)', 
       expect(parsed.head.querySelector('style')?.textContent).toBe('body { margin: 0; }');
       expect(parsed.body.querySelector('iframe')?.getAttribute('src')).toBe('/report/123');
     });
+
+    it('字符串打印内容保留样式、表格、图片、二维码、内联 svg', () => {
+      const service = new PrintService();
+      const png = 'data:image/png;base64,iVBORw0KGgo=';
+      service.printHTML = '<style>.t td{border:1px solid #000}</style>'
+        + '<table class="t" style="width:100%"><tbody><tr><td colspan="2">合计</td></tr></tbody></table>'
+        + `<img class="qr" src="${png}" width="80"><img class="logo" src="/api/logo?id=1">`
+        + '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"><rect width="4" height="4" fill="#000"/></svg>';
+      const body = new DOMParser().parseFromString(service['getBody'](), 'text/html').body;
+      expect(body.querySelector('style')?.textContent).toContain('border:1px solid #000');
+      expect(body.querySelector('table')?.getAttribute('style')).toBe('width:100%');
+      expect(body.querySelector('td')?.getAttribute('colspan')).toBe('2');
+      expect(body.querySelector('img.qr')?.getAttribute('src')).toBe(png);
+      expect(body.querySelector('img.logo')?.getAttribute('src')).toBe('/api/logo?id=1');
+      expect(body.querySelector('svg rect')?.getAttribute('fill')).toBe('#000');
+    });
   });
 });

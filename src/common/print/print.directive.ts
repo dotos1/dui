@@ -4,7 +4,7 @@
  */
 
 import { Directive, HostListener, Input } from '@angular/core';
-import { escapeHtml, escapeStyleContent, sanitizeStylesheetUrl } from './print-sanitize.w5b1-d3';
+import { escapeHtml, escapeStyleContent, sanitizeStylesheetUrl } from './print-sanitize';
 /**
  * Attach to a clickable element to print the contents of another element (identified by
  * `printSectionId`) in a new popup window, optionally with custom styles/stylesheets.

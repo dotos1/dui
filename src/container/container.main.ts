@@ -123,7 +123,15 @@ export class Container extends ComponentBase {
    */
   protected addConfiguredItems(): void {
     const raw: unknown = this.items;
-    if (!raw || raw instanceof MixedCollection) {
+    if (!raw) {
+      return;
+    }
+    if (raw instanceof MixedCollection) {
+      // 重新 init 时调用方会先清空视图容器：视图已没有而集合还留着旧子项，后面再 add 会按错误的位置插入，所以一并清掉；
+      // 视图还在（卡片重新 init 不清容器）就保留已有子项
+      if (this.viewContainer && this.viewContainer.length === 0) {
+        delete this.items;
+      }
       return;
     }
     delete this.items;

@@ -1,6 +1,6 @@
 /**
- * @fileoverview Module `src/common/print/print-sanitize.w5b1-d3.ts` providing shared print HTML/CSS/URL sanitization helpers.
- * @zh 模块文件 `src/common/print/print-sanitize.w5b1-d3.ts`，提供打印模块共用的 HTML、CSS 与样式表 URL 净化辅助函数。
+ * @fileoverview Module `src/common/print/print-sanitize.ts` providing shared print HTML/CSS/URL sanitization helpers.
+ * @zh 模块文件 `src/common/print/print-sanitize.ts`，提供打印模块共用的 HTML、CSS 与样式表 URL 净化辅助函数。
  */
 
 import { isScriptUrl } from '@dotos1/dui/base';

@@ -42,6 +42,28 @@ describe('Container (W5B1-D3 / T3_ts_dui-S08-07)', () => {
     expect(container.items.get('c1')).toBe(child);
   });
 
+  it('重新 init 清空视图容器后，旧子项集合一并清掉，再 add 从第 0 个位置开始', () => {
+    const container = new TestContainer(null, fakeDetectRef());
+    const views: ViewRef[] = [];
+    const vc = jasmine.createSpyObj<ViewContainerRef>('ViewContainerRef', ['insert']);
+    Object.defineProperty(vc, 'length', { get: () => views.length });
+    vc.insert.and.callFake((v: ViewRef, idx?: number) => {
+      expect(idx).toBeLessThanOrEqual(views.length);
+      views.splice(idx ?? views.length, 0, v);
+      return v;
+    });
+    container.viewContainer = vc;
+    container.add(makeChild('old'));
+    container.invokeAddConfiguredItems();
+    expect(container.items.getCount()).toBe(1);
+
+    views.length = 0;
+    container.invokeAddConfiguredItems();
+    expect(container.items).toBeUndefined();
+    container.add(makeChild('new'));
+    expect(container.items.items.map((item) => item.id)).toEqual(['new']);
+  });
+
   it('remove and doRemove handle uninitialized items and missing components without throwing', () => {
     const uninitContainer = new TestContainer(null, fakeDetectRef());
     expect(uninitContainer.items).toBeUndefined();

@@ -6,7 +6,7 @@
 import { Input, Output, EventEmitter, Injectable } from '@angular/core';
 import { sanitizeHtmlString } from '@dotos1/dui/base';
 import { t as i18nT } from '@dotos1/dui/translator';
-import { escapeHtml, escapeStyleContent, sanitizeStylesheetUrl } from './print-sanitize.w5b1-d3';
+import { escapeHtml, escapeStyleContent, sanitizeStylesheetUrl } from './print-sanitize';
 
 /**
  * Prints arbitrary HTML content (a string or element) via a hidden iframe or a popup window,
