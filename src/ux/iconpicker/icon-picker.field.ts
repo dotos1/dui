@@ -10,7 +10,7 @@ import { coerceBooleanProperty } from '@angular/cdk/coercion';
 import { Overlay } from '@angular/cdk/overlay';
 import { ComponentPortal } from '@angular/cdk/portal';
 import { DOCUMENT } from '@angular/common';
-import { ChangeDetectorRef, Component, ElementRef, Inject, NgZone, OnDestroy, OnInit, Optional, Renderer2, ViewChild,
+import { AfterViewInit, ChangeDetectorRef, Component, ElementRef, Inject, NgZone, OnDestroy, OnInit, Optional, Renderer2, ViewChild,
    ViewContainerRef, ViewEncapsulation, forwardRef, ChangeDetectionStrategy } from '@angular/core';
 import { AbstractControl, ControlValueAccessor, FormControl, NG_VALIDATORS, NG_VALUE_ACCESSOR, ValidationErrors, Validator } from '@angular/forms';
 
@@ -87,7 +87,7 @@ function hasUnregisterOnChange(control: unknown): control is UnregisterableFormC
 })
 
 
-export class IconPickerField extends AbstractTrigger implements OnInit, OnDestroy, ControlValueAccessor, Validator {
+export class IconPickerField extends AbstractTrigger implements OnInit, AfterViewInit, OnDestroy, ControlValueAccessor, Validator {
 
   /**
    * Template/content query reference `_mapInput` (`MatInput`) targeting map input.
@@ -135,6 +135,12 @@ export class IconPickerField extends AbstractTrigger implements OnInit, OnDestro
    * @zh 属性 `label`（类型：`string`），用于存储或配置标签（默认值：`''`）。
    */
   label = '';
+
+  /**
+   * Property `_isDestroyed` (`boolean`) tracking whether this component instance has been destroyed (default: `false`).
+   * @zh 属性 `_isDestroyed`（类型：`boolean`），标记当前组件实例是否已销毁（默认值：`false`）。
+   */
+  private _isDestroyed = false;
 
   /**
    * Property `_cvaDisabled` (`boolean`) storing disabled state pushed via `ControlValueAccessor.setDisabledState`.
@@ -195,7 +201,10 @@ export class IconPickerField extends AbstractTrigger implements OnInit, OnDestro
       return this._field.formControl;
     }
     if (!this._fallbackFormControl) {
-      this._fallbackFormControl = new FormControl<string | null>(this._icon);
+      this._fallbackFormControl = new FormControl<string | null>({
+        value: this._icon,
+        disabled: !!this._cvaDisabled,
+      });
     }
     return this._fallbackFormControl;
   }
@@ -346,10 +355,25 @@ export class IconPickerField extends AbstractTrigger implements OnInit, OnDestro
   }
 
   /**
+   * Angular lifecycle hook invoked once after the component's view and child views are initialized.
+   * @zh Angular 生命周期钩子：仅在具备有效 `field.option._markForCheck` 时委派父类执行视图后置同步，避免独立表单绑定下 0ms 宏任务抛出空指针异常。
+   */
+  override ngAfterViewInit(): void {
+    if (this._isDestroyed) {
+      return;
+    }
+    const opt: { _markForCheck?: (field: unknown) => void } | undefined = this.option;
+    if (this._field && opt && typeof opt._markForCheck === 'function') {
+      super.ngAfterViewInit();
+    }
+  }
+
+  /**
    * Angular lifecycle hook invoked before component destruction to release formControl listener and inherited resources.
    * @zh Angular 生命周期钩子：在组件销毁前解绑外部 `formControl` 回调并释放父类资源。
    */
   override ngOnDestroy(): void {
+    this._isDestroyed = true;
     this.unbindFormControl();
     super.ngOnDestroy();
   }

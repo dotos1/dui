@@ -66,15 +66,17 @@ export class NamedOutletDirective implements OnInit,OnDestroy {
    * @zh Angular 生命周期钩子：在组件、指令或服务销毁前调用，用于释放订阅与清理资源。
    */
   ngOnDestroy(): void {
-    const registeredOutlet = this.name ? this.route.getActiveRouterOutletByName(this.name) : undefined;
-    if (this.name) {
-      this.route.clearRouterOutlet(this.name);
+    if (!this.outlet) {
+      return;
     }
-    // clearRouterOutlet 已对已登记实例执行 deactivate() 与 ngOnDestroy()，避免重复销毁；仅在未登记或独立实例时兜底销毁
-    if (this.outlet && this.outlet !== registeredOutlet) {
+    const registeredOutlet = this.name ? this.route.getActiveRouterOutletByName(this.name) : undefined;
+    if (registeredOutlet === this.outlet) {
+      this.route.clearRouterOutlet(this.name);
+    } else if (!registeredOutlet) {
       this.outlet.deactivate();
       this.outlet.ngOnDestroy();
     }
+    // 若 registeredOutlet 已被新同名指令替换，旧实例已在 createRouterOutlet 中被销毁，不误删新实例亦不二次销毁旧实例
     this.outlet = undefined;
   }
 }

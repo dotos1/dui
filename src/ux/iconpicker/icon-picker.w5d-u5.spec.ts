@@ -81,6 +81,14 @@ class ReactiveHostComponent {
 }
 
 @Component({
+  template: `<icon-picker-field [formControl]="control"></icon-picker-field>`,
+  standalone: false,
+})
+class DisabledReactiveHostComponent {
+  control = new FormControl({ value: 'FONT:home', disabled: true });
+}
+
+@Component({
   template: `<icon-picker-field [(ngModel)]="iconValue"></icon-picker-field>`,
   standalone: false,
 })
@@ -174,7 +182,7 @@ describe('IconPickerComponent & IconPickerField (W5D-U5 / S20-08, S20-10, S20-11
   });
 
   describe('S20-10: ControlValueAccessor and Validator contract on IconPickerField', () => {
-    it('positive: supports standalone [formControl] binding via TestBed without TypeError', () => {
+    it('positive: supports standalone [formControl] binding via TestBed without TypeError or 0ms macrotask crash', async () => {
       TestBed.configureTestingModule({
         imports: [IconPickerModule, ReactiveFormsModule],
         declarations: [ReactiveHostComponent],
@@ -188,6 +196,9 @@ describe('IconPickerComponent & IconPickerField (W5D-U5 / S20-08, S20-10, S20-11
 
       const fixture = TestBed.createComponent(ReactiveHostComponent);
       expect(() => fixture.detectChanges()).not.toThrow();
+
+      // 等待宏任务队列刷新，验证 MatField.ngAfterViewInit 的 0ms setTimeout 不会因缺少 field.option 抛错
+      await new Promise<void>((resolve) => setTimeout(resolve, 0));
 
       const debugEl = fixture.debugElement.children[0];
       const fieldInstance = debugEl.componentInstance as IconPickerField;
@@ -211,7 +222,31 @@ describe('IconPickerComponent & IconPickerField (W5D-U5 / S20-08, S20-10, S20-11
       fixture.destroy();
     });
 
-    it('positive: supports [(ngModel)] two-way binding without crashing', async () => {
+    it('positive: synchronizes initial disabled state from FormControl to fallback formControl on first render', async () => {
+      TestBed.configureTestingModule({
+        imports: [IconPickerModule, ReactiveFormsModule],
+        declarations: [DisabledReactiveHostComponent],
+        providers: [
+          { provide: TranslateService, useValue: createMockTranslate() },
+          { provide: TranslationService, useValue: { loadTranslations: () => undefined, addTranslationFolder: () => undefined } },
+          { provide: DialogService, useValue: {} },
+          { provide: FontLoaderService, useValue: { loadFonts: () => Promise.resolve() } },
+        ],
+      });
+
+      const fixture = TestBed.createComponent(DisabledReactiveHostComponent);
+      expect(() => fixture.detectChanges()).not.toThrow();
+      await new Promise<void>((resolve) => setTimeout(resolve, 0));
+
+      const fieldInstance = fixture.debugElement.children[0].componentInstance as IconPickerField;
+      expect(fieldInstance.disabled).toBe(true);
+      expect(fieldInstance.formControl.disabled).toBe(true);
+      expect(fieldInstance.value).toBe('home');
+
+      fixture.destroy();
+    });
+
+    it('positive: supports [(ngModel)] two-way binding without crashing or 0ms macrotask errors', async () => {
       TestBed.configureTestingModule({
         imports: [IconPickerModule, FormsModule],
         declarations: [NgModelHostComponent],
@@ -226,6 +261,7 @@ describe('IconPickerComponent & IconPickerField (W5D-U5 / S20-08, S20-10, S20-11
       const fixture = TestBed.createComponent(NgModelHostComponent);
       expect(() => fixture.detectChanges()).not.toThrow();
       await fixture.whenStable();
+      await new Promise<void>((resolve) => setTimeout(resolve, 0));
 
       const fieldInstance = fixture.debugElement.children[0].componentInstance as IconPickerField;
       expect(fieldInstance.value).toBe('settings');

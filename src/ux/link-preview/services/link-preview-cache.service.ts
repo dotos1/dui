@@ -228,6 +228,25 @@ export class LinkPreviewCacheService {
    }
 
    /**
+    * Determines whether a storage exception represents a quota exceeded condition.
+    * @zh 判断存储异常是否属于配额溢出（区分于隐私模式 `SecurityError` 等其他存储异常）。
+    * @param err - err parameter (`unknown`) / 异常对象参数（`unknown`）
+    * @returns Result of type `boolean` / 类型为 `boolean` 的返回值
+    */
+   private isQuotaExceededError(err: unknown): boolean {
+      if (!err || typeof err !== 'object') {
+         return false;
+      }
+      const storageErr = err as { name?: unknown; code?: unknown };
+      return (
+         storageErr.name === 'QuotaExceededError' ||
+         storageErr.name === 'NS_ERROR_DOM_QUOTA_REACHED' ||
+         storageErr.code === 22 ||
+         storageErr.code === 1014
+      );
+   }
+
+   /**
     * Save whole cache to localStorage
     * @zh 执行 `saveCache`，用于保存缓存。
     */
@@ -235,8 +254,8 @@ export class LinkPreviewCacheService {
       try {
          localStorage.setItem(this.localStorageKey, JSON.stringify(this.serializeCache()));
       } catch (e) {
-         // 存储配额溢出时淘汰最旧一半条目后重试一次，避免缓存整体无法落盘
-         if (this.cache.size > 1) {
+         // 仅在配额溢出时淘汰最旧一半条目并重试一次；隐私模式 SecurityError 等错误仅告警并保留内存缓存
+         if (this.isQuotaExceededError(e) && this.cache.size > 1) {
             const dropCount = Math.ceil(this.cache.size / 2);
             for (let i = 0; i < dropCount; i++) {
                const oldestKey: string | undefined = this.cache.keys().next().value;

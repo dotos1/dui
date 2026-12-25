@@ -138,4 +138,47 @@ describe('RouteService & NamedOutletDirective (W5D-U5 / S22-03)', () => {
     service.clearRouterOutlet('win-dup');
     expect(() => service.clearRouterOutlet('')).not.toThrow();
   });
+
+  it('negative: destroying an older NamedOutletDirective after a newer same-name directive mounts preserves the active outlet and avoids double destroy', () => {
+    const routerStub = {
+      events: new Subject<unknown>(),
+    } as Partial<Router> as Router;
+    const routeService = new RouteService(routerStub);
+    const parentContexts = createParentContexts();
+    const fakeVcr1 = { injector: Injector.NULL, length: 0 } as Partial<ViewContainerRef> as ViewContainerRef;
+    const fakeCdr1 = { markForCheck: jasmine.createSpy('markForCheck1') } as Partial<ChangeDetectorRef> as ChangeDetectorRef;
+    const fakeVcr2 = { injector: Injector.NULL, length: 0 } as Partial<ViewContainerRef> as ViewContainerRef;
+    const fakeCdr2 = { markForCheck: jasmine.createSpy('markForCheck2') } as Partial<ChangeDetectorRef> as ChangeDetectorRef;
+
+    const oldDirective = new NamedOutletDirective(parentContexts, fakeVcr1, fakeCdr1, routerStub, routeService);
+    oldDirective.name = 'win-replace';
+    oldDirective.ngOnInit();
+    const oldOutlet = oldDirective.outlet;
+    const oldDestroySpy = spyOn(oldOutlet, 'ngOnDestroy').and.callThrough();
+
+    // New directive with the same name mounts before old directive destroys
+    const newDirective = new NamedOutletDirective(parentContexts, fakeVcr2, fakeCdr2, routerStub, routeService);
+    newDirective.name = 'win-replace';
+    newDirective.ngOnInit();
+    const newOutlet = newDirective.outlet;
+    const newDestroySpy = spyOn(newOutlet, 'ngOnDestroy').and.callThrough();
+
+    // createRouterOutlet already destroyed the superseded old outlet once
+    expect(oldDestroySpy).toHaveBeenCalledTimes(1);
+    expect(routeService.getActiveRouterOutletByName('win-replace')).toBe(newOutlet);
+    expect(parentContexts.getContext('win-replace')?.outlet).toBe(newOutlet);
+
+    // Destroying the old directive must NOT clear the active new outlet or destroy oldOutlet a second time
+    oldDirective.ngOnDestroy();
+    expect(oldDestroySpy).toHaveBeenCalledTimes(1);
+    expect(newDestroySpy).not.toHaveBeenCalled();
+    expect(routeService.getActiveRouterOutletByName('win-replace')).toBe(newOutlet);
+    expect(parentContexts.getContext('win-replace')?.outlet).toBe(newOutlet);
+
+    // Destroying the active new directive cleans it up once
+    newDirective.ngOnDestroy();
+    expect(newDestroySpy).toHaveBeenCalledTimes(1);
+    expect(routeService.getActiveRouterOutletByName('win-replace')).toBeUndefined();
+    expect(parentContexts.getContext('win-replace')?.outlet).toBeNull();
+  });
 });

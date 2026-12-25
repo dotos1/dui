@@ -135,4 +135,28 @@ describe('LinkPreviewCacheService (W5D-U5 / S20-16)', () => {
 
     setItemSpy.and.callThrough();
   });
+
+  it('negative: SecurityError in private mode warns without evicting in-memory cache entries', () => {
+    const warnSpy = spyOn(console, 'warn').and.stub();
+    const svc = new LinkPreviewCacheService();
+    const now = Date.now();
+    svc.updateCacheItem('k1', { 'og:title': '1', timestampMs: now });
+    svc.updateCacheItem('k2', { 'og:title': '2', timestampMs: now });
+    svc.updateCacheItem('k3', { 'og:title': '3', timestampMs: now });
+
+    const setItemSpy = spyOn(Storage.prototype, 'setItem').and.callFake(() => {
+      throw new DOMException('Access is denied for this document', 'SecurityError');
+    });
+
+    expect(() => svc.updateCacheItem('k4', { 'og:title': '4', timestampMs: now })).not.toThrow();
+    expect(setItemSpy).toHaveBeenCalledTimes(1);
+    expect(warnSpy).toHaveBeenCalledTimes(1);
+    expect(svc.size).toBe(4);
+    expect(svc.getCacheItem('k1')).toBeDefined();
+    expect(svc.getCacheItem('k2')).toBeDefined();
+    expect(svc.getCacheItem('k3')).toBeDefined();
+    expect(svc.getCacheItem('k4')).toBeDefined();
+
+    setItemSpy.and.callThrough();
+  });
 });
