@@ -6,7 +6,7 @@
 import { Component, Input, Output, EventEmitter, OnInit, AfterViewInit, OnDestroy, ViewChild, ElementRef, forwardRef, NgZone, ChangeDetectionStrategy } from '@angular/core';
 import { NG_VALUE_ACCESSOR, ControlValueAccessor } from '@angular/forms';
 import { Observable, Subject } from 'rxjs';
-import { DEFAULT_MONACO_VS_PATH, ensureMonacoAmdLoader } from './monaco-amd-loader';
+import { DEFAULT_MONACO_VS_PATH, ensureMonacoAmdLoader, resetFailedMonacoModules } from './monaco-amd-loader';
 
 /**
  * Constant/variable `noop` defining noop in `src/ux/code-editor`.
@@ -104,10 +104,15 @@ export class ExtCodeEditorComponent implements OnInit, AfterViewInit, OnDestroy,
    */
   private _componentInitialized: boolean = false;
   /**
-   * Property `_fromEditor` (`boolean`) storing from editor (default: `false`).
-   * @zh 属性 `_fromEditor`（类型：`boolean`），用于存储或配置从编辑器（默认值：`false`）。
+   * Property `_suppressEditorChange` (`boolean`) suppressing model-change echoes during programmatic writes (default: `false`).
+   * @zh 属性 `_suppressEditorChange`（类型：`boolean`），用于在程序写入编辑器值时抑制变更回环（默认值：`false`）。
    */
-  private _fromEditor: boolean = false;
+  private _suppressEditorChange: boolean = false;
+  /**
+   * Property `_editorDisposables` (`{ dispose: () => void; }[]`) storing active editor listener disposables (default: `[]`).
+   * @zh 属性 `_editorDisposables`（类型：`{ dispose: () => void; }[]`），用于存储当前编辑器实例的事件监听器释放句柄（默认值：`[]`）。
+   */
+  private _editorDisposables: Array<{ dispose: () => void }> = [];
   /**
    * Property `_automaticLayout` (`boolean`) storing automatic layout (default: `false`).
    * @zh 属性 `_automaticLayout`（类型：`boolean`），用于存储或配置automatic布局（默认值：`false`）。
@@ -172,10 +177,10 @@ export class ExtCodeEditorComponent implements OnInit, AfterViewInit, OnDestroy,
    */
   propagateChange = (_) => {};
   /**
-   * Property `onTouched` (`() => () => void`) storing on touched (default: `() => noop`).
-   * @zh 属性 `onTouched`（类型：`() => () => void`），用于存储或配置当是否已触碰（默认值：`() => noop`）。
+   * Property `onTouched` (`() => void`) storing on touched (default: `noop`).
+   * @zh 属性 `onTouched`（类型：`() => void`），用于存储或配置当是否已触碰（默认值：`noop`）。
    */
-  onTouched = () => noop;
+  onTouched: () => void = noop;
 
   /**
    * Set if using Electron mode when object is created
@@ -199,21 +204,8 @@ export class ExtCodeEditorComponent implements OnInit, AfterViewInit, OnDestroy,
   @Input() vsPath: string = DEFAULT_MONACO_VS_PATH;
 
   @Input('value')
-  set value(value: string) {
-    this._value = value;
-    if (this._componentInitialized) {
-        if (this._editor) {
-            // don't want to keep sending content if event came from the editor, infinite loop
-            if (!this._fromEditor) {
-                this._editor.setValue(value);
-            }
-            this.onEditorValueChange.emit(undefined);
-            this.propagateChange(this._value);
-            this.onChange.emit(undefined);
-            this._fromEditor = false;
-            this.zone.run(() => this._value = value);
-        }
-    }
+  set value(value: string | null | undefined) {
+    this._applyExternalValue(value);
   }
 
   /**
@@ -225,12 +217,32 @@ export class ExtCodeEditorComponent implements OnInit, AfterViewInit, OnDestroy,
   }
 
   /**
+   * Applies an external programmatic value to the editor without firing CVA onChange callbacks.
+   * @zh 将外部程序传入的值静默写入编辑器，避免触发 CVA 变更回调与重入循环。
+   * @param value - value parameter (`string`) / 值参数（`string`）
+   */
+  private _applyExternalValue(value: string | null | undefined): void {
+    const normalized: string = value ?? '';
+    this._value = normalized;
+    if (this._editor) {
+      this._suppressEditorChange = true;
+      try {
+        if (this._editor.getValue() !== normalized) {
+          this._editor.setValue(normalized);
+        }
+      } finally {
+        this._suppressEditorChange = false;
+      }
+    }
+  }
+
+  /**
    * Implemented as part of ControlValueAccessor.
 
    * @zh 将 Angular 表单模型中的新值写入视图（`ControlValueAccessor` 接口实现）。
    */
-  writeValue(value): void {
-    this.value = value;
+  writeValue(value: string | null | undefined): void {
+    this._applyExternalValue(value);
   }
   /**
    * Registers a callback function invoked when the control value changes in the UI (`ControlValueAccessor`).
@@ -296,20 +308,10 @@ export class ExtCodeEditorComponent implements OnInit, AfterViewInit, OnDestroy,
   set language(language: string) {
     this._language = language;
     if (this._componentInitialized && this._editor) {
-            let currentValue: string = this._editor.getValue();
-            this._editor.dispose();
-            let myDiv: HTMLDivElement = this._editorContainer.nativeElement;
-            this._editor = monaco.editor.create(myDiv, Object.assign({
-                value: currentValue,
-                language: language,
-                theme: this._theme,
-            }, this.editorOptions));
-            this._editor.getModel().onDidChangeContent( () => {
-                this._fromEditor = true;
-                this.writeValue(this._editor.getValue());
-            });
-            this.onEditorConfigurationChanged.emit(undefined);
-            this.onEditorLanguageChanged.emit(undefined);
+      const currentValue: string = this._editor.getValue();
+      this._recreateEditor(currentValue);
+      this.onEditorConfigurationChanged.emit(undefined);
+      this.onEditorLanguageChanged.emit(undefined);
     }
   }
   /**
@@ -328,7 +330,7 @@ export class ExtCodeEditorComponent implements OnInit, AfterViewInit, OnDestroy,
    */
   registerLanguage(language): void {
     if (this._componentInitialized && this._editor && language) {
-        this._editor.dispose();
+        const currentValue: string = this._editor.getValue();
 
         const completionItems = (language.completionItemProvider || []).map((provider: { kind? }) => {
             let resolvedKind = provider.kind;
@@ -339,25 +341,34 @@ export class ExtCodeEditorComponent implements OnInit, AfterViewInit, OnDestroy,
             return { ...provider, kind: resolvedKind };
         });
 
-        const monarchTokens = (language.monarchTokensProvider || []).map((tokenRule) => {
+        const monarchTokens: unknown[] = [];
+        for (const tokenRule of (language.monarchTokensProvider || [])) {
             if (!Array.isArray(tokenRule)) {
-                return tokenRule;
+                monarchTokens.push(tokenRule);
+                continue;
             }
             const copy = tokenRule.slice();
             if (typeof copy[0] === 'string') {
                 const match = /^\/(.*)\/([gimsuy]*)$/.exec(copy[0]);
-                copy[0] = match ? new RegExp(match[1], match[2]) : new RegExp(copy[0]);
+                try {
+                    copy[0] = match ? new RegExp(match[1], match[2]) : new RegExp(copy[0]);
+                } catch {
+                    continue;
+                }
             }
-            return copy;
-        });
+            monarchTokens.push(copy);
+        }
 
         monaco.languages.register({ id: language.id });
 
-        monaco.languages.setMonarchTokensProvider(language.id, {
+        const tokensDisposable = monaco.languages.setMonarchTokensProvider(language.id, {
             tokenizer: {
                 root: monarchTokens,
             },
         });
+        if (tokensDisposable && typeof tokensDisposable.dispose === 'function') {
+            this._registeredDisposables.push(tokensDisposable);
+        }
 
         // Define a new theme that constains only rules that match this language
         if (language.customTheme) {
@@ -370,7 +381,7 @@ export class ExtCodeEditorComponent implements OnInit, AfterViewInit, OnDestroy,
                 return completionItems;
             },
         });
-        if (disposable) {
+        if (disposable && typeof disposable.dispose === 'function') {
             this._registeredDisposables.push(disposable);
         }
 
@@ -380,6 +391,12 @@ export class ExtCodeEditorComponent implements OnInit, AfterViewInit, OnDestroy,
             css.textContent = language.monarchTokensProviderCSS;
             document.body.appendChild(css);
             this._registeredStyles.push(css);
+        }
+
+        if (this._editorContainer?.nativeElement) {
+            this._recreateEditor(currentValue);
+        } else if (language.customTheme && typeof this._editor.updateOptions === 'function') {
+            this._editor.updateOptions({ theme: this._theme });
         }
         this.onEditorConfigurationChanged.emit(undefined);
     }
@@ -395,20 +412,10 @@ export class ExtCodeEditorComponent implements OnInit, AfterViewInit, OnDestroy,
   set editorStyle(editorStyle: string) {
     this._editorStyle = editorStyle;
     if (this._componentInitialized && this._editor) {
-        let containerDiv: HTMLDivElement = this._editorContainer.nativeElement;
-        containerDiv.setAttribute('style', editorStyle);
-        let currentValue: string = this._editor.getValue();
-        this._editor.dispose();
-        let myDiv: HTMLDivElement = this._editorContainer.nativeElement;
-        this._editor = monaco.editor.create(myDiv, Object.assign({
-            value: currentValue,
-            language: this._language,
-            theme: this._theme,
-        }, this.editorOptions));
-        this._editor.getModel().onDidChangeContent( () => {
-            this._fromEditor = true;
-            this.writeValue(this._editor.getValue());
-        });
+      let containerDiv: HTMLDivElement = this._editorContainer.nativeElement;
+      containerDiv.setAttribute('style', editorStyle);
+      const currentValue: string = this._editor.getValue();
+      this._recreateEditor(currentValue);
     }
   }
   /**
@@ -508,27 +515,44 @@ export class ExtCodeEditorComponent implements OnInit, AfterViewInit, OnDestroy,
    * @zh Angular 生命周期钩子：在组件视图及其子视图初始化完成后调用一次。
    */
   ngAfterViewInit(): void {
-    if (loadedMonaco) {
+    if (loadedMonaco && loadPromise) {
         // Wait until monaco editor is available
         this.waitForMonaco().then(() => {
             this.initMonaco();
+        }, () => {
+            // Failure state is reset and logged by the active load promise
         });
     } else {
         loadedMonaco = true;
-        loadPromise = new Promise<void>((resolve) => {
+        loadPromise = new Promise<void>((resolve, reject) => {
+            // 失败要复位，否则后来的编辑器永远等在一个不会完成的任务上
+            const failLoad = (err: unknown): void => {
+                loadedMonaco = false;
+                console.error(err);
+                reject(err);
+            };
+            const finishLoad = (): void => {
+                try {
+                    this.initMonaco();
+                    resolve();
+                } catch (err: unknown) {
+                    failLoad(err);
+                }
+            };
             if (typeof((<{ monaco? }><unknown>window).monaco) === 'object') {
-                this.initMonaco();
-                resolve();
+                finishLoad();
                 return;
             }
             // 与 duix 的 Monaco 组件共用一个加载器（见 monaco-amd-loader.ts）：不重复注入 loader.js，也不改别人已配好的路径
             ensureMonacoAmdLoader(this.vsPath).then((req) => {
-                req(['vs/editor/editor.main'], () => {
-                    this.initMonaco();
-                    resolve();
+                req(['vs/editor/editor.main'], finishLoad, (err: unknown) => {
+                    resetFailedMonacoModules(req);
+                    failLoad(err);
                 });
-            }, (e: unknown) => console.error(e));
+            }).catch(failLoad);
         });
+        // Prevent unhandled rejection noise when no external caller awaits waitForMonaco()
+        loadPromise.catch(() => undefined);
     }
   }
 
@@ -539,6 +563,72 @@ export class ExtCodeEditorComponent implements OnInit, AfterViewInit, OnDestroy,
    */
   waitForMonaco(): Promise<void> {
     return loadPromise;
+  }
+
+  /**
+   * Disposes active editor listener handles and the current Monaco editor instance.
+   * @zh 释放当前 Monaco 编辑器实例及其绑定的事件监听器。
+   */
+  private _disposeEditor(): void {
+    this._editorDisposables.forEach(d => d.dispose());
+    this._editorDisposables = [];
+    this._editor?.dispose();
+    this._editor = undefined;
+  }
+
+  /**
+   * Binds content-change and blur listeners on the active Monaco editor instance.
+   * @zh 为当前 Monaco 编辑器实例绑定内容变更与失焦事件监听。
+   */
+  private _bindEditorEvents(): void {
+    const model = this._editor?.getModel?.();
+    if (model && typeof model.onDidChangeContent === 'function') {
+      const contentDisposable = model.onDidChangeContent(() => {
+        if (this._suppressEditorChange || !this._editor) {
+          return;
+        }
+        const nextValue: string = this._editor.getValue();
+        this._value = nextValue;
+        this.zone.run(() => {
+          this.propagateChange(this._value);
+          this.onEditorValueChange.emit(undefined);
+          this.onChange.emit(undefined);
+        });
+      });
+      if (contentDisposable && typeof contentDisposable.dispose === 'function') {
+        this._editorDisposables.push(contentDisposable);
+      }
+    }
+    if (typeof this._editor?.onDidBlurEditorWidget === 'function') {
+      const blurDisposable = this._editor.onDidBlurEditorWidget(() => {
+        this.zone.run(() => {
+          this.onTouched();
+        });
+      });
+      if (blurDisposable && typeof blurDisposable.dispose === 'function') {
+        this._editorDisposables.push(blurDisposable);
+      }
+    }
+  }
+
+  /**
+   * Recreates the Monaco editor instance with current settings and rebinds listeners.
+   * @zh 按当前配置重建 Monaco 编辑器实例并重新绑定监听器。
+   * @param currentValue - current value parameter (`string`) / 当前值参数（`string`）
+   */
+  private _recreateEditor(currentValue: string): void {
+    this._disposeEditor();
+    if (this._destroyed || !this._editorContainer?.nativeElement) {
+      return;
+    }
+    const containerDiv: HTMLDivElement = this._editorContainer.nativeElement;
+    this._editor = monaco.editor.create(containerDiv, Object.assign({
+      value: currentValue ?? '',
+      language: this._language,
+      theme: this._theme,
+      automaticLayout: this._automaticLayout,
+    }, this.editorOptions));
+    this._bindEditorEvents();
   }
 
   /**
@@ -564,10 +654,7 @@ export class ExtCodeEditorComponent implements OnInit, AfterViewInit, OnDestroy,
             this.onEditorInitialized.emit(undefined);
         }
     });
-    this._editor.getModel().onDidChangeContent( () => {
-        this._fromEditor = true;
-        this.writeValue(this._editor.getValue());
-    });
+    this._bindEditorEvents();
 
     window.addEventListener('resize', this._onWindowResize);
   }
@@ -591,7 +678,6 @@ export class ExtCodeEditorComponent implements OnInit, AfterViewInit, OnDestroy,
     this._registeredDisposables = [];
     this._registeredStyles.forEach(s => s.remove());
     this._registeredStyles = [];
-    this._editor?.dispose();
-    this._editor = undefined;
+    this._disposeEditor();
   }
 }

@@ -209,13 +209,26 @@ export class HighlightComponent implements AfterViewInit {
    * @returns Result of type `string` / 类型为 `string` 的返回值
    */
   private _render(contents: string): string {
-    // Trim leading and trailing newlines
-    contents = contents.replace(/^(\s|\t)*\n+/g, '').replace(/(\s|\t)*\n+(\s|\t)*$/g, '');
+    // Trim leading blank lines without overlapping quantifiers
+    contents = contents.replace(/^(?:[ \t\r]*\n)+/, '');
+    // Trim trailing blank lines in O(n) without regex backtracking
+    let lastTrailingNewline: number = -1;
+    for (let i: number = contents.length - 1; i >= 0; i--) {
+      const ch: number = contents.charCodeAt(i);
+      if (ch === 10) {
+        lastTrailingNewline = i;
+      } else if (ch !== 32 && ch !== 9 && ch !== 13) {
+        break;
+      }
+    }
+    if (lastTrailingNewline !== -1) {
+      contents = contents.slice(0, lastTrailingNewline);
+    }
     // Split markup by line characters
     let lines: string[] = contents.split('\n');
 
     // check how much indentation is used by the first actual code line
-    const firstLineWhitespace: string = lines[0].match(/^(\s|\t)*/)[0];
+    const firstLineWhitespace: string = lines[0].match(/^[ \t]*/)?.[0] ?? '';
 
     // Remove all indentation spaces so code can be parsed correctly
     const startingWhitespaceRegex: RegExp = new RegExp('^' + firstLineWhitespace);

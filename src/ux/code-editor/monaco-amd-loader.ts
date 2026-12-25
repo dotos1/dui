@@ -5,8 +5,12 @@
 
 /** Monaco 的 AMD 加载器（`vs/loader.js` 挂到 window 上的 `require`）的最小形状。 */
 export interface MonacoAmdRequire {
-  (deps: string[], cb: () => void): void;
+  (deps: string[], cb: () => void, errback?: (e: unknown) => void): void;
   config(c: unknown): void;
+  /** 当前配置（Monaco 自带加载器有，别家的 AMD 加载器不一定有） */
+  getConfig?(): unknown;
+  /** 清掉已登记的模块与配置（同上） */
+  reset?(): void;
 }
 
 /**
@@ -29,7 +33,7 @@ export const DEFAULT_MONACO_VS_PATH = 'assets/monaco/min/vs';
 export function ensureMonacoAmdLoader(vsPath: string = DEFAULT_MONACO_VS_PATH): Promise<MonacoAmdRequire> {
   const pending: unknown = Reflect.get(globalThis, MONACO_AMD_LOADER_KEY);
   if (pending instanceof Promise) {
-    return pending;
+    return forgetOnFailure(pending);
   }
   const existing: unknown = Reflect.get(globalThis, 'require');
   let p: Promise<MonacoAmdRequire>;
@@ -51,14 +55,40 @@ export function ensureMonacoAmdLoader(vsPath: string = DEFAULT_MONACO_VS_PATH): 
         resolve(req);
       });
       s.addEventListener('error', () => {
-        Reflect.deleteProperty(globalThis, MONACO_AMD_LOADER_KEY);
         reject(new Error(`Monaco loader not found: ${s.src}`));
       });
       document.body.appendChild(s);
     });
   }
   Reflect.set(globalThis, MONACO_AMD_LOADER_KEY, p);
+  return forgetOnFailure(p);
+}
+
+/**
+ * 加载失败时把共享键上的这个 Promise 摘掉，后来的编辑器才能重新加载。只摘自己这一个：
+ * 键上可能已经换成别的编辑器（dui 或 duix）正在进行的重试，误删会让 loader.js 再注入一次而报重复声明。
+ */
+function forgetOnFailure(p: Promise<MonacoAmdRequire>): Promise<MonacoAmdRequire> {
+  p.catch(() => {
+    if (Reflect.get(globalThis, MONACO_AMD_LOADER_KEY) === p) {
+      Reflect.deleteProperty(globalThis, MONACO_AMD_LOADER_KEY);
+    }
+  });
   return p;
+}
+
+/**
+ * `vs/editor/editor.main` 加载失败后调用：Monaco 的加载器会记住失败的模块，再次 require 直接报错、不重新下载，
+ * 必须 reset 才能重试；reset 会连配置一起清掉，所以把原配置（含 duix 设的语言与路径）放回去。
+ * Monaco 其实已经可用、或加载器没有这两个方法时不动。
+ */
+export function resetFailedMonacoModules(req: MonacoAmdRequire): void {
+  if (typeof Reflect.get(globalThis, 'monaco') === 'object' || !req.reset || !req.getConfig) {
+    return;
+  }
+  const config = req.getConfig();
+  req.reset();
+  req.config(config);
 }
 
 function isAmdRequire(v: unknown): v is MonacoAmdRequire {
