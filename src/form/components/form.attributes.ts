@@ -120,10 +120,10 @@ export class FormAttributes implements OnChanges, DoCheck, OnDestroy {
    */
   ngOnChanges(changes: SimpleChanges) {
     if (changes['field']) {
-      if(typeof this.field.name =='string'){
+      this.uiEvents.listeners.forEach(listener => listener());
+      this.uiEvents.listeners = [];
+      if (this.field && typeof this.field.name == 'string') {
         this.field.name && this.setAttribute('name', this.field.name);
-        this.uiEvents.listeners.forEach(listener => listener());
-        this.uiEvents.listeners = [];
         this.uiEvents.events.forEach(eventName => {
           if (this.field[eventName]) {
             this.uiEvents.listeners.push(
@@ -150,12 +150,15 @@ export class FormAttributes implements OnChanges, DoCheck, OnDestroy {
 
       this.detachElementRef(changes['field'].previousValue);
       this.attachElementRef(changes['field'].currentValue);
-      if (this.fieldAttrElements.length === 1) {
+      if (this.field && this.fieldAttrElements.length === 1) {
         !this.id && this.field.id && this.setAttribute('id', this.field.id);
         this.focusObserver && this.focusObserver.unsubscribe();
         this.focusObserver = observe<boolean>(this.field, ['focused'], ({ currentValue }) => {
           this.toggleFocus(currentValue);
         });
+      } else if (!this.field) {
+        this.focusObserver && this.focusObserver.unsubscribe();
+        this.focusObserver = undefined;
       }
     }
     if (changes['id']) {
@@ -170,12 +173,13 @@ export class FormAttributes implements OnChanges, DoCheck, OnDestroy {
    */
   ngDoCheck() {
     this.uiAttributes.forEach(attr => {
-      const value = this[attr];
-      if (this.uiAttributesCache[attr] !== value) {
+      const value = this.field ? this.field[attr] : undefined;
+      const prev = this.uiAttributesCache[attr];
+      if (prev !== value) {
         this.uiAttributesCache[attr] = value;
         if (value || value === 0) {
           this.setAttribute(attr, value === true ? attr : `${value}`);
-        } else {
+        } else if (prev || prev === 0) {
           this.removeAttribute(attr);
         }
       }
@@ -223,7 +227,7 @@ export class FormAttributes implements OnChanges, DoCheck, OnDestroy {
   onFocus($event) {
     // 第二个参数：通知 MatField 等其它监听者，让 mat-form-field 刷新聚焦态（Material 22 只认 stateChanges）。
     this.focusObserver && this.focusObserver.setValue(true, true);
-    if (this.field.focus) {
+    if (this.field?.focus) {
       this.field.focus(this.field, $event);
     }
   }
@@ -235,7 +239,7 @@ export class FormAttributes implements OnChanges, DoCheck, OnDestroy {
    */
   onBlur($event) {
     this.focusObserver && this.focusObserver.setValue(false, true);
-    if (this.field.blur) {
+    if (this.field?.blur) {
       this.field.blur(this.field, $event);
     }
   }
@@ -247,8 +251,11 @@ export class FormAttributes implements OnChanges, DoCheck, OnDestroy {
    * @param $event - event parameter (`any`) / 事件参数（`any`）
    */
   onChange($event) {
+    if (!this.field) {
+      return;
+    }
     if (this.field.change) {
-      this.field.change(this.field,this.field.formControl.value);
+      this.field.change(this.field, this.field.formControl?.value);
     }
     if (this.field.formControl) {
       this.field.formControl.markAsDirty();

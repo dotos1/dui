@@ -4,10 +4,13 @@
  */
 
 
-import { AfterViewInit, ChangeDetectionStrategy, Component, ElementRef, ViewEncapsulation } from '@angular/core';
+import { AfterViewInit, ChangeDetectionStrategy, Component, ElementRef, OnDestroy, ViewEncapsulation } from '@angular/core';
+import { FormControl } from '@angular/forms';
 import { Dui } from '@dotos1/dui/core';
 import { TranslateService } from '@dotos1/dui/translator';
 import {isObjectLike}  from 'lodash-es';
+import { Subject } from 'rxjs';
+import { takeUntil } from 'rxjs/operators';
 import { MatField } from '../base/mat.field';
 
 /**
@@ -37,7 +40,11 @@ export function normalizeUnit(unit: unknown): NormalizedUnit | null {
     if (isObjectLike(u)) {
       const o = u as Record<string, unknown>;
       const id = String(o['id'] ?? o['name'] ?? '');
-      return { id, name: String(o['name'] ?? id), factor: Number(o['factor'] ?? 1), offset: Number(o['offset'] ?? 0) };
+      const rawFactor = o['factor'] === '' || o['factor'] === null || o['factor'] === undefined ? 1 : Number(o['factor']);
+      const factor = Number.isFinite(rawFactor) && rawFactor !== 0 ? rawFactor : 1;
+      const rawOffset = o['offset'] === '' || o['offset'] === null || o['offset'] === undefined ? 0 : Number(o['offset']);
+      const offset = Number.isFinite(rawOffset) ? rawOffset : 0;
+      return { id, name: String(o['name'] ?? id), factor, offset };
     }
     return null;
   };
@@ -73,7 +80,7 @@ export function normalizeUnit(unit: unknown): NormalizedUnit | null {
   },
   standalone: false
 })
-export class NumberFieldComponent extends MatField implements AfterViewInit {
+export class NumberFieldComponent extends MatField implements AfterViewInit, OnDestroy {
 
   /**
    * Property `type` (`string`) storing type (default: `'number'`).
@@ -104,6 +111,49 @@ export class NumberFieldComponent extends MatField implements AfterViewInit {
    * @zh 规范化后的单位配置（无单位时为 `null`）。
    */
   unitCfg: NormalizedUnit | null = null;
+
+  /**
+   * Internal display `FormControl` used when convertible units are configured so `<input>` holds the display-unit value while `field.formControl` always holds the native-unit value.
+   * @zh 当配置了可换算单位时使用的内部展示 `FormControl`，确保输入框显示当前单位值而 `field.formControl` 始终保持原生单位值。
+   */
+  private _displayControl?: FormControl<number | string | null>;
+
+  /**
+   * Re-entrancy guard preventing circular updates between `_displayControl` and `field.formControl`.
+   * @zh 防止 `_displayControl` 与 `field.formControl` 双向同步发生回环的重入标志。
+   */
+  private _syncing = false;
+
+  /**
+   * Lifecycle notifier used to tear down unit synchronization subscriptions on re-init or destroy.
+   * @zh 在重新初始化或销毁时释放单位换算同步订阅的生命周期通知流。
+   */
+  private _unitDestroy$ = new Subject<void>();
+
+  /**
+   * Gets the control bound to the template `<input>` (`_displayControl` when unit conversion is active, otherwise `field.formControl`).
+   * @zh 获取模板输入框绑定的表单控件（启用单位换算时为 `_displayControl`，否则为 `field.formControl`）。
+   */
+  override get formControl() {
+    return this._displayControl ?? this.field.formControl;
+  }
+
+  /**
+   * Gets the native-unit field value from `field.formControl`.
+   * @zh 从 `field.formControl` 获取原生单位的字段值。
+   */
+  override get value() {
+    return this.field.formControl?.value;
+  }
+
+  /**
+   * Sets the native-unit field value on `field.formControl`.
+   * @zh 向 `field.formControl` 设置原生单位的字段值。
+   * @param value - New native-unit value (`unknown`) / 新的原生单位值（`unknown`）
+   */
+  override set value(value: unknown) {
+    this.field.formControl?.patchValue(value);
+  }
 
   /**
    * Creates an instance of `NumberFieldComponent` and initializes its dependencies and internal state.
@@ -145,10 +195,157 @@ export class NumberFieldComponent extends MatField implements AfterViewInit {
       this.field.validation.messages['max'] = Dui.format(maxErrorText, this.field.max);
     }
     this.unitCfg = normalizeUnit(this.field.unit);
+    this._teardownUnitSync();
     if(this.unitCfg){
       this.defaultUnit=this.unitCfg.nativeUnit;
       this.currentUnit=this.unitCfg.nativeUnit;
       this.units=this.unitCfg.units;
+      const hasConvertibleUnits =
+        this.unitCfg.units.length > 1 ||
+        this.unitCfg.units.some((u) => u.factor !== 1 || u.offset !== 0);
+      if (hasConvertibleUnits) {
+        this._setupDisplayControl();
+      }
+    }
+  }
+
+  /**
+   * Angular lifecycle hook invoked just before the component is destroyed to release unit sync subscriptions.
+   * @zh Angular 生命周期钩子：组件销毁前释放单位换算同步订阅。
+   */
+  override ngOnDestroy() {
+    this._teardownUnitSync();
+    this._unitDestroy$.complete();
+    super.ngOnDestroy();
+  }
+
+  /**
+   * Releases active unit synchronization subscriptions and clears `_displayControl`.
+   * @zh 释放当前单位换算同步订阅并重置 `_displayControl`。
+   */
+  private _teardownUnitSync(): void {
+    this._unitDestroy$.next();
+    this._displayControl = undefined;
+  }
+
+  /**
+   * Resolves the currently active unit entry with safe finite non-zero `factor` and finite `offset`.
+   * @zh 解析当前生效的单位项，并确保 `factor` 为有限非零数且 `offset` 为有限数。
+   * @param unitId - Target unit identifier (`string`) / 目标单位标识（`string`）
+   * @returns Safe unit conversion parameters or `null` / 安全的单位换算参数，未命中时返回 `null`
+   */
+  private _resolveUnit(unitId: string): { id: string; name: string; factor: number; offset: number } | null {
+    const unit = this.units.find((u) => u.id == unitId);
+    if (!unit) {
+      return null;
+    }
+    const factor = Number.isFinite(unit.factor) && unit.factor !== 0 ? unit.factor : 1;
+    const offset = Number.isFinite(unit.offset) ? unit.offset : 0;
+    return { ...unit, factor, offset };
+  }
+
+  /**
+   * Converts a native-unit value to the display value in `currentUnit`.
+   * @zh 将原生单位值换算为 `currentUnit` 下的展示值。
+   * @param val - Native-unit value (`unknown`) / 原生单位值（`unknown`）
+   * @returns Converted display value or `null` / 换算后的展示值或 `null`
+   */
+  private _toDisplayValue(val: unknown): number | null {
+    if (val === '' || val === null || val === undefined) {
+      return null;
+    }
+    const num = typeof val === 'number' ? val : Number(val);
+    if (!Number.isFinite(num)) {
+      return null;
+    }
+    const unit = this._resolveUnit(this.currentUnit);
+    if (this.currentUnit != this.defaultUnit && unit) {
+      const converted = num * unit.factor + unit.offset;
+      return Number.isFinite(converted) ? converted : null;
+    }
+    return num;
+  }
+
+  /**
+   * Converts a display value in `currentUnit` back to the native-unit value.
+   * @zh 将 `currentUnit` 下的展示值反算为原生单位值。
+   * @param val - Display-unit value (`unknown`) / 展示单位值（`unknown`）
+   * @returns Native-unit value or `null` / 原生单位值或 `null`
+   */
+  private _toNativeValue(val: unknown): number | null {
+    if (val === '' || val === null || val === undefined) {
+      return null;
+    }
+    const num = typeof val === 'number' ? val : Number(val);
+    if (!Number.isFinite(num)) {
+      return null;
+    }
+    const unit = this._resolveUnit(this.currentUnit);
+    if (this.currentUnit != this.defaultUnit && unit) {
+      const nativeVal = (num - unit.offset) / unit.factor;
+      return Number.isFinite(nativeVal) ? nativeVal : null;
+    }
+    return num;
+  }
+
+  /**
+   * Initializes `_displayControl` and wires bidirectional synchronization with `field.formControl`.
+   * @zh 初始化 `_displayControl` 并建立与 `field.formControl` 的双向同步。
+   */
+  private _setupDisplayControl(): void {
+    const modelCtrl = this.field.formControl;
+    const initialDisplay = this._toDisplayValue(modelCtrl?.value);
+    this.field.inputValue = initialDisplay;
+    const displayCtrl = new FormControl<number | string | null>({
+      value: initialDisplay,
+      disabled: !!modelCtrl?.disabled,
+    });
+    this._displayControl = displayCtrl;
+
+    displayCtrl.valueChanges.pipe(takeUntil(this._unitDestroy$)).subscribe((displayVal) => {
+      if (this._syncing) {
+        return;
+      }
+      this._syncing = true;
+      try {
+        const isEmpty = displayVal === '' || displayVal === null || displayVal === undefined;
+        const nativeVal = isEmpty ? null : this._toNativeValue(displayVal);
+        this.field.inputValue = isEmpty ? null : displayVal;
+        if (modelCtrl && (isEmpty || nativeVal !== null)) {
+          modelCtrl.patchValue(nativeVal);
+          if (typeof modelCtrl.markAsDirty === 'function') {
+            modelCtrl.markAsDirty();
+          }
+        }
+      } finally {
+        this._syncing = false;
+      }
+    });
+
+    if (modelCtrl?.valueChanges) {
+      modelCtrl.valueChanges.pipe(takeUntil(this._unitDestroy$)).subscribe((nativeVal) => {
+        if (this._syncing) {
+          return;
+        }
+        this._syncing = true;
+        try {
+          const displayVal = this._toDisplayValue(nativeVal);
+          this.field.inputValue = displayVal;
+          displayCtrl.setValue(displayVal, { emitEvent: false });
+        } finally {
+          this._syncing = false;
+        }
+      });
+    }
+
+    if (modelCtrl?.statusChanges) {
+      modelCtrl.statusChanges.pipe(takeUntil(this._unitDestroy$)).subscribe(() => {
+        if (modelCtrl.disabled && !displayCtrl.disabled) {
+          displayCtrl.disable({ emitEvent: false });
+        } else if (!modelCtrl.disabled && displayCtrl.disabled) {
+          displayCtrl.enable({ emitEvent: false });
+        }
+      });
     }
   }
 
@@ -159,22 +356,14 @@ export class NumberFieldComponent extends MatField implements AfterViewInit {
    */
   unitchange(event){
     this.currentUnit=event.value;
-    let unit=this.units.filter((u)=>u.id== this.currentUnit)[0];
-    let val=this.field.formControl.value;
-    if(this.currentUnit!=this.defaultUnit && unit){
-      // `!= ''` loosely coerces '' to 0, so `0 != ''` is false -- a formControl value of
-      // exactly 0 (e.g. 0°C) silently skipped the conversion entirely. `!== ''` compares
-      // by type as well as value, so 0 correctly passes the guard.
-      if(val !== '' && val !== null && val !== undefined){
-        this.field.inputValue=val*unit.factor+unit.offset;
-      } else {
-        this.field.inputValue = null;
-      }
-    }else{
-      if(val !== '' && val !== null && val !== undefined){
-        this.field.inputValue=val;
-      } else {
-        this.field.inputValue = null;
+    const displayVal = this._toDisplayValue(this.field.formControl?.value);
+    this.field.inputValue = displayVal;
+    if (this._displayControl) {
+      this._syncing = true;
+      try {
+        this._displayControl.setValue(displayVal, { emitEvent: false });
+      } finally {
+        this._syncing = false;
       }
     }
   }
@@ -186,19 +375,45 @@ export class NumberFieldComponent extends MatField implements AfterViewInit {
    * @param e - e parameter (`any`) / e参数（`any`）
    */
   public onChange(e) {
-    let unit=this.units.filter((u)=>u.id== this.currentUnit)[0];
-    let val=this.field.formControl.value;
-    if(this.currentUnit!=this.defaultUnit && unit){
-      // Same `!= ''` vs `0` pitfall as unitchange() above.
-      if(val !== '' && val !== null && val !== undefined){
-        this.field.formControl.patchValue((val-unit.offset)/unit.factor);
-        this.field.inputValue=val;
+    const rawVal = this._displayControl
+      ? this._displayControl.value
+      : this.field.formControl?.value;
+    const isEmpty = rawVal === '' || rawVal === null || rawVal === undefined;
+    if (this._displayControl) {
+      this._syncing = true;
+      try {
+        if (isEmpty) {
+          this.field.inputValue = null;
+          if (this.field.formControl?.value !== null) {
+            this.field.formControl?.patchValue(null);
+          }
+        } else {
+          const nativeVal = this._toNativeValue(rawVal);
+          this.field.inputValue = rawVal;
+          if (nativeVal !== null && this.field.formControl?.value !== nativeVal) {
+            this.field.formControl?.patchValue(nativeVal);
+          }
+        }
+      } finally {
+        this._syncing = false;
+      }
+      return;
+    }
+
+    const unit = this._resolveUnit(this.currentUnit);
+    if (this.currentUnit != this.defaultUnit && unit) {
+      if (!isEmpty) {
+        const nativeVal = this._toNativeValue(rawVal);
+        if (nativeVal !== null) {
+          this.field.formControl.patchValue(nativeVal);
+          this.field.inputValue = rawVal;
+        }
       } else {
         this.field.formControl.patchValue(null);
         this.field.inputValue = null;
       }
-    }else{
-      this.field.inputValue=val;
+    } else {
+      this.field.inputValue = rawVal;
     }
   }
 }

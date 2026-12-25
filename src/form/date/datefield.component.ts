@@ -126,7 +126,7 @@ export class MatDatetimepickerInputEvent<D> {
     "[attr.aria-owns]": "(datetimepicker?.opened && datetimepicker.id) || null",
     "[attr.min]": "min ? _dateAdapter.toIso8601(min) : null",
     "[attr.max]": "max ? _dateAdapter.toIso8601(max) : null",
-    "(focus)": "datetimepicker._handleFocus()",
+    "(focus)": "datetimepicker?._handleFocus()",
     "(input)": "_onInput($event.target.value)",
     "(change)": "_onChange()",
     "(blur)": "_onBlur()",
@@ -148,7 +148,7 @@ export class DateFieldComponent<D> extends MatField implements AfterContentInit,
    * Template/content query reference `datetimepicker` (`MatDatetimepicker<D>`) targeting datetimepicker.
    * @zh 模板/内容视图查询引用 `datetimepicker`（`@ViewChild`），指向日期时间选择器。
    */
-  @ViewChild(MatDatetimepicker, { static: false }) datetimepicker: MatDatetimepicker<D>;
+  @ViewChild(MatDatetimepicker, { static: true }) datetimepicker: MatDatetimepicker<D>;
 
 
   /**
@@ -219,7 +219,10 @@ export class DateFieldComponent<D> extends MatField implements AfterContentInit,
    */
   @Input()
   override get disabled(): boolean {
-    return this._disabled === undefined ? this.datetimepicker.disabled : !!this._disabled;
+    if (this._disabled !== undefined) {
+      return !!this._disabled;
+    }
+    return !!(this.field?.disabled || this.formControl?.disabled || this.datetimepicker?.disabled);
   }
   /**
    * Sets the disabled (`disabled`).
@@ -395,7 +398,7 @@ export class DateFieldComponent<D> extends MatField implements AfterContentInit,
   ngAfterContentInit() {
     this._watchStateChanges();
     if (this.datetimepicker) {
-      this.registerDatepicker(this.datetimepicker);
+      this._datepickerSubscription.unsubscribe();
       this._datepickerSubscription = this.datetimepicker.selectedChanged.subscribe((selected: D) => {
         this.value = selected;
         this._cvaOnChange(selected);
@@ -407,12 +410,21 @@ export class DateFieldComponent<D> extends MatField implements AfterContentInit,
   }
 
   /**
+   * Angular lifecycle hook invoked once after the component's view and child views are initialized.
+   * @zh Angular 生命周期钩子：在组件视图及其子视图初始化完成后调用一次。
+   */
+  override ngAfterViewInit() {
+    super.ngAfterViewInit();
+    this._watchStateChanges();
+  }
+
+  /**
    * Executes `_open` to handle open.
    * @zh 执行 `_open`，用于打开。
    * @param event - event parameter (`Event`) / 事件参数（`Event`）
    */
   _open(event: Event): void {
-    if (this.datetimepicker && !this.disabled) {
+    if (this.datetimepicker && !this.disabled && !this.field?.readonly) {
       event.stopPropagation();
       this.datetimepicker.open();
     }
@@ -424,10 +436,12 @@ export class DateFieldComponent<D> extends MatField implements AfterContentInit,
    * @param v - v parameter (`any`) / v参数（`any`）
    */
   change(v) {
-    this.field.inputValue = v.format(this.getDisplayFormat());
-    this.value=v;
-    if (this.field.change) {
-      this.field.change(this.field, v.format('YYYY-MM-DD'));
+    const validDate = this._dateAdapter.getValidDateOrNull(this._dateAdapter.deserialize(v));
+    const formatted = validDate ? this._dateAdapter.format(validDate, this.getDisplayFormat()) : '';
+    this.field.inputValue = formatted;
+    this.value = validDate;
+    if (this.field.change && validDate) {
+      this.field.change(this.field, formatted);
     }
   }
 
@@ -446,30 +460,21 @@ export class DateFieldComponent<D> extends MatField implements AfterContentInit,
   }
 
   /**
-   * Executes `registerDatepicker` to handle register datepicker.
-   * @zh 执行 `registerDatepicker`，用于注册日期选择器。
-   * @param value - value parameter (`MatDatetimepicker<D>`) / 值参数（`MatDatetimepicker<D>`）
-   */
-  private registerDatepicker(value: MatDatetimepicker<D>) {
-    if (value) {
-      this.datetimepicker._registerInput(this);
-    }
-  }
-
-  /**
    * Executes `getDisplayFormat` to handle get display format.
    * @zh 执行 `getDisplayFormat`，用于获取Display格式化。
    */
   public getDisplayFormat() {
-    switch (this.datetimepicker.type) {
-      case "date":
-        return this._dateFormats.display.dateInput;
+    const pickerType: string = this.datetimepicker?.type || this.field?.type || this.type;
+    switch (pickerType) {
       case "datetime":
         return this._dateFormats.display.datetimeInput;
       case "time":
         return this._dateFormats.display.timeInput;
       case "month":
         return this._dateFormats.display.monthInput;
+      case "date":
+      default:
+        return this._dateFormats.display.dateInput;
     }
   }
 
@@ -479,8 +484,9 @@ export class DateFieldComponent<D> extends MatField implements AfterContentInit,
    */
   public getParseFormat() {
     let parseFormat;
+    const pickerType: string = this.datetimepicker?.type || this.field?.type || this.type;
 
-    switch (this.datetimepicker.type) {
+    switch (pickerType) {
       case "date":
         parseFormat = this._dateFormats.parse.dateInput;
         break;
@@ -646,7 +652,7 @@ export class DateFieldComponent<D> extends MatField implements AfterContentInit,
   _onKeydown(event: KeyboardEvent) {
     // tslint:disable-next-line:deprecation
     if (event.altKey && event.keyCode === DOWN_ARROW) {
-      this.datetimepicker.open();
+      this.datetimepicker?.open();
       event.preventDefault();
     }
   }

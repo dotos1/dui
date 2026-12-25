@@ -323,13 +323,17 @@ export class FieldComponent implements OnInit, OnChanges,  AfterContentInit, Aft
         paths: [],
         setFn: () => field.option.detectChanges(field),
       }),
-      observeDeep({
-        source: field,
-        target: field.option.formState,
-        paths: ['options', 'formState'],
-        setFn: () => field.option.detectChanges(field),
-      }),
     ];
+    if (field.option?.formState && typeof field.option.formState === 'object') {
+      subscribes.push(
+        observeDeep({
+          source: field.option,
+          target: field.option.formState,
+          paths: ['formState'],
+          setFn: () => field.option.detectChanges(field),
+        }),
+      );
+    }
     for (const path of [['template'], ['fieldGroupClassName'], ['validation', 'show']]) {
       const fieldObserver = observe(
         field,

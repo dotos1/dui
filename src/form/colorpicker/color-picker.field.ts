@@ -7,7 +7,7 @@
 import { Directionality } from '@angular/cdk/bidi';
 import { coerceBooleanProperty } from '@angular/cdk/coercion';
 import { Overlay } from '@angular/cdk/overlay';
-import { ComponentPortal } from '@angular/cdk/portal';
+import { ComponentPortal, ComponentType } from '@angular/cdk/portal';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -25,6 +25,7 @@ import { MatInput } from '@angular/material/input';
 import { AbstractTrigger } from '../trigger/abstract.trigger';
 
 import { FieldConfig } from '@dotos1/dui/core/form';
+import { TriggerPopup } from '@dotos1/dui/common/trigger';
 import { ColorPickerContent } from './color-picker.content';
 
 import { DOCUMENT } from '@angular/common';
@@ -105,8 +106,13 @@ export class ColorPickerField<F extends FieldConfig = FieldConfig> extends Abstr
   @Input()
   override set field(f) {
     this._field = f;
-    if (f.colorType) {
+    if (f?.colorType && this.colorType !== f.colorType) {
       this.colorType = f.colorType;
+      if (this._portal?.isAttached) {
+        this._portal.detach();
+      }
+      this._portal = null;
+      this._portalColorType = undefined;
     }
   }
   /**
@@ -120,6 +126,12 @@ export class ColorPickerField<F extends FieldConfig = FieldConfig> extends Abstr
    * @zh 属性 `colorType`（类型：`"compact" | "sketch" | "chrome" | "github" | "material"`），用于存储或配置颜色类型（默认值：`'sketch'`）。
    */
   public colorType: 'sketch' | 'chrome' | 'compact' | 'github' | 'material' = 'sketch';
+
+  /**
+   * Property `_portalColorType` (`"compact" | "sketch" | "chrome" | "github" | "material"`) tracking the color type used to build `_portal`.
+   * @zh 属性 `_portalColorType`（类型：`"compact" | "sketch" | "chrome" | "github" | "material"`），记录创建 `_portal` 时的颜色选择器类型。
+   */
+  private _portalColorType?: 'sketch' | 'chrome' | 'compact' | 'github' | 'material';
 
   /**
    * Property `params` (`Record<string, unknown>`) storing params (default: `{}`).
@@ -240,6 +252,9 @@ export class ColorPickerField<F extends FieldConfig = FieldConfig> extends Abstr
    * @zh 执行 `clear`，用于清空。
    */
   clear() {
+    if (this.disabled || this.field.disabled || this.formControl?.disabled) {
+      return;
+    }
     this.value = undefined;
     this.field.inputValue = undefined;
   }
@@ -268,29 +283,51 @@ export class ColorPickerField<F extends FieldConfig = FieldConfig> extends Abstr
     }
     // this._mapInput.focus();
     // this._mapInput.ngDoCheck();
+    this.close();
   }
+
+  /**
+   * Resolves the picker popup component class corresponding to `colorType`.
+   * @zh 根据 `colorType` 解析对应的颜色选择器弹窗组件类。
+   * @returns Picker component constructor (`ComponentType<TriggerPopup>`) / 颜色选择器组件类（`ComponentType<TriggerPopup>`）
+   */
+  private _getPickerComponent(): ComponentType<TriggerPopup> {
+    switch (this.colorType) {
+      case 'material':
+        return ColorPickerContent;
+      case 'chrome':
+        return ChromeComponent;
+      case 'compact':
+        return CompactComponent;
+      case 'github':
+        return GithubComponent;
+      case 'sketch':
+      default:
+        return SketchComponent;
+    }
+  }
+
   /**
    * Executes `open` to handle open.
    * @zh 执行 `open`，用于打开。
    */
   override open(): void {
+    if (this.opened || this.disabled || this.field.disabled || this.formControl?.disabled) {
+      return;
+    }
     super.beforeOpen();
-    let params: Record<string, unknown> = {};
+    const params: Record<string, unknown> = {};
     params['value'] = this.value;
-    if (!this._portal) {
-      if (this.colorType === 'material') {
-        this._portal = new ComponentPortal(ColorPickerContent, this._viewContainerRef);
-      } else {
-        if (this.colorType === 'sketch') {
-          this._portal = new ComponentPortal(SketchComponent, this._viewContainerRef);
-        } else if (this.colorType === 'chrome') {
-          this._portal = new ComponentPortal(ChromeComponent, this._viewContainerRef);
-        } else if (this.colorType === 'compact') {
-          this._portal = new ComponentPortal(CompactComponent, this._viewContainerRef);
-        } else if (this.colorType === 'github') {
-          this._portal = new ComponentPortal(GithubComponent, this._viewContainerRef);
-        }
-      }
+    const component = this._getPickerComponent();
+    if (this.field.touchUi) {
+      this._dialogRef = this._dialogService.open(component, {
+        direction: this._dir ? this._dir.value : 'ltr',
+        viewContainerRef: this._viewContainerRef,
+        panelClass: 'mat-picker-popup',
+      });
+    } else if (!this._portal || this._portalColorType !== this.colorType) {
+      this._portal = new ComponentPortal(component, this._viewContainerRef);
+      this._portalColorType = this.colorType;
     }
     super.postOpen(params);
   }
