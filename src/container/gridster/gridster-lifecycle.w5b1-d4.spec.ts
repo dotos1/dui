@@ -20,6 +20,7 @@ declare const jest: {
   useRealTimers(): void;
   advanceTimersByTime(ms: number): void;
   runAllTimers(): void;
+  getTimerCount(): number;
 };
 
 interface ListenerRecord {
@@ -392,11 +393,13 @@ describe('Wave 5B-1 Batch D4 Gridster lifecycle regressions', () => {
       d1.dragStart(createMouseEvent(10, 10));
       d1.dragStop(createMouseEvent(50, 50));
       d1.destroy();
+      expect(h1.gridster.movingItem).toBeNull();
 
       resolveStop?.();
       await Promise.resolve();
       await Promise.resolve();
       expect(h1.setSizeSpy).not.toHaveBeenCalled();
+      expect(h1.gridster.movingItem).toBeNull();
 
       const h2 = createGridsterHarness({
         draggable: {
@@ -410,11 +413,105 @@ describe('Wave 5B-1 Batch D4 Gridster lifecycle regressions', () => {
       d2.dragStart(createMouseEvent(10, 10));
       d2.dragStop(createMouseEvent(50, 50));
       d2.destroy();
+      expect(h2.gridster.movingItem).toBeNull();
 
       rejectStop?.(new Error('cancelled'));
       await Promise.resolve();
       await Promise.resolve();
       expect(h2.setSizeSpy).not.toHaveBeenCalled();
+      expect(h2.gridster.movingItem).toBeNull();
+    });
+
+    it('negative/leak: synchronous stop() -> destroy() clears movingItem before previewStyle and schedules no dangling timer', () => {
+      jest.useFakeTimers();
+      let draggableRef: GridsterDraggable | undefined;
+      const previewMovingStates: Array<GridsterItem | null> = [];
+      const h = createGridsterHarness({
+        draggable: {
+          stop: () => {
+            draggableRef?.destroy();
+            return Promise.resolve();
+          },
+        },
+      });
+      h.previewStyleSpy.and.callFake(() => {
+        previewMovingStates.push(h.gridster.movingItem);
+      });
+      const draggable = new GridsterDraggable(h.itemComp, h.gridster, h.zone);
+      draggableRef = draggable;
+
+      draggable.dragStart(createMouseEvent(10, 10));
+      expect(h.gridster.movingItem).toBe(h.itemComp.$item);
+
+      draggable.dragStop(createMouseEvent(50, 50));
+
+      expect(h.gridster.movingItem).toBeNull();
+      expect(previewMovingStates[previewMovingStates.length - 1]).toBeNull();
+      expect(jest.getTimerCount()).toBe(0);
+      expect(() => jest.runAllTimers()).not.toThrow();
+    });
+
+    it('negative/leak: pre-timeout microtask destroy() after dragStop clears movingItem and cancels pending dragStopTimeout', async () => {
+      jest.useFakeTimers();
+      const previewMovingStates: Array<GridsterItem | null> = [];
+      const h = createGridsterHarness({
+        draggable: {
+          stop: () => Promise.resolve(),
+        },
+      });
+      h.previewStyleSpy.and.callFake(() => {
+        previewMovingStates.push(h.gridster.movingItem);
+      });
+      const draggable = new GridsterDraggable(h.itemComp, h.gridster, h.zone);
+
+      draggable.dragStart(createMouseEvent(10, 10));
+      draggable.dragStop(createMouseEvent(50, 50));
+      expect(jest.getTimerCount()).toBe(1);
+
+      // Simulate destroy running in a Promise microtask before setTimeout(0) fires
+      await Promise.resolve();
+      draggable.destroy();
+
+      expect(h.gridster.movingItem).toBeNull();
+      expect(previewMovingStates[previewMovingStates.length - 1]).toBeNull();
+      expect(jest.getTimerCount()).toBe(0);
+    });
+
+    it('negative/leak: itemChangeCallback destroying item synchronously during makeDrag clears movingItem and skips timer', () => {
+      jest.useFakeTimers();
+      const h = createGridsterHarness();
+      const draggable = new GridsterDraggable(h.itemComp, h.gridster, h.zone);
+      h.checkItemChangesSpy.and.callFake(() => {
+        draggable.destroy();
+      });
+
+      draggable.dragStart(createMouseEvent(10, 10));
+      draggable.dragStop(createMouseEvent(50, 50));
+
+      expect(h.gridster.movingItem).toBeNull();
+      expect(jest.getTimerCount()).toBe(0);
+    });
+
+    it('positive: destroying an unrelated idle item does not clear another actively dragged item movingItem', () => {
+      const h = createGridsterHarness();
+      const activeDraggable = new GridsterDraggable(h.itemComp, h.gridster, h.zone);
+      const otherItemComp: GridsterItemComponentInterface = {
+        ...h.itemComp,
+        item: { x: 2, y: 0, cols: 1, rows: 1 },
+        $item: { x: 2, y: 0, cols: 1, rows: 1 },
+        el: document.createElement('div'),
+      };
+      const idleDraggable = new GridsterDraggable(otherItemComp, h.gridster, h.zone);
+
+      activeDraggable.dragStart(createMouseEvent(10, 10));
+      expect(h.gridster.movingItem).toBe(h.itemComp.$item);
+
+      idleDraggable.destroy();
+      expect(h.gridster.movingItem).toBe(h.itemComp.$item);
+      expect(h.gridster.dragInProgress).toBe(true);
+
+      activeDraggable.destroy();
+      expect(h.gridster.movingItem).toBeNull();
     });
 
     it('positive: normal dragStart -> dragMove -> dragStop commits changes and cleans up', () => {
@@ -483,9 +580,10 @@ describe('Wave 5B-1 Batch D4 Gridster lifecycle regressions', () => {
       expect(h.gridster.dragInProgress).toBe(false);
     });
 
-    it('negative/crash: dragStop setTimeout and async stop callback do not throw when stop destroys item', async () => {
+    it('negative/crash: synchronous stop() -> destroy() clears movingItem, removes resizing class, and schedules no dangling timer', async () => {
       jest.useFakeTimers();
       let resizableRef: GridsterResizable | undefined;
+      const previewMovingStates: Array<GridsterItem | null> = [];
       const h = createGridsterHarness({
         resizable: {
           stop: () => {
@@ -494,16 +592,94 @@ describe('Wave 5B-1 Batch D4 Gridster lifecycle regressions', () => {
           },
         },
       });
+      h.previewStyleSpy.and.callFake(() => {
+        previewMovingStates.push(h.gridster.movingItem);
+      });
       const resizable = new GridsterResizable(h.itemComp, h.gridster, h.zone);
       resizableRef = resizable;
 
       resizable.dragStart(createMouseEvent(200, 200, 'handle-se'));
+      expect(h.gridster.movingItem).toBe(h.itemComp.$item);
+      expect(h.renderer.addedClasses).toContain('gridster-item-resizing');
+
       resizable.dragStop(createMouseEvent(250, 250, 'handle-se'));
+
+      expect(h.gridster.movingItem).toBeNull();
+      expect(h.renderer.removedClasses).toContain('gridster-item-resizing');
+      expect(previewMovingStates[previewMovingStates.length - 1]).toBeNull();
+      expect(jest.getTimerCount()).toBe(0);
 
       await Promise.resolve();
       await Promise.resolve();
       expect(() => jest.runAllTimers()).not.toThrow();
       expect(h.setSizeSpy).not.toHaveBeenCalled();
+    });
+
+    it('negative/leak: pre-timeout microtask destroy() after dragStop clears movingItem, removes resizing class, and cancels timer', async () => {
+      jest.useFakeTimers();
+      const previewMovingStates: Array<GridsterItem | null> = [];
+      const h = createGridsterHarness({
+        resizable: {
+          stop: () => Promise.resolve(),
+        },
+      });
+      h.previewStyleSpy.and.callFake(() => {
+        previewMovingStates.push(h.gridster.movingItem);
+      });
+      const resizable = new GridsterResizable(h.itemComp, h.gridster, h.zone);
+
+      resizable.dragStart(createMouseEvent(200, 200, 'handle-se'));
+      resizable.dragStop(createMouseEvent(250, 250, 'handle-se'));
+      expect(jest.getTimerCount()).toBe(1);
+
+      // Simulate destroy running in a Promise microtask before setTimeout(0) fires
+      await Promise.resolve();
+      resizable.destroy();
+
+      expect(h.gridster.movingItem).toBeNull();
+      expect(h.renderer.removedClasses).toContain('gridster-item-resizing');
+      expect(previewMovingStates[previewMovingStates.length - 1]).toBeNull();
+      expect(jest.getTimerCount()).toBe(0);
+    });
+
+    it('negative/leak: itemChangeCallback destroying item synchronously during makeResize clears movingItem, removes resizing class, and skips timer', () => {
+      jest.useFakeTimers();
+      const h = createGridsterHarness();
+      const resizable = new GridsterResizable(h.itemComp, h.gridster, h.zone);
+      h.checkItemChangesSpy.and.callFake(() => {
+        resizable.destroy();
+      });
+
+      resizable.dragStart(createMouseEvent(200, 200, 'handle-se'));
+      resizable.dragStop(createMouseEvent(250, 250, 'handle-se'));
+
+      expect(h.gridster.movingItem).toBeNull();
+      expect(h.renderer.removedClasses).toContain('gridster-item-resizing');
+      expect(jest.getTimerCount()).toBe(0);
+    });
+
+    it('positive: destroying an unrelated idle item does not clear another actively resized item movingItem', () => {
+      const h = createGridsterHarness();
+      const activeResizable = new GridsterResizable(h.itemComp, h.gridster, h.zone);
+      const otherItemComp: GridsterItemComponentInterface = {
+        ...h.itemComp,
+        item: { x: 2, y: 0, cols: 1, rows: 1 },
+        $item: { x: 2, y: 0, cols: 1, rows: 1 },
+        el: document.createElement('div'),
+      };
+      const idleResizable = new GridsterResizable(otherItemComp, h.gridster, h.zone);
+
+      activeResizable.dragStart(createMouseEvent(200, 200, 'handle-se'));
+      expect(h.gridster.movingItem).toBe(h.itemComp.$item);
+
+      idleResizable.destroy();
+      expect(h.gridster.movingItem).toBe(h.itemComp.$item);
+      expect(h.gridster.dragInProgress).toBe(true);
+      expect(h.renderer.removedClasses).not.toContain('gridster-item-resizing');
+
+      activeResizable.destroy();
+      expect(h.gridster.movingItem).toBeNull();
+      expect(h.renderer.removedClasses).toContain('gridster-item-resizing');
     });
 
     it('positive: normal resize lifecycle updates size, removes resizing class, and clears movingItem', () => {

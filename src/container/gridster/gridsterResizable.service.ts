@@ -238,6 +238,7 @@ export class GridsterResizable {
    */
   destroy(): void {
     this.clearDelayStart();
+    const hadPendingDragStopTimeout = this.dragStopTimeout !== undefined;
     if (this.dragStopTimeout !== undefined) {
       clearTimeout(this.dragStopTimeout);
       this.dragStopTimeout = undefined;
@@ -246,16 +247,23 @@ export class GridsterResizable {
       cancelAnimationFrame(this.updateGridFrame);
       this.updateGridFrame = undefined;
     }
-    if (this.hasActiveDragListeners()) {
+    const isMovingThisItem = Boolean(
+      this.gridster && this.gridsterItem && this.gridster.movingItem === this.gridsterItem.$item
+    );
+    const hasActiveListeners = this.hasActiveDragListeners();
+    if (hasActiveListeners) {
       cancelScroll();
       this.clearDragListeners();
-      if (this.gridsterItem && this.gridsterItem.renderer && this.gridsterItem.el) {
-        this.gridsterItem.renderer.removeClass(this.gridsterItem.el, 'gridster-item-resizing');
-      }
       if (this.gridster) {
         this.gridster.dragInProgress = false;
         this.gridster.movingItem = null;
       }
+    } else if (isMovingThisItem && this.gridster) {
+      this.gridster.movingItem = null;
+    }
+    if ((hasActiveListeners || hadPendingDragStopTimeout || isMovingThisItem)
+      && this.gridsterItem && this.gridsterItem.renderer && this.gridsterItem.el) {
+      this.gridsterItem.renderer.removeClass(this.gridsterItem.el, 'gridster-item-resizing');
     }
     this.cleanupPush();
     if (this.gridster && this.gridster.previewStyle) {
@@ -279,6 +287,9 @@ export class GridsterResizable {
     }
     if (this.gridster.options.resizable && this.gridster.options.resizable.start) {
       this.gridster.options.resizable.start(this.gridsterItem.item, this.gridsterItem, e);
+      if (!this.gridster || !this.gridsterItem) {
+        return;
+      }
     }
     e.stopPropagation();
     e.preventDefault();
@@ -452,6 +463,9 @@ export class GridsterResizable {
     } else {
       this.makeResize();
     }
+    if (!this.gridster || !this.gridsterItem) {
+      return;
+    }
     if (this.dragStopTimeout !== undefined) {
       clearTimeout(this.dragStopTimeout);
     }
@@ -501,6 +515,10 @@ export class GridsterResizable {
     }
     this.gridsterItem.setSize();
     this.gridsterItem.checkItemChanges(this.gridsterItem.$item, this.gridsterItem.item);
+    if (!this.gridster || !this.gridsterItem) {
+      this.cleanupPush();
+      return;
+    }
     if (this.push) {
       this.push.setPushedItems();
     }

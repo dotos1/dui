@@ -238,6 +238,9 @@ export class GridsterDraggable {
       cancelAnimationFrame(this.updateGridFrame);
       this.updateGridFrame = undefined;
     }
+    const isMovingThisItem = Boolean(
+      this.gridster && this.gridsterItem && this.gridster.movingItem === this.gridsterItem.$item
+    );
     if (this.hasActiveDragListeners()) {
       cancelScroll();
       this.clearDragListeners();
@@ -248,6 +251,8 @@ export class GridsterDraggable {
         this.gridster.dragInProgress = false;
         this.gridster.movingItem = null;
       }
+    } else if (isMovingThisItem && this.gridster) {
+      this.gridster.movingItem = null;
     }
     this.cleanupPushAndSwap();
     if (this.gridster && this.gridster.previewStyle) {
@@ -281,6 +286,9 @@ export class GridsterDraggable {
 
     if (this.gridster.options.draggable && this.gridster.options.draggable.start) {
       this.gridster.options.draggable.start(this.gridsterItem.item, this.gridsterItem, e);
+      if (!this.gridster || !this.gridsterItem) {
+        return;
+      }
     }
 
     e.stopPropagation();
@@ -409,6 +417,9 @@ export class GridsterDraggable {
     } else {
       this.makeDrag();
     }
+    if (!this.gridster || !this.gridsterItem) {
+      return;
+    }
     if (this.dragStopTimeout !== undefined) {
       clearTimeout(this.dragStopTimeout);
     }
@@ -455,10 +466,18 @@ export class GridsterDraggable {
       && this.gridster.options.draggable.dropOverItemsCallback
       && this.collision && this.collision !== true && this.collision.$item) {
       this.gridster.options.draggable.dropOverItemsCallback(this.gridsterItem.item, this.collision.item, this.gridster);
+      if (!this.gridster || !this.gridsterItem) {
+        this.cleanupPushAndSwap();
+        return;
+      }
     }
     this.collision = false;
     this.gridsterItem.setSize();
     this.gridsterItem.checkItemChanges(this.gridsterItem.$item, this.gridsterItem.item);
+    if (!this.gridster || !this.gridsterItem) {
+      this.cleanupPushAndSwap();
+      return;
+    }
     if (this.push) {
       this.push.setPushedItems();
     }
