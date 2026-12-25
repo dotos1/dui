@@ -255,7 +255,7 @@ describe('FileSelectDirective (W5B1-D2: S04-02 & S04-03)', () => {
       const { directive } = createDirective([png, pdf, noDot], uploader);
       directive.ngOnChanges();
 
-      expect(directive.accept).toBe('.jpg,.png');
+      expect(directive.accept).toBe('.jpg,.jpeg,.jpe,.jfif,.png');
 
       const results: ImageResult[] = [];
       directive.imageSelected.subscribe((r) => results.push(r));
@@ -300,6 +300,16 @@ describe('FileSelectDirective (W5B1-D2: S04-02 & S04-03)', () => {
       expect(results[0].dataURL).toBe('data:image/jpeg;base64,CCCC');
       expect(results[1].error instanceof Error).toBe(true);
       expect((results[1].error as Error).message).toBe('Extension Not Allowed');
+    });
+
+    it('只写了 .JPG 时，手机照片 .JPEG 与直接 addToQueue（拖放）同样放行', () => {
+      const uploader = new FileUploader({ url: '/upload', allowedFileType: ['.JPG'] });
+      uploader.addToQueue([
+        new File(['a'], 'IMG_01.JPEG', { type: 'image/jpeg' }),
+        new File(['b'], '扫描件.JPG', { type: '' }),
+        new File(['c'], 'spec.pdf', { type: 'application/pdf' }),
+      ]);
+      expect(uploader.queue.map((item) => item.file.name)).toEqual(['IMG_01.JPEG', '扫描件.JPG']);
     });
   });
 });

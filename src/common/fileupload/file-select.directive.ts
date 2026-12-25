@@ -9,11 +9,9 @@ import {
 } from '@angular/core';
 import { coerceBooleanProperty } from '@angular/cdk/coercion';
 import { NgModel } from '@angular/forms';
-import {
-  FileUploader, FileUploaderOptions, ResizeOptions, ImageFileProcessor, ImageResult, FilterFunction
-} from './file-uploader';
-import { FileLikeObject } from './file-like-object';
+import { FileUploader, ResizeOptions, ImageFileProcessor, ImageResult, FilterFunction } from './file-uploader';
 import { FileType } from './file-type';
+import { EXTENSION_ALIASES, getFileExtension, isFileAllowedByType } from './file-type-match';
 import { fileToDataURL, getImageTypeFromDataUrl, resizeImage } from './utils';
 
 /**
@@ -39,17 +37,6 @@ const IMAGE_EXTENSIONS: ReadonlySet<string> = new Set<string>([
   '.jpg', '.jpeg', '.png', '.gif', '.webp', '.bmp', '.svg', '.ico', '.tif', '.tiff', '.avif', '.psd',
 ]);
 
-/**
- * Extracts a lowercase extension with leading dot (e.g. `.png`), or `''` if none exists.
- * @zh 提取带前导点号的小写扩展名（如 `.png`），无扩展名时返回 `''`。
- */
-function getFileExtension(name: string | undefined): string {
-  if (!name) {
-    return '';
-  }
-  const dotIdx = name.lastIndexOf('.');
-  return dotIdx > 0 && dotIdx < name.length - 1 ? name.slice(dotIdx).toLowerCase() : '';
-}
 
 /**
  * Determines whether a file is an image based on MIME type or file extension.
@@ -99,7 +86,13 @@ function toHtmlAcceptValue(allowedFileType: string[]): string {
     }
     const mapped = MIME_CLASS_ACCEPT_MAP[normalized]
       ?? (normalized.startsWith('.') || normalized.includes('/') ? normalized : `.${normalized}`);
-    for (const part of mapped.split(',')) {
+    const parts = mapped.split(',');
+    for (const [alias, canonical] of Object.entries(EXTENSION_ALIASES)) {
+      if (parts.includes(alias) || parts.includes(canonical)) {
+        parts.push(canonical, alias);
+      }
+    }
+    for (const part of parts) {
       if (part && !seen.has(part)) {
         seen.add(part);
         tokens.push(part);
@@ -107,42 +100,6 @@ function toHtmlAcceptValue(allowedFileType: string[]): string {
     }
   }
   return tokens.join(',');
-}
-
-/**
- * Unified matcher supporting dotted extensions (`.png`), MIME types (`image/*`, `application/pdf`),
- * `FileType.getMimeClass` categories (`image`, `pdf`, `doc`, ...), and bare extensions (`png`).
- * @zh 统一的文件类型匹配函数，同时兼容带点扩展名（`.png`）、MIME 类型（`image/*`）、`FileType` 类别名（`image`/`pdf`）及无点扩展名。
- */
-function isFileAllowedByType(file: FileLikeObject | File | undefined, allowedFileType?: string[]): boolean {
-  if (!allowedFileType || allowedFileType.length === 0 || !file) {
-    return true;
-  }
-  const ext = getFileExtension(file.name);
-  const mime = (file.type || '').toLowerCase();
-  const fileLike = file instanceof FileLikeObject ? file : new FileLikeObject(file);
-  const mimeClass = FileType.getMimeClass(fileLike).toLowerCase();
-
-  return allowedFileType.some((raw) => {
-    if (typeof raw !== 'string') {
-      return false;
-    }
-    const entry = raw.trim().toLowerCase();
-    if (!entry) {
-      return false;
-    }
-    if (entry.startsWith('.')) {
-      return ext !== '' && ext === entry;
-    }
-    if (entry.includes('/')) {
-      if (entry.endsWith('/*')) {
-        const prefix = entry.slice(0, -1);
-        return mime.startsWith(prefix) || (!mime && mimeClass === entry.slice(0, -2));
-      }
-      return mime === entry;
-    }
-    return mimeClass === entry || (ext !== '' && ext === `.${entry}`);
-  });
 }
 
 /**
@@ -392,29 +349,11 @@ export class FileSelectDirective implements OnChanges, OnDestroy {
   }
 
   /**
-   * Returns the filter functions applied when queuing selected files, bridging `allowedFileType`
-   * so both dotted extensions (e.g. `.png`) and MIME classes (e.g. `image`) work consistently.
-   * @zh 返回加入选中的文件时应用的过滤函数，兼容 `allowedFileType` 的带点扩展名与 MIME 类别名格式。
+   * Returns the filter functions applied when queuing selected files (none by default).
+   * @zh 返回加入选中文件时应用的过滤函数；返回 undefined 表示用 uploader.options.filters。
    */
   public getFilters(): FilterFunction[] | string | undefined {
-    const options = this.uploader?.options;
-    if (!options?.filters || !options.allowedFileType?.length) {
-      return undefined;
-    }
-    const defaultFilterFn = this.uploader._fileTypeFilter;
-    let adapted = false;
-    const filters = options.filters.map((filter) => {
-      if (filter.name === 'fileType' && filter.fn === defaultFilterFn) {
-        adapted = true;
-        return {
-          name: filter.name,
-          fn: (item?: FileLikeObject, filterOptions?: FileUploaderOptions) =>
-            isFileAllowedByType(item, filterOptions?.allowedFileType ?? options.allowedFileType)
-        };
-      }
-      return filter;
-    });
-    return adapted ? filters : undefined;
+    return undefined;
   }
 
   /**
