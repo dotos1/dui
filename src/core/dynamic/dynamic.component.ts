@@ -204,6 +204,8 @@ const DROP_CONTENT_TAGS: ReadonlySet<string> = new Set<string>([
   'script',
   'style',
   'iframe',
+  'frame',
+  'frameset',
   'object',
   'embed',
   'applet',
@@ -218,6 +220,8 @@ const DROP_CONTENT_TAGS: ReadonlySet<string> = new Set<string>([
   'link',
   'title',
   'textarea',
+  'xmp',
+  'plaintext',
   'dui-dynamic',
 ]);
 
@@ -244,6 +248,8 @@ const FORBIDDEN_BINDING_TARGETS: ReadonlySet<string> = new Set<string>([
   'outerhtml',
   'srcdoc',
   'attr.srcdoc',
+  'style.behavior',
+  'style.-moz-binding',
 ]);
 
 /**
@@ -294,6 +300,32 @@ const FORBIDDEN_TEMPLATE_IDENTIFIERS: ReadonlySet<string> = new Set<string>([
 ]);
 
 /**
+ * Constant `FORBIDDEN_EXPR_KEYWORDS` (`ReadonlySet<string>`) listing JavaScript keywords forbidden as standalone identifiers in dynamic template expressions.
+ * @zh 常量 `FORBIDDEN_EXPR_KEYWORDS`（类型：`ReadonlySet<string>`），定义动态模板表达式中禁止作为独立标识符出现的 JavaScript 关键字集合。
+ */
+const FORBIDDEN_EXPR_KEYWORDS: ReadonlySet<string> = new Set<string>([
+  'new',
+  'function',
+  'this',
+  'import',
+  'class',
+  'delete',
+  'void',
+  'in',
+  'instanceof',
+  'typeof',
+  'return',
+  'throw',
+  'var',
+  'let',
+  'const',
+  'arguments',
+  'super',
+  'yield',
+  'await',
+]);
+
+/**
  * Constant `ALLOWED_TEMPLATE_METHODS` (`ReadonlySet<string>`) listing pure primitive methods allowed in dynamic template expressions.
  * @zh 常量 `ALLOWED_TEMPLATE_METHODS`（类型：`ReadonlySet<string>`），定义动态模板表达式中放行的纯数据方法白名单。
  */
@@ -312,6 +344,64 @@ const ALLOWED_TEMPLATE_METHODS: ReadonlySet<string> = new Set<string>([
 ]);
 
 /**
+ * Constant `NG_FOR_CONTEXT_VARS` (`ReadonlySet<string>`) listing built-in `*ngFor` context variable names.
+ * @zh 常量 `NG_FOR_CONTEXT_VARS`（类型：`ReadonlySet<string>`），定义 `*ngFor` 内置上下文变量名集合。
+ */
+const NG_FOR_CONTEXT_VARS: ReadonlySet<string> = new Set<string>([
+  'index',
+  'count',
+  'first',
+  'last',
+  'even',
+  'odd',
+]);
+
+/**
+ * Constant `FOR_BLOCK_CONTEXT_VARS` (`ReadonlySet<string>`) listing built-in `@for` context variable names.
+ * @zh 常量 `FOR_BLOCK_CONTEXT_VARS`（类型：`ReadonlySet<string>`），定义 `@for` 内置上下文变量名集合。
+ */
+const FOR_BLOCK_CONTEXT_VARS: ReadonlySet<string> = new Set<string>([
+  '$index',
+  '$count',
+  '$first',
+  '$last',
+  '$even',
+  '$odd',
+]);
+
+/**
+ * Constant `SAFE_HTML_ENTITIES` (`ReadonlySet<string>`) listing benign named HTML entities preserved verbatim in sanitized templates.
+ * @zh 常量 `SAFE_HTML_ENTITIES`（类型：`ReadonlySet<string>`），定义净化模板中可安全保留的常见命名 HTML 实体集合。
+ */
+const SAFE_HTML_ENTITIES: ReadonlySet<string> = new Set<string>(
+  (
+    'nbsp amp lt gt quot apos copy reg trade hellip mdash ndash middot bull times divide laquo raquo lsaquo rsaquo lsquo rsquo ' +
+    'ldquo rdquo sbquo bdquo ensp emsp thinsp shy zwnj zwj deg plusmn sup1 sup2 sup3 frac12 frac14 frac34 micro permil euro yen ' +
+    'pound cent sect para larr uarr rarr darr harr crarr infin ne le ge asymp sum radic alpha beta gamma delta Delta omega Omega ' +
+    'pi sigma lambda theta mu rho phi tau eta dagger Dagger prime Prime iexcl iquest ordm ordf not acute cedil uml macr curren brvbar ' +
+    'spades clubs hearts diams loz check'
+  ).split(' ')
+);
+
+/**
+ * Constant `SYNTAX_NAMED_ENTITIES` (`Readonly<Record<string, string>>`) mapping named HTML entities that decode to Angular template syntax characters.
+ * @zh 常量 `SYNTAX_NAMED_ENTITIES`（类型：`Readonly<Record<string, string>>`），映射会解码为 Angular 模板语法字符的命名 HTML 实体。
+ */
+const SYNTAX_NAMED_ENTITIES: Readonly<Record<string, string>> = {
+  lcub: '{',
+  lbrace: '{',
+  rcub: '}',
+  rbrace: '}',
+  commat: '@',
+};
+
+/**
+ * Constant `CONTROL_FLOW_HEADER_RE` (`RegExp`) matching strictly allowlisted Angular control-flow block names.
+ * @zh 常量 `CONTROL_FLOW_HEADER_RE`（类型：`RegExp`），严格匹配白名单内允许的 Angular 控制流块名称。
+ */
+const CONTROL_FLOW_HEADER_RE = /^@(if|else\s+if|else|for|empty|switch|case|default)(?=[\s({])/;
+
+/**
  * Constant `SAFE_DATA_IMAGE_RE` (`RegExp`) matching allowed base64 raster image data URLs.
  * @zh 常量 `SAFE_DATA_IMAGE_RE`（类型：`RegExp`），匹配允许的 Base64 位图 data URL。
  */
@@ -324,10 +414,137 @@ const SAFE_DATA_IMAGE_RE = /^data:image\/(?:png|jpeg|jpg|gif|webp);base64,[a-z0-
 const UNSAFE_STYLE_RE = /expression\s*\(|javascript\s*:|vbscript\s*:|@import|behavior\s*:|-moz-binding|url\s*\(\s*['"]?\s*(?:javascript:|vbscript:|data:(?!image\/(?:png|jpeg|jpg|gif|webp);base64))/i;
 
 /**
- * Constant `SYNTAX_ENTITY_RE` (`RegExp`) matching HTML entities that decode to Angular template syntax characters (`{`, `}`, `@`).
- * @zh 常量 `SYNTAX_ENTITY_RE`（类型：`RegExp`），匹配会解码为 Angular 模板语法字符（`{`、`}`、`@`）的 HTML 实体。
+ * Constant `MAX_TEMPLATE_EXPR_LENGTH` (`2048`) bounding dynamic template expression length.
+ * @zh 常量 `MAX_TEMPLATE_EXPR_LENGTH`（类型：`2048`），限制动态模板表达式最大字符长度。
  */
-const SYNTAX_ENTITY_RE = /&(?:#0*(?:123|125|64)|#x0*(?:7b|7d|40)|lcub|lbrace|rcub|rbrace|commat);/gi;
+const MAX_TEMPLATE_EXPR_LENGTH = 2048;
+
+/**
+ * Constant `MAX_TEMPLATE_EXPR_DEPTH` (`32`) bounding AST nesting depth in dynamic template expressions.
+ * @zh 常量 `MAX_TEMPLATE_EXPR_DEPTH`（类型：`32`），限制动态模板表达式语法树最大嵌套深度。
+ */
+const MAX_TEMPLATE_EXPR_DEPTH = 32;
+
+/**
+ * Type `TemplateExprTokenKind` defining lexical token kinds for the strict Angular template expression parser.
+ * @zh 类型 `TemplateExprTokenKind`，定义严格 Angular 模板表达式解析器的词法记号类别。
+ */
+type TemplateExprTokenKind = 'number' | 'string' | 'ident' | 'op' | 'punct';
+
+/**
+ * Interface `TemplateExprToken` representing a single token in a dynamic Angular template expression.
+ * @zh 接口 `TemplateExprToken`，表示动态 Angular 模板表达式中的单个词法记号。
+ */
+interface TemplateExprToken {
+  readonly kind: TemplateExprTokenKind;
+  readonly value: string;
+}
+
+/**
+ * Type `TemplateExprNode` representing an allowlisted AST node produced by the strict dynamic template expression parser.
+ * @zh 类型 `TemplateExprNode`，表示严格动态模板表达式解析器生成的白名单抽象语法树节点。
+ */
+type TemplateExprNode =
+  | { readonly kind: 'number'; readonly raw: string }
+  | { readonly kind: 'string'; readonly value: string }
+  | { readonly kind: 'keyword'; readonly value: 'true' | 'false' | 'null' | 'undefined' }
+  | { readonly kind: 'ident'; readonly name: string }
+  | { readonly kind: 'array'; readonly items: ReadonlyArray<TemplateExprNode> }
+  | { readonly kind: 'object'; readonly entries: ReadonlyArray<{ readonly key: string; readonly quoted: boolean; readonly value: TemplateExprNode }> }
+  | { readonly kind: 'unary'; readonly op: '!' | '+' | '-'; readonly arg: TemplateExprNode }
+  | { readonly kind: 'binary'; readonly op: string; readonly left: TemplateExprNode; readonly right: TemplateExprNode }
+  | { readonly kind: 'conditional'; readonly test: TemplateExprNode; readonly consequent: TemplateExprNode; readonly alternate: TemplateExprNode }
+  | { readonly kind: 'member'; readonly object: TemplateExprNode; readonly property: string; readonly safe: boolean }
+  | { readonly kind: 'index'; readonly object: TemplateExprNode; readonly key: TemplateExprNode; readonly safe: boolean }
+  | { readonly kind: 'methodCall'; readonly object: TemplateExprNode; readonly method: string; readonly args: ReadonlyArray<TemplateExprNode>; readonly safe: boolean }
+  | { readonly kind: 'pipe'; readonly value: TemplateExprNode; readonly name: string; readonly args: ReadonlyArray<TemplateExprNode> };
+
+/**
+ * Executes `escapeLiteralTemplateChar` to escape standalone HTML and Angular template syntax characters so dropped constructs can never recombine into active markup or template syntax.
+ * @zh 执行 `escapeLiteralTemplateChar`，将独立出现的 HTML 与 Angular 模板语法字符转义，确保丢弃标签或实体后不会重新拼合为可执行语法。
+ * @param ch - ch parameter (`string`) / 待转义的单字符参数（`string`）
+ * @param inAttr - inAttr parameter (`boolean`) / 是否处于属性值上下文（`boolean`）
+ * @returns Result of type `string` / 类型为 `string` 的返回值
+ */
+function escapeLiteralTemplateChar(ch: string, inAttr: boolean): string {
+  switch (ch) {
+    case '{':
+      return "{{'\\u007b'}}";
+    case '}':
+      return "{{'\\u007d'}}";
+    case '@':
+      return '&#64;';
+    case '<':
+      return '&lt;';
+    case '>':
+      return '&gt;';
+    case '"':
+      return inAttr ? '&quot;' : '"';
+    case '&':
+      return '&amp;';
+    default:
+      return ch;
+  }
+}
+
+/**
+ * Executes `decodeSafeNamedEntity` to map a safe named HTML entity to its representative character for URL/style inspection.
+ * @zh 执行 `decodeSafeNamedEntity`，将安全命名 HTML 实体还原为字符以便 URL 与样式安全检查。
+ * @param name - name parameter (`string`) / 实体名称参数（`string`）
+ * @returns Result of type `string` / 类型为 `string` 的返回值
+ */
+function decodeSafeNamedEntity(name: string): string {
+  switch (name) {
+    case 'amp':
+      return '&';
+    case 'lt':
+      return '<';
+    case 'gt':
+      return '>';
+    case 'quot':
+      return '"';
+    case 'apos':
+      return '\'';
+    case 'nbsp':
+      return ' ';
+    default:
+      return `&${name};`;
+  }
+}
+
+/**
+ * Executes `readTemplateEntity` to consume one `&...;` entity and emit a recombination-proof representation.
+ * @zh 执行 `readTemplateEntity`，读取单个 `&...;` 实体并输出不可重拼的安全形式。
+ * @param src - src parameter (`string`) / 源字符串参数（`string`）
+ * @param i - i parameter (`number`) / 当前 `&` 起始下标（`number`）
+ * @param inAttr - inAttr parameter (`boolean`) / 是否处于属性值上下文（`boolean`）
+ * @returns Result of type `{ out: string; plain: string; length: number }` / 实体转换结果
+ */
+function readTemplateEntity(src: string, i: number, inAttr: boolean): { out: string; plain: string; length: number } {
+  const m = /^&(?:#(\d{1,7})|#[xX]([0-9a-fA-F]{1,6})|([A-Za-z][A-Za-z0-9]{1,31}));/.exec(src.slice(i, i + 40));
+  if (!m) {
+    return { out: '&amp;', plain: '&', length: 1 };
+  }
+  if (m[3]) {
+    const syntaxChar = SYNTAX_NAMED_ENTITIES[m[3].toLowerCase()];
+    if (syntaxChar) {
+      return { out: escapeLiteralTemplateChar(syntaxChar, inAttr), plain: syntaxChar, length: m[0].length };
+    }
+    if (SAFE_HTML_ENTITIES.has(m[3])) {
+      return { out: m[0], plain: decodeSafeNamedEntity(m[3]), length: m[0].length };
+    }
+    return { out: '&amp;', plain: '&', length: 1 };
+  }
+  const code = m[1] ? parseInt(m[1], 10) : parseInt(m[2], 16);
+  if (code === 0 || code > 0x10ffff) {
+    return { out: '', plain: '', length: m[0].length };
+  }
+  const decodedChar = String.fromCodePoint(code);
+  const out = '{}@<>"&'.includes(decodedChar)
+    ? escapeLiteralTemplateChar(decodedChar, inAttr)
+    : `&#${code};`;
+  return { out, plain: decodedChar, length: m[0].length };
+}
 
 /**
  * Executes `decodeHtmlEntities` to decode numeric and common named HTML entities for security inspection.
@@ -417,177 +634,1046 @@ function findMatchingDelimiter(src: string, openIdx: number, openCh: string, clo
 }
 
 /**
- * Executes `isSafeAngularTemplateExpr` to validate an Angular template expression against CSTI / prototype / global escape vectors.
- * @zh 执行 `isSafeAngularTemplateExpr`，校验 Angular 模板表达式是否包含模板注入、原型链逃逸或全局对象访问。
- * @param rawExpr - rawExpr parameter (`string`) / 原始表达式参数（`string`）
- * @param allowStructural - allowStructural parameter (`boolean`) / 是否允许结构指令语法参数（`boolean`）
+ * Executes `isSafeTemplateIdent` to verify an identifier is syntactically valid and not forbidden.
+ * @zh 执行 `isSafeTemplateIdent`，校验标识符格式合法且不在禁用列表或保留关键字集合内。
+ * @param name - name parameter (`string`) / 标识符名称参数（`string`）
  * @returns Result of type `boolean` / 类型为 `boolean` 的返回值
  */
-function isSafeAngularTemplateExpr(rawExpr: string, allowStructural: boolean): boolean {
-  const expr = decodeHtmlEntities(rawExpr).trim();
-  if (!expr || expr.length > 2048) {
-    return false;
-  }
+function isSafeTemplateIdent(name: string): boolean {
+  return (
+    /^[A-Za-z_$\p{L}][A-Za-z0-9_$\p{L}\p{Nd}]*$/u.test(name) &&
+    !FORBIDDEN_TEMPLATE_IDENTIFIERS.has(name) &&
+    !FORBIDDEN_EXPR_KEYWORDS.has(name)
+  );
+}
+
+/**
+ * Executes `printSafeTemplateString` to serialize a string literal with single quotes and `\uXXXX` escaping for special characters.
+ * @zh 执行 `printSafeTemplateString`，以单引号输出字符串字面量并对特殊字符采用 `\uXXXX` 转义。
+ * @param value - value parameter (`string`) / 字符串值参数（`string`）
+ * @returns Result of type `string` / 类型为 `string` 的返回值
+ */
+function printSafeTemplateString(value: string): string {
+  const escaped = value.replace(/[^\p{L}\p{Nd} #%.,:/_+\-()*!?=|]/gu, (ch) =>
+    Array.from({ length: ch.length }, (_, idx) =>
+      `\\u${ch.charCodeAt(idx).toString(16).padStart(4, '0')}`
+    ).join('')
+  );
+  return `'${escaped}'`;
+}
+
+/**
+ * Executes `tokenizeTemplateExpr` to convert an Angular template expression into strict lexical tokens.
+ * @zh 执行 `tokenizeTemplateExpr`，将 Angular 模板表达式拆分为严格的词法记号序列。
+ * @param src - src parameter (`string`) / 源表达式字符串（`string`）
+ * @returns Result of type `TemplateExprToken[] | null` / 词法记号数组或失败时返回 `null`
+ */
+function tokenizeTemplateExpr(src: string): TemplateExprToken[] | null {
+  const tokens: TemplateExprToken[] = [];
   let i = 0;
-  const n = expr.length;
-  let bracketDepth = 0;
-  let prevToken = '';
-  let prevWasDot = false;
+  const n = src.length;
 
   while (i < n) {
-    const ch = expr[i];
+    const ch = src[i];
     if (/\s/.test(ch)) {
       i++;
       continue;
     }
-    if (ch === '`') {
-      return false;
-    }
+
+    // String literal (decodes escape sequences so unicode/hex obfuscation cannot bypass forbidden key checks)
     if (ch === '\'' || ch === '"') {
       const quote = ch;
       i++;
-      let strVal = '';
+      let val = '';
       let closed = false;
       while (i < n) {
-        const c = expr[i];
+        const c = src[i];
         if (c === '\\') {
           i++;
           if (i >= n) {
-            return false;
+            return null;
           }
-          strVal += expr[i++];
+          const esc = src[i++];
+          if (esc === 'n') {
+            val += '\n';
+          } else if (esc === 'r') {
+            val += '\r';
+          } else if (esc === 't') {
+            val += '\t';
+          } else if (esc === 'b') {
+            val += '\b';
+          } else if (esc === 'f') {
+            val += '\f';
+          } else if (esc === 'x') {
+            const hex = src.slice(i, i + 2);
+            if (!/^[0-9a-fA-F]{2}$/.test(hex)) {
+              return null;
+            }
+            val += String.fromCharCode(parseInt(hex, 16));
+            i += 2;
+          } else if (esc === 'u') {
+            if (src[i] === '{') {
+              const closeBrace = src.indexOf('}', i + 1);
+              if (closeBrace === -1) {
+                return null;
+              }
+              const hex = src.slice(i + 1, closeBrace);
+              if (!/^[0-9a-fA-F]{1,6}$/.test(hex)) {
+                return null;
+              }
+              const cp = parseInt(hex, 16);
+              if (cp > 0x10ffff) {
+                return null;
+              }
+              val += String.fromCodePoint(cp);
+              i = closeBrace + 1;
+            } else {
+              const hex = src.slice(i, i + 4);
+              if (!/^[0-9a-fA-F]{4}$/.test(hex)) {
+                return null;
+              }
+              val += String.fromCharCode(parseInt(hex, 16));
+              i += 4;
+            }
+          } else {
+            val += esc;
+          }
         } else if (c === quote) {
           closed = true;
           i++;
           break;
         } else {
-          strVal += c;
+          val += c;
           i++;
         }
       }
       if (!closed) {
-        return false;
+        return null;
       }
-      if (bracketDepth > 0 && FORBIDDEN_TEMPLATE_IDENTIFIERS.has(strVal)) {
-        return false;
+      tokens.push({ kind: 'string', value: val });
+      continue;
+    }
+
+    // Numeric literal (non-negative integer or decimal)
+    if (/[0-9]/.test(ch)) {
+      const m = /^\d+(?:\.\d+)?/.exec(src.slice(i));
+      if (!m) {
+        return null;
       }
-      prevToken = 'string';
-      prevWasDot = false;
+      tokens.push({ kind: 'number', value: m[0] });
+      i += m[0].length;
       continue;
     }
-    if (ch === ';') {
-      if (!allowStructural) {
-        return false;
-      }
-      i++;
-      prevToken = ';';
-      prevWasDot = false;
-      continue;
-    }
-    if (ch === '[') {
-      bracketDepth++;
-      i++;
-      prevToken = '[';
-      prevWasDot = false;
-      continue;
-    }
-    if (ch === ']') {
-      bracketDepth = Math.max(0, bracketDepth - 1);
-      i++;
-      prevToken = ']';
-      prevWasDot = false;
-      continue;
-    }
-    if (ch === '(') {
-      // Allow grouping parens, or whitelisted safe method calls (e.g. `.trim()`), reject arbitrary calls
-      if (prevToken === 'ident' || prevToken === ']' || prevToken === ')') {
-        return false;
-      }
-      i++;
-      prevToken = '(';
-      prevWasDot = false;
-      continue;
-    }
-    if (ch === ')') {
-      i++;
-      prevToken = ')';
-      prevWasDot = false;
-      continue;
-    }
-    if ((ch === '?' && expr[i + 1] === '.') || ch === '.') {
-      i += ch === '?' ? 2 : 1;
-      prevToken = '.';
-      prevWasDot = true;
-      continue;
-    }
-    if (ch === '=' && expr[i + 1] !== '=' && expr[i - 1] !== '!' && expr[i - 1] !== '<' && expr[i - 1] !== '>' && expr[i - 1] !== '=') {
-      if (!allowStructural || expr[i + 1] === '>') {
-        return false;
-      }
-      i++;
-      prevToken = '=';
-      prevWasDot = false;
-      continue;
-    }
+
+    // Identifier
     if (/[A-Za-z_$\p{L}]/u.test(ch)) {
       const start = i;
       i++;
-      while (i < n && /[A-Za-z0-9_$\p{L}\p{Nd}]/u.test(expr[i])) {
+      while (i < n && /[A-Za-z0-9_$\p{L}\p{Nd}]/u.test(src[i])) {
         i++;
       }
-      const ident = expr.slice(start, i);
-      if (FORBIDDEN_TEMPLATE_IDENTIFIERS.has(ident)) {
-        return false;
-      }
-      if (ident === 'new' || ident === 'function' || ident === 'this' || ident === 'import') {
-        return false;
-      }
-      let nextNonSpace = i;
-      while (nextNonSpace < n && /\s/.test(expr[nextNonSpace])) {
-        nextNonSpace++;
-      }
-      if (expr[nextNonSpace] === '(') {
-        if (!prevWasDot || !ALLOWED_TEMPLATE_METHODS.has(ident)) {
-          return false;
-        }
-        prevToken = 'allowedMethod';
-      } else {
-        prevToken = 'ident';
-      }
-      prevWasDot = false;
+      tokens.push({ kind: 'ident', value: src.slice(start, i) });
       continue;
     }
-    i++;
-    prevToken = ch;
-    prevWasDot = false;
+
+    // Three-character operators
+    const three = src.slice(i, i + 3);
+    if (three === '===' || three === '!==') {
+      tokens.push({ kind: 'op', value: three });
+      i += 3;
+      continue;
+    }
+
+    // Two-character operators (note: ?. followed by ( is explicitly rejected later by the grammar)
+    const two = src.slice(i, i + 2);
+    if (
+      two === '?.' ||
+      two === '??' ||
+      two === '||' ||
+      two === '&&' ||
+      two === '==' ||
+      two === '!=' ||
+      two === '<=' ||
+      two === '>='
+    ) {
+      tokens.push({ kind: 'op', value: two });
+      i += 2;
+      continue;
+    }
+
+    // Single-character operators and punctuation
+    if ('+-*/%!<>?:|'.includes(ch)) {
+      tokens.push({ kind: 'op', value: ch });
+      i++;
+      continue;
+    }
+    if ('()[]{},.'.includes(ch)) {
+      tokens.push({ kind: 'punct', value: ch });
+      i++;
+      continue;
+    }
+
+    // Any other character (including backticks, =, ;, @, #, \, etc.) is rejected
+    return null;
   }
-  return true;
+
+  return tokens;
 }
 
 /**
- * Executes `sanitizeInterpolationsInText` to validate `{{ ... }}` interpolations and neutralize entity-encoded syntax characters.
- * @zh 执行 `sanitizeInterpolationsInText`，校验 `{{ ... }}` 插值表达式并转义实体编码的模板语法字符。
- * @param text - text parameter (`string`) / 文本参数（`string`）
+ * Class `TemplateExprParser` parsing tokenized Angular template expressions into an allowlisted AST that rejects arbitrary calls, SafeCalls, and dynamic computed indexing.
+ * @zh 类 `TemplateExprParser`，将词法记号流解析为白名单抽象语法树，拒绝任意函数调用、安全调用 `?.(` 与动态计算下标索引。
+ */
+class TemplateExprParser {
+  private pos: number = 0;
+  private depth: number = 0;
+
+  /**
+   * Creates an instance of `TemplateExprParser`.
+   * @zh 创建 `TemplateExprParser` 实例。
+   * @param tokens - tokens parameter (`readonly TemplateExprToken[]`) / 词法记号列表（`readonly TemplateExprToken[]`）
+   */
+  constructor(private readonly tokens: ReadonlyArray<TemplateExprToken>) {}
+
+  /**
+   * Executes `parse` to parse a complete expression and verify all tokens are consumed.
+   * @zh 执行 `parse`，解析完整表达式并校验不存在多余尾随记号。
+   * @returns Result of type `TemplateExprNode | null` / 语法树根节点或失败时返回 `null`
+   */
+  parse(): TemplateExprNode | null {
+    if (this.tokens.length === 0) {
+      return null;
+    }
+    const node = this.parsePipe();
+    if (!node || this.pos !== this.tokens.length) {
+      return null;
+    }
+    return node;
+  }
+
+  private peek(): TemplateExprToken | undefined {
+    return this.tokens[this.pos];
+  }
+
+  private match(kind: TemplateExprTokenKind, value: string): boolean {
+    const tok = this.peek();
+    if (tok && tok.kind === kind && tok.value === value) {
+      this.pos++;
+      return true;
+    }
+    return false;
+  }
+
+  private enter(): boolean {
+    this.depth++;
+    return this.depth <= MAX_TEMPLATE_EXPR_DEPTH;
+  }
+
+  private leave(): void {
+    this.depth--;
+  }
+
+  private parsePipe(): TemplateExprNode | null {
+    let node = this.parseConditional();
+    if (!node) {
+      return null;
+    }
+    while (this.match('op', '|')) {
+      const nameTok = this.peek();
+      if (
+        !nameTok ||
+        nameTok.kind !== 'ident' ||
+        !isSafeTemplateIdent(nameTok.value) ||
+        nameTok.value.toLowerCase() === 'safeurl'
+      ) {
+        return null;
+      }
+      this.pos++;
+      const args: TemplateExprNode[] = [];
+      while (this.match('op', ':')) {
+        const arg = this.parseConditional();
+        if (!arg) {
+          return null;
+        }
+        args.push(arg);
+      }
+      node = { kind: 'pipe', value: node, name: nameTok.value, args };
+    }
+    return node;
+  }
+
+  private parseConditional(): TemplateExprNode | null {
+    if (!this.enter()) {
+      return null;
+    }
+    try {
+      const test = this.parseNullish();
+      if (!test) {
+        return null;
+      }
+      if (this.match('op', '?')) {
+        const consequent = this.parseConditional();
+        if (!consequent || !this.match('op', ':')) {
+          return null;
+        }
+        const alternate = this.parseConditional();
+        if (!alternate) {
+          return null;
+        }
+        return { kind: 'conditional', test, consequent, alternate };
+      }
+      return test;
+    } finally {
+      this.leave();
+    }
+  }
+
+  private parseNullish(): TemplateExprNode | null {
+    let left = this.parseLogicalOr();
+    if (!left) {
+      return null;
+    }
+    while (this.match('op', '??')) {
+      const right = this.parseLogicalOr();
+      if (!right) {
+        return null;
+      }
+      left = { kind: 'binary', op: '??', left, right };
+    }
+    return left;
+  }
+
+  private parseLogicalOr(): TemplateExprNode | null {
+    let left = this.parseLogicalAnd();
+    if (!left) {
+      return null;
+    }
+    while (this.match('op', '||')) {
+      const right = this.parseLogicalAnd();
+      if (!right) {
+        return null;
+      }
+      left = { kind: 'binary', op: '||', left, right };
+    }
+    return left;
+  }
+
+  private parseLogicalAnd(): TemplateExprNode | null {
+    let left = this.parseEquality();
+    if (!left) {
+      return null;
+    }
+    while (this.match('op', '&&')) {
+      const right = this.parseEquality();
+      if (!right) {
+        return null;
+      }
+      left = { kind: 'binary', op: '&&', left, right };
+    }
+    return left;
+  }
+
+  private parseEquality(): TemplateExprNode | null {
+    let left = this.parseRelational();
+    if (!left) {
+      return null;
+    }
+    while (true) {
+      const tok = this.peek();
+      if (tok && tok.kind === 'op' && (tok.value === '===' || tok.value === '!==' || tok.value === '==' || tok.value === '!=')) {
+        this.pos++;
+        const right = this.parseRelational();
+        if (!right) {
+          return null;
+        }
+        left = { kind: 'binary', op: tok.value, left, right };
+      } else {
+        break;
+      }
+    }
+    return left;
+  }
+
+  private parseRelational(): TemplateExprNode | null {
+    let left = this.parseAdditive();
+    if (!left) {
+      return null;
+    }
+    while (true) {
+      const tok = this.peek();
+      if (tok && tok.kind === 'op' && (tok.value === '<' || tok.value === '>' || tok.value === '<=' || tok.value === '>=')) {
+        this.pos++;
+        const right = this.parseAdditive();
+        if (!right) {
+          return null;
+        }
+        left = { kind: 'binary', op: tok.value, left, right };
+      } else {
+        break;
+      }
+    }
+    return left;
+  }
+
+  private parseAdditive(): TemplateExprNode | null {
+    let left = this.parseMultiplicative();
+    if (!left) {
+      return null;
+    }
+    while (true) {
+      const tok = this.peek();
+      if (tok && tok.kind === 'op' && (tok.value === '+' || tok.value === '-')) {
+        this.pos++;
+        const right = this.parseMultiplicative();
+        if (!right) {
+          return null;
+        }
+        left = { kind: 'binary', op: tok.value, left, right };
+      } else {
+        break;
+      }
+    }
+    return left;
+  }
+
+  private parseMultiplicative(): TemplateExprNode | null {
+    let left = this.parseUnary();
+    if (!left) {
+      return null;
+    }
+    while (true) {
+      const tok = this.peek();
+      if (tok && tok.kind === 'op' && (tok.value === '*' || tok.value === '/' || tok.value === '%')) {
+        this.pos++;
+        const right = this.parseUnary();
+        if (!right) {
+          return null;
+        }
+        left = { kind: 'binary', op: tok.value, left, right };
+      } else {
+        break;
+      }
+    }
+    return left;
+  }
+
+  private parseUnary(): TemplateExprNode | null {
+    if (!this.enter()) {
+      return null;
+    }
+    try {
+      const tok = this.peek();
+      if (tok && tok.kind === 'op' && (tok.value === '!' || tok.value === '+' || tok.value === '-')) {
+        this.pos++;
+        const arg = this.parseUnary();
+        if (!arg) {
+          return null;
+        }
+        return { kind: 'unary', op: tok.value, arg };
+      }
+      return this.parsePostfix();
+    } finally {
+      this.leave();
+    }
+  }
+
+  private parsePostfix(): TemplateExprNode | null {
+    let node = this.parsePrimary();
+    if (!node) {
+      return null;
+    }
+
+    while (true) {
+      const tok = this.peek();
+      if (!tok) {
+        break;
+      }
+
+      // Property access or whitelisted method call: .prop / ?.prop / .method(...) / ?.method(...)
+      // Angular SafeCall `?.(` is explicitly rejected because `(` after `?.` is never accepted here.
+      if ((tok.kind === 'punct' && tok.value === '.') || (tok.kind === 'op' && tok.value === '?.')) {
+        const safe = tok.value === '?.';
+        this.pos++;
+        const next = this.peek();
+        if (safe && next && next.kind === 'punct' && next.value === '[') {
+          this.pos++;
+          const key = this.parseLiteralIndexKey();
+          if (!key || !this.match('punct', ']')) {
+            return null;
+          }
+          node = { kind: 'index', object: node, key, safe: true };
+          continue;
+        }
+        if (!next || next.kind !== 'ident' || FORBIDDEN_TEMPLATE_IDENTIFIERS.has(next.value)) {
+          return null;
+        }
+        const propName = next.value;
+        this.pos++;
+
+        if (this.match('punct', '(')) {
+          if (!ALLOWED_TEMPLATE_METHODS.has(propName)) {
+            return null;
+          }
+          const args = this.parseArgList();
+          if (!args) {
+            return null;
+          }
+          node = { kind: 'methodCall', object: node, method: propName, args, safe };
+        } else {
+          node = { kind: 'member', object: node, property: propName, safe };
+        }
+        continue;
+      }
+
+      // Strictly literal or $index keyed access: obj[0], obj['safeKey'], obj[$index]
+      // Rejects dynamic/computed expressions such as ''['con'+'structor'] or obj[userKey].
+      if (tok.kind === 'punct' && tok.value === '[') {
+        this.pos++;
+        const key = this.parseLiteralIndexKey();
+        if (!key || !this.match('punct', ']')) {
+          return null;
+        }
+        node = { kind: 'index', object: node, key, safe: false };
+        continue;
+      }
+
+      break;
+    }
+
+    return node;
+  }
+
+  private parseLiteralIndexKey(): TemplateExprNode | null {
+    const tok = this.peek();
+    if (!tok) {
+      return null;
+    }
+    if (tok.kind === 'number') {
+      this.pos++;
+      return { kind: 'number', raw: tok.value };
+    }
+    if (tok.kind === 'string') {
+      if (FORBIDDEN_TEMPLATE_IDENTIFIERS.has(tok.value)) {
+        return null;
+      }
+      this.pos++;
+      return { kind: 'string', value: tok.value };
+    }
+    if (tok.kind === 'ident' && tok.value === '$index') {
+      this.pos++;
+      return { kind: 'ident', name: '$index' };
+    }
+    return null;
+  }
+
+  private parseArgList(): TemplateExprNode[] | null {
+    const args: TemplateExprNode[] = [];
+    if (this.match('punct', ')')) {
+      return args;
+    }
+    while (true) {
+      const arg = this.parsePipe();
+      if (!arg) {
+        return null;
+      }
+      args.push(arg);
+      if (this.match('punct', ',')) {
+        continue;
+      }
+      if (this.match('punct', ')')) {
+        return args;
+      }
+      return null;
+    }
+  }
+
+  private parsePrimary(): TemplateExprNode | null {
+    if (!this.enter()) {
+      return null;
+    }
+    try {
+      const tok = this.peek();
+      if (!tok) {
+        return null;
+      }
+
+      if (tok.kind === 'number') {
+        this.pos++;
+        return { kind: 'number', raw: tok.value };
+      }
+
+      if (tok.kind === 'string') {
+        this.pos++;
+        return { kind: 'string', value: tok.value };
+      }
+
+      if (tok.kind === 'ident') {
+        if (tok.value === 'true' || tok.value === 'false' || tok.value === 'null' || tok.value === 'undefined') {
+          this.pos++;
+          return { kind: 'keyword', value: tok.value };
+        }
+        if (!isSafeTemplateIdent(tok.value)) {
+          return null;
+        }
+        this.pos++;
+        return { kind: 'ident', name: tok.value };
+      }
+
+      if (tok.kind === 'punct' && tok.value === '(') {
+        this.pos++;
+        const inner = this.parsePipe();
+        if (!inner || !this.match('punct', ')')) {
+          return null;
+        }
+        return inner;
+      }
+
+      if (tok.kind === 'punct' && tok.value === '[') {
+        this.pos++;
+        const items: TemplateExprNode[] = [];
+        if (!this.match('punct', ']')) {
+          while (true) {
+            const item = this.parsePipe();
+            if (!item) {
+              return null;
+            }
+            items.push(item);
+            if (this.match('punct', ',')) {
+              if (this.match('punct', ']')) {
+                break;
+              }
+              continue;
+            }
+            if (this.match('punct', ']')) {
+              break;
+            }
+            return null;
+          }
+        }
+        return { kind: 'array', items };
+      }
+
+      if (tok.kind === 'punct' && tok.value === '{') {
+        this.pos++;
+        const entries: Array<{ key: string; quoted: boolean; value: TemplateExprNode }> = [];
+        if (!this.match('punct', '}')) {
+          while (true) {
+            const keyTok = this.peek();
+            if (!keyTok) {
+              return null;
+            }
+            let key = '';
+            let quoted = false;
+            if (keyTok.kind === 'string') {
+              if (FORBIDDEN_TEMPLATE_IDENTIFIERS.has(keyTok.value)) {
+                return null;
+              }
+              key = keyTok.value;
+              quoted = true;
+              this.pos++;
+            } else if (keyTok.kind === 'ident') {
+              if (!isSafeTemplateIdent(keyTok.value)) {
+                return null;
+              }
+              key = keyTok.value;
+              quoted = false;
+              this.pos++;
+            } else {
+              return null;
+            }
+            if (!this.match('op', ':')) {
+              return null;
+            }
+            const value = this.parseConditional();
+            if (!value) {
+              return null;
+            }
+            entries.push({ key, quoted, value });
+            if (this.match('punct', ',')) {
+              if (this.match('punct', '}')) {
+                break;
+              }
+              continue;
+            }
+            if (this.match('punct', '}')) {
+              break;
+            }
+            return null;
+          }
+        }
+        return { kind: 'object', entries };
+      }
+
+      return null;
+    } finally {
+      this.leave();
+    }
+  }
+}
+
+/**
+ * Executes `printTemplateExprNode` to reprint an allowlisted AST node into a clean, safe Angular expression string.
+ * @zh 执行 `printTemplateExprNode`，将白名单抽象语法树节点重新打印为干净且安全的 Angular 表达式字符串。
+ * @param node - node parameter (`TemplateExprNode`) / 语法树节点参数（`TemplateExprNode`）
  * @returns Result of type `string` / 类型为 `string` 的返回值
  */
-function sanitizeInterpolationsInText(text: string): string {
+function printTemplateExprNode(node: TemplateExprNode): string {
+  const isSimpleHost = (n: TemplateExprNode): boolean =>
+    n.kind === 'ident' ||
+    n.kind === 'keyword' ||
+    n.kind === 'number' ||
+    n.kind === 'string' ||
+    n.kind === 'array' ||
+    n.kind === 'member' ||
+    n.kind === 'index' ||
+    n.kind === 'methodCall';
+
+  const printHost = (n: TemplateExprNode): string =>
+    isSimpleHost(n) ? printTemplateExprNode(n) : `(${printTemplateExprNode(n)})`;
+
+  switch (node.kind) {
+    case 'number':
+      return node.raw;
+    case 'string':
+      return printSafeTemplateString(node.value);
+    case 'keyword':
+      return node.value;
+    case 'ident':
+      return node.name;
+    case 'array':
+      return `[${node.items.map(printTemplateExprNode).join(', ')}]`;
+    case 'object': {
+      if (node.entries.length === 0) {
+        return '{ }';
+      }
+      const parts = node.entries.map((entry) => {
+        const keyText = entry.quoted ? printSafeTemplateString(entry.key) : entry.key;
+        return `${keyText}: ${printTemplateExprNode(entry.value)}`;
+      });
+      return `{ ${parts.join(', ')} }`;
+    }
+    case 'unary':
+      return `${node.op}${printHost(node.arg)}`;
+    case 'binary':
+      return `(${printTemplateExprNode(node.left)} ${node.op} ${printTemplateExprNode(node.right)})`;
+    case 'conditional':
+      return `(${printTemplateExprNode(node.test)} ? ${printTemplateExprNode(node.consequent)} : ${printTemplateExprNode(node.alternate)})`;
+    case 'member':
+      return `${printHost(node.object)}${node.safe ? '?.' : '.'}${node.property}`;
+    case 'index':
+      return `${printHost(node.object)}${node.safe ? '?.[' : '['}${printTemplateExprNode(node.key)}]`;
+    case 'methodCall':
+      return `${printHost(node.object)}${node.safe ? '?.' : '.'}${node.method}(${node.args.map(printTemplateExprNode).join(', ')})`;
+    case 'pipe': {
+      const left = node.value.kind === 'pipe' || isSimpleHost(node.value)
+        ? printTemplateExprNode(node.value)
+        : `(${printTemplateExprNode(node.value)})`;
+      const argsOut = node.args.map((arg) => `:${printTemplateExprNode(arg)}`).join('');
+      return `${left} | ${node.name}${argsOut}`;
+    }
+  }
+}
+
+/**
+ * Executes `sanitizeAngularTemplateExpr` to strictly parse and reprint an Angular template expression through an AST allowlist.
+ * @zh 执行 `sanitizeAngularTemplateExpr`，通过严格语法树白名单解析并重新打印 Angular 模板表达式。
+ * @param rawExpr - rawExpr parameter (`string`) / 原始表达式字符串参数（`string`）
+ * @returns Result of type `string | null` / 安全表达式字符串或拒绝时返回 `null`
+ */
+function sanitizeAngularTemplateExpr(rawExpr: string): string | null {
+  const expr = decodeHtmlEntities(rawExpr).trim();
+  if (!expr || expr.length > MAX_TEMPLATE_EXPR_LENGTH) {
+    return null;
+  }
+  const tokens = tokenizeTemplateExpr(expr);
+  if (!tokens) {
+    return null;
+  }
+  const ast = new TemplateExprParser(tokens).parse();
+  if (!ast) {
+    return null;
+  }
+  return printTemplateExprNode(ast);
+}
+
+/**
+ * Executes `splitTopLevelClauses` to split `;`-delimited structural/control-flow clauses while respecting quotes and brackets.
+ * @zh 执行 `splitTopLevelClauses`，在跳过字符串与配对括号的前提下按分号拆分结构指令或控制流子句。
+ * @param src - src parameter (`string`) / 源字符串参数（`string`）
+ * @returns Result of type `string[]` / 拆分后的非空子句数组
+ */
+function splitTopLevelClauses(src: string): string[] {
+  const parts: string[] = [];
+  let quote = '';
+  let depth = 0;
+  let start = 0;
+  for (let i = 0; i < src.length; i++) {
+    const ch = src[i];
+    if (quote) {
+      if (ch === '\\') {
+        i++;
+      } else if (ch === quote) {
+        quote = '';
+      }
+    } else if (ch === '\'' || ch === '"') {
+      quote = ch;
+    } else if (ch === '(' || ch === '[' || ch === '{') {
+      depth++;
+    } else if (ch === ')' || ch === ']' || ch === '}') {
+      depth = Math.max(0, depth - 1);
+    } else if (ch === ';' && depth === 0) {
+      const part = src.slice(start, i).trim();
+      if (part) {
+        parts.push(part);
+      }
+      start = i + 1;
+    }
+  }
+  const tail = src.slice(start).trim();
+  if (tail) {
+    parts.push(tail);
+  }
+  return parts;
+}
+
+/**
+ * Executes `sanitizeNgIfExpr` to strictly validate and reprint an `*ngIf` directive microsyntax expression.
+ * @zh 执行 `sanitizeNgIfExpr`，严格校验并重新打印 `*ngIf` 微语法表达式。
+ * @param raw - raw parameter (`string`) / 原始微语法参数（`string`）
+ * @returns Result of type `string | null` / 净化后的 `*ngIf` 表达式或拒绝时返回 `null`
+ */
+function sanitizeNgIfExpr(raw: string): string | null {
+  const clauses = splitTopLevelClauses(decodeHtmlEntities(raw).trim());
+  if (clauses.length === 0 || clauses.length > 2) {
+    return null;
+  }
+  const first = clauses[0];
+  let condRaw = first;
+  let alias: string | null = null;
+  if (clauses.length === 2) {
+    const aliasMatch = /^as\s+([A-Za-z_\p{L}][A-Za-z0-9_\p{L}\p{Nd}]*)$/u.exec(clauses[1]);
+    if (!aliasMatch || !isSafeTemplateIdent(aliasMatch[1])) {
+      return null;
+    }
+    alias = aliasMatch[1];
+  } else {
+    const inlineAlias = /^([\s\S]+?)\s+as\s+([A-Za-z_\p{L}][A-Za-z0-9_\p{L}\p{Nd}]*)$/u.exec(first);
+    if (inlineAlias && isSafeTemplateIdent(inlineAlias[2])) {
+      const maybeCond = sanitizeAngularTemplateExpr(inlineAlias[1]);
+      if (maybeCond) {
+        return `${maybeCond} as ${inlineAlias[2]}`;
+      }
+    }
+  }
+  const safeCond = sanitizeAngularTemplateExpr(condRaw);
+  if (!safeCond) {
+    return null;
+  }
+  return alias ? `${safeCond}; as ${alias}` : safeCond;
+}
+
+/**
+ * Executes `sanitizeNgForExpr` to strictly validate and reprint an `*ngFor` directive microsyntax expression.
+ * @zh 执行 `sanitizeNgForExpr`，严格校验并重新打印 `*ngFor` 微语法表达式。
+ * @param raw - raw parameter (`string`) / 原始微语法参数（`string`）
+ * @returns Result of type `string | null` / 净化后的 `*ngFor` 表达式或拒绝时返回 `null`
+ */
+function sanitizeNgForExpr(raw: string): string | null {
+  const clauses = splitTopLevelClauses(decodeHtmlEntities(raw).trim());
+  if (clauses.length === 0) {
+    return null;
+  }
+  const headMatch = /^let\s+([A-Za-z_\p{L}][A-Za-z0-9_\p{L}\p{Nd}]*)\s+of\s+([\s\S]+)$/u.exec(clauses[0]);
+  if (!headMatch || !isSafeTemplateIdent(headMatch[1])) {
+    return null;
+  }
+  const safeIterable = sanitizeAngularTemplateExpr(headMatch[2]);
+  if (!safeIterable) {
+    return null;
+  }
+  const extraClauses: string[] = [];
+  for (let idx = 1; idx < clauses.length; idx++) {
+    const part = clauses[idx];
+    const letMatch = /^let\s+([A-Za-z_\p{L}][A-Za-z0-9_\p{L}\p{Nd}]*)\s*=\s*([a-z]+)$/u.exec(part);
+    if (letMatch && isSafeTemplateIdent(letMatch[1]) && NG_FOR_CONTEXT_VARS.has(letMatch[2])) {
+      extraClauses.push(`let ${letMatch[1]} = ${letMatch[2]}`);
+      continue;
+    }
+    const asMatch = /^([a-z]+)\s+as\s+([A-Za-z_\p{L}][A-Za-z0-9_\p{L}\p{Nd}]*)$/u.exec(part);
+    if (asMatch && NG_FOR_CONTEXT_VARS.has(asMatch[1]) && isSafeTemplateIdent(asMatch[2])) {
+      extraClauses.push(`${asMatch[1]} as ${asMatch[2]}`);
+      continue;
+    }
+    return null;
+  }
+  return `let ${headMatch[1]} of ${safeIterable}${extraClauses.length ? `; ${extraClauses.join('; ')}` : ''}`;
+}
+
+/**
+ * Executes `sanitizeIfBlockParams` to validate and reprint an `@if` or `@else if` control-flow header parameter list.
+ * @zh 执行 `sanitizeIfBlockParams`，校验并重新打印 `@if` 或 `@else if` 控制流块头部参数。
+ * @param raw - raw parameter (`string`) / 原始参数字符串（`string`）
+ * @returns Result of type `string | null` / 净化后的参数字符串或拒绝时返回 `null`
+ */
+function sanitizeIfBlockParams(raw: string): string | null {
+  const clauses = splitTopLevelClauses(decodeHtmlEntities(raw).trim());
+  if (clauses.length === 0 || clauses.length > 2) {
+    return null;
+  }
+  const safeCond = sanitizeAngularTemplateExpr(clauses[0]);
+  if (!safeCond) {
+    return null;
+  }
+  if (clauses.length === 2) {
+    const aliasMatch = /^as\s+([A-Za-z_\p{L}][A-Za-z0-9_\p{L}\p{Nd}]*)$/u.exec(clauses[1]);
+    if (!aliasMatch || !isSafeTemplateIdent(aliasMatch[1])) {
+      return null;
+    }
+    return `${safeCond}; as ${aliasMatch[1]}`;
+  }
+  return safeCond;
+}
+
+/**
+ * Executes `sanitizeForBlockParams` to validate and reprint an `@for` control-flow header parameter list.
+ * @zh 执行 `sanitizeForBlockParams`，校验并重新打印 `@for` 控制流块头部参数。
+ * @param raw - raw parameter (`string`) / 原始参数字符串（`string`）
+ * @returns Result of type `string | null` / 净化后的 `@for` 参数字符串或拒绝时返回 `null`
+ */
+function sanitizeForBlockParams(raw: string): string | null {
+  const clauses = splitTopLevelClauses(decodeHtmlEntities(raw).trim());
+  if (clauses.length === 0) {
+    return null;
+  }
+  const headMatch = /^([A-Za-z_\p{L}][A-Za-z0-9_\p{L}\p{Nd}]*)\s+of\s+([\s\S]+)$/u.exec(clauses[0]);
+  if (!headMatch || !isSafeTemplateIdent(headMatch[1])) {
+    return null;
+  }
+  const safeIterable = sanitizeAngularTemplateExpr(headMatch[2]);
+  if (!safeIterable) {
+    return null;
+  }
+  let trackExpr: string | null = null;
+  const letDecls: string[] = [];
+  for (let idx = 1; idx < clauses.length; idx++) {
+    const part = clauses[idx];
+    const trackMatch = /^track\s+([\s\S]+)$/.exec(part);
+    if (trackMatch) {
+      const safeTrack = sanitizeAngularTemplateExpr(trackMatch[1]);
+      if (!safeTrack) {
+        return null;
+      }
+      trackExpr = safeTrack;
+      continue;
+    }
+    if (/^let\s+/.test(part)) {
+      const entries = part.replace(/^let\s+/, '').split(',');
+      for (const entry of entries) {
+        const declMatch = /^\s*([A-Za-z_\p{L}][A-Za-z0-9_\p{L}\p{Nd}]*)\s*=\s*(\$[a-z]+)\s*$/u.exec(entry);
+        if (!declMatch || !isSafeTemplateIdent(declMatch[1]) || !FOR_BLOCK_CONTEXT_VARS.has(declMatch[2])) {
+          return null;
+        }
+        letDecls.push(`${declMatch[1]} = ${declMatch[2]}`);
+      }
+      continue;
+    }
+    return null;
+  }
+  if (!trackExpr) {
+    return null;
+  }
+  return `${headMatch[1]} of ${safeIterable}; track ${trackExpr}${letDecls.length ? `; let ${letDecls.join(', ')}` : ''}`;
+}
+
+/**
+ * Executes `readControlFlowBlock` to parse an allowlisted Angular control-flow block header (`@if`, `@else if`, `@else`, `@for`, `@empty`, `@switch`, `@case`, `@default`) up to its opening `{`.
+ * @zh 执行 `readControlFlowBlock`，仅解析白名单允许的 Angular 控制流块头部直至起始 `{`，其余 `@let`/`@defer` 等一律返回 `null` 由调用方转义为 `&#64;`。
+ * @param src - src parameter (`string`) / 模板源字符串（`string`）
+ * @param start - start parameter (`number`) / 当前 `@` 起始下标（`number`）
+ * @returns Result of type `{ out: string; next: number } | null` / 控制流头部输出及下一扫描下标，不匹配时返回 `null`
+ */
+function readControlFlowBlock(src: string, start: number): { out: string; next: number } | null {
+  const m = CONTROL_FLOW_HEADER_RE.exec(src.slice(start, start + 32));
+  if (!m) {
+    return null;
+  }
+  const name = m[1].replace(/\s+/, ' ');
+  let i = start + m[0].length;
+  while (i < src.length && /\s/.test(src[i])) {
+    i++;
+  }
+  const needsParams = name !== 'else' && name !== 'empty' && name !== 'default';
+  let rawParams: string | null = null;
+  if (src[i] === '(') {
+    const closeParen = findMatchingDelimiter(src, i, '(', ')');
+    if (closeParen === -1) {
+      return null;
+    }
+    rawParams = src.slice(i + 1, closeParen);
+    i = closeParen + 1;
+    while (i < src.length && /\s/.test(src[i])) {
+      i++;
+    }
+  }
+  if (src[i] !== '{' || src[i + 1] === '{' || needsParams !== (rawParams !== null)) {
+    return null;
+  }
+  if (rawParams === null) {
+    return { out: `@${name} {`, next: i + 1 };
+  }
+  let safeParams: string | null = null;
+  if (name === 'for') {
+    safeParams = sanitizeForBlockParams(rawParams);
+    return { out: `@for (${safeParams ?? '_item of []; track $index'}) {`, next: i + 1 };
+  }
+  if (name === 'if' || name === 'else if') {
+    safeParams = sanitizeIfBlockParams(rawParams);
+    return { out: `@${name} (${safeParams ?? 'false'}) {`, next: i + 1 };
+  }
+  if (name === 'switch') {
+    safeParams = sanitizeAngularTemplateExpr(rawParams);
+    return { out: `@switch (${safeParams ?? 'false'}) {`, next: i + 1 };
+  }
+  safeParams = sanitizeAngularTemplateExpr(rawParams);
+  return { out: `@case (${safeParams ?? '\'__dui_blocked__\''}) {`, next: i + 1 };
+}
+
+/**
+ * Executes `sanitizeAttributeValue` to validate `{{ ... }}` interpolations and escape every unrecognized syntax character or entity inside an HTML attribute value.
+ * @zh 执行 `sanitizeAttributeValue`，校验 HTML 属性值内的 `{{ ... }}` 插值表达式并转义所有未识别的模板语法字符与实体，防止重拼注入。
+ * @param text - text parameter (`string`) / 属性值原始文本参数（`string`）
+ * @returns Result of type `{ out: string; plain: string }` / 净化后的属性值与解码后的静态文本
+ */
+function sanitizeAttributeValue(text: string): { out: string; plain: string } {
   let out = '';
+  let plain = '';
   let i = 0;
   while (i < text.length) {
-    if (text[i] === '{' && text[i + 1] === '{') {
+    const ch = text[i];
+    if (ch === '{' && text[i + 1] === '{') {
       const closeIdx = findMatchingDelimiter(text, i, '{', '}');
       if (closeIdx !== -1 && text[closeIdx - 1] === '}') {
         const inner = text.slice(i + 2, closeIdx - 1);
-        if (isSafeAngularTemplateExpr(inner, false)) {
-          out += text.slice(i, closeIdx + 1);
+        const safeExpr = sanitizeAngularTemplateExpr(inner);
+        if (safeExpr !== null) {
+          out += `{{ ${safeExpr} }}`;
         }
         i = closeIdx + 1;
         continue;
       }
     }
-    out += text[i++];
+    if (ch === '&') {
+      const entity = readTemplateEntity(text, i, true);
+      out += entity.out;
+      plain += entity.plain;
+      i += entity.length;
+      continue;
+    }
+    out += escapeLiteralTemplateChar(ch, true);
+    plain += ch;
+    i++;
   }
-  return out.replace(SYNTAX_ENTITY_RE, '');
+  return { out, plain };
 }
 
 /**
@@ -623,7 +1709,6 @@ function sanitizeOpeningTag(tagName: string, attrSlice: string, selfClosing: boo
       i++;
     }
     let hasValue = false;
-    let quote = '"';
     let attrVal = '';
     if (i < n && attrSlice[i] === '=') {
       hasValue = true;
@@ -632,7 +1717,7 @@ function sanitizeOpeningTag(tagName: string, attrSlice: string, selfClosing: boo
         i++;
       }
       if (i < n && (attrSlice[i] === '"' || attrSlice[i] === '\'')) {
-        quote = attrSlice[i++];
+        const quote = attrSlice[i++];
         const valStart = i;
         while (i < n && attrSlice[i] !== quote) {
           i++;
@@ -651,7 +1736,7 @@ function sanitizeOpeningTag(tagName: string, attrSlice: string, selfClosing: boo
     }
 
     const lower = attrName.toLowerCase();
-    // Block DOM on* handlers, Angular (event)/on-event/[(twoWay)]/bindon-twoWay, template refs #ref/ref-*, and srcdoc
+    // Block DOM on* handlers, Angular (event)/on-event/[(twoWay)]/bindon-twoWay, template refs #ref/ref-*, @triggers, and srcdoc
     if (
       lower.startsWith('on') ||
       lower.startsWith('(') ||
@@ -659,15 +1744,17 @@ function sanitizeOpeningTag(tagName: string, attrSlice: string, selfClosing: boo
       lower.startsWith('bindon-') ||
       lower.startsWith('#') ||
       lower.startsWith('ref-') ||
+      lower.startsWith('@') ||
       lower === 'srcdoc'
     ) {
       continue;
     }
 
     // Angular property binding: [prop] or bind-prop
-    const isPropBinding = (attrName.startsWith('[') && attrName.endsWith(']')) || lower.startsWith('bind-');
-    if (isPropBinding) {
-      const target = attrName.startsWith('[') ? lower.slice(1, -1) : lower.slice(5);
+    const isBracketBinding = /^\[[A-Za-z][A-Za-z0-9._-]*\]$/.test(attrName);
+    const isBindPrefix = /^bind-[A-Za-z][A-Za-z0-9._-]*$/i.test(attrName);
+    if (isBracketBinding || isBindPrefix) {
+      const target = isBracketBinding ? lower.slice(1, -1) : lower.slice(5);
       if (
         FORBIDDEN_BINDING_TARGETS.has(target) ||
         target.startsWith('attr.on') ||
@@ -676,38 +1763,63 @@ function sanitizeOpeningTag(tagName: string, attrSlice: string, selfClosing: boo
       ) {
         continue;
       }
-      if (hasValue && !isSafeAngularTemplateExpr(attrVal, false)) {
+      if (!hasValue) {
         continue;
       }
-      safeAttrs.push(hasValue ? `${attrName}=${quote}${attrVal}${quote}` : attrName);
+      const safeExpr = sanitizeAngularTemplateExpr(attrVal);
+      if (safeExpr === null) {
+        continue;
+      }
+      safeAttrs.push(`${attrName}="${safeExpr}"`);
       continue;
     }
 
     // Angular structural directive: *ngIf, *ngFor, *ngSwitchCase, *ngSwitchDefault
-    if (attrName.startsWith('*')) {
+    if (/^\*[A-Za-z][A-Za-z0-9_-]*$/.test(attrName)) {
+      if (lower === '*ngif') {
+        const safeIf = hasValue ? sanitizeNgIfExpr(attrVal) : null;
+        safeAttrs.push(`${attrName}="${safeIf ?? 'false'}"`);
+        continue;
+      }
+      if (lower === '*ngfor') {
+        const safeFor = hasValue ? sanitizeNgForExpr(attrVal) : null;
+        safeAttrs.push(`${attrName}="${safeFor ?? 'let _item of []'}"`);
+        continue;
+      }
+      if (lower === '*ngswitchcase') {
+        const safeCase = hasValue ? sanitizeAngularTemplateExpr(attrVal) : null;
+        safeAttrs.push(`${attrName}="${safeCase ?? '\'__dui_blocked__\''}"`);
+        continue;
+      }
+      if (lower === '*ngswitchdefault') {
+        safeAttrs.push(attrName);
+        continue;
+      }
       if (hasValue) {
-        const isLoop = lower === '*ngfor';
-        if (!isSafeAngularTemplateExpr(attrVal, isLoop)) {
-          if (lower === '*ngif' || lower === '*ngswitchcase') {
-            safeAttrs.push(`${attrName}="false"`);
-          }
+        const safeExpr = sanitizeAngularTemplateExpr(attrVal);
+        if (safeExpr === null) {
           continue;
         }
-        safeAttrs.push(`${attrName}=${quote}${attrVal}${quote}`);
+        safeAttrs.push(`${attrName}="${safeExpr}"`);
       } else {
         safeAttrs.push(attrName);
       }
       continue;
     }
 
+    // Standard static HTML attribute names only
+    if (!/^[A-Za-z][A-Za-z0-9:_-]*$/.test(attrName)) {
+      continue;
+    }
+
     // URL attributes
     if (URL_ATTR_NAMES.has(lower)) {
       if (hasValue) {
-        const cleanVal = sanitizeInterpolationsInText(attrVal);
-        if (isUnsafeUrlValue(cleanVal)) {
+        const { out, plain } = sanitizeAttributeValue(attrVal);
+        if (isUnsafeUrlValue(plain)) {
           continue;
         }
-        safeAttrs.push(`${attrName}=${quote}${cleanVal}${quote}`);
+        safeAttrs.push(`${attrName}="${out}"`);
       }
       continue;
     }
@@ -715,19 +1827,19 @@ function sanitizeOpeningTag(tagName: string, attrSlice: string, selfClosing: boo
     // Inline style attribute
     if (lower === 'style') {
       if (hasValue) {
-        const cleanVal = sanitizeInterpolationsInText(attrVal);
-        if (UNSAFE_STYLE_RE.test(decodeHtmlEntities(cleanVal))) {
+        const { out, plain } = sanitizeAttributeValue(attrVal);
+        if (UNSAFE_STYLE_RE.test(plain) || /[{}<>@]/.test(plain)) {
           continue;
         }
-        safeAttrs.push(`${attrName}=${quote}${cleanVal}${quote}`);
+        safeAttrs.push(`${attrName}="${out}"`);
       }
       continue;
     }
 
     // Standard static HTML attribute
     if (hasValue) {
-      const cleanVal = sanitizeInterpolationsInText(attrVal);
-      safeAttrs.push(`${attrName}=${quote}${cleanVal}${quote}`);
+      const { out } = sanitizeAttributeValue(attrVal);
+      safeAttrs.push(`${attrName}="${out}"`);
     } else {
       safeAttrs.push(attrName);
     }
@@ -747,11 +1859,12 @@ function sanitizeDynamicTemplate(raw: string): string {
   if (!raw) {
     return '';
   }
-  // Remove HTML comments to prevent parser-confusion / mXSS
-  const src = raw.replace(/<!--[\s\S]*?-->/g, '');
+  const src = raw;
   let out = '';
   let i = 0;
   const n = src.length;
+  /** Open control-flow block brace counters; value tracks nested literal `{` count inside each block */
+  const blocks: number[] = [];
 
   while (i < n) {
     const ch = src[i];
@@ -761,42 +1874,54 @@ function sanitizeDynamicTemplate(raw: string): string {
       const closeIdx = findMatchingDelimiter(src, i, '{', '}');
       if (closeIdx !== -1 && src[closeIdx - 1] === '}') {
         const inner = src.slice(i + 2, closeIdx - 1);
-        if (isSafeAngularTemplateExpr(inner, false)) {
-          out += src.slice(i, closeIdx + 1);
+        const safeExpr = sanitizeAngularTemplateExpr(inner);
+        if (safeExpr !== null) {
+          out += `{{ ${safeExpr} }}`;
         }
         i = closeIdx + 1;
         continue;
       }
     }
 
-    // Angular @if / @else if / @for / @switch / @case control-flow headers
+    // Allowlisted Angular control-flow block headers (@if, @else if, @else, @for, @empty, @switch, @case, @default)
     if (ch === '@') {
-      const blockMatch = /^@(if|else\s+if|for|switch|case)\s*\(/.exec(src.slice(i));
-      if (blockMatch) {
-        const parenOpen = i + blockMatch[0].length - 1;
-        const parenClose = findMatchingDelimiter(src, parenOpen, '(', ')');
-        if (parenClose !== -1) {
-          const cond = src.slice(parenOpen + 1, parenClose);
-          const isFor = blockMatch[1] === 'for';
-          if (isSafeAngularTemplateExpr(cond, isFor)) {
-            out += src.slice(i, parenClose + 1);
-          } else {
-            out += '&#64;' + src.slice(i + 1, parenClose + 1);
-          }
-          i = parenClose + 1;
-          continue;
-        }
+      const block = readControlFlowBlock(src, i);
+      if (block) {
+        out += block.out;
+        i = block.next;
+        blocks.push(0);
+        continue;
       }
     }
 
-    // HTML / component tags
+    // Track closing `}` of open control-flow blocks; escape all other standalone `{` / `}`
+    if (blocks.length > 0 && ch === '{') {
+      blocks[blocks.length - 1]++;
+    } else if (blocks.length > 0 && ch === '}') {
+      if (blocks[blocks.length - 1] === 0) {
+        blocks.pop();
+        out += '}';
+        i++;
+        continue;
+      }
+      blocks[blocks.length - 1]--;
+    }
+
+    // HTML comments and tags
     if (ch === '<') {
+      // Strip HTML comments in-stream (never pre-pass) so comments cannot bridge split tokens
+      if (src.startsWith('<!--', i)) {
+        const endComment = src.indexOf('-->', i + 4);
+        i = endComment === -1 ? n : endComment + 3;
+        continue;
+      }
+
       // Closing tag </tag>
       const closeMatch = /^<\/([A-Za-z][A-Za-z0-9:-]*)\s*>/.exec(src.slice(i));
       if (closeMatch) {
         const tagLower = closeMatch[1].toLowerCase();
         if (!DROP_CONTENT_TAGS.has(tagLower)) {
-          out += closeMatch[0];
+          out += `</${closeMatch[1]}>`;
         }
         i += closeMatch[0].length;
         continue;
@@ -807,7 +1932,8 @@ function sanitizeDynamicTemplate(raw: string): string {
       if (openNameMatch) {
         const tagName = openNameMatch[1];
         const tagLower = tagName.toLowerCase();
-        let j = i + openNameMatch[0].length;
+        const attrStart = i + openNameMatch[0].length;
+        let j = attrStart;
         let quote = '';
         while (j < n) {
           const c = src[j];
@@ -815,7 +1941,7 @@ function sanitizeDynamicTemplate(raw: string): string {
             if (c === quote) {
               quote = '';
             }
-          } else if (c === '"' || c === '\'') {
+          } else if ((c === '"' || c === '\'') && /=\s*$/.test(src.slice(attrStart, j))) {
             quote = c;
           } else if (c === '>') {
             break;
@@ -823,13 +1949,12 @@ function sanitizeDynamicTemplate(raw: string): string {
           j++;
         }
         if (j >= n) {
-          // Unclosed tag: escape '<' to prevent mXSS
           out += '&lt;';
           i++;
           continue;
         }
 
-        const rawInside = src.slice(i + openNameMatch[0].length, j);
+        const rawInside = src.slice(attrStart, j);
         const selfClosing = /\/\s*$/.test(rawInside);
         const attrSlice = selfClosing ? rawInside.replace(/\/\s*$/, '') : rawInside;
 
@@ -875,17 +2000,21 @@ function sanitizeDynamicTemplate(raw: string): string {
       }
     }
 
-    // Neutralize entity-encoded Angular syntax characters outside valid interpolations
+    // HTML entities: neutralize syntax entities and escape standalone `&`
     if (ch === '&') {
-      const entityMatch = /^&(?:#0*(?:123|125|64)|#x0*(?:7b|7d|40)|lcub|lbrace|rcub|rbrace|commat);/i.exec(src.slice(i, i + 20));
-      if (entityMatch) {
-        i += entityMatch[0].length;
-        continue;
-      }
+      const entity = readTemplateEntity(src, i, false);
+      out += entity.out;
+      i += entity.length;
+      continue;
     }
 
-    out += ch;
+    // Escape every unrecognized `<`, `>`, `@`, `{`, `}`, `&` so dropped tags/entities can never recombine
+    out += escapeLiteralTemplateChar(ch, false);
     i++;
+  }
+
+  if (blocks.length > 0) {
+    out += '}'.repeat(blocks.length);
   }
 
   return out;
