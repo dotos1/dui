@@ -310,7 +310,7 @@ export class LoadingService {
     if (this._context[name]) {
       const instance: LoadingComponent =
         this._context[name].componentRef?.instance;
-      if (instance.mode === LoadingMode.Determinate && instance.animation) {
+      if (instance && instance.mode === LoadingMode.Determinate && instance.animation) {
         instance.value = value;
         return true;
       }

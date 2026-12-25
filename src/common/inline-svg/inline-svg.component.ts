@@ -84,6 +84,9 @@ export class InlineSVGComponent implements AfterViewInit, OnChanges {
    * @zh 执行 `_updateContent`，用于更新内容。
    */
   private _updateContent(): void {
+    if (!this.content || !this.context) {
+      return;
+    }
     this._inlineSVGService.insertEl(
       this.context,
       this._el.nativeElement,

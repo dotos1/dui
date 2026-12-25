@@ -166,7 +166,7 @@ export function getDropData( event:DragEvent, dragIsExternal:boolean ):DragDropD
       && mimeTypeIsCustom( mimeType ) ) {
 
       // the type of content is well known and safe to handle
-      return JSON.parse( event.dataTransfer?.getData( mimeType ) ?? "{}" );
+      return parseDropData( event.dataTransfer?.getData( mimeType ) );
     }
 
     // the contained data is unknown, let user handle it
@@ -175,11 +175,29 @@ export function getDropData( event:DragEvent, dragIsExternal:boolean ):DragDropD
 
   if(mimeType !== null) {
     // the type of content is well known and safe to handle
-    return JSON.parse( event.dataTransfer?.getData( mimeType ) ?? "{}" );
+    return parseDropData( event.dataTransfer?.getData( mimeType ) );
   }
 
   // the contained data is unknown, let user handle it
   return {};
+}
+
+/**
+ * Parses drag data; returns an empty object for empty or non-JSON content.
+ * @zh 解析拖放数据；内容为空或不是 JSON 时返回空对象。
+ */
+function parseDropData( raw:string | undefined ):DragDropData {
+
+  if( !raw ) {
+    return {};
+  }
+
+  try {
+    return JSON.parse( raw );
+  } catch( error ) {
+    console.warn( "[dnd] drop data is not valid JSON", error );
+    return {};
+  }
 }
 
 /**

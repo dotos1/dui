@@ -17,6 +17,7 @@ import { PromptDialogComponent } from '../prompt-dialog/prompt-dialog.component'
 import { DragDrop, DragRef } from '@angular/cdk/drag-drop';
 import { DOCUMENT } from '@angular/common';
 import { Subject } from 'rxjs';
+import { takeUntil } from 'rxjs/operators';
 import { guardPhoneBack, isPhoneTerminal } from '@dotos1/dui/base';
 import {
   StatusDialogStates,
@@ -502,7 +503,8 @@ export class DialogService {
     const CDK_OVERLAY_PANE_SELECTOR = '.cdk-overlay-pane';
     const CDK_OVERLAY_CONTAINER_SELECTOR = '.cdk-overlay-container';
 
-    matDialogRef.afterOpened().subscribe(() => {
+    // 打开动画结束前就关闭时，不再创建 DragRef（否则没人释放）
+    matDialogRef.afterOpened().pipe(takeUntil(matDialogRef.afterClosed())).subscribe(() => {
       const dialogElement: HTMLElement = <HTMLElement>(
         this._document.getElementById(matDialogRef.id)
       );
@@ -517,7 +519,9 @@ export class DialogService {
 
       if (draggableClass) {
         const childComponent = dialogElement.firstElementChild;
-        this._renderer2.addClass(childComponent, draggableClass);
+        if (childComponent) {
+          this._renderer2.addClass(childComponent, draggableClass);
+        }
       }
       if (dragHandleSelectors && dragHandleSelectors.length) {
         const dragHandles: Element[] = dragHandleSelectors.reduce(

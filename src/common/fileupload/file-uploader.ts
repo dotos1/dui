@@ -400,6 +400,9 @@ export class FileUploader {
   public removeFromQueue(value: FileItem): void {
     const index = this.getIndexOfItem(value);
     const item = this.queue[index];
+    if (!item) {
+      return;
+    }
     if (item.isUploading) {
       item.cancel();
     }
@@ -427,6 +430,9 @@ export class FileUploader {
     const index = this.getIndexOfItem(value);
     const item = this.queue[index];
     const transport = this.options.isHTML5 ? '_xhrTransport' : '_iframeTransport';
+    if (!item) {
+      return;
+    }
     item._prepareToUploading();
     if (this.isUploading) {
       return;
@@ -443,9 +449,9 @@ export class FileUploader {
   public cancelItem(value: FileItem): void {
     const index = this.getIndexOfItem(value);
     const item = this.queue[index];
-    const prop = this.options.isHTML5 ? item._xhr : item._form;
     if (item && item.isUploading) {
-      prop.abort();
+      const prop = this.options.isHTML5 ? item._xhr : item._form;
+      prop?.abort();
     }
   }
 
@@ -795,7 +801,7 @@ export class FileUploader {
     }
 
     xhr.upload.onprogress = (event: { lengthComputable?; loaded?; total? }) => {
-      const progress = Math.round(event.lengthComputable ? event.loaded * 100 / event.total : 0);
+      const progress = Math.round(event.lengthComputable && event.total > 0 ? event.loaded * 100 / event.total : 0);
       this._onProgressItem(item, progress);
     };
     xhr.onload = () => {
@@ -857,6 +863,9 @@ export class FileUploader {
   protected _getTotalProgress(value: number = 0): number {
     if (this.options.removeAfterUpload) {
       return value;
+    }
+    if (!this.queue.length) {
+      return 0;
     }
     const notUploaded = this.getNotUploadedItems().length;
     const uploaded = notUploaded ? this.queue.length - notUploaded : this.queue.length;
