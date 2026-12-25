@@ -11,6 +11,8 @@ import * as Buffer from 'buffer';
  */
 let  JpegImage = (function jpegImage() {
   "use strict";
+  const DEFAULT_MAX_RESOLUTION_IN_MP: number = 100;
+  const DEFAULT_MAX_MEMORY_USAGE_IN_MB: number = 512;
   let  dctZigZag = new Int32Array([
      0,
      1,  8,
@@ -90,8 +92,14 @@ let  JpegImage = (function jpegImage() {
         bitsCount--;
         return (bitsData >> bitsCount) & 1;
       }
+      if (offset >= data.length) {
+        return null;
+      }
       bitsData = data[offset++];
       if (bitsData == 0xFF) {
+        if (offset >= data.length) {
+          return null;
+        }
         let  nextByte = data[offset++];
         if (nextByte) {
           throw new Error("unexpected marker: " + ((bitsData << 8) | nextByte).toString(16));
@@ -102,6 +110,9 @@ let  JpegImage = (function jpegImage() {
       return bitsData >>> 7;
     }
     function decodeHuffman(tree) {
+      if (!tree) {
+        throw new Error("invalid huffman table");
+      }
       let  node = tree, bit;
       while ((bit = readBit()) !== null) {
         node = node[bit];
@@ -124,17 +135,26 @@ let  JpegImage = (function jpegImage() {
     }
     function receiveAndExtend(length) {
       let  n = receive(length);
+      if (n === undefined) {
+        throw new Error("unexpected EOF in JPEG scan data");
+      }
       if (n >= 1 << (length - 1))
         return n;
       return n + (-1 << length) + 1;
     }
     function decodeBaseline(component, zz) {
       let  t = decodeHuffman(component.huffmanTableDC);
+      if (t === null) {
+        throw new Error("unexpected EOF in JPEG scan data");
+      }
       let  diff = t === 0 ? 0 : receiveAndExtend(t);
       zz[0]= (component.pred += diff);
       let  k = 1;
       while (k < 64) {
         let  rs = decodeHuffman(component.huffmanTableAC);
+        if (rs === null) {
+          throw new Error("unexpected EOF in JPEG scan data");
+        }
         let  s = rs & 15, r = rs >> 4;
         if (s === 0) {
           if (r < 15)
@@ -150,11 +170,18 @@ let  JpegImage = (function jpegImage() {
     }
     function decodeDCFirst(component, zz) {
       let  t = decodeHuffman(component.huffmanTableDC);
+      if (t === null) {
+        throw new Error("unexpected EOF in JPEG scan data");
+      }
       let  diff = t === 0 ? 0 : (receiveAndExtend(t) << successive);
       zz[0] = (component.pred += diff);
     }
     function decodeDCSuccessive(component, zz) {
-      zz[0] |= readBit() << successive;
+      const bit: number | null = readBit();
+      if (bit === null) {
+        throw new Error("unexpected EOF in JPEG scan data");
+      }
+      zz[0] |= bit << successive;
     }
     let  eobrun = 0;
     function decodeACFirst(component, zz) {
@@ -165,10 +192,17 @@ let  JpegImage = (function jpegImage() {
       let  k = spectralStart, e = spectralEnd;
       while (k <= e) {
         let  rs = decodeHuffman(component.huffmanTableAC);
+        if (rs === null) {
+          throw new Error("unexpected EOF in JPEG scan data");
+        }
         let  s = rs & 15, r = rs >> 4;
         if (s === 0) {
           if (r < 15) {
-            eobrun = receive(r) + (1 << r) - 1;
+            const receivedBits: number | undefined = receive(r);
+            if (receivedBits === undefined) {
+              throw new Error("unexpected EOF in JPEG scan data");
+            }
+            eobrun = receivedBits + (1 << r) - 1;
             break;
           }
           k += 16;
@@ -189,10 +223,18 @@ let  JpegImage = (function jpegImage() {
         switch (successiveACState) {
         case 0: // initial state
           let  rs = decodeHuffman(component.huffmanTableAC);
-          let  s = rs & 15, r = rs >> 4;
+          if (rs === null) {
+            throw new Error("unexpected EOF in JPEG scan data");
+          }
+          let  s = rs & 15;
+          r = rs >> 4;
           if (s === 0) {
             if (r < 15) {
-              eobrun = receive(r) + (1 << r);
+              const receivedBits: number | undefined = receive(r);
+              if (receivedBits === undefined) {
+                throw new Error("unexpected EOF in JPEG scan data");
+              }
+              eobrun = receivedBits + (1 << r);
               successiveACState = 4;
             } else {
               r = 16;
@@ -207,25 +249,38 @@ let  JpegImage = (function jpegImage() {
           continue;
         case 1: // skipping r zero items
         case 2:
-          if (zz[z])
-            zz[z] += (readBit() << successive) * direction;
-          else {
+          if (zz[z]) {
+            const bit: number | null = readBit();
+            if (bit === null) {
+              throw new Error("unexpected EOF in JPEG scan data");
+            }
+            zz[z] += (bit << successive) * direction;
+          } else {
             r--;
             if (r === 0)
               successiveACState = successiveACState == 2 ? 3 : 0;
           }
           break;
         case 3: // set value for a zero item
-          if (zz[z])
-            zz[z] += (readBit() << successive) * direction;
-          else {
+          if (zz[z]) {
+            const bit: number | null = readBit();
+            if (bit === null) {
+              throw new Error("unexpected EOF in JPEG scan data");
+            }
+            zz[z] += (bit << successive) * direction;
+          } else {
             zz[z] = successiveACNextValue << successive;
             successiveACState = 0;
           }
           break;
         case 4: // eob
-          if (zz[z])
-            zz[z] += (readBit() << successive) * direction;
+          if (zz[z]) {
+            const bit: number | null = readBit();
+            if (bit === null) {
+              throw new Error("unexpected EOF in JPEG scan data");
+            }
+            zz[z] += (bit << successive) * direction;
+          }
           break;
         }
         k++;
@@ -241,11 +296,19 @@ let  JpegImage = (function jpegImage() {
       let  mcuCol = mcu % mcusPerLine;
       let  blockRow = mcuRow * component.v + row;
       let  blockCol = mcuCol * component.h + col;
+      if (blockRow < 0 || blockRow >= component.blocks.length ||
+          blockCol < 0 || blockCol >= component.blocks[blockRow].length) {
+        throw new Error("JPEG block out of bounds");
+      }
       decode(component, component.blocks[blockRow][blockCol]);
     }
     function decodeBlock(component, decode, mcu) {
       let  blockRow = (mcu / component.blocksPerLine) | 0;
       let  blockCol = mcu % component.blocksPerLine;
+      if (blockRow < 0 || blockRow >= component.blocks.length ||
+          blockCol < 0 || blockCol >= component.blocks[blockRow].length) {
+        throw new Error("JPEG block out of bounds");
+      }
       decode(component, component.blocks[blockRow][blockCol]);
     }
 
@@ -282,6 +345,7 @@ let  JpegImage = (function jpegImage() {
         for (n = 0; n < resetInterval; n++) {
           decodeBlock(component, decodeFn, mcu);
           mcu++;
+          if (mcu === mcuExpected) break;
         }
       } else {
         for (n = 0; n < resetInterval; n++) {
@@ -304,6 +368,9 @@ let  JpegImage = (function jpegImage() {
 
       // find marker
       bitsCount = 0;
+      if (offset + 1 >= data.length) {
+        throw new Error("marker was not found");
+      }
       marker = (data[offset] << 8) | data[offset + 1];
       if (marker < 0xFF00) {
         throw new Error("marker was not found");
@@ -529,14 +596,42 @@ let  JpegImage = (function jpegImage() {
     },
     parse: function parse(data) {
       let  offset = 0, length = data.length;
+      const maxResolutionInMP: number =
+        typeof this.maxResolutionInMP === 'number' && this.maxResolutionInMP > 0
+          ? this.maxResolutionInMP
+          : DEFAULT_MAX_RESOLUTION_IN_MP;
+      const maxMemoryUsageInMB: number =
+        typeof this.maxMemoryUsageInMB === 'number' && this.maxMemoryUsageInMB > 0
+          ? this.maxMemoryUsageInMB
+          : DEFAULT_MAX_MEMORY_USAGE_IN_MB;
+      const maxResolutionInPixels: number = maxResolutionInMP * 1000 * 1000;
+      const maxMemoryUsageInBytes: number = maxMemoryUsageInMB * 1024 * 1024;
+      let totalMemoryUsage: number = 0;
+      function requestMemoryAllocation(increaseAmount: number): void {
+        if (!Number.isFinite(increaseAmount) || increaseAmount < 0) {
+          throw new Error("Invalid JPEG memory allocation size");
+        }
+        const totalMemoryImpactBytes: number = totalMemoryUsage + increaseAmount;
+        if (totalMemoryImpactBytes > maxMemoryUsageInBytes) {
+          const exceededAmount: number = Math.ceil((totalMemoryImpactBytes - maxMemoryUsageInBytes) / 1024 / 1024);
+          throw new Error(`maxMemoryUsageInMB limit exceeded by at least ${exceededAmount}MB`);
+        }
+        totalMemoryUsage = totalMemoryImpactBytes;
+      }
       function readUint16() {
+        if (offset + 1 >= length) {
+          throw new Error("unexpected EOF in JPEG stream");
+        }
         let  value = (data[offset] << 8) | data[offset + 1];
         offset += 2;
         return value;
       }
       function readDataBlock() {
-        let  length = readUint16();
-        let  array = data.subarray(offset, offset + length - 2);
+        let  blockLength = readUint16();
+        if (blockLength < 2 || offset + blockLength - 2 > length) {
+          throw new Error("unexpected EOF in JPEG data block");
+        }
+        let  array = data.subarray(offset, offset + blockLength - 2);
         offset += array.length;
         return array;
       }
@@ -550,6 +645,9 @@ let  JpegImage = (function jpegImage() {
             if (maxV < component.v) maxV = component.v;
           }
         }
+        if (maxH <= 0 || maxV <= 0) {
+          throw new Error("Invalid JPEG sampling factor");
+        }
         let  mcusPerLine = Math.ceil(frame.samplesPerLine / 8 / maxH);
         let  mcusPerColumn = Math.ceil(frame.scanLines / 8 / maxV);
         for (componentId in frame.components) {
@@ -559,6 +657,8 @@ let  JpegImage = (function jpegImage() {
             let  blocksPerColumn = Math.ceil(Math.ceil(frame.scanLines  / 8) * component.v / maxV);
             let  blocksPerLineForMcu = mcusPerLine * component.h;
             let  blocksPerColumnForMcu = mcusPerColumn * component.v;
+            const blocksToAllocate: number = blocksPerColumnForMcu * blocksPerLineForMcu;
+            requestMemoryAllocation(blocksToAllocate * 64 * 4);
             let  blocks = [];
             for (let  i = 0; i < blocksPerColumnForMcu; i++) {
               let  row = [];
@@ -668,17 +768,36 @@ let  JpegImage = (function jpegImage() {
             frame = {};
             frame.extended = (fileMarker === 0xFFC1);
             frame.progressive = (fileMarker === 0xFFC2);
+            if (offset >= length) {
+              throw new Error("unexpected EOF in JPEG SOF");
+            }
             frame.precision = data[offset++];
             frame.scanLines = readUint16();
             frame.samplesPerLine = readUint16();
+            if (frame.samplesPerLine <= 0 || frame.scanLines <= 0) {
+              throw new Error("Invalid JPEG dimensions");
+            }
+            if (frame.samplesPerLine * frame.scanLines > maxResolutionInPixels) {
+              const exceededAmount: number = Math.ceil((frame.samplesPerLine * frame.scanLines - maxResolutionInPixels) / 1e6);
+              throw new Error(`maxResolutionInMP limit exceeded by ${exceededAmount}MP`);
+            }
             frame.components = {};
             frame.componentsOrder = [];
+            if (offset >= length) {
+              throw new Error("unexpected EOF in JPEG SOF");
+            }
             let  componentsCount = data[offset++], componentId;
+            if (!componentsCount || offset + componentsCount * 3 > length) {
+              throw new Error("Invalid JPEG components count");
+            }
             let  maxH = 0, maxV = 0;
             for (i = 0; i < componentsCount; i++) {
               componentId = data[offset];
               let  h = data[offset + 1] >> 4;
               let  v = data[offset + 1] & 15;
+              if (h <= 0 || v <= 0) {
+                throw new Error("Invalid JPEG sampling factor");
+              }
               let  qId = data[offset + 2];
               frame.componentsOrder.push(componentId);
               frame.components[componentId] = {
@@ -717,11 +836,17 @@ let  JpegImage = (function jpegImage() {
             break;
 
           case 0xFFDA: // SOS (Start of Scan)
+            if (!frame) {
+              throw new Error("SOS found before SOF");
+            }
             let  scanLength = readUint16();
             let  selectorsCount = data[offset++];
             let  components = [], component;
             for (i = 0; i < selectorsCount; i++) {
               component = frame.components[data[offset++]];
+              if (!component) {
+                throw new Error("Invalid component selector in SOS");
+              }
               let  tableSpec = data[offset++];
               component.huffmanTableDC = huffmanTablesDC[tableSpec >> 4];
               component.huffmanTableAC = huffmanTablesAC[tableSpec & 15];
@@ -762,6 +887,9 @@ let  JpegImage = (function jpegImage() {
       for (let  i = 0; i < frames.length; i++) {
         let  cp = frames[i].components;
         for (let  j in cp) {
+          if (!quantizationTables[cp[j].quantizationIdx]) {
+            throw new Error("Missing quantization table");
+          }
           cp[j].quantizationTable = quantizationTables[cp[j].quantizationIdx];
           delete cp[j].quantizationIdx;
         }
@@ -774,12 +902,14 @@ let  JpegImage = (function jpegImage() {
       this.components = [];
       for (let  i = 0; i < frame.componentsOrder.length; i++) {
         let  component = frame.components[frame.componentsOrder[i]];
+        requestMemoryAllocation((component.blocksPerColumn << 3) * (component.blocksPerLine << 3));
         this.components.push({
           lines: buildComponentData(frame, component),
           scaleX: component.h / frame.maxH,
           scaleY: component.v / frame.maxV
         });
       }
+      this._requestMemoryAllocation = requestMemoryAllocation;
     },
     getData: function getData(width, height) {
       let  scaleX = this.width / width, scaleY = this.height / height;
@@ -974,7 +1104,9 @@ let  JpegImage = (function jpegImage() {
 export function decode(jpegData, opts?) {
   let  defaultOpts = {
     useTArray: false,
-    colorTransform: true
+    colorTransform: true,
+    maxResolutionInMP: 100,
+    maxMemoryUsageInMB: 512
   };
   if (opts) {
     if (typeof opts === 'object') {
@@ -982,7 +1114,11 @@ export function decode(jpegData, opts?) {
         useTArray: (typeof opts.useTArray === 'undefined' ?
                     defaultOpts.useTArray : opts.useTArray),
         colorTransform: (typeof opts.colorTransform === 'undefined' ?
-                         defaultOpts.colorTransform : opts.colorTransform)
+                         defaultOpts.colorTransform : opts.colorTransform),
+        maxResolutionInMP: (typeof opts.maxResolutionInMP === 'undefined' ?
+                            defaultOpts.maxResolutionInMP : opts.maxResolutionInMP),
+        maxMemoryUsageInMB: (typeof opts.maxMemoryUsageInMB === 'undefined' ?
+                             defaultOpts.maxMemoryUsageInMB : opts.maxMemoryUsageInMB)
       };
     } else {
       // backwards compatiblity, before 0.3.5, we only had the useTArray param
@@ -995,16 +1131,22 @@ export function decode(jpegData, opts?) {
 
   let  arr = new Uint8Array(jpegData);
   let  decoder = new JpegImage();
+  decoder.maxResolutionInMP = opts.maxResolutionInMP;
+  decoder.maxMemoryUsageInMB = opts.maxMemoryUsageInMB;
   decoder.parse(arr);
   decoder.colorTransform = opts.colorTransform;
 
+  const outputByteLength: number = decoder.width * decoder.height * 4;
+  if (typeof decoder._requestMemoryAllocation === 'function') {
+    decoder._requestMemoryAllocation(outputByteLength);
+  }
   let  image = {
     width: decoder.width,
     height: decoder.height,
     data: opts.useTArray ?
-      new Uint8Array(decoder.width * decoder.height * 4) :
+      new Uint8Array(outputByteLength) :
 
-      Buffer.Buffer.allocUnsafe(decoder.width * decoder.height * 4)
+      Buffer.Buffer.alloc(outputByteLength)
   };
 
   decoder.copyToImageData(image);

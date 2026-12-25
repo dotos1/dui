@@ -14,12 +14,13 @@ import {
   ChangeDetectionStrategy,
   ChangeDetectorRef,
   ViewChild,
-  ElementRef
+  ElementRef,
+  Optional
 } from '@angular/core';
 import { Avatar } from './avatar';
 import { AvatarService } from './avatar.service';
 import { IAVatar } from './avatar.interface';
-import { SafeUrl } from '@angular/platform-browser';
+import { DomSanitizer, SafeUrl } from '@angular/platform-browser';
 
 /**
  * Type alias `Style` representing style (`Partial<CSSStyleDeclaration>`).
@@ -102,13 +103,17 @@ export class AvatarComponent implements OnChanges, OnDestroy {
    * @param v - New value value (`IAVatar`) / 新的值值（`IAVatar`）
    */
   @Input()
-  public set value(v){
-    if(v){
-        if(v.avatar){
-          v.src=v.avatar;
-        }
-        this._value=new Avatar(v.id,v.name,v.src);
-        this.changeDetectionRef.detectChanges();
+  public set value(v) {
+    this._imageLoadFailed = false;
+    this._hasActiveImage = false;
+    if (v) {
+      const resolvedSrc: string | SafeUrl | undefined = v.avatar || v.src;
+      this._value = new Avatar(v.id, v.name, resolvedSrc);
+    } else {
+      this._value = null;
+      this.avatarSrc = null;
+      this.avatarText = null;
+      this.isImageAvatar = false;
     }
   }
 
@@ -116,7 +121,7 @@ export class AvatarComponent implements OnChanges, OnDestroy {
    * Gets the current value (`value: any`).
    * @zh 获取当前值（`value: any`）。
    */
-  public get value(){
+  public get value() {
     return this._value;
   }
 
@@ -124,7 +129,19 @@ export class AvatarComponent implements OnChanges, OnDestroy {
    * Property `_value` (`IAVatar`) storing value.
    * @zh 属性 `_value`（类型：`IAVatar`），用于存储或配置值。
    */
-  private _value:IAVatar;
+  private _value: IAVatar;
+
+  /**
+   * Property `_imageLoadFailed` (`boolean`) storing whether the current image failed to load (default: `false`).
+   * @zh 属性 `_imageLoadFailed`（类型：`boolean`），标记当前头像图片是否加载失败（默认值：`false`）。
+   */
+  private _imageLoadFailed: boolean = false;
+
+  /**
+   * Property `_hasActiveImage` (`boolean`) storing whether an image attempt is currently active (default: `false`).
+   * @zh 属性 `_hasActiveImage`（类型：`boolean`），标记当前是否已进入图片头像渲染尝试（默认值：`false`）。
+   */
+  private _hasActiveImage: boolean = false;
 
   /**
    * Input property `initialsSize` (`string | number`) configuring initials size (default: `0`).
@@ -176,10 +193,12 @@ export class AvatarComponent implements OnChanges, OnDestroy {
    * @zh 创建 `AvatarComponent` 实例，并初始化其依赖项与内部状态。
    * @param changeDetectionRef - Injected or initial change detection ref (`ChangeDetectorRef`) / 注入或传入的变更变更检测引用（`ChangeDetectorRef`）
    * @param avatarService - Injected or initial avatar service (`AvatarService`) / 注入或传入的头像服务（`AvatarService`）
+   * @param sanitizer - Injected or initial sanitizer (`DomSanitizer`) / 注入或传入的安全清理器（`DomSanitizer`）
    */
   constructor(
     protected changeDetectionRef: ChangeDetectorRef,
-    private avatarService: AvatarService
+    private avatarService: AvatarService,
+    @Optional() private sanitizer?: DomSanitizer
   ) {}
 
   /**
@@ -197,6 +216,8 @@ export class AvatarComponent implements OnChanges, OnDestroy {
    */
   public ngOnChanges(changes: SimpleChanges): void {
     if (changes['value']) {
+      this._imageLoadFailed = false;
+      this._hasActiveImage = false;
       this.fetchAvatarSource();
       this.initializeAvatar();
     }
@@ -207,17 +228,27 @@ export class AvatarComponent implements OnChanges, OnDestroy {
    * @zh 执行 `fetchAvatarSource`，用于获取头像源。
    */
   public fetchAvatarSource(): void {
-    if(this.value){
-      if (this.avatarService.isTextAvatar(this.value)) {
-        this.buildTextAvatar(this.value);
-        this.avatarSrc = null;
-        this.isImageAvatar=false;
-      } else {
-        this.isImageAvatar=true;
-        this.changeDetectionRef.detectChanges();
-        this.buildImageAvatar(this.value);
-      }
+    if (!this.value) {
+      this.avatarSrc = null;
+      this.avatarText = null;
+      this.isImageAvatar = false;
+      this._hasActiveImage = false;
+      return;
     }
+    if (this._hasActiveImage) {
+      this._imageLoadFailed = true;
+      this.fallbackToTextAvatar(this.value);
+      return;
+    }
+    if (
+      this._imageLoadFailed ||
+      this.avatarService.isTextAvatar(this.value) ||
+      !this.hasNonEmptySrc(this.value.src)
+    ) {
+      this.fallbackToTextAvatar(this.value);
+      return;
+    }
+    this.buildImageAvatar(this.value);
   }
 
   /**
@@ -250,6 +281,57 @@ export class AvatarComponent implements OnChanges, OnDestroy {
   }
 
   /**
+   * Executes `fallbackToTextAvatar` to switch to text avatar state without retrying failed images.
+   * @zh 执行 `fallbackToTextAvatar`，用于回退至文本首字母头像并清空图片状态。
+   * @param avatarSource - avatar source parameter (`IAVatar`) / 头像源参数（`IAVatar`）
+   */
+  private fallbackToTextAvatar(avatarSource: IAVatar): void {
+    this.isImageAvatar = false;
+    this.avatarSrc = null;
+    this._hasActiveImage = false;
+    this.buildTextAvatar(avatarSource);
+  }
+
+  /**
+   * Executes `hasNonEmptySrc` to check whether an avatar source has a non-empty URL.
+   * @zh 执行 `hasNonEmptySrc`，用于检查头像源地址是否非空。
+   * @param src - src parameter (`string | SafeUrl`) / 源路径参数（`string | SafeUrl`）
+   * @returns Result of type `boolean` / 类型为 `boolean` 的返回值
+   */
+  private hasNonEmptySrc(src: string | SafeUrl | undefined): boolean {
+    if (!src) {
+      return false;
+    }
+    if (typeof src === 'string') {
+      return src.trim().length > 0;
+    }
+    return true;
+  }
+
+  /**
+   * Executes `isValidImageDataUrl` to validate a base64 image data URL before binding.
+   * @zh 执行 `isValidImageDataUrl`，用于校验 base64 图片数据地址是否合法。
+   * @param rawUrl - raw url parameter (`string`) / 原始链接参数（`string`）
+   * @returns Result of type `boolean` / 类型为 `boolean` 的返回值
+   */
+  private isValidImageDataUrl(rawUrl: string): boolean {
+    const commaIdx: number = rawUrl.indexOf(',');
+    if (commaIdx <= 0) {
+      return false;
+    }
+    const header: string = rawUrl.slice(0, commaIdx).trim();
+    if (!/^data:image\/[a-z0-9.+-]+;base64$/i.test(header)) {
+      return false;
+    }
+    const base64: string = rawUrl.slice(commaIdx + 1).replace(/\s+/g, '');
+    if (base64.length === 0) {
+      return false;
+    }
+    const base64regex: RegExp = /^([0-9a-zA-Z+/]{4})*(([0-9a-zA-Z+/]{2}==)|([0-9a-zA-Z+/]{3}=))?$/;
+    return base64regex.test(base64);
+  }
+
+  /**
    * Executes `buildImageAvatar` to handle build image avatar.
    * @zh 执行 `buildImageAvatar`，用于构建图像头像。
    * @param avatarSource - avatar source parameter (`IAVatar`) / 头像源参数（`IAVatar`）
@@ -257,18 +339,23 @@ export class AvatarComponent implements OnChanges, OnDestroy {
   private buildImageAvatar(avatarSource: IAVatar): void {
     this.avatarStyle = this.getImageStyle();
 
-    if(avatarSource.src.toString().startsWith('data:')){
-      let base64regex = /^([0-9a-zA-Z+/]{4})*(([0-9a-zA-Z+/]{2}==)|([0-9a-zA-Z+/]{3}=))?$/;
-      let baseRawString=avatarSource.src.toString();
-      let base64=baseRawString.substring(baseRawString.indexOf(",")+1,baseRawString.length);
-      this.avatarSrc = '';
-
-       if(this.imgElement&&base64regex.test(base64)){
-         this.imgElement.nativeElement.src =avatarSource.src;
-       }
-    }else{
+    if (typeof avatarSource.src === 'string') {
+      const rawSrc: string = avatarSource.src.trim();
+      if (rawSrc.toLowerCase().startsWith('data:')) {
+        if (!this.isValidImageDataUrl(rawSrc)) {
+          this._imageLoadFailed = true;
+          this.fallbackToTextAvatar(avatarSource);
+          return;
+        }
+        this.avatarSrc = this.sanitizer ? this.sanitizer.bypassSecurityTrustUrl(rawSrc) : rawSrc;
+      } else {
+        this.avatarSrc = rawSrc;
+      }
+    } else {
       this.avatarSrc = avatarSource.src;
     }
+    this.isImageAvatar = true;
+    this._hasActiveImage = true;
   }
 
   /**

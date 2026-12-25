@@ -134,23 +134,24 @@ export class IconPickerField extends AbstractTrigger implements OnInit {
 
     if (isObject(val)) {
       this._type = val['type'];
-      if (this.field.allow.indexOf('material')!=-1) {
-        let valueString = this.coerceStringProperty(val['value']);
-        if (valueString != null) {
-          this._icon = valueString.substring(valueString.indexOf(":") + 1, valueString.length);
-        } else {
-          this._icon = undefined;
-        }
+      const valueString: string | null = this.coerceStringProperty(val['value']);
+      const allowList: string[] = Array.isArray(this.field?.allow) ? this.field.allow : [];
+      if (allowList.indexOf('material') !== -1 && valueString != null && valueString.startsWith('FONT:')) {
+        this._icon = valueString.substring(valueString.indexOf(':') + 1, valueString.length);
       } else {
-        this._icon = this.coerceStringProperty(val['value']);
+        this._icon = valueString;
       }
       this._selected = this._icon;
-      this.field.inputValue= val['text'];
+      if (this.field) {
+        this.field.inputValue = val['text'];
+      }
       this.formControl.setValue(this._icon);
     } else {
       this._icon = this.coerceStringProperty(val);
       this._selected = this._icon;
-      this.field.inputValue=  this._icon;
+      if (this.field) {
+        this.field.inputValue = this._icon;
+      }
       this.formControl.setValue(this._icon);
     }
   }
@@ -309,17 +310,13 @@ export class IconPickerField extends AbstractTrigger implements OnInit {
    * @param val - val parameter (`any`) / 值参数（`any`）
    */
   override _selectAndClose(val): void {
-
-    if(typeof(val) =='object' ){
-      this.value = val.value;
-    }else{
-      this.value = val;
-    }
-    if ( this.value != this._selected) {
+    const prev: string | null = this._selected ?? (this._icon || null);
+    this.value = val;
+    if (this.value !== prev) {
       this._emitChangeEvent();
     }
-    this._mapInput.focus();
-    this._mapInput.ngDoCheck();
+    this._mapInput?.focus();
+    this._mapInput?.ngDoCheck();
     this.close();
   }
 
@@ -327,9 +324,18 @@ export class IconPickerField extends AbstractTrigger implements OnInit {
    * Executes `clear` to handle clear.
    * @zh 执行 `clear`，用于清空。
    */
-  clear() {
+  clear(): void {
+    const prev: string | null = this._selected ?? (this._icon || null);
+    if (prev == null && !this._icon) {
+      return;
+    }
     this.value = undefined;
-    this.field.inputValue = undefined;
+    if (this.field) {
+      this.field.inputValue = undefined;
+    }
+    if (this.value !== prev) {
+      this._emitChangeEvent();
+    }
   }
 
   /**

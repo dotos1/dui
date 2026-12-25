@@ -3,13 +3,13 @@
  * @zh 模块文件 `src/ux/iconpicker/icon-picker.component.ts`，提供图标选择器组件相关的定义与实现。
  */
 
-import { DuiStyle } from '@dotos1/dui/base';
+import { DuiStyle, isScriptUrl, parseSanitizedSvg } from '@dotos1/dui/base';
 import { ChangeDetectionStrategy, ChangeDetectorRef, Component, ElementRef, Inject, OnDestroy, OnInit, Renderer2, ViewChild, ViewEncapsulation } from '@angular/core';
 
 import { ESCAPE } from '@angular/cdk/keycodes';
 import { HttpClient } from '@angular/common/http';
 import { MatIconRegistry } from "@angular/material/icon";
-import { DomSanitizer } from "@angular/platform-browser";
+import { DomSanitizer, SafeHtml } from "@angular/platform-browser";
 import { Subject, takeUntil } from 'rxjs';
 
 import { FontLoaderService, Icon, IconPickerService, IconType, SVGIcon } from '@dotos1/dui/common/icon';
@@ -366,25 +366,374 @@ export class IconPickerComponent implements TriggerPopup, OnInit, OnDestroy {
    * Executes `sanitizeSvg` to handle sanitize svg.
    * @zh 执行 `sanitizeSvg`，用于sanitizeSVG矢量图。
    * @param rawSvg - raw svg parameter (`string`) / 原始SVG矢量图参数（`string`）
+   * @returns Result of type `SafeHtml` / 类型为 `SafeHtml` 的返回值
    */
-  private sanitizeSvg(rawSvg: string) {
-    let doc = new DOMParser().parseFromString(rawSvg ?? '', 'image/svg+xml');
-    if (doc.querySelector('parsererror')) {
-      doc = new DOMParser().parseFromString(rawSvg ?? '', 'text/html');
+  private sanitizeSvg(rawSvg: string): SafeHtml {
+    if (typeof rawSvg !== 'string' || rawSvg.trim().length === 0) {
+      return this.domSanitizer.bypassSecurityTrustHtml('');
     }
-    doc.querySelectorAll('script, foreignObject, iframe, object, embed').forEach(el => el.remove());
-    doc.querySelectorAll('*').forEach(el => {
-      Array.from(el.attributes).forEach(attr => {
-        if (
-          /^on/i.test(attr.name) ||
-          (/^(href|xlink:href)$/i.test(attr.name) && /^\s*javascript:/i.test(attr.value))
-        ) {
-          el.removeAttribute(attr.name);
+    const parsedSvg: SVGElement | null = parseSanitizedSvg(rawSvg);
+    if (!parsedSvg) {
+      return this.domSanitizer.bypassSecurityTrustHtml('');
+    }
+    const cleanSvg: Element | null = this.cloneAllowedSvgElement(parsedSvg);
+    if (!cleanSvg || cleanSvg.localName.toLowerCase() !== 'svg') {
+      return this.domSanitizer.bypassSecurityTrustHtml('');
+    }
+    if (!cleanSvg.getAttribute('xmlns')) {
+      cleanSvg.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+    }
+    const serialized: string = typeof XMLSerializer !== 'undefined'
+      ? new XMLSerializer().serializeToString(cleanSvg)
+      : cleanSvg.outerHTML;
+    return this.domSanitizer.bypassSecurityTrustHtml(serialized);
+  }
+
+  /**
+   * Rebuilds an SVG element subtree using a strict allowlist of static SVG tags and attributes.
+   * @zh 按静态 SVG 元素与属性白名单重建安全的 SVG DOM 子树，彻底阻断脚本、动画、外链与样式注入。
+   * @param source - source parameter (`Element`) / 源元素参数（`Element`）
+   * @returns Result of type `Element` / 类型为 `Element` 的返回值
+   */
+  private cloneAllowedSvgElement(source: Element): Element | null {
+    const svgNs: string = 'http://www.w3.org/2000/svg';
+    const allowedTags: Record<string, string> = {
+      svg: 'svg',
+      g: 'g',
+      path: 'path',
+      circle: 'circle',
+      ellipse: 'ellipse',
+      rect: 'rect',
+      line: 'line',
+      polyline: 'polyline',
+      polygon: 'polygon',
+      defs: 'defs',
+      clippath: 'clipPath',
+      mask: 'mask',
+      lineargradient: 'linearGradient',
+      radialgradient: 'radialGradient',
+      stop: 'stop',
+      pattern: 'pattern',
+      symbol: 'symbol',
+      title: 'title',
+      desc: 'desc',
+      text: 'text',
+      tspan: 'tspan',
+      filter: 'filter',
+      fegaussianblur: 'feGaussianBlur',
+      feoffset: 'feOffset',
+      feblend: 'feBlend',
+      fecolormatrix: 'feColorMatrix',
+      fecomposite: 'feComposite',
+      feflood: 'feFlood',
+      femerge: 'feMerge',
+      femergenode: 'feMergeNode',
+      fedropshadow: 'feDropShadow',
+      switch: 'switch',
+      view: 'view',
+    };
+    const textAllowedTags: ReadonlySet<string> = new Set<string>(['title', 'desc', 'text', 'tspan']);
+    const canonicalAttrNames: Record<string, string> = {
+      xmlns: 'xmlns',
+      viewbox: 'viewBox',
+      width: 'width',
+      height: 'height',
+      x: 'x',
+      y: 'y',
+      x1: 'x1',
+      y1: 'y1',
+      x2: 'x2',
+      y2: 'y2',
+      cx: 'cx',
+      cy: 'cy',
+      r: 'r',
+      rx: 'rx',
+      ry: 'ry',
+      d: 'd',
+      points: 'points',
+      dx: 'dx',
+      dy: 'dy',
+      fx: 'fx',
+      fy: 'fy',
+      fr: 'fr',
+      offset: 'offset',
+      transform: 'transform',
+      preserveaspectratio: 'preserveAspectRatio',
+      gradientunits: 'gradientUnits',
+      gradienttransform: 'gradientTransform',
+      spreadmethod: 'spreadMethod',
+      patternunits: 'patternUnits',
+      patterntransform: 'patternTransform',
+      clippathunits: 'clipPathUnits',
+      maskunits: 'maskUnits',
+      maskcontentunits: 'maskContentUnits',
+      filterunits: 'filterUnits',
+      primitiveunits: 'primitiveUnits',
+      stddeviation: 'stdDeviation',
+      in: 'in',
+      in2: 'in2',
+      result: 'result',
+      mode: 'mode',
+      operator: 'operator',
+      values: 'values',
+      type: 'type',
+      k1: 'k1',
+      k2: 'k2',
+      k3: 'k3',
+      k4: 'k4',
+      'flood-color': 'flood-color',
+      'flood-opacity': 'flood-opacity',
+      fill: 'fill',
+      'fill-opacity': 'fill-opacity',
+      'fill-rule': 'fill-rule',
+      stroke: 'stroke',
+      'stroke-width': 'stroke-width',
+      'stroke-linecap': 'stroke-linecap',
+      'stroke-linejoin': 'stroke-linejoin',
+      'stroke-miterlimit': 'stroke-miterlimit',
+      'stroke-dasharray': 'stroke-dasharray',
+      'stroke-dashoffset': 'stroke-dashoffset',
+      'stroke-opacity': 'stroke-opacity',
+      opacity: 'opacity',
+      color: 'color',
+      'stop-color': 'stop-color',
+      'stop-opacity': 'stop-opacity',
+      'clip-path': 'clip-path',
+      'clip-rule': 'clip-rule',
+      mask: 'mask',
+      filter: 'filter',
+      display: 'display',
+      visibility: 'visibility',
+      overflow: 'overflow',
+      'vector-effect': 'vector-effect',
+      'paint-order': 'paint-order',
+      'shape-rendering': 'shape-rendering',
+      'font-family': 'font-family',
+      'font-size': 'font-size',
+      'font-weight': 'font-weight',
+      'font-style': 'font-style',
+      'text-anchor': 'text-anchor',
+      'dominant-baseline': 'dominant-baseline',
+      'letter-spacing': 'letter-spacing',
+      id: 'id',
+      class: 'class',
+      role: 'role',
+      'aria-label': 'aria-label',
+      'aria-hidden': 'aria-hidden',
+      focusable: 'focusable',
+      style: 'style',
+    };
+    const localLower: string = (source.localName || source.tagName || '').toLowerCase();
+    const canonicalTag: string | undefined = allowedTags[localLower];
+    if (!canonicalTag) {
+      return null;
+    }
+    const target: Element = document.createElementNS(svgNs, canonicalTag);
+    for (let i: number = 0; i < source.attributes.length; i++) {
+      const attr: Attr = source.attributes[i];
+      const attrLower: string = attr.name.toLowerCase();
+      const canonicalAttr: string | undefined = canonicalAttrNames[attrLower];
+      if (!canonicalAttr) {
+        continue;
+      }
+      const sanitizedValue: string | null = this.sanitizeSvgAttributeValue(attrLower, attr.value);
+      if (sanitizedValue !== null) {
+        target.setAttribute(canonicalAttr, sanitizedValue);
+      }
+    }
+    for (let i: number = 0; i < source.childNodes.length; i++) {
+      const child: ChildNode = source.childNodes[i];
+      if (child.nodeType === Node.ELEMENT_NODE) {
+        const clonedChild: Element | null = this.cloneAllowedSvgElement(child as Element);
+        if (clonedChild) {
+          target.appendChild(clonedChild);
         }
-      });
-    });
-    const svgRoot = doc.querySelector('svg');
-    return this.domSanitizer.bypassSecurityTrustHtml(svgRoot ? svgRoot.outerHTML : '');
+      } else if (child.nodeType === Node.TEXT_NODE && textAllowedTags.has(localLower)) {
+        const textVal: string = child.nodeValue ?? '';
+        if (textVal.length > 0) {
+          target.appendChild(document.createTextNode(textVal));
+        }
+      }
+    }
+    return target;
+  }
+
+  /**
+   * Checks whether a string contains disallowed ASCII control characters (and optionally backslash).
+   * @zh 检查字符串是否包含非法 ASCII 控制字符（可选同时拦截反斜杠）。
+   * @param value - value parameter (`string`) / 值参数（`string`）
+   * @param forbidBackslash - forbid backslash parameter (`boolean`) / 是否禁止反斜杠参数（`boolean`）
+   * @returns Result of type `boolean` / 类型为 `boolean` 的返回值
+   */
+  private hasDisallowedControlChars(value: string, forbidBackslash: boolean): boolean {
+    for (let i: number = 0; i < value.length; i++) {
+      const code: number = value.charCodeAt(i);
+      if (forbidBackslash && code === 0x5c) {
+        return true;
+      }
+      if (code === 0x7f) {
+        return true;
+      }
+      if (code < 0x20) {
+        if (forbidBackslash || (code !== 0x09 && code !== 0x0a && code !== 0x0d)) {
+          return true;
+        }
+      }
+    }
+    return false;
+  }
+
+  /**
+   * Strips whitespace and control characters and lowercases the string for URL scheme inspection.
+   * @zh 去除空白与控制字符并转为小写，用于安全协议前缀检查。
+   * @param value - value parameter (`string`) / 值参数（`string`）
+   * @returns Result of type `string` / 类型为 `string` 的返回值
+   */
+  private normalizeForSchemeCheck(value: string): string {
+    let out: string = '';
+    for (let i: number = 0; i < value.length; i++) {
+      const code: number = value.charCodeAt(i);
+      if (code <= 0x20 || (code >= 0x7f && code <= 0xa0)) {
+        continue;
+      }
+      out += value.charAt(i);
+    }
+    return out.toLowerCase();
+  }
+
+  /**
+   * Validates and sanitizes an allowlisted SVG attribute value.
+   * @zh 校验并清洗白名单 SVG 属性值。
+   * @param attrName - attr name parameter (`string`) / 属性名参数（`string`）
+   * @param rawValue - raw value parameter (`string`) / 原始属性值参数（`string`）
+   * @returns Result of type `string` / 类型为 `string` 的返回值
+   */
+  private sanitizeSvgAttributeValue(attrName: string, rawValue: string): string | null {
+    if (this.hasDisallowedControlChars(rawValue, false)) {
+      return null;
+    }
+    const trimmed: string = rawValue.trim();
+    if (isScriptUrl(trimmed)) {
+      return null;
+    }
+    const compactLower: string = this.normalizeForSchemeCheck(trimmed);
+    if (compactLower.startsWith('data:') || compactLower.includes('javascript:') || compactLower.includes('vbscript:')) {
+      return null;
+    }
+    if (attrName === 'xmlns') {
+      return trimmed === 'http://www.w3.org/2000/svg' ? trimmed : null;
+    }
+    if (attrName === 'style') {
+      return this.sanitizeSvgInlineStyle(trimmed);
+    }
+    if (/url\s*\(/i.test(trimmed)) {
+      const urlRefAttrs: ReadonlySet<string> = new Set<string>(['fill', 'stroke', 'clip-path', 'mask', 'filter']);
+      if (!urlRefAttrs.has(attrName) || !/^url\(\s*#[A-Za-z_][A-Za-z0-9_.-]*\s*\)$/.test(trimmed)) {
+        return null;
+      }
+    }
+    return trimmed;
+  }
+
+  /**
+   * Filters inline CSS declarations on SVG elements to a safe presentation-property allowlist.
+   * @zh 将 SVG 内联 style 声明过滤为安全的表现属性白名单。
+   * @param styleText - style text parameter (`string`) / 样式文本参数（`string`）
+   * @returns Result of type `string` / 类型为 `string` 的返回值
+   */
+  private sanitizeSvgInlineStyle(styleText: string): string | null {
+    const allowedProps: ReadonlySet<string> = new Set<string>([
+      'fill', 'fill-opacity', 'fill-rule', 'stroke', 'stroke-width', 'stroke-linecap',
+      'stroke-linejoin', 'stroke-miterlimit', 'stroke-dasharray', 'stroke-dashoffset',
+      'stroke-opacity', 'opacity', 'color', 'stop-color', 'stop-opacity', 'clip-path',
+      'clip-rule', 'mask', 'filter', 'display', 'visibility', 'font-family', 'font-size',
+      'font-weight', 'font-style', 'text-anchor',
+    ]);
+    const urlRefProps: ReadonlySet<string> = new Set<string>(['fill', 'stroke', 'clip-path', 'mask', 'filter']);
+    const safeDecls: string[] = [];
+    for (const part of styleText.split(';')) {
+      const colonIdx: number = part.indexOf(':');
+      if (colonIdx <= 0) {
+        continue;
+      }
+      const prop: string = part.slice(0, colonIdx).trim().toLowerCase();
+      const val: string = part.slice(colonIdx + 1).trim();
+      if (!allowedProps.has(prop) || !val) {
+        continue;
+      }
+      const lowerVal: string = val.toLowerCase();
+      if (
+        lowerVal.includes('expression(') ||
+        lowerVal.includes('javascript:') ||
+        lowerVal.includes('vbscript:') ||
+        lowerVal.includes('data:') ||
+        lowerVal.includes('@import') ||
+        lowerVal.includes('behavior') ||
+        lowerVal.includes('-moz-binding')
+      ) {
+        continue;
+      }
+      if (/url\s*\(/i.test(val)) {
+        if (!urlRefProps.has(prop) || !/^url\(\s*#[A-Za-z_][A-Za-z0-9_.-]*\s*\)$/.test(val)) {
+          continue;
+        }
+      }
+      safeDecls.push(`${prop}: ${val}`);
+    }
+    return safeDecls.length > 0 ? safeDecls.join('; ') : null;
+  }
+
+  /**
+   * Validates that an SVG icon resource URL is a safe same-origin relative path or trusted API URL.
+   * @zh 校验 SVG 图标资源链接为安全的同源相对路径或受信任的 API 路径。
+   * @param url - url parameter (`string`) / 链接地址参数（`string`）
+   * @returns Result of type `boolean` / 类型为 `boolean` 的返回值
+   */
+  private isSafeIconResourceUrl(url: string | undefined): boolean {
+    if (typeof url !== 'string') {
+      return false;
+    }
+    if (this.hasDisallowedControlChars(url, true)) {
+      return false;
+    }
+    const trimmed: string = url.trim();
+    if (trimmed.length === 0 || trimmed.startsWith('//')) {
+      return false;
+    }
+    if (isScriptUrl(trimmed)) {
+      return false;
+    }
+    const baseOrigin: string =
+      typeof window !== 'undefined' && window.location?.origin && window.location.origin !== 'null'
+        ? window.location.origin
+        : 'http://localhost';
+    let parsed: URL;
+    try {
+      parsed = new URL(trimmed, baseOrigin);
+    } catch {
+      return false;
+    }
+    if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') {
+      return false;
+    }
+    if (parsed.origin === baseOrigin) {
+      return true;
+    }
+    if (typeof this._apiBase === 'string' && this._apiBase.length > 0) {
+      try {
+        const apiUrl: URL = new URL(this._apiBase, baseOrigin);
+        if (
+          (apiUrl.protocol === 'http:' || apiUrl.protocol === 'https:') &&
+          parsed.origin === apiUrl.origin &&
+          trimmed.startsWith(this._apiBase)
+        ) {
+          return true;
+        }
+      } catch {
+        return false;
+      }
+    }
+    return false;
   }
   /**
    * Executes `showCustomIcons` to handle show custom icons.
@@ -452,9 +801,12 @@ export class IconPickerComponent implements TriggerPopup, OnInit, OnDestroy {
    * @param icon - icon parameter (`SVGIcon`) / 图标参数（`SVGIcon`）
    */
   addIcons(icon: SVGIcon) {
+    if (!icon || typeof icon.name !== 'string' || !this.isSafeIconResourceUrl(icon.url)) {
+      return;
+    }
     this.matIconRegistry.addSvgIcon(
       icon.name,
-      this.domSanitizer.bypassSecurityTrustResourceUrl(icon.url)
+      this.domSanitizer.bypassSecurityTrustResourceUrl(icon.url.trim())
     );
   }
 

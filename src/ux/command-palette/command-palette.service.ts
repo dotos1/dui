@@ -60,7 +60,13 @@ export class CommandPaletteService {
    * @param groupsName - groups name parameter (`string[]`) / 分组名称参数（`string[]`）
    */
   removeGroups(groupsName: string[]): void {
+    if (!groupsName || groupsName.length === 0) {
+      return;
+    }
+    const namesToRemove = new Set<string>(groupsName);
     const savedSections = this.commandPaletteSectionsStorageService.get();
-    this.commandPaletteSectionsStorageService.set(savedSections.filter(s => groupsName.some(n => n !== s.title)));
+    this.commandPaletteSectionsStorageService.set(
+      savedSections.filter(s => s.title === undefined || !namesToRemove.has(s.title))
+    );
   }
 }
