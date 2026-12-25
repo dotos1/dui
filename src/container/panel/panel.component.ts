@@ -333,6 +333,15 @@ export class PanelComponent extends AbstractPanel implements ILayoutTogglable,On
    * @zh Angular 生命周期钩子：在组件、指令或服务销毁前调用，用于释放订阅与清理资源。
    */
   public override ngOnDestroy(): void {
+    if (this.isDragging || this.draggingWithoutMove || this.dragListeners.length > 0) {
+      this.displayedAreas.forEach(area => {
+        area.comp.unlockEvents();
+      });
+      this._clearDragListeners();
+      this.isDragging = false;
+      this.draggingWithoutMove = false;
+    }
+    this.transitionEndInternal.complete();
     super.ngOnDestroy();
     if (this.ownerCt && this.ownerCt.xtype === 'panel') {
       this.ownerCt.removeArea(this);
@@ -510,6 +519,19 @@ export class PanelComponent extends AbstractPanel implements ILayoutTogglable,On
   }
 
   /**
+   * Unregisters all document-level drag listeners currently tracked in `dragListeners`.
+   * @zh 解绑并清空 `dragListeners` 中记录的全部 `document` 级拖拽监听器。
+   */
+  private _clearDragListeners(): void {
+    while (this.dragListeners.length > 0) {
+      const fct = this.dragListeners.pop();
+      if (fct) {
+        fct();
+      }
+    }
+  }
+
+  /**
    * Executes `startDragging` to handle start dragging.
    * @zh 执行 `startDragging`，用于开始拖拽中。
    * @param startEvent - start event parameter (`MouseEvent | TouchEvent`) / 开始事件参数（`MouseEvent | TouchEvent`）
@@ -518,6 +540,13 @@ export class PanelComponent extends AbstractPanel implements ILayoutTogglable,On
    */
   public startDragging(startEvent: MouseEvent | TouchEvent, gutterOrder: number, gutterNum: number): void {
     startEvent.preventDefault();
+    if (this.isDragging) {
+      this.displayedAreas.forEach(area => {
+        area.comp.unlockEvents();
+      });
+      this.isDragging = false;
+    }
+    this._clearDragListeners();
 
     // Place code here to allow '(gutterClick)' event even if '[disabled]="true"'.
     this.currentGutterNum = gutterNum;
@@ -534,6 +563,8 @@ export class PanelComponent extends AbstractPanel implements ILayoutTogglable,On
     const areaB = this.displayedAreas.find(a => a.order === gutterOrder + 1);
 
     if (!areaA || !areaB) {
+      this._clearDragListeners();
+      this.draggingWithoutMove = false;
       return;
     }
 
@@ -550,12 +581,14 @@ export class PanelComponent extends AbstractPanel implements ILayoutTogglable,On
         x: startEvent.screenX,
         y: startEvent.screenY,
       };
-    } else if (startEvent instanceof TouchEvent) {
+    } else if (startEvent instanceof TouchEvent && startEvent.touches && startEvent.touches.length > 0) {
       start = {
         x: startEvent.touches[0].screenX,
         y: startEvent.touches[0].screenY,
       };
     } else {
+      this._clearDragListeners();
+      this.draggingWithoutMove = false;
       return;
     }
     this.dragListeners.push(this.renderer.listen('document', 'mousemove', (e: MouseEvent) => this.dragEvent(e, start, areaA, areaB)));
@@ -671,17 +704,13 @@ export class PanelComponent extends AbstractPanel implements ILayoutTogglable,On
       e.preventDefault();
     }
     if (this.isDragging === false && this.draggingWithoutMove === false) {
+      this._clearDragListeners();
       return;
     }
     this.displayedAreas.forEach(area => {
       area.comp.unlockEvents();
     });
-    while (this.dragListeners.length > 0) {
-      const fct = this.dragListeners.pop();
-      if (fct) {
-        fct();
-      }
-    }
+    this._clearDragListeners();
     if (this.draggingWithoutMove === true) {
       this.notify('click');
     } else {

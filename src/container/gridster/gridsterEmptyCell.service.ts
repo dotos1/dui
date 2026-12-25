@@ -54,22 +54,27 @@ export class GridsterEmptyCell {
    * Property `emptyCellMMove` (`Function`) storing empty cell m move.
    * @zh 属性 `emptyCellMMove`（类型：`Function`），用于存储或配置空单元格M移动。
    */
-  emptyCellMMove: Function;
+  emptyCellMMove: Function | null;
   /**
    * Property `emptyCellMMoveTouch` (`Function`) storing empty cell m move touch.
    * @zh 属性 `emptyCellMMoveTouch`（类型：`Function`），用于存储或配置空单元格M移动触摸。
    */
-  emptyCellMMoveTouch: Function;
+  emptyCellMMoveTouch: Function | null;
   /**
    * Property `emptyCellUp` (`Function`) storing empty cell up.
    * @zh 属性 `emptyCellUp`（类型：`Function`），用于存储或配置空单元格向上。
    */
-  emptyCellUp: Function;
+  emptyCellUp: Function | null;
   /**
    * Property `emptyCellUpTouch` (`Function`) storing empty cell up touch.
    * @zh 属性 `emptyCellUpTouch`（类型：`Function`），用于存储或配置空单元格向上触摸。
    */
-  emptyCellUpTouch: Function;
+  emptyCellUpTouch: Function | null;
+  /**
+   * Pending cleanup timer handle scheduled by `emptyCellMouseUp`.
+   * @zh 空单元格框选拖拽松手后用于延迟重置状态的定时器句柄。
+   */
+  private mouseUpTimeout: ReturnType<typeof setTimeout> | null = null;
   /**
    * Property `emptyCellMove` (`Function`) storing empty cell move.
    * @zh 属性 `emptyCellMove`（类型：`Function`），用于存储或配置空单元格移动。
@@ -90,19 +95,77 @@ export class GridsterEmptyCell {
   }
 
   /**
+   * Unbinds all active window-level drag listeners (`mousemove`/`touchmove`/`mouseup`/`touchend`).
+   * @zh 解绑全部活动的 window 级空单元格框选拖拽监听器（`mousemove`/`touchmove`/`mouseup`/`touchend`）。
+   */
+  private unbindDragListeners(): void {
+    if (this.emptyCellMMove) {
+      this.emptyCellMMove();
+      this.emptyCellMMove = null;
+    }
+    if (this.emptyCellMMoveTouch) {
+      this.emptyCellMMoveTouch();
+      this.emptyCellMMoveTouch = null;
+    }
+    if (this.emptyCellUp) {
+      this.emptyCellUp();
+      this.emptyCellUp = null;
+    }
+    if (this.emptyCellUpTouch) {
+      this.emptyCellUpTouch();
+      this.emptyCellUpTouch = null;
+    }
+  }
+
+  /**
    * Executes `destroy` to handle destroy.
    * @zh 执行 `destroy`，用于销毁。
    */
   destroy(): void {
-    delete this.initialItem;
-    delete this.gridster.movingItem;
-    if (this.gridster.previewStyle) {
-      this.gridster.previewStyle();
+    if (this.mouseUpTimeout !== null) {
+      clearTimeout(this.mouseUpTimeout);
+      this.mouseUpTimeout = null;
     }
-    delete this.gridster;
+    this.unbindDragListeners();
+    if (this.emptyCellClick) {
+      this.emptyCellClick();
+      this.emptyCellClick = null;
+    }
+    if (this.emptyCellClickTouch) {
+      this.emptyCellClickTouch();
+      this.emptyCellClickTouch = null;
+    }
+    if (this.emptyCellContextMenu) {
+      this.emptyCellContextMenu();
+      this.emptyCellContextMenu = null;
+    }
+    if (this.emptyCellDrop) {
+      this.emptyCellDrop();
+      this.emptyCellDrop = null;
+    }
+    if (this.emptyCellMove) {
+      this.emptyCellMove();
+      this.emptyCellMove = null;
+    }
+    if (this.emptyCellDrag) {
+      this.emptyCellDrag();
+      this.emptyCellDrag = null;
+    }
+    if (this.emptyCellDragTouch) {
+      this.emptyCellDragTouch();
+      this.emptyCellDragTouch = null;
+    }
     if (this.emptyCellExit) {
       this.emptyCellExit();
       this.emptyCellExit = null;
+    }
+    delete this.initialItem;
+    if (this.gridster) {
+      delete this.gridster.movingItem;
+      if (this.gridster.previewStyle) {
+        this.gridster.previewStyle();
+      }
+      delete this.gridster;
     }
   }
 
@@ -148,6 +211,7 @@ export class GridsterEmptyCell {
       this.emptyCellDrag = this.gridster.renderer.listen(this.gridster.el, 'mousedown', this.emptyCellMouseDown.bind(this));
       this.emptyCellDragTouch = this.gridster.renderer.listen(this.gridster.el, 'touchstart', this.emptyCellMouseDown.bind(this));
     } else if (!this.gridster.$options.enableEmptyCellDrag && this.emptyCellDrag && this.emptyCellDragTouch) {
+      this.unbindDragListeners();
       this.emptyCellDrag();
       this.emptyCellDragTouch();
       this.emptyCellDrag = null;
@@ -246,6 +310,7 @@ export class GridsterEmptyCell {
     if (!item || e.buttons !== leftMouseButtonCode) {
       return;
     }
+    this.unbindDragListeners();
     this.initialItem = item;
     this.gridster.movingItem = item;
     this.gridster.previewStyle();
@@ -263,6 +328,9 @@ export class GridsterEmptyCell {
    * @param e - e parameter (`any`) / e参数（`any`）
    */
   emptyCellMouseMove(e): void {
+    if (!this.gridster) {
+      return;
+    }
     e.preventDefault();
     e.stopPropagation();
     const item = this.getValidItemFromEvent(e, this.initialItem);
@@ -280,10 +348,10 @@ export class GridsterEmptyCell {
    * @param e - e parameter (`any`) / e参数（`any`）
    */
   emptyCellMouseUp(e): void {
-    this.emptyCellMMove();
-    this.emptyCellMMoveTouch();
-    this.emptyCellUp();
-    this.emptyCellUpTouch();
+    this.unbindDragListeners();
+    if (!this.gridster) {
+      return;
+    }
     const item = this.getValidItemFromEvent(e, this.initialItem);
     if (item) {
       this.gridster.movingItem = item;
@@ -291,7 +359,11 @@ export class GridsterEmptyCell {
     if (this.gridster.options.emptyCellDragCallback && this.gridster.movingItem) {
       this.gridster.options.emptyCellDragCallback(e, this.gridster.movingItem);
     }
-    setTimeout(() => {
+    if (this.mouseUpTimeout !== null) {
+      clearTimeout(this.mouseUpTimeout);
+    }
+    this.mouseUpTimeout = setTimeout(() => {
+      this.mouseUpTimeout = null;
       this.initialItem = null;
       if (this.gridster) {
         this.gridster.movingItem = null;

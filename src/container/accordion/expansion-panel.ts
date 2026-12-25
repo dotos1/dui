@@ -250,6 +250,8 @@ export class ExpansionPanelBase extends Container implements OnChanges,OnDestroy
   override ngOnDestroy() {
     this.destroyed.emit();
     this._removeUniqueSelectionListener();
+    this._removeUniqueSelectionListener = () => { };
+    super.ngOnDestroy();
   }
 
   /**

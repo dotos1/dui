@@ -20,6 +20,12 @@ import { ConfigService } from '@dotos1/dui/core/config';
  */
 
 /**
+ * Loopback hostnames exempted from HTTPS-to-HTTP protocol downgrade rejection for local development.
+ * @zh 本地开发场景下豁免 HTTPS 到 HTTP 协议降级拦截的回环主机名集合。
+ */
+const LOOPBACK_HOSTS = new Set(['localhost', '127.0.0.1', '[::1]', '::1']);
+
+/**
  * 解析为 http(s) 时,是否可以把 token 发过去。
  * @zh 解析为 http(s) 时,是否可以把 token 发过去。
  */
@@ -49,6 +55,10 @@ export function isTrustedTokenTarget(url: string, baseHref?: string, extraHosts:
     return false;
   }
   const host = target.hostname.toLowerCase();
+  // 防协议降级：HTTPS 页面禁止向非回环主机的明文 HTTP 端点附加 Bearer Token
+  if (here.protocol === 'https:' && target.protocol !== 'https:' && !LOOPBACK_HOSTS.has(host)) {
+    return false;
+  }
   // 同一台主机只是端口不同:开发时页面在 :4200,平台在 :8000;smartfield 在 :8070。
   if (host === here.hostname.toLowerCase()) {
     return true;

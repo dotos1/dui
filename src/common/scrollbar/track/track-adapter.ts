@@ -7,7 +7,9 @@ import { Directive, effect, inject, PLATFORM_ID, untracked } from '@angular/core
 import { isPlatformBrowser } from '@angular/common';
 import {
   Observable,
+  defer,
   delay,
+  finalize,
   fromEvent,
   map,
   merge,
@@ -18,7 +20,7 @@ import {
   tap,
   EMPTY
 } from 'rxjs';
-import { enableSelection, preventSelection, stopPropagation } from '../utils/common';
+import { stopPropagation } from '../utils/common';
 import { PointerEventsAdapter } from '../utils/pointer-events-adapter';
 
 /**
@@ -134,12 +136,11 @@ export abstract class TrackAdapter extends PointerEventsAdapter {
   get pointerEvents(): Observable<PointerEvent> {
     // Observable streams for pointer events
     const pointerDown$: Observable<PointerEvent> = fromEvent<PointerEvent>(this.nativeElement, 'pointerdown').pipe(
-      stopPropagation(),
-      preventSelection(this.document)
+      stopPropagation()
     );
-    const pointerUp$: Observable<PointerEvent> = fromEvent<PointerEvent>(this.document, 'pointerup', { passive: true }).pipe(
-      enableSelection(this.document)
-    );
+    const pointerUp$: Observable<PointerEvent> = fromEvent<PointerEvent>(this.document, 'pointerup', { passive: true });
+    const pointerCancel$: Observable<PointerEvent> = fromEvent<PointerEvent>(this.document, 'pointercancel', { passive: true });
+    const pointerEnd$: Observable<PointerEvent> = merge(pointerUp$, pointerCancel$);
 
     const pointerEnter$: Observable<boolean> = fromEvent<PointerEvent>(this.nativeElement, 'pointerover', { passive: true }).pipe(
       // When mouse is out and enters again, must set the current position first
@@ -158,11 +159,9 @@ export abstract class TrackAdapter extends PointerEventsAdapter {
     );
 
     return pointerDown$.pipe(
-      switchMap((startEvent: PointerEvent) => {
-        // Track pointer location while dragging
-        pointerMove$.pipe(takeUntil(pointerUp$)).subscribe();
-
-        return this.onTrackFirstClick(startEvent).pipe(
+      switchMap((startEvent: PointerEvent) => defer(() => {
+        this.document.onselectstart = () => false;
+        const scrollStream$: Observable<PointerEvent> = this.onTrackFirstClick(startEvent).pipe(
           delay(200),
           switchMap(() => {
             // Otherwise, activate pointermove and pointerout events and switch to ongoing scroll calls
@@ -174,10 +173,17 @@ export abstract class TrackAdapter extends PointerEventsAdapter {
                 return (over && sameDirection) ? this.onTrackOngoingMousedown() : EMPTY;
               }),
             ) as Observable<PointerEvent>;
-          }),
-          takeUntil(pointerUp$),
+          })
         );
-      })
+
+        return merge(pointerMove$, scrollStream$).pipe(
+          takeUntil(pointerEnd$)
+        );
+      }).pipe(
+        finalize(() => {
+          this.document.onselectstart = null;
+        })
+      ))
     );
   }
 
