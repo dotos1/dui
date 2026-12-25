@@ -3,7 +3,7 @@
  * @zh 模块文件 `src/ux/multi-window/providers/multi-window.service.ts`，提供多窗口服务相关的定义与实现。
  */
 
-import { Inject, Injectable, Optional } from '@angular/core';
+import { Inject, Injectable, OnDestroy, Optional } from '@angular/core';
 import { Location } from '@angular/common';
 import { BehaviorSubject, Observable, Subject } from 'rxjs';
 import { ignoreElements } from 'rxjs/operators';
@@ -23,7 +23,7 @@ import { WindowSaveStrategy } from '../types/window-save-strategy.enum';
 @Injectable({
   providedIn: 'root',
 })
-export class MultiWindowService {
+export class MultiWindowService implements OnDestroy {
 
   /**
    * Property `config` (`MultiWindowConfig`) storing config.
@@ -220,7 +220,7 @@ export class MultiWindowService {
    * @param storageService - Injected or initial storage service (`WStorageService`) / 注入或传入的存储服务（`WStorageService`）
    * @param windowRef - Injected or initial window ref (`MultiWindowRef`) / 注入或传入的窗口引用（`MultiWindowRef`）
    */
-  constructor(@Inject(NGXMW_CONFIG) customConfig: MultiWindowConfig,
+  constructor(@Optional() @Inject(NGXMW_CONFIG) customConfig: MultiWindowConfig,
     @Optional() private location: Location,
     private storageService: WStorageService,
     private windowRef: MultiWindowRef) {
@@ -345,6 +345,20 @@ export class MultiWindowService {
       clearInterval(this.windowScanId);
       this.windowScanId = null;
     }
+  }
+
+  /**
+   * Angular lifecycle hook invoked when the service injector is destroyed to stop background timers and complete subjects.
+   * @zh Angular 生命周期钩子：在服务注入器销毁时停止心跳与窗口扫描定时器并释放内部主题流。
+   */
+  public ngOnDestroy(): void {
+    this.stop();
+    Object.keys(this.messageTracker).forEach((messageId) => {
+      this.messageTracker[messageId].complete();
+      delete this.messageTracker[messageId];
+    });
+    this.messageSubject.complete();
+    this.windowSubject.complete();
   }
 
   /**

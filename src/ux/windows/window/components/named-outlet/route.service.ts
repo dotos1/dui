@@ -3,8 +3,8 @@
  * @zh 模块文件 `src/ux/windows/window/components/named-outlet/route.service.ts`，提供route服务相关的定义与实现。
  */
 
-import {  Injectable } from '@angular/core';
-import { ActivatedRoute, ActivationStart,  NavigationStart, Router, RouterOutlet } from '@angular/router';
+import { ChangeDetectorRef, Injectable, Injector, Optional, runInInjectionContext, StaticProvider, ViewContainerRef } from '@angular/core';
+import { ActivatedRoute, ActivationStart, ChildrenOutletContexts, NavigationStart, Router, RouterOutlet } from '@angular/router';
 import { filter, take } from 'rxjs/operators';
 
 
@@ -31,9 +31,11 @@ export class RouteService {
    * Creates an instance of `RouteService` and initializes its dependencies and internal state.
    * @zh 创建 `RouteService` 实例，并初始化其依赖项与内部状态。
    * @param router - Injected or initial router (`Router`) / 注入或传入的router（`Router`）
+   * @param injector - Injected or initial injector (`Injector`) / 注入或传入的注入器（`Injector`）
    */
   constructor(
-    private router: Router
+    private router: Router,
+    @Optional() private injector?: Injector
   ) {
     this.router.events.subscribe(e => {
       if (e instanceof ActivationStart && e.snapshot.outlet.startsWith('win-')) {
@@ -110,9 +112,38 @@ export class RouteService {
    * @returns Result of type `RouterOutlet` / 类型为 `RouterOutlet` 的返回值
    */
   createRouterOutlet(nameOrContexts, _location?, _resolver?, name?: string, _changeDetector?): RouterOutlet {
-    const outletName = typeof nameOrContexts === 'string' ? nameOrContexts : name;
-    const outlet = new RouterOutlet();
+    const isNameFirst = typeof nameOrContexts === 'string';
+    const outletName = isNameFirst ? nameOrContexts : name;
+    const parentContexts: ChildrenOutletContexts | undefined = isNameFirst ? undefined : nameOrContexts;
+
+    const providers: StaticProvider[] = [];
+    if (parentContexts) {
+      providers.push({ provide: ChildrenOutletContexts, useValue: parentContexts });
+    }
+    if (_location) {
+      providers.push({ provide: ViewContainerRef, useValue: _location });
+    }
+    if (_changeDetector) {
+      providers.push({ provide: ChangeDetectorRef, useValue: _changeDetector });
+    }
+
+    const parentInjector: Injector | undefined =
+      _location && typeof _location === 'object' && 'injector' in _location
+        ? _location.injector
+        : this.injector;
+    const outletInjector = Injector.create({
+      providers,
+      parent: parentInjector,
+    });
+    const outlet = runInInjectionContext(outletInjector, () => new RouterOutlet());
+
     if (outletName) {
+      outlet.name = outletName;
+      const existing = this.routerOutletMap.get(outletName);
+      if (existing && existing !== outlet) {
+        existing.deactivate();
+        existing.ngOnDestroy();
+      }
       this.routerOutletMap.set(outletName, outlet);
     }
     return outlet;
@@ -123,6 +154,9 @@ export class RouteService {
    * @param name - name parameter (`any`) / 名称参数（`any`）
    */
   clearRouterOutlet(name): void {
+    if (!name) {
+      return;
+    }
     const outlet = this.routerOutletMap.get(name);
     if (outlet) {
       outlet.deactivate();

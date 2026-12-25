@@ -10,9 +10,9 @@ import { coerceBooleanProperty } from '@angular/cdk/coercion';
 import { Overlay } from '@angular/cdk/overlay';
 import { ComponentPortal } from '@angular/cdk/portal';
 import { DOCUMENT } from '@angular/common';
-import { ChangeDetectorRef, Component, ElementRef, Inject, NgZone, OnInit, Optional, Renderer2, ViewChild,
+import { AfterViewInit, ChangeDetectorRef, Component, ElementRef, Inject, NgZone, OnDestroy, OnInit, Optional, Renderer2, ViewChild,
    ViewContainerRef, ViewEncapsulation, forwardRef, ChangeDetectionStrategy } from '@angular/core';
-import { NG_VALIDATORS, NG_VALUE_ACCESSOR } from '@angular/forms';
+import { AbstractControl, ControlValueAccessor, FormControl, NG_VALIDATORS, NG_VALUE_ACCESSOR, ValidationErrors, Validator } from '@angular/forms';
 
 import { DialogService} from '@dotos1/dui/common/dialogs';
 import { MatInput } from '@angular/material/input';
@@ -46,6 +46,24 @@ export const DATEFIELD_VALIDATORS = {
 };
 
 /**
+ * Internal FormControl contract exposing Angular's `_unregisterOnChange` hook.
+ * @zh 内部表单控件契约，用于安全访问 Angular `FormControl._unregisterOnChange` 解除回调绑定。
+ */
+interface UnregisterableFormControl extends FormControl {
+  _unregisterOnChange?: (fn: (value: unknown) => void) => void;
+}
+
+/**
+ * Type guard checking whether a FormControl exposes `_unregisterOnChange`.
+ * @zh 类型守卫：判断表单控件实例是否提供 `_unregisterOnChange` 方法。
+ * @param control - control parameter (`unknown`) / 表单控件参数（`unknown`）
+ * @returns Result of type `boolean` / 类型为 `boolean` 的返回值
+ */
+function hasUnregisterOnChange(control: unknown): control is UnregisterableFormControl {
+  return typeof control === 'object' && control !== null && '_unregisterOnChange' in control;
+}
+
+/**
  * Angular component `IconPickerField` (selector: 'icon-picker-field') providing icon picker field presentation and interaction in `src/ux/iconpicker`.
  * @zh Angular 组件 `IconPickerField`（selector: 'icon-picker-field'），提供图标选择器字段的视图渲染与交互逻辑（位于 `src/ux/iconpicker`）。
  */
@@ -69,7 +87,7 @@ export const DATEFIELD_VALIDATORS = {
 })
 
 
-export class IconPickerField extends AbstractTrigger implements OnInit {
+export class IconPickerField extends AbstractTrigger implements OnInit, AfterViewInit, OnDestroy, ControlValueAccessor, Validator {
 
   /**
    * Template/content query reference `_mapInput` (`MatInput`) targeting map input.
@@ -119,6 +137,79 @@ export class IconPickerField extends AbstractTrigger implements OnInit {
   label = '';
 
   /**
+   * Property `_isDestroyed` (`boolean`) tracking whether this component instance has been destroyed (default: `false`).
+   * @zh 属性 `_isDestroyed`（类型：`boolean`），标记当前组件实例是否已销毁（默认值：`false`）。
+   */
+  private _isDestroyed = false;
+
+  /**
+   * Property `_cvaDisabled` (`boolean`) storing disabled state pushed via `ControlValueAccessor.setDisabledState`.
+   * @zh 属性 `_cvaDisabled`（类型：`boolean`），存储通过 `ControlValueAccessor.setDisabledState` 传入的禁用状态。
+   */
+  private _cvaDisabled: boolean | undefined;
+
+  /**
+   * Internal fallback FormControl created when the component is bound outside `dui-form`.
+   * @zh 脱离 `dui-form` 单独通过 Angular 表单指令绑定时按需创建的内部兜底表单控件。
+   */
+  private _fallbackFormControl: FormControl<string | null> | undefined;
+
+  /**
+   * Property `_formControlUnbind` (`() => void`) releasing the registered `formControl.registerOnChange` listener on destroy.
+   * @zh 属性 `_formControlUnbind`（类型：`() => void`），在组件销毁或重新初始化时解绑外部 `formControl.registerOnChange` 回调。
+   */
+  private _formControlUnbind: (() => void) | undefined;
+
+  /**
+   * Gets whether this icon picker is disabled (`disabled: boolean`).
+   * @zh 获取当前图标选择器是否禁用（`disabled: boolean`）。
+   */
+  override get disabled(): boolean {
+    return this._cvaDisabled !== undefined ? this._cvaDisabled : super.disabled;
+  }
+
+  /**
+   * Gets whether error state should be displayed (`showError: boolean`).
+   * @zh 获取是否显示表单错误状态（`showError: boolean`），脱离 `dui-form` 独立使用时安全兜底为 `false`。
+   */
+  override get showError(): boolean {
+    if (this.option && typeof this.option.showError === 'function') {
+      return this.option.showError(this);
+    }
+    return false;
+  }
+
+  /**
+   * Gets the current error state (`errorState: boolean`).
+   * @zh 获取当前错误状态（`errorState: boolean`），无 `field.option` 时安全回退为 `false`。
+   */
+  override get errorState(): boolean {
+    const showError = this.showError;
+    if (showError !== this._errorState) {
+      this._errorState = showError;
+      this.stateChanges.next();
+    }
+    return showError;
+  }
+
+  /**
+   * Gets the backing FormControl, falling back to an internal instance when bound standalone.
+   * @zh 获取当前关联的表单控件，独立绑定表单指令时自动提供内部兜底实例。
+   */
+  override get formControl(): FormControl<string | null> {
+    if (this._field?.formControl) {
+      return this._field.formControl;
+    }
+    if (!this._fallbackFormControl) {
+      this._fallbackFormControl = new FormControl<string | null>({
+        value: this._icon,
+        disabled: !!this._cvaDisabled,
+      });
+    }
+    return this._fallbackFormControl;
+  }
+
+  /**
    * Gets the current value (`value: any`).
    * @zh 获取当前值（`value: any`）。
    */
@@ -142,17 +233,19 @@ export class IconPickerField extends AbstractTrigger implements OnInit {
         this._icon = valueString;
       }
       this._selected = this._icon;
-      if (this.field) {
-        this.field.inputValue = val['text'];
+      if (this._field) {
+        this._field.inputValue = val['text'];
       }
       this.formControl.setValue(this._icon);
+      this._onChange(this._icon);
     } else {
       this._icon = this.coerceStringProperty(val);
       this._selected = this._icon;
-      if (this.field) {
-        this.field.inputValue = this._icon;
+      if (this._field) {
+        this._field.inputValue = this._icon;
       }
       this.formControl.setValue(this._icon);
+      this._onChange(this._icon);
     }
   }
 
@@ -242,31 +335,144 @@ export class IconPickerField extends AbstractTrigger implements OnInit {
    * @zh Angular 生命周期钩子：在组件或指令的输入属性初始化完成后调用一次。
    */
   override ngOnInit() {
-    super.ngOnInit();
-    this.field.  inputValue = 'menu';
-    this.formControl.registerOnChange((value)=>{
-      let fullIcon = value;
-      let _icon;
-      if (fullIcon) {
-        if (fullIcon.startsWith("SVG")) {
-          let vals = fullIcon.split(":");
-          _icon = vals[1];
-          this._type = vals[0];
-          this._icon=fullIcon;
-        } else if (fullIcon.startsWith("FONT")) {
-          let vals = fullIcon.split(":");
-          this._type = vals[0];
-          _icon = vals[1];
-          this._icon=_icon;
-        } else {
-          _icon = fullIcon;
-          this._icon=_icon;
-        }
-      } else {
-        this._type = "UNKNOWN";
-        this._icon=_icon;
+    this.unbindFormControl();
+    const externalControl: FormControl | undefined = this._field?.formControl;
+    if (externalControl) {
+      super.ngOnInit();
+      this.field.inputValue = 'menu';
+      const onChange = (value: unknown): void => {
+        this.syncIconFromValue(value);
       };
-    });
+      externalControl.registerOnChange(onChange);
+      this._formControlUnbind = () => {
+        if (hasUnregisterOnChange(externalControl) && typeof externalControl._unregisterOnChange === 'function') {
+          externalControl._unregisterOnChange(onChange);
+        }
+      };
+    } else if (this._field) {
+      this._field.inputValue = 'menu';
+    }
+  }
+
+  /**
+   * Angular lifecycle hook invoked once after the component's view and child views are initialized.
+   * @zh Angular 生命周期钩子：仅在具备有效 `field.option._markForCheck` 时委派父类执行视图后置同步，避免独立表单绑定下 0ms 宏任务抛出空指针异常。
+   */
+  override ngAfterViewInit(): void {
+    if (this._isDestroyed) {
+      return;
+    }
+    const opt: { _markForCheck?: (field: unknown) => void } | undefined = this.option;
+    if (this._field && opt && typeof opt._markForCheck === 'function') {
+      super.ngAfterViewInit();
+    }
+  }
+
+  /**
+   * Angular lifecycle hook invoked before component destruction to release formControl listener and inherited resources.
+   * @zh Angular 生命周期钩子：在组件销毁前解绑外部 `formControl` 回调并释放父类资源。
+   */
+  override ngOnDestroy(): void {
+    this._isDestroyed = true;
+    this.unbindFormControl();
+    super.ngOnDestroy();
+  }
+
+  /**
+   * Unregisters the `formControl.registerOnChange` callback bound during `ngOnInit`.
+   * @zh 解除 `ngOnInit` 阶段在外部 `formControl` 上注册的变更监听回调。
+   */
+  private unbindFormControl(): void {
+    this._formControlUnbind?.();
+    this._formControlUnbind = undefined;
+  }
+
+  /**
+   * Synchronizes internal `_type`, `_icon`, and `_selected` fields from a model value without re-emitting change events.
+   * @zh 从模型值同步内部 `_type`、`_icon` 与 `_selected` 状态，不重复派发变更事件。
+   * @param value - value parameter (`unknown`) / 值参数（`unknown`）
+   */
+  private syncIconFromValue(value: unknown): void {
+    const fullIcon = typeof value === 'string' ? value : '';
+    let parsedIcon: string | undefined;
+    if (fullIcon) {
+      if (fullIcon.startsWith('SVG')) {
+        const vals = fullIcon.split(':');
+        parsedIcon = vals[1];
+        this._type = vals[0];
+        this._icon = fullIcon;
+      } else if (fullIcon.startsWith('FONT')) {
+        const vals = fullIcon.split(':');
+        this._type = vals[0];
+        parsedIcon = vals[1];
+        this._icon = parsedIcon;
+      } else {
+        parsedIcon = fullIcon;
+        this._icon = parsedIcon;
+      }
+    } else {
+      this._type = 'UNKNOWN';
+      this._icon = parsedIcon;
+    }
+    this._selected = this._icon;
+  }
+
+  /**
+   * Writes a new value from Angular Forms (`ControlValueAccessor.writeValue`).
+   * @zh 实现 `ControlValueAccessor.writeValue`，接收 Angular 表单写入的外部值。
+   * @param value - value parameter (`unknown`) / 值参数（`unknown`）
+   */
+  writeValue(value: unknown): void {
+    this.syncIconFromValue(value);
+    if (this._fallbackFormControl) {
+      this._fallbackFormControl.setValue(this._icon ?? null, { emitEvent: false });
+    }
+    this._changeDetectorRef.markForCheck();
+  }
+
+  /**
+   * Registers the change callback for Angular Forms (`ControlValueAccessor.registerOnChange`).
+   * @zh 实现 `ControlValueAccessor.registerOnChange`，注册 Angular 表单值变更回调。
+   * @param fn - fn parameter (`(value: unknown) => void`) / 函数参数（`(value: unknown) => void`）
+   */
+  registerOnChange(fn: (value: unknown) => void): void {
+    this._onChange = fn;
+  }
+
+  /**
+   * Registers the touched callback for Angular Forms (`ControlValueAccessor.registerOnTouched`).
+   * @zh 实现 `ControlValueAccessor.registerOnTouched`，注册 Angular 表单失焦触碰回调。
+   * @param fn - fn parameter (`() => void`) / 函数参数（`() => void`）
+   */
+  registerOnTouched(fn: () => void): void {
+    this._onTouched = fn;
+  }
+
+  /**
+   * Updates the disabled state from Angular Forms (`ControlValueAccessor.setDisabledState`).
+   * @zh 实现 `ControlValueAccessor.setDisabledState`，响应 Angular 表单禁用状态切换。
+   * @param isDisabled - is disabled parameter (`boolean`) / 是否禁用参数（`boolean`）
+   */
+  setDisabledState(isDisabled: boolean): void {
+    this._cvaDisabled = coerceBooleanProperty(isDisabled);
+    if (this._fallbackFormControl) {
+      if (this._cvaDisabled) {
+        this._fallbackFormControl.disable({ emitEvent: false });
+      } else {
+        this._fallbackFormControl.enable({ emitEvent: false });
+      }
+    }
+    this._changeDetectorRef.markForCheck();
+  }
+
+  /**
+   * Validates the bound control (`Validator.validate`).
+   * @zh 实现 `Validator.validate`，为 Angular 表单校验器注册提供合法契约实现。
+   * @param _control - Bound form control instance / 绑定的表单控件实例
+   * @returns Result of type `ValidationErrors` / 类型为 `ValidationErrors` 的返回值
+   */
+  validate(_control: AbstractControl<unknown, unknown>): ValidationErrors | null {
+    return null;
   }
   /**
    * Executes `isColor` to handle is color.
@@ -317,6 +523,7 @@ export class IconPickerField extends AbstractTrigger implements OnInit {
     if (picked.type) {
       this._type = picked.type;
     }
+    this._onTouched();
     if ((this.formControl.value ?? null) !== prev) {
       this._emitChangeEvent();
     }
@@ -334,9 +541,10 @@ export class IconPickerField extends AbstractTrigger implements OnInit {
       return;
     }
     this.value = undefined;
-    if (this.field) {
-      this.field.inputValue = undefined;
+    if (this._field) {
+      this._field.inputValue = undefined;
     }
+    this._onTouched();
     this._emitChangeEvent();
   }
 

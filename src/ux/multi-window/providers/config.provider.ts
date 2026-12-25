@@ -11,7 +11,10 @@ import { WindowSaveStrategy } from '../types/window-save-strategy.enum';
  * Angular dependency-injection token `NGXMW_CONFIG` for providing ngxmw config.
  * @zh Angular 依赖注入令牌 `NGXMW_CONFIG`，用于提供与注入NGXMW配置。
  */
-export const NGXMW_CONFIG = new InjectionToken<MultiWindowConfig>('dotosmw_config');
+export const NGXMW_CONFIG = new InjectionToken<MultiWindowConfig>('dotosmw_config', {
+  providedIn: 'root',
+  factory: () => ({}),
+});
 /**
  * Constant/variable `defaultMultiWindowConfig` defining default multi window config in `src/ux/multi-window/providers`.
  * @zh 常量/变量 `defaultMultiWindowConfig`，定义 `src/ux/multi-window/providers` 中的默认多窗口配置。
