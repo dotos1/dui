@@ -103,13 +103,15 @@ export class CheckboxGroupField extends MatField implements AfterViewInit {
       this.formControl.patchValue({ ...prevObj, [option.value]: checked });
     }
     this.formControl.markAsTouched();
-    if (option) {
-      option.checked = checked;
-    }
     const fieldRecord: Record<string, unknown> = this.field;
     const afterChange: unknown = fieldRecord['afterChange'] ?? fieldRecord['aferChange'];
+    // 勾选状态以表单值为准；没有回调时只在取消勾选时清掉预置的 checked。
+    // 不能写 checked = true：选项数组常被多条记录共用，重置或换记录后会一直显示为已勾选。
+    if (option && (typeof afterChange === 'function' || (!checked && option.checked))) {
+      option.checked = checked;
+    }
     if (typeof afterChange === 'function') {
-      afterChange(option, this);
+      afterChange.call(this.field, option, this);
     }
   }
 

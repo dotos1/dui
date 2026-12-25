@@ -7,7 +7,7 @@
     [tabindex]="field.tabindex || 0"
     [indeterminate]="field.indeterminate && formControl.value === null"
     [color]="field.color"
-    [labelPosition]="field.labelPosition || (field.align === 'end' ? 'before' : 'after')">
+    [labelPosition]="field.labelPosition || (field.align === 'end' || field.align === 'before' ? 'before' : 'after')">
     {{ field.label|translate }}
     </mat-checkbox>
 

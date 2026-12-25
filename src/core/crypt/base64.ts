@@ -73,7 +73,7 @@ export class base64 {
    * @zh 属性 `HAS_NATIVE_ENCODE_`（类型：`boolean`），用于存储或配置是否包含原生编码。
    */
   public static HAS_NATIVE_ENCODE_: boolean =
-    base64.ASSUME_NATIVE_SUPPORT_ && typeof globalThis !== 'undefined' && typeof globalThis.btoa === 'function';
+    base64.ASSUME_NATIVE_SUPPORT_ && typeof globalThis.btoa === 'function';
 
   /**
    * Does this browser have a working atob function?
@@ -83,7 +83,7 @@ export class base64 {
    * @zh 属性 `HAS_NATIVE_DECODE_`（类型：`boolean`），用于存储或配置是否包含原生解码。
    */
   public static HAS_NATIVE_DECODE_: boolean =
-    base64.ASSUME_NATIVE_SUPPORT_ && typeof globalThis !== 'undefined' && typeof globalThis.atob === 'function';
+    base64.ASSUME_NATIVE_SUPPORT_ && typeof globalThis.atob === 'function';
 
   /**
    * Base64-encode an array of bytes.
@@ -138,7 +138,8 @@ export class base64 {
 
     // Shortcut for browsers that implement
     // a native base64 encoder in the form of "btoa/atob"
-    if (base64.HAS_NATIVE_ENCODE_ && !opt_webSafe && typeof globalThis !== 'undefined' && typeof globalThis.btoa === 'function') {
+    // btoa 只收 0–255 的字符，含中文等字符时走下面的字节编码
+    if (base64.HAS_NATIVE_ENCODE_ && !opt_webSafe && !/[^\u0000-\u00ff]/.test(input)) {
       return globalThis.btoa(input);
     }
     return base64.encodeByteArray(crypt.stringToByteArray(input), opt_webSafe);
@@ -161,7 +162,7 @@ export class base64 {
 
     // Shortcut for browsers that implement
     // a native base64 encoder in the form of "btoa/atob"
-    if (base64.HAS_NATIVE_DECODE_ && !opt_webSafe && typeof globalThis !== 'undefined' && typeof globalThis.atob === 'function') {
+    if (base64.HAS_NATIVE_DECODE_ && !opt_webSafe) {
       return globalThis.atob(input);
     }
     let output = '';

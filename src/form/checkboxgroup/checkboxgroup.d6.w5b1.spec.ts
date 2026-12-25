@@ -93,4 +93,19 @@ describe('CheckboxGroupField onChange (D6 T3_ts_dui-S13-03)', () => {
     expect(opt2.checked).toBe(true);
     expect(legacyCalls).toEqual([{ opt: opt2, comp: comp2 }]);
   });
+
+  it('没有回调时勾选不改写共用的选项对象，换记录后不会残留勾选', () => {
+    const comp = createCheckboxGroupField({ type: 'array' }, []);
+    const option: { value: string; label: string; checked?: boolean } = { value: 'a', label: 'A' };
+    comp.onChange(option, { checked: true });
+    expect(comp.formControl.value).toEqual(['a']);
+    expect(option.checked).toBeUndefined();
+  });
+
+  it('回调里的 this 仍是字段配置', () => {
+    let self: unknown;
+    const comp = createCheckboxGroupField({ type: 'array', aferChange(this: unknown) { self = this; } }, []);
+    comp.onChange({ value: 'a', label: 'A' }, { checked: true });
+    expect(self).toBe(comp.field);
+  });
 });

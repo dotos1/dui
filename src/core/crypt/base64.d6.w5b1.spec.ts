@@ -61,4 +61,10 @@ describe('base64 encodeString / decodeString (D6 T3_ts_dui-S11-06)', () => {
     expect(encoded).toBe('ZmFsbGJhY2stY2hlY2s=');
     expect(base64.decodeString(encoded)).toBe('fallback-check');
   });
+
+  it('含中文的字符串不抛错，结果与字节编码一致', () => {
+    const native = base64.encodeString('井a');
+    base64.HAS_NATIVE_ENCODE_ = false;
+    expect(native).toBe(base64.encodeString('井a'));
+  });
 });
