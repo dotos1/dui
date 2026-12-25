@@ -292,8 +292,12 @@ export class LinkPreviewComponent implements OnChanges, OnDestroy {
    * @zh 执行 `loadCacheOrGet`，用于加载缓存Or获取。
    */
   private loadCacheOrGet(link: string): void {
+    if (!link) {
+      return;
+    }
     const encodedLink = this.encodeUrlSafe(link);
-    const requestUrl = this.apiRoute + '?' + this.queryParamName + '=' + encodedLink;
+    const separator = this.apiRoute.includes('?') ? '&' : '?';
+    const requestUrl = this.apiRoute + separator + encodeURIComponent(this.queryParamName) + '=' + encodedLink;
 
     // Try to load from cache, use encodedLink as key
     const cacheItem = this.cacheSvc.getCacheItem(encodedLink);
@@ -303,16 +307,27 @@ export class LinkPreviewComponent implements OnChanges, OnDestroy {
       this.loadingMgr.addTask(encodedLink);
       const sub = this.getApiEndpoint$(requestUrl)
         .pipe(
-          map((resp: OpenGraphMetaData) => {
+          map((resp: OpenGraphMetaData | null | undefined) => {
+            if (!resp || typeof resp !== 'object') {
+              return null;
+            }
             resp.timestampMs = new Date().valueOf();
             return resp;
           }),
           finalize(() => this.loadingMgr.removeTask(encodedLink))
         )
-        .subscribe((resp: OpenGraphMetaData) => {
-          this.cacheSvc.updateCacheItem(encodedLink, resp);
-          this.previews.push(resp);
-          this.cdr.markForCheck();
+        .subscribe({
+          next: (resp: OpenGraphMetaData | null) => {
+            if (!resp) {
+              return;
+            }
+            this.cacheSvc.updateCacheItem(encodedLink, resp);
+            this.previews.push(resp);
+            this.cdr.markForCheck();
+          },
+          error: () => {
+            this.cdr.markForCheck();
+          }
         });
       this.requestSubscriptions.push(sub);
     }
@@ -354,7 +369,18 @@ export class LinkPreviewComponent implements OnChanges, OnDestroy {
    * @zh 执行 `encodeUrlSafe`，用于编码链接地址安全。
    */
   private encodeUrlSafe(url: string): string {
-    return encodeURI(btoa(url));
+    let binary = '';
+    if (typeof TextEncoder !== 'undefined') {
+      const bytes = new TextEncoder().encode(url);
+      for (let i = 0; i < bytes.length; i++) {
+        binary += String.fromCharCode(bytes[i]);
+      }
+    } else {
+      binary = encodeURIComponent(url).replace(/%([0-9A-F]{2})/g, (_match: string, hex: string) =>
+        String.fromCharCode(parseInt(hex, 16))
+      );
+    }
+    return encodeURIComponent(btoa(binary));
   }
 
   /**

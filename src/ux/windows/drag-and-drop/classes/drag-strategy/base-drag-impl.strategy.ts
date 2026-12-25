@@ -77,7 +77,7 @@ export abstract class ɵBaseDragStrategyImpl {
         if (!ɵIsNil(this.context.config.shiftX)) {
             this.shiftX = this.context.config.shiftX;
         } else {
-            this.shiftX = ɵPointerHelper.getClientX(event) - elementDomRect.left + scrollX;
+            this.shiftX = ɵPointerHelper.getClientX(event) - elementDomRect.left;
         }
     }
 
@@ -91,7 +91,7 @@ export abstract class ɵBaseDragStrategyImpl {
         if (!ɵIsNil(this.context.config.shiftY)) {
             this.shiftY = this.context.config.shiftY;
         } else {
-            this.shiftY = ɵPointerHelper.getClientY(event) - elementDomRect.top + scrollY;
+            this.shiftY = ɵPointerHelper.getClientY(event) - elementDomRect.top;
         }
     }
 

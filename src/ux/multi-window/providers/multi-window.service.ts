@@ -133,7 +133,83 @@ export class MultiWindowService {
    * @returns Result of type `boolean` / 类型为 `boolean` 的返回值
    */
   private isWindowKey(key: string): boolean {
-    return key.indexOf(this.config.keyPrefix + 'w_') === 0;
+    return typeof key === 'string' && key.indexOf(this.config.keyPrefix + 'w_') === 0;
+  }
+
+  /**
+   * Safely writes an object to localStorage without throwing on quota or security errors.
+   * @zh 安全写入本地存储对象，捕获配额溢出或安全异常并返回是否成功。
+   * @param key - storage key (`string`) / 存储键（`string`）
+   * @param value - value to persist (`unknown`) / 待存储值（`unknown`）
+   * @returns Whether persistence succeeded (`boolean`) / 是否写入成功（`boolean`）
+   */
+  private safeSetLocalObject(key: string, value: unknown): boolean {
+    try {
+      return this.storageService.setLocalObject(key, value);
+    } catch {
+      return false;
+    }
+  }
+
+  /**
+   * Safely reads an object from localStorage without throwing on security errors.
+   * @zh 安全读取本地存储对象，捕获异常时返回 null。
+   * @param key - storage key (`string`) / 存储键（`string`）
+   * @returns Stored object or null (`T | null`) / 存储对象或 null（`T | null`）
+   */
+  private safeGetLocalObject<T>(key: string): T | null {
+    try {
+      return this.storageService.getLocalObject<T>(key);
+    } catch {
+      return null;
+    }
+  }
+
+  /**
+   * Safely removes a key from localStorage without throwing on storage errors.
+   * @zh 安全移除本地存储键，捕获存储异常。
+   * @param key - storage key (`string`) / 存储键（`string`）
+   */
+  private safeRemoveLocalItem(key: string): void {
+    try {
+      this.storageService.removeLocalItem(key);
+    } catch {
+      // Ignore storage access errors during cleanup
+    }
+  }
+
+  /**
+   * Cleans up parent-* and child-* relation keys associated with a closed or timed-out window.
+   * @zh 清理已关闭或超时窗口关联的 parent-* 与 child-* 关系键。
+   * @param windowId - window id to clean up (`string`) / 待清理窗口唯一标识（`string`）
+   */
+  private cleanupWindowRelations(windowId: string): void {
+    const childKey = 'child-' + windowId;
+    const parentId = this.safeGetLocalObject<string>(childKey);
+    this.safeRemoveLocalItem(childKey);
+    if (typeof parentId === 'string') {
+      const parentKey = 'parent-' + parentId;
+      const siblings = this.safeGetLocalObject<string[]>(parentKey);
+      if (Array.isArray(siblings)) {
+        const remaining = siblings.filter((id) => id !== windowId);
+        if (remaining.length === 0) {
+          this.safeRemoveLocalItem(parentKey);
+        } else {
+          this.safeSetLocalObject(parentKey, remaining);
+        }
+      }
+    }
+
+    const ownParentKey = 'parent-' + windowId;
+    const childIds = this.safeGetLocalObject<string[]>(ownParentKey);
+    this.safeRemoveLocalItem(ownParentKey);
+    if (Array.isArray(childIds)) {
+      for (const childId of childIds) {
+        if (typeof childId === 'string' && this.safeGetLocalObject<string>('child-' + childId) === windowId) {
+          this.safeRemoveLocalItem('child-' + childId);
+        }
+      }
+    }
   }
 
   /**
@@ -173,14 +249,16 @@ export class MultiWindowService {
     }
     this.init(windowId);
     this.start();
-    if(this.storageService.getLocalObject('parent-'+this.id)){
-      let childWins=this.storageService.getLocalObject('parent-'+this.id) as string[];
-      for(let windId of childWins){
-        this.resetWindow(windId);
+    const childWins = this.safeGetLocalObject<string[]>('parent-' + this.id);
+    if (Array.isArray(childWins)) {
+      for (const windId of childWins) {
+        if (typeof windId === 'string' && windId !== this.id) {
+          this.resetWindow(windId);
+        }
       }
     }
-    if(this.storageService.getLocalObject('child-'+this.id)){
-      let parentId=this.storageService.getLocalObject('child-'+this.id);
+    const parentId = this.safeGetLocalObject<string>('child-' + this.id);
+    if (typeof parentId === 'string' && parentId !== this.id) {
       this.resetWindow(parentId);
     }
   }
@@ -274,7 +352,14 @@ export class MultiWindowService {
    * @zh 执行 `clear`，用于清空。
    */
   public clear(): void {
-    this.storageService.removeLocalItem(this.generateWindowKey(this.myWindow.id));
+    Object.keys(this.outboxCache).forEach((messageId) => {
+      const message = this.outboxCache[messageId];
+      if (message && message.payload === true) {
+        this.safeRemoveLocalItem(this.generatePayloadKey(message));
+      }
+    });
+    this.safeRemoveLocalItem(this.generateWindowKey(this.myWindow.id));
+    this.cleanupWindowRelations(this.myWindow.id);
   }
 
   /**
@@ -309,14 +394,14 @@ export class MultiWindowService {
     }
     const newWindowId = MultiWindowService.generateId();
 
-    if(this.storageService.getLocalObject('parent-'+this.id)){
-      let childWindows=this.storageService.getLocalObject('parent-'+this.id) as string[];
-      childWindows.push(newWindowId);
-      this.storageService.setLocalObject('parent-'+this.id,childWindows);
-    }else{
-      this.storageService.setLocalObject('parent-'+this.id,[newWindowId]);
+    const existingChildren = this.safeGetLocalObject<string[]>('parent-' + this.id);
+    if (Array.isArray(existingChildren)) {
+      existingChildren.push(newWindowId);
+      this.safeSetLocalObject('parent-' + this.id, existingChildren);
+    } else {
+      this.safeSetLocalObject('parent-' + this.id, [newWindowId]);
     }
-    this.storageService.setLocalObject('child-'+newWindowId,this.id);
+    this.safeSetLocalObject('child-' + newWindowId, this.id);
 
     const messageId = this.pushToOutbox({
       recipientId: newWindowId,
@@ -446,7 +531,16 @@ export class MultiWindowService {
         return;
       }
       if (now - appWindow.heartbeat > this.config.windowTimeout) {
-        this.storageService.removeLocalItem(this.generateWindowKey(appWindow.id));
+        this.safeRemoveLocalItem(this.generateWindowKey(appWindow.id));
+        if (Array.isArray(appWindow.messages)) {
+          appWindow.messages.forEach((msg) => {
+            if (msg && msg.payload === true) {
+              this.safeRemoveLocalItem(this.generatePayloadKey(msg));
+            }
+          });
+        }
+        this.cleanupWindowRelations(appWindow.id);
+        return;
       }
       windowData.name = appWindow.name;
       windowData.heartbeat = appWindow.heartbeat;
@@ -502,6 +596,9 @@ export class MultiWindowService {
       if (message.type === MessageType.MESSAGE_RECEIVED && !receivedMessages.some(msgId => msgId === messageId)) {
         delete this.outboxCache[messageId];
       } else if (message.type !== MessageType.MESSAGE_RECEIVED && now - message.sendTime > this.config.messageTimeout) {
+        if (message.payload === true) {
+          this.safeRemoveLocalItem(this.generatePayloadKey(message));
+        }
         delete this.outboxCache[messageId];
         if (this.messageTracker[messageId]) {
           this.messageTracker[messageId].error('Timeout');
@@ -509,15 +606,23 @@ export class MultiWindowService {
         delete this.messageTracker[messageId];
       } else if (message.type === MessageType.MESSAGE && message.send === false) {
         if (message.payload !== undefined && message.payload !== true) {
-          this.storageService.setLocalObject(this.generatePayloadKey(message), message.payload);
+          const saved = this.safeSetLocalObject(this.generatePayloadKey(message), message.payload);
+          if (!saved) {
+            delete this.outboxCache[messageId];
+            if (this.messageTracker[messageId]) {
+              this.messageTracker[messageId].error('StorageError');
+            }
+            delete this.messageTracker[messageId];
+            return;
+          }
           message.payload = true;
         }
-        this.messageTracker[message.messageId].next(message.messageId);
+        this.messageTracker[message.messageId]?.next(message.messageId);
         message.send = undefined;
       }
     });
 
-    this.storageService.setLocalObject(this.generateWindowKey(this.myWindow.id), {
+    const savedWindow = this.safeSetLocalObject(this.generateWindowKey(this.myWindow.id), {
       heartbeat: now,
       id: this.myWindow.id,
       name: this.myWindow.name,
@@ -528,7 +633,9 @@ export class MultiWindowService {
       this.scanForWindows();
     }
 
-    this.myWindow.heartbeat = now;
+    if (savedWindow) {
+      this.myWindow.heartbeat = now;
+    }
   }
 
   /**
@@ -536,8 +643,15 @@ export class MultiWindowService {
    * @zh 属性 `scanForWindows`（类型：`() => void`），用于存储或配置scan用于多窗口。
    */
   private scanForWindows = () => {
-    this.knownWindows = this.storageService.getLocalObjects<WindowData>(
-      this.storageService.getLocalItemKeys().filter((key) => this.isWindowKey(key)))
+    let windowKeys: string[] = [];
+    try {
+      windowKeys = this.storageService.getLocalItemKeys()
+        .filter((key): key is string => typeof key === 'string' && this.isWindowKey(key));
+    } catch {
+      windowKeys = [];
+    }
+    this.knownWindows = this.storageService.getLocalObjects<WindowData>(windowKeys)
+      .filter((w): w is WindowData => w !== null && typeof w === 'object' && typeof w.id === 'string')
       .map(({ id, name, heartbeat }: WindowData) => {
         return {
           id,
