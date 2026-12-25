@@ -1,151 +1,127 @@
 /**
- * @fileoverview Regression tests for DuiBase safe expression evaluation (T3_ts_dui-S01-02) and isEmpty (T3_ts_dui-S01-04).
- * @zh DuiBase 受限表达式求值（T3_ts_dui-S01-02）与 isEmpty 判空逻辑（T3_ts_dui-S01-04）回归测试。
+ * @fileoverview Regression tests for DuiBase metadata script evaluation (T3_ts_dui-S01-02) and isEmpty (T3_ts_dui-S01-04).
+ * @zh DuiBase 元数据脚本执行（T3_ts_dui-S01-02）与 isEmpty 判空逻辑（T3_ts_dui-S01-04）回归测试。
  */
 
 import { DuiBase } from './duibase';
 import { MixedCollection } from '../core/cache/mixed.collection';
 
-describe('DuiBase safe expression evaluation (T3_ts_dui-S01-02)', () => {
+/**
+ * 元数据脚本由开发人员维护，必须能执行完整 JS。下面标「现场」的写法取自 gpra 的
+ * ctrl_button.button_js / hide_expression / disable_expression、ctrl_input.hide_expression、
+ * map_layermenu.script（库里是多层 base64 / URL 编码，此处为解码后的原文）。
+ */
+describe('DuiBase 元数据脚本与表达式按完整 JS 执行（T3_ts_dui-S01-02 终审）', () => {
+  const g = globalThis as Record<string, unknown>;
+  let errorSpy: jasmine.Spy;
+
   beforeEach(() => {
-    spyOn(console, 'error').and.stub();
+    errorSpy = spyOn(console, 'error').and.stub();
+  });
+
+  afterEach(() => {
+    delete g['ExternalItems'];
+    delete g['using'];
   });
 
   describe('evalStringExpression', () => {
-    it('evaluates legitimate boolean, arithmetic, member, optional chaining, ternary, and safe method expressions', () => {
-      const fn1 = DuiBase.evalStringExpression("model.status === 'active' && model.count > 0", ['model', 'formState', 'field']);
-      expect(fn1).toBeDefined();
-      expect(fn1!({ status: 'active', count: 3 }, {}, {})).toBe(true);
-      expect(fn1!({ status: 'inactive', count: 3 }, {}, {})).toBe(false);
+    const run = (expr: string, names: string[], ...args: unknown[]): unknown => {
+      const fn = DuiBase.evalStringExpression(expr, names);
+      expect(fn).toBeDefined();
+      return fn!(...args);
+    };
 
-      const fn2 = DuiBase.evalStringExpression("['A', 'B'].includes(model.type) ? model.score * 2 : 0", ['model']);
-      expect(fn2!({ type: 'B', score: 21 })).toBe(42);
-      expect(fn2!({ type: 'C', score: 21 })).toBe(0);
-
-      const fn3 = DuiBase.evalStringExpression('comp?.owner?.name?.trim().toLowerCase() === "admin"', ['comp', 'owner']);
-      expect(fn3!({ owner: { name: '  Admin ' } }, null)).toBe(true);
-      expect(fn3!({}, null)).toBe(false);
-
-      const fn4 = DuiBase.evalStringExpression('this.comp.flag ?? false', ['comp', 'owner']);
-      expect(fn4!.call({ comp: { flag: true } }, {}, {})).toBe(true);
-      expect(fn4!.call({ comp: {} }, {}, {})).toBe(false);
+    it('现场：列表按钮按选中行禁用（无参方法调用 + 下标取字段）', () => {
+      const expr = "owner.getSelection().length!==1||owner.getSelection()[0]['CURRENT_STATUS']!=20";
+      const names = ['comp', 'owner'];
+      expect(run(expr, names, {}, { getSelection: () => [{ CURRENT_STATUS: '20' }] })).toBe(false);
+      expect(run(expr, names, {}, { getSelection: () => [{ CURRENT_STATUS: 1 }] })).toBe(true);
+      expect(run(expr, names, {}, { getSelection: () => [] })).toBe(true);
     });
 
-    it('blocks arbitrary code execution, globals, Function constructor escape, and prototype access', () => {
-      const marker = '__w5b1_d1_xss_marker__';
-      const g = globalThis as Record<string, unknown>;
-      delete g[marker];
+    it('现场：字段按 model 值隐藏', () => {
+      const names = ['model', 'formState', 'field'];
+      expect(run("model.facility_parameter!='boolean'", names, { facility_parameter: 'boolean' })).toBe(false);
+      expect(run("model.meter_type!='Venturi'||model.meter_type!='Orifice'", names, { meter_type: 'Venturi' })).toBe(true);
+    });
 
-      const attacks = [
-        'alert(1)',
-        `window.${marker} = 1`,
-        `globalThis.${marker} = 1`,
-        'Function("return 1")()',
-        'eval("1+1")',
-        'comp.constructor.constructor("return 1")()',
-        'comp["__proto__"]',
-        'comp["constructor"]',
-        'comp.evilMethod()',
-        '(function(){ return 1; })()',
-        '(() => 1)()',
-        'comp.a = 1',
-      ];
+    it('代码里的写法：任意方法、链式取表单值、全局函数', () => {
+      const owner = { secret: () => true, getForm: () => ({ form: { value: { source_type: '0', data_pattern: '2' } } }) };
+      expect(run('owner.secret()', ['comp', 'owner'], {}, owner)).toBe(true);
+      expect(run('owner.getForm().form.value.source_type!="0"||owner.getForm().form.value.data_pattern=="2"', ['comp', 'owner'], {}, owner)).toBe(true);
+      expect(run('Number(model.obj) > 1', ['model'], { obj: '2' })).toBe(true);
+    });
 
-      for (const payload of attacks) {
-        const fn = DuiBase.evalStringExpression(payload, ['comp', 'owner']);
-        if (fn) {
-          expect(() => fn({ evilMethod: () => { g[marker] = 'executed'; } }, {})).toThrow();
-        } else {
-          expect(fn).toBeUndefined();
-        }
-      }
-      expect(g[marker]).toBeUndefined();
+    it('箭头函数、正则、模板串、立即执行函数都能用', () => {
+      expect(run('model.rows.some(r => r.qty > 3)', ['model'], { rows: [{ qty: 1 }, { qty: 5 }] })).toBe(true);
+      expect(run('/^P-\\d+$/.test(model.code)', ['model'], { code: 'P-12' })).toBe(true);
+      expect(run('`${model.a}-${model.b}`', ['model'], { a: 1, b: 2 })).toBe('1-2');
+      expect(run('(function(m){ if (m.x) { return 1; } return 2; })(model)', ['model'], { x: false })).toBe(2);
+    });
+
+    it('语法错误返回 undefined 并留日志', () => {
+      expect(DuiBase.evalStringExpression('model.a ===', ['model'])).toBeUndefined();
+      expect(errorSpy).toHaveBeenCalled();
     });
   });
 
   describe('evalFunctionExpression', () => {
-    it('supports safe return statements and safe dotted-path assignments on argument roots', () => {
-      const fn1 = DuiBase.evalFunctionExpression('return btn.count + owner.offset;', ['btn', 'owner']);
-      expect(fn1).toBeDefined();
-      expect(fn1!({ count: 5 }, { offset: 7 })).toBe(12);
-
-      const btn = { disabled: false, label: 'old' };
-      const owner = { ready: true };
-      const fn2 = DuiBase.evalFunctionExpression('btn.disabled = !owner.ready; btn.label = "done"; return btn.label;', ['btn', 'owner']);
-      expect(fn2).toBeDefined();
-      expect(fn2!(btn, owner)).toBe('done');
-      expect(btn.disabled).toBe(false);
-      expect(btn.label).toBe('done');
+    it('现场：按钮脚本先 using 再调用全局命名空间的方法', () => {
+      const calls: unknown[] = [];
+      g['using'] = (name: string) => calls.push(name);
+      g['ExternalItems'] = { combinationSearch: { onInputReturn: (b: unknown) => calls.push(b) } };
+      const btn = { name: 'b' };
+      const fn = DuiBase.evalFunctionExpression(
+        'using("ExternalItems.combinationSearch.onInputReturn");\nExternalItems.combinationSearch.onInputReturn(btn);',
+        ['btn', 'owner'],
+      );
+      fn!(btn, {});
+      expect(calls).toEqual(['ExternalItems.combinationSearch.onInputReturn', btn]);
     });
 
-    it('rejects arbitrary JS execution payloads without executing them', () => {
-      const marker = '__w5b1_d1_fn_xss__';
-      const g = globalThis as Record<string, unknown>;
-      delete g[marker];
+    it('现场：图层菜单脚本用 this 调用方法；占位脚本 undefined 不报错', () => {
+      const extentions = jasmine.createSpy('extentions');
+      DuiBase.evalFunctionExpression("this.extentions('terrain-clipplane');", ['btn', 'owner'])!.call({ extentions }, {}, {});
+      expect(extentions).toHaveBeenCalledWith('terrain-clipplane');
+      expect(DuiBase.evalFunctionExpression('undefined', ['btn', 'owner'])!({}, {})).toBeUndefined();
+    });
 
-      const payloads = [
-        `globalThis.${marker} = "pwned"`,
-        'new Function("return 1")()',
-        'btn.constructor.constructor("return 1")()',
-        'btn.__proto__.polluted = true',
-        'fetch("https://evil.example")',
-        'btn.runEvil()',
-      ];
-
-      for (const payload of payloads) {
-        const fn = DuiBase.evalFunctionExpression(payload, ['btn', 'owner']);
-        if (fn) {
-          expect(() => fn({ runEvil: () => { g[marker] = 'ran'; } }, {})).toThrow();
-        } else {
-          expect(fn).toBeUndefined();
-        }
-      }
-      expect(g[marker]).toBeUndefined();
-      expect(({} as Record<string, unknown>)['polluted']).toBeUndefined();
+    it('多语句：var / const、if、for、try、箭头函数、new、任意方法与赋值', () => {
+      const owner = { rows: [1, 2, 3], total: 0, refresh: jasmine.createSpy('refresh'), on: (cb: (n: number) => void) => cb(7) };
+      const fn = DuiBase.evalFunctionExpression(
+        `var sum = 0;
+         for (const r of owner.rows) { if (r === 2) { continue; } sum += r; }
+         owner.on(n => { sum += n; });
+         try { owner.missing(); } catch (e) { btn.failed = true; }
+         owner.total = sum; btn.at = new Date(0).getTime();
+         // 行尾注释
+         owner.refresh();
+         return sum;`,
+        ['btn', 'owner'],
+      );
+      const btn: Record<string, unknown> = {};
+      expect(fn!(btn, owner)).toBe(11);
+      expect(owner.total).toBe(11);
+      expect(owner.refresh).toHaveBeenCalledTimes(1);
+      expect(btn).toEqual({ failed: true, at: 0 });
     });
   });
 
   describe('evalExpressionValueSetter', () => {
-    it('safely writes valid dotted paths rooted at an allowed parameter', () => {
-      const setter = DuiBase.evalExpressionValueSetter('comp.disable', ['expressionValue', 'comp', 'owner']);
-      const comp = { disable: false, nested: { label: 'a' } };
-      setter(true, comp, {});
-      expect(comp.disable).toBe(true);
+    const names = ['expressionValue', 'comp', 'owner'];
 
-      const nestedSetter = DuiBase.evalExpressionValueSetter('comp.nested.label', ['expressionValue', 'comp', 'owner']);
-      nestedSetter('updated', comp, {});
-      expect(comp.nested.label).toBe('updated');
+    it('写点分路径、下标路径和带引号的键', () => {
+      const comp = { disable: false, items: [{ text: 'a' }], attrs: {} as Record<string, unknown> };
+      DuiBase.evalExpressionValueSetter('comp.disable', names)(true, comp, {});
+      DuiBase.evalExpressionValueSetter('comp.items[0].text', names)('b', comp, {});
+      DuiBase.evalExpressionValueSetter("comp.attrs['data-id']", names)(9, comp, {});
+      expect(comp).toEqual({ disable: true, items: [{ text: 'b' }], attrs: { 'data-id': 9 } });
     });
 
-    it('blocks comma expressions, arbitrary calls, bracket concatenation bypasses, and prototype pollution', () => {
-      let called = false;
-      const g = globalThis as Record<string, unknown>;
-      const marker = '__w5b1_d1_setter_xss__';
-      delete g[marker];
-      const comp: Record<string, unknown> = {
-        disable: false,
-        trigger: () => { called = true; },
-      };
-
-      const maliciousKeys = [
-        '(comp.trigger(), comp.disable)',
-        'comp.trigger(); comp.disable',
-        'comp["__pro" + "to__"].polluted',
-        'comp.__proto__.polluted',
-        'comp.constructor.prototype.polluted',
-        `globalThis.${marker}`,
-        'unknownRoot.disable',
-        'disable',
-      ];
-
-      for (const key of maliciousKeys) {
-        const setter = DuiBase.evalExpressionValueSetter(key, ['expressionValue', 'comp', 'owner']);
-        expect(() => setter(true, comp, {})).not.toThrow();
+    it('原型链上的键不写', () => {
+      for (const key of ['comp.__proto__.polluted', 'comp["constructor"].prototype.polluted']) {
+        DuiBase.evalExpressionValueSetter(key, names)(true, {}, {});
       }
-
-      expect(called).toBe(false);
-      expect(comp['disable']).toBe(false);
-      expect(g[marker]).toBeUndefined();
       expect(({} as Record<string, unknown>)['polluted']).toBeUndefined();
     });
   });
