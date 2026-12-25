@@ -4,8 +4,8 @@
   matTooltipPosition='below' flex />
 
 <ng-template #matPrefix>
-  <mat-icon *ngIf="field.icon.indexOf('svg')===-1"  (click)="open()">{{field.icon}}</mat-icon>
-  <mat-icon *ngIf="field.icon.indexOf('svg')!==-1" svgIcon="{{field.icon}}" (click)="open()"></mat-icon>
+  <mat-icon *ngIf="field?.icon && field.icon.indexOf('svg')===-1" (click)="open()">{{field.icon}}</mat-icon>
+  <mat-icon *ngIf="field?.icon && field.icon.indexOf('svg')!==-1" svgIcon="{{field.icon}}" (click)="open()"></mat-icon>
 </ng-template>
 
 <ng-template #matSuffix>

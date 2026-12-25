@@ -66,11 +66,6 @@ export class LabelWrapperField extends FieldWrapper<FieldConfig> implements  OnD
    * @zh 属性 `showUnder`（类型：`boolean`），用于存储或配置显示下方（默认值：`false`）。
    */
   public showUnder = false;
-  /**
-   * Property `options` (`any`) storing options.
-   * @zh 属性 `options`（类型：`any`），用于存储或配置配置选项。
-   */
-  public options;
 
   /**
    * Creates an instance of `LabelWrapperField` and initializes its dependencies and internal state.
@@ -163,7 +158,7 @@ export class LabelWrapperField extends FieldWrapper<FieldConfig> implements  OnD
    * @zh 获取当前错误状态（`errorState: any`）。
    */
   get errorState() {
-    const showError = this.options.showError(this);
+    const showError = this.field ? (this.option?.showError?.(this) ?? false) : false;
     if (showError !== this._errorState) {
       this._errorState = showError;
       this.stateChanges.next();

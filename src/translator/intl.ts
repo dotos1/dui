@@ -239,7 +239,7 @@ function 按模式(d: Date, pattern: string): string {
       case 'h': out += 补(d.getHours() % 12 === 0 ? 12 : d.getHours() % 12, n); break;
       case 'm': out += 补(d.getMinutes(), n); break;
       case 's': out += 补(d.getSeconds(), n); break;
-      case 'S': out += 补(d.getMilliseconds(), n).slice(0, n); break;
+      case 'S': out += 补(d.getMilliseconds(), 3).padEnd(n, '0').slice(0, n); break;
       case 'a': out += d.getHours() < 12 ? 'AM' : 'PM'; break;
       default: out += 段; break;
     }
@@ -293,6 +293,23 @@ function 数值选项(fmt: string, currency?: string): Intl.NumberFormatOptions 
     minimumFractionDigits: 小数位,
     maximumFractionDigits: 小数位,
   };
+}
+
+/**
+ * Normalizes a locale tag to BCP 47 form (converting `_` to `-`) and falls back to `'en-US'` on invalid values.
+ * @zh 将区域码规范化为 BCP 47 形态（下划线 `_` 转为连字符 `-`），非法值回退至 `'en-US'`。
+ */
+function 规范化区域(culture: string): string {
+  const normalized = (culture || '').trim().replace(/_/g, '-');
+  if (!normalized) {
+    return 'en-US';
+  }
+  try {
+    const canonical = Intl.getCanonicalLocales(normalized);
+    return canonical[0] || 'en-US';
+  } catch {
+    return 'en-US';
+  }
 }
 
 /* ── 门面 ────────────────────────────────────────────────────────────────── */
@@ -371,7 +388,13 @@ export class Internationalization {
         delete (intlOpts as Record<string, unknown>)[k];
       }
     }
-    const nf = new Intl.NumberFormat(this.getCulture(), intlOpts);
+    const locale = 规范化区域(this.getCulture());
+    let nf: Intl.NumberFormat;
+    try {
+      nf = new Intl.NumberFormat(locale, intlOpts);
+    } catch {
+      nf = new Intl.NumberFormat('en-US', intlOpts);
+    }
     return (value: number): string => {
       const n = typeof value === 'number' ? value : Number(value);
       return isNaN(n) ? '' : nf.format(n);

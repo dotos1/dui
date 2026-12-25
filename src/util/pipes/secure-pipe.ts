@@ -6,7 +6,7 @@
 import { OnDestroy, Pipe, PipeTransform } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { DomSanitizer, SafeUrl } from '@angular/platform-browser';
-import { Observable, Subject } from 'rxjs';
+import { Observable, Subject, of } from 'rxjs';
 import { map, shareReplay, takeUntil } from 'rxjs/operators';
 
 /**
@@ -21,6 +21,11 @@ import { map, shareReplay, takeUntil } from 'rxjs/operators';
  */
 @Pipe({ name: 'secure', standalone: false })
 export class SecurePipe implements PipeTransform, OnDestroy {
+    /**
+     * Property `EMPTY_RESULT$` (`Observable<SafeUrl>`) shared empty observable for falsy URLs.
+     * @zh 属性 `EMPTY_RESULT$`（类型：`Observable<SafeUrl>`），用于空 URL 场景复用的空结果流。
+     */
+    private static readonly EMPTY_RESULT$: Observable<SafeUrl | null> = of(null);
     /**
      * Property `objectUrl` (`string`) storing object url.
      * @zh 属性 `objectUrl`（类型：`string`），用于存储或配置对象链接地址。
@@ -56,7 +61,13 @@ export class SecurePipe implements PipeTransform, OnDestroy {
      * @param url - url parameter (`string`) / 链接地址参数（`string`）
      * @returns Result of type `Observable<SafeUrl>` / 类型为 `Observable<SafeUrl>` 的返回值
      */
-    transform(url: string): Observable<SafeUrl> {
+    transform(url: string | null | undefined): Observable<SafeUrl | null> {
+        if (typeof url !== 'string' || !url.trim()) {
+            this.lastUrl = undefined;
+            this.lastResult = undefined;
+            this.revoke();
+            return SecurePipe.EMPTY_RESULT$;
+        }
         // 同一个 url 返回同一个 Observable，避免与 async 管道组合时重复发起请求。
         if (url === this.lastUrl && this.lastResult) {
             return this.lastResult;
