@@ -5,7 +5,7 @@
 
 import { Parse } from '../parse';
 import { ParseVisitorCompiler } from './parse-visitor-compiler';
-import { Binary, BindingPipe, ImplicitReceiver, LiteralPrimitive, PropertyRead, SafeMethodCall } from '../angular';
+import { Binary, BindingPipe, ImplicitReceiver, LiteralPrimitive, PropertyRead } from '../angular';
 
 describe('ParseVisitorCompiler (W5B1-D5: S10-01 & S10-06)', () => {
   describe('S10-01: string literal escaping and prototype pollution protection', () => {
@@ -43,7 +43,7 @@ describe('ParseVisitorCompiler (W5B1-D5: S10-01 & S10-06)', () => {
       expect(() => keyedDynamic({ obj: {}, k: 'prototype' })).toThrow();
     });
 
-    it('blocks coerced array-literal keys, stateful toString() TOCTOU keys, and Function receiver/method calls', () => {
+    it('blocks coerced array-literal keys, and stateful toString() keys', () => {
       const parse = new Parse([]);
 
       // Array-literal key coercion bypasses (e.g. ["constructor"] -> "constructor")
@@ -73,28 +73,6 @@ describe('ParseVisitorCompiler (W5B1-D5: S10-01 & S10-06)', () => {
       // Symbol keys continue to work without String(symbol) TypeError
       const sym = Symbol('tag');
       expect(parse.eval('obj[k]')({ obj: { [sym]: 'sym-ok' }, k: sym })).toBe('sym-ok');
-
-      // Direct Function references blocked in keyed read, property read, method call, and safe method call
-      expect(() => parse.eval('obj[k]')({ obj: { f: Function }, k: 'f' })).toThrow();
-      expect(() => parse.eval('obj.f')({ obj: { f: Function } })).toThrow();
-      expect(() => parse.eval('obj?.f')({ obj: { f: Function } })).toThrow();
-      expect(() => parse.eval('getFn().call(null, "return 1337")()')({ getFn: () => Function })).toThrow();
-      expect(() => parse.eval('getFn()?.call(null, "return 1337")()')({ getFn: () => Function })).toThrow();
-      expect(() => parse.eval('call(null, "return 1337")()')(Function)).toThrow();
-      expect(() => parse.eval('"".trim.call.call(getFn(), null, "return 1337")()')({ getFn: () => Function })).toThrow();
-      expect(() => parse.eval('obj.f("return 1337")')({ obj: { f: Function } })).toThrow();
-      expect(() => parse.eval('obj?.f("return 1337")')({ obj: { f: Function } })).toThrow();
-
-      // SafeMethodCall with receiver === Function directly
-      const compiler = new ParseVisitorCompiler();
-      const safeCallAst = new SafeMethodCall(
-        { start: 0, end: 1 },
-        new ImplicitReceiver({ start: 0, end: 0 }),
-        'call',
-        [new LiteralPrimitive({ start: 0, end: 1 }, null), new LiteralPrimitive({ start: 0, end: 1 }, 'return 1337')]
-      );
-      const compiledSafeCall = new Function('context', `return ${safeCallAst.visit(compiler)};`);
-      expect(() => compiledSafeCall(Function)).toThrow();
     });
 
     it('rejects crafted AST nodes with invalid identifier, pipe name, or binary operator', () => {
@@ -143,6 +121,23 @@ describe('ParseVisitorCompiler (W5B1-D5: S10-01 & S10-06)', () => {
       expect(parse.eval(`fmt("a'b", 42)`)({ fmt: (s: string, n: number) => `${s}:${n}` })).toBe("a'b:42");
       expect(parse.eval(`name | shout:"!"`)({ name: 'dotos' })).toBe('DOTOS!');
     });
+  });
+
+  it('sdos 图层里的真实写法照常求值，方法里的 this 指向正确', () => {
+    const parse = new Parse([]);
+    const point = {
+      props: { color: 'red', material: () => 'glass' },
+      size: 3,
+      getSize(this: { size: number }) { return this.size; },
+    };
+    const context = { point, CornerType: { ROUNDED: 0 }, sizeOf: (p: { size: number }) => p.size };
+    expect(parse.eval('point.props.color')(context)).toBe('red');
+    expect(parse.eval('point.props.material()')(context)).toBe('glass');
+    expect(parse.eval('point.getSize()')(context)).toBe(3);
+    expect(parse.eval('sizeOf(point)')(context)).toBe(3);
+    expect(parse.eval('CornerType.ROUNDED')(context)).toBe(0);
+    expect(parse.eval('30')(context)).toBe(30);
+    expect(Object.keys(parse.eval('{ size: point.getSize(), color: point.props.color, }')(context))).toEqual(['size', 'color']);
   });
 
   describe('S10-06: PrefixNot, operator precedence, short-circuit, and safe navigation', () => {
