@@ -5,6 +5,7 @@
 
 import { ChangeDetectorRef, ElementRef, Injector, NgZone, runInInjectionContext } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
+import { autorun } from 'mobx';
 import { LocalStorageService } from '@dotos1/dui/core/storage';
 import { TranslateService } from '@dotos1/dui/translator';
 import { TreeNodeWrapperComponent } from './components/tree-node-wrapper.component';
@@ -345,6 +346,85 @@ describe('Tree fixes (W5B1-D8: S18-02, S18-03, S18-04)', () => {
       expect(model.getNodeById('shared-child')).toBe(freshChild);
       expect(model.getNodeById('shared-child').data.name).toBe('New Tree Child');
       expect(oldRoot.children).toBeNull();
+      model.dispose();
+    });
+
+    it('negative: repeated node.dispose() is idempotent and does not throw or corrupt nodeRegistry', () => {
+      const model = createTreeModel();
+      model.setData({
+        nodes: [
+          {
+            id: 'root',
+            name: 'Root',
+            children: [{ id: 'child-1', name: 'Child 1' }],
+          },
+        ],
+      });
+
+      const oldRoot = model.getNodeById('root');
+      const oldChild = model.getNodeById('child-1');
+
+      expect(() => oldRoot.dispose()).not.toThrow();
+      expect(() => oldRoot.dispose()).not.toThrow();
+      expect(() => oldChild.dispose()).not.toThrow();
+
+      // Re-populate with same IDs; re-disposing old nodes must not throw or remove fresh registry entries
+      model.setData({
+        nodes: [{ id: 'root', name: 'Fresh Root', children: [{ id: 'child-1', name: 'Fresh Child 1' }] }],
+      });
+      const freshRoot = model.getNodeById('root');
+      expect(() => oldRoot.dispose()).not.toThrow();
+      expect(model.getNodeById('root')).toBe(freshRoot);
+      model.dispose();
+    });
+
+    it('negative: live MobX autorun reading oldNode properties across setData/update does not throw', () => {
+      const model = createTreeModel();
+      model.setData({
+        nodes: [
+          {
+            id: 'root',
+            name: 'Root v1',
+            isExpanded: true,
+            children: [{ id: 'c1', name: 'Child v1' }],
+          },
+        ],
+      });
+
+      const oldRoot = model.getNodeById('root');
+      const snapshots: Array<{ id: unknown; isExpanded: boolean; isActive: boolean; isFocused: boolean; hasOptions: boolean; childCount: number }> = [];
+      const stopAutorun = autorun(() => {
+        snapshots.push({
+          id: oldRoot.id,
+          isExpanded: oldRoot.isExpanded,
+          isActive: oldRoot.isActive,
+          isFocused: oldRoot.isFocused,
+          hasOptions: Boolean(oldRoot.options),
+          childCount: oldRoot.children ? oldRoot.children.length : 0,
+        });
+      });
+
+      // Trigger setData() and update(), which dispose oldRoot inside @action while mutating observables
+      expect(() => {
+        model.setData({
+          nodes: [
+            {
+              id: 'root',
+              name: 'Root v2',
+              isExpanded: false,
+              children: [{ id: 'c2', name: 'Child v2' }],
+            },
+          ],
+        });
+        model.update();
+      }).not.toThrow();
+
+      expect(snapshots.length).toBeGreaterThanOrEqual(2);
+      expect(snapshots[snapshots.length - 1].id).toBe('root');
+      expect(snapshots[snapshots.length - 1].hasOptions).toBe(true);
+      expect(snapshots[snapshots.length - 1].childCount).toBe(0);
+
+      stopAutorun();
       model.dispose();
     });
 

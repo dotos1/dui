@@ -20,7 +20,7 @@ class NoopMissingTranslationHandler implements MissingTranslationHandler {
   }
 }
 
-function createTranslateService(loader: TranslateLoader): TranslateService {
+function createTranslateService(loader: TranslateLoader, isolate = false): TranslateService {
   return new TranslateService(
     new TranslateStore(),
     loader,
@@ -28,7 +28,7 @@ function createTranslateService(loader: TranslateLoader): TranslateService {
     new TranslateDefaultParser(),
     new NoopMissingTranslationHandler(),
     true,
-    false,
+    isolate,
     false,
     ''
   );
@@ -170,44 +170,116 @@ describe('Translator services (W5B1-D8: S17-01 ~ S17-04)', () => {
       expect(results).toEqual(['English Title']);
     });
 
-    it('negative: failed language request is evicted from _translationRequests so subsequent use() retries', () => {
-      let attempts = 0;
+    it('negative: failed initial use(lang) is evicted and direct retry use(lang) reloads without resetting currentLang', () => {
+      // Async initial failure when currentLang starts empty (isolate=true) then direct retry with same lang
+      let asyncAttempts = 0;
       const asyncFail$ = new Subject<Record<string, string>>();
-      const loader: TranslateLoader = {
+      const asyncLoader: TranslateLoader = {
         getTranslation(lang: string) {
-          attempts++;
-          if (lang === 'de_DE' && attempts === 1) {
+          asyncAttempts++;
+          if (asyncAttempts === 1) {
             return asyncFail$.asObservable();
           }
-          if (lang === 'es_ES' && attempts === 3) {
-            return throwError(() => new Error('sync 500'));
-          }
-          return of({ OK: `loaded-${lang}-${attempts}` });
+          return of({ OK: `loaded-${lang}-${asyncAttempts}` });
         },
       };
-      const translate = createTranslateService(loader);
+      const translateAsync = createTranslateService(asyncLoader, true);
 
-      // Async failure then retry
       let firstErr: unknown;
-      translate.use('de_DE').subscribe({ error: (e) => (firstErr = e) });
+      translateAsync.use('de_DE').subscribe({ error: (e) => (firstErr = e) });
       asyncFail$.error(new Error('network down'));
       expect(firstErr).toBeDefined();
+      expect(translateAsync.currentLang).toBe('de_DE');
+      expect(translateAsync.translations['de_DE']).toBeUndefined();
 
-      // Switch currentLang away and retry de_DE
-      translate.currentLang = '';
+      // Direct retry without manually resetting currentLang
       let retryVal: unknown;
-      translate.use('de_DE').subscribe((v) => (retryVal = v));
+      let langChangeCount = 0;
+      translateAsync.onLangChange.subscribe(() => langChangeCount++);
+      translateAsync.use('de_DE').subscribe((v) => (retryVal = v));
       expect(retryVal).toEqual({ OK: 'loaded-de_DE-2' });
+      expect(translateAsync.translations['de_DE']).toEqual({ OK: 'loaded-de_DE-2' });
+      expect(langChangeCount).toBe(1);
 
-      // Sync failure then retry
+      // Subsequent use('de_DE') once loaded short-circuits without re-fetching
+      let cachedVal: unknown;
+      translateAsync.use('de_DE').subscribe((v) => (cachedVal = v));
+      expect(cachedVal).toEqual({ OK: 'loaded-de_DE-2' });
+      expect(asyncAttempts).toBe(2);
+
+      // Sync initial failure when currentLang starts empty (isolate=true) then direct retry without resetting currentLang
+      let syncAttempts = 0;
+      const syncLoader: TranslateLoader = {
+        getTranslation(lang: string) {
+          syncAttempts++;
+          if (syncAttempts === 1) {
+            return throwError(() => new Error('sync 500'));
+          }
+          return of({ OK: `loaded-${lang}-${syncAttempts}` });
+        },
+      };
+      const translateSync = createTranslateService(syncLoader, true);
+
       let syncErr: unknown;
-      translate.use('es_ES').subscribe({ error: (e) => (syncErr = e) });
+      translateSync.use('es_ES').subscribe({ error: (e) => (syncErr = e) });
       expect(syncErr).toBeDefined();
+      expect(translateSync.currentLang).toBe('es_ES');
+      expect(translateSync.translations['es_ES']).toBeUndefined();
 
-      translate.currentLang = '';
       let syncRetryVal: unknown;
-      translate.use('es_ES').subscribe((v) => (syncRetryVal = v));
-      expect(syncRetryVal).toEqual({ OK: 'loaded-es_ES-4' });
+      translateSync.use('es_ES').subscribe((v) => (syncRetryVal = v));
+      expect(syncRetryVal).toEqual({ OK: 'loaded-es_ES-2' });
+      expect(syncAttempts).toBe(2);
+
+      // Store-backed service (isolate=false) where default store.currentLang === 'en' before translations['en'] is loaded:
+      // initial use('en') fails, and direct retry use('en') still retries and loads successfully
+      let storeAttempts = 0;
+      const storeLoader: TranslateLoader = {
+        getTranslation(lang: string) {
+          storeAttempts++;
+          if (storeAttempts === 1) {
+            return throwError(() => new Error('en 503'));
+          }
+          return of({ OK: `store-${lang}-${storeAttempts}` });
+        },
+      };
+      const translateStore = createTranslateService(storeLoader, false);
+      expect(translateStore.currentLang).toBe('en');
+
+      let storeErr: unknown;
+      translateStore.use('en').subscribe({ error: (e) => (storeErr = e) });
+      expect(storeErr).toBeDefined();
+      expect(translateStore.translations['en']).toBeUndefined();
+
+      let storeRetryVal: unknown;
+      translateStore.use('en').subscribe((v) => (storeRetryVal = v));
+      expect(storeRetryVal).toEqual({ OK: 'store-en-2' });
+      expect(storeAttempts).toBe(2);
+
+      // Concurrent duplicate use() while initial load is in flight shares pending stream and emits onLangChange once
+      let inFlightCalls = 0;
+      const inFlight$ = new Subject<Record<string, string>>();
+      const inFlightLoader: TranslateLoader = {
+        getTranslation() {
+          inFlightCalls++;
+          return inFlight$.asObservable();
+        },
+      };
+      const translateInFlight = createTranslateService(inFlightLoader, true);
+      let inFlightLangChanges = 0;
+      translateInFlight.onLangChange.subscribe(() => inFlightLangChanges++);
+
+      const seenA: unknown[] = [];
+      const seenB: unknown[] = [];
+      translateInFlight.use('fr_FR').subscribe((v) => seenA.push(v));
+      translateInFlight.use('fr_FR').subscribe((v) => seenB.push(v));
+      expect(inFlightCalls).toBe(1);
+
+      inFlight$.next({ HI: 'Bonjour' });
+      inFlight$.complete();
+      expect(seenA).toEqual([{ HI: 'Bonjour' }]);
+      expect(seenB).toEqual([{ HI: 'Bonjour' }]);
+      expect(inFlightLangChanges).toBe(1);
     });
 
     it('positive: normal get() returns compiled translation for active language and keeps loadingTranslations populated', () => {

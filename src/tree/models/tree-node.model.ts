@@ -917,6 +917,9 @@ export class TreeNode implements ITreeNode {
    * @zh 执行 `dispose`，用于释放。
    */
   dispose() {
+    if (this._disposed) {
+      return;
+    }
     this._disposed = true;
     this._loadSeq++;
     this._loadingPromise = null;
@@ -930,7 +933,7 @@ export class TreeNode implements ITreeNode {
       this.handler = null;
     }
 
-    if (this.id !== undefined && this.id !== null && this.treeModel) {
+    if (this.treeModel && this.id !== undefined && this.id !== null) {
       const idKey = this.id.toString();
       if (this.treeModel.nodeRegistry.get(idKey) === this) {
         this.treeModel.nodeRegistry.delete(idKey);
@@ -939,7 +942,6 @@ export class TreeNode implements ITreeNode {
 
     this.parent = null;
     this.children = null;
-    this.treeModel = null;
   }
 
   /**

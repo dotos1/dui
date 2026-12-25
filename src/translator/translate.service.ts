@@ -366,9 +366,14 @@ export class TranslateService {
    * @zh 执行 `use`，用于使用。
    */
   public use(lang: string) {
-    // don't change the language if the language given is already selected
+    // don't change the language if the language given is already selected and loaded
     if (lang === this.currentLang) {
-      return of(this.translations[lang]);
+      if (typeof this.translations[lang] !== "undefined" && !this.extend) {
+        return of(this.translations[lang]);
+      }
+      if (this._pendingUseLang === lang && this._translationRequests[lang]) {
+        return this._translationRequests[lang];
+      }
     }
 
     let pending = this.retrieveTranslations(lang);
@@ -745,6 +750,9 @@ export class TranslateService {
   public resetLang(lang: string): void {
     delete this._translationRequests[lang];
     delete this._pendingTranslations[lang];
+    if (this._pendingUseLang === lang) {
+      this._pendingUseLang = undefined;
+    }
     this.translations[lang] = undefined;
     this.pending = Object.keys(this._pendingTranslations).length > 0;
   }
