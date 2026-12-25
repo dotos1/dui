@@ -7,25 +7,26 @@
         <mat-form-field class="dui-dialog-input"  [appearance]="themeService.formType|async">
           <input
             matInput
-            #input 
-             flex [name]="name|translate" 
-             [type]="dataType" 
-            (keydown.enter)="$event.preventDefault(); form.valid && accept()"
+            #input
+            flex [name]="name|translate"
+            [type]="dataType"
+            (keydown.enter)="$event.preventDefault(); formControl.valid && accept()"
             [formControl]="formControl"
-             [minlength]="minlength"
+            [minlength]="minlength"
             [maxlength]="maxlength"
             [min]="min"
-            [maxlength]="max"
-             [pattern]="pattern"
-             (keydown.enter)="$event.preventDefault(); form.valid && accept()" matTooltipPosition='below' required
+            [max]="max"
+            [pattern]="pattern"
+            [required]="required"
+            matTooltipPosition='below'
           />
           <mat-error *ngIf="formControl.hasError('required')">
             {{blankText|translate}}
           </mat-error>
-          <mat-error *ngIf="formControl.hasError('maxLength') && !formControl.hasError('required')">
+          <mat-error *ngIf="formControl.hasError('maxlength') && !formControl.hasError('required')">
             {{maxLengthText|translate}}
           </mat-error>
-          <mat-error *ngIf="formControl.hasError('minLength') && !formControl.hasError('required')">
+          <mat-error *ngIf="formControl.hasError('minlength') && !formControl.hasError('required')">
             {{minLengthText|translate}}
           </mat-error>
           <mat-error *ngIf="formControl.hasError('pattern') && !formControl.hasError('required')">
