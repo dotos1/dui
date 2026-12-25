@@ -597,6 +597,41 @@ describe('Wave 5B-1 Batch D4 dock-layout P1 regressions', () => {
       const nodeConfig = loadSingleComponentAndSerialize(translator, nodeHost);
       expect(nodeConfig.componentType).toBe('section');
     });
+
+    it('对象里带着运行中的部件（循环引用）时，保存布局不会无限递归', () => {
+      const translator = createTranslator();
+      const hostEl = createHostContainer();
+      containersToCleanup.push(hostEl);
+      const layout = new DockLayout(translator, hostEl, () => ({ virtual: false, component: {} }), () => undefined);
+      layoutsToCleanup.push(layout);
+      layout.loadLayout({ root: { type: ItemType.component, id: 'item-1', componentType: 'x' } });
+      const item = layout.findFirstComponentItemById('item-1') as ComponentItem;
+      const live: Record<string, unknown> = { rendered: true };
+      live['reference'] = { owner: live };
+      Object.defineProperty(item, 'componentType', { value: live });
+      expect(item.toConfig().componentType).toBe('');
+    });
+
+    it('已保存的布局（数字尺寸加单位）能读回，再保存后内容一致', () => {
+      const translator = createTranslator();
+      const open = (root: unknown) => {
+        const hostEl = createHostContainer();
+        containersToCleanup.push(hostEl);
+        const layout = new DockLayout(translator, hostEl, () => ({ virtual: false, component: {} }), () => undefined);
+        layoutsToCleanup.push(layout);
+        layout.loadLayout({ root } as LayoutConfig);
+        return JSON.parse(JSON.stringify(layout.saveLayout().root)) as unknown;
+      };
+      const first = open({
+        type: ItemType.row,
+        content: [
+          { type: ItemType.stack, id: 's1', size: '30%', content: [{ type: ItemType.component, id: 'a', componentType: 'p' }] },
+          { type: ItemType.stack, id: 's2', size: '70%', content: [{ type: ItemType.component, id: 'b', componentType: 'q' }] },
+        ],
+      });
+      expect(JSON.stringify(first)).toContain('"size":30,"sizeUnit":"%"');
+      expect(open(first)).toEqual(first);
+    });
   });
 
   // ---------------------------------------------------------------------------

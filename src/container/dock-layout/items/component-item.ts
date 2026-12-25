@@ -177,6 +177,20 @@ export class ComponentItem extends ContentItem {
     }
 
     /**
+     * Converts an object component type into plain JSON; objects holding live widgets (circular references) cannot be saved and yield `''`, as before.
+     * @zh 将对象形式的组件类型转成纯 JSON；内含运行中部件（循环引用）的对象无法保存，与原来一样返回 `''`，避免保存布局时无限递归。
+     * @param componentType - component type parameter (`JsonValue`) / 组件类型参数（`JsonValue`）
+     * @returns Result of type `JsonValue` / 类型为 `JsonValue` 的返回值
+     */
+    private static toPlainComponentType(componentType: JsonValue): JsonValue {
+        try {
+            return JSON.parse(JSON.stringify(componentType)) as JsonValue;
+        } catch {
+            return '';
+        }
+    }
+
+    /**
      * Executes `toConfig` to handle to config.
      * @zh 执行 `toConfig`，用于转换为配置。
      * @returns Result of type `ResolvedComponentItemConfig` / 类型为 `ResolvedComponentItemConfig` 的返回值
@@ -194,7 +208,7 @@ export class ComponentItem extends ContentItem {
             } else if (node && typeof node === 'object' && typeof (node as { tagName?: unknown }).tagName === 'string') {
                 componentType = (node as { tagName: string }).tagName.toLowerCase();
             } else {
-                componentType = ResolvedComponentItemConfig.copyComponentType(this.componentType);
+                componentType = ComponentItem.toPlainComponentType(this.componentType);
             }
         } else {
             componentType = ResolvedComponentItemConfig.copyComponentType(this.componentType);
