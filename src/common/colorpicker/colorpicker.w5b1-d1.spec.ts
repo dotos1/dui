@@ -80,6 +80,13 @@ describe('ChromeFieldsComponent.handleChange (T3_ts_dui-S02-02)', () => {
     expect(emitted[6].data).toEqual({ h: 120, s: '50%', l: '0%', source: 'hsl' });
   });
 
+  it('输入框被删空时沿用原值，不当成 0', () => {
+    comp.handleChange({ data: { r: '' }, $event: {} });
+    expect(emitted[0].data).toEqual({ r: 64, g: 191, b: 64, source: 'rgb' });
+    comp.handleChange({ data: { a: '' }, $event: {} });
+    expect(emitted.length).toBe(1);
+  });
+
   it('continues to handle normal string percentage HSL and hex inputs', () => {
     comp.handleChange({ data: { s: '75%' }, $event: {} });
     expect(emitted[0].data).toEqual({ h: 120, s: '75%', l: '60%', source: 'hsl' });

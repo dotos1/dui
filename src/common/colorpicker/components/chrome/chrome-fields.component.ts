@@ -259,6 +259,8 @@ export class ChromeFieldsComponent implements OnInit {
     if (!data) {
       return;
     }
+    // 数字 0 是有效输入；输入框被删空时沿用原值
+    const isFilled = (v: unknown): boolean => v !== undefined && v !== null && String(v).trim() !== '';
     if (data.hex !== undefined) {
       if (isValidHex(data.hex)) {
         const color = new TinyColor(data.hex);
@@ -273,14 +275,18 @@ export class ChromeFieldsComponent implements OnInit {
     } else if (data.r !== undefined || data.g !== undefined || data.b !== undefined) {
       this.onChange.emit({
         data: {
-          r: data.r !== undefined ? data.r : this.rgb.r,
-          g: data.g !== undefined ? data.g : this.rgb.g,
-          b: data.b !== undefined ? data.b : this.rgb.b,
+          r: isFilled(data.r) ? data.r : this.rgb.r,
+          g: isFilled(data.g) ? data.g : this.rgb.g,
+          b: isFilled(data.b) ? data.b : this.rgb.b,
           source: 'rgb',
         },
         $event,
       });
     } else if (data.a !== undefined) {
+      // 删空输入框时保持原透明度，不当成 0
+      if (!isFilled(data.a)) {
+        return;
+      }
       let a = Number(data.a);
       if (isNaN(a)) {
         return;
