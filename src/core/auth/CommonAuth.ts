@@ -59,11 +59,22 @@ export class CommonAuth  {
     }
 
     /**
+     * Builds the local "logged in" marker used when the server issues no ticket. It carries no credential and changes with the user, so other tabs still notice an account switch.
+     * @zh 生成服务端不下发票据时使用的本地「已登录」标记：不含口令；随用户名变化，其它标签页仍能察觉换了账号。
+     * @param username - Signed-in user name (`unknown`) / 登录用户名（`unknown`）
+     * @returns Result of type `string` / 类型为 `string` 的返回值
+     */
+    private sessionMarker(username: unknown): string {
+        return typeof username === 'string' && username ? `session:${username}` : 'session';
+    }
+
+    /**
      * Executes `setConfig` to handle set config.
      * @zh 执行 `setConfig`，用于集合配置。
      */
     setConfig() {
         this.ticket = undefined;
+        // 旧版本把「Basic 用户名:口令」存在本地；升级后换成不含口令的标记，已登录的用户不会因此掉线
         const configTicket = this.config.getSettings('ticket');
         const storageTicket = this.storage.get('ticket');
         if (typeof configTicket === 'string' && configTicket) {
@@ -176,9 +187,9 @@ export class CommonAuth  {
                       response !== null &&
                       typeof response === 'object' &&
                       'success' in response &&
-                      response.success !== true;
+                      !response.success;
                     if (response === false || isFailedObject) {
-                        this.invalidateSession();
+                        // 只报失败，不动原有票据：锁屏输错口令、换账号没成功时，本机其它标签页的会话仍然有效
                         this.saveUsername('');
                         const errObj = response !== null && typeof response === 'object' ? response : {};
                         const reason = errObj.reason || errObj.message || 'Login failed';
@@ -201,12 +212,12 @@ export class CommonAuth  {
                             sessionTicket = response.entry.id;
                         }
                     }
-                    const resolvedMarker = sessionTicket || 'session';
+                    const resolvedMarker = sessionTicket || this.sessionMarker(username);
                     this.setTicket(resolvedMarker);
                     resolve(response !== null && typeof response === 'object' ? response : resolvedMarker);
                 },
                 (error) => {
-                    this.invalidateSession();
+                    this.authentications.basicAuth.password = null;
                     this.saveUsername('');
                     reject(error);
                 });
@@ -273,12 +284,7 @@ export class CommonAuth  {
      */
     setTicket(ticket: string) {
         if (this.isBasicAuthCredential(ticket)) {
-            this.authentications.basicAuth.ticket = null;
-            this.authentications.basicAuth.password = null;
-            this.config.setSetting('ticket', null);
-            this.storage.remove('ticket');
-            this.ticket = null;
-            return;
+            ticket = this.sessionMarker(this.storage.get('USERNAME'));
         }
         this.authentications.basicAuth.ticket = ticket;
         this.authentications.basicAuth.password = null;

@@ -110,9 +110,9 @@ describe('Auth Batch D5 regressions', () => {
       expect(err['reason']).toBe('SERVER.AUTH.ERROR1');
 
       expect(auth.isLoggedIn()).toBe(false);
-      expect(auth.getTicket()).toBeNull();
+      expect(auth.getTicket()).toBeFalsy();
       expect(storage.get('ticket')).toBeNull();
-      expect(config.getSettings('ticket')).toBeNull();
+      expect(config.getSettings('ticket')).toBeFalsy();
       expect(auth.getAuthentication().basicAuth?.password).toBeNull();
     });
 
@@ -147,9 +147,32 @@ describe('Auth Batch D5 regressions', () => {
       expect(storage.get('ticket')).toBe('ST-opaque-token-99');
 
       auth.setTicket('Basic Ym9iOkFub3RoZXJTZWNyZXQh');
-      expect(auth.getTicket()).toBeNull();
-      expect(storage.get('ticket')).toBeNull();
-      expect(auth.isLoggedIn()).toBe(false);
+      expect(auth.getTicket()).toBe('session:bob');
+      expect(storage.get('ticket')).toBe('session:bob');
+    });
+
+    it('升级前本地存着 Basic 凭据的用户：口令被清掉，登录状态保留', () => {
+      const { auth, storage, config } = createCommonAuth(() => of(null));
+      storage.set('USERNAME', 'alice');
+      storage.set('ticket', 'Basic YWxpY2U6cHdk');
+      auth.setConfig();
+      expect(storage.get('ticket')).toBe('session:alice');
+      expect(config.getSettings('ticket')).toBe('session:alice');
+      expect(auth.isLoggedIn()).toBe(true);
+    });
+
+    it('已登录时再次登录失败（锁屏输错口令、网络错误）不清掉原会话', async () => {
+      const replies: Array<() => Observable<unknown>> = [
+        () => of({ success: true }),
+        () => of({ success: false, message: 'passwordNoMatch' }),
+        () => throwError(() => ({ status: 0 })),
+      ];
+      const { auth, storage } = createCommonAuth(() => replies.shift()());
+      await auth.login('alice', 'p1', 'LT');
+      await expectRejection(auth.login('alice', 'bad', 'LT'));
+      await expectRejection(auth.login('alice', 'p1', 'LT'));
+      expect(storage.get('ticket')).toBe('session:alice');
+      expect(auth.isLoggedIn()).toBe(true);
     });
   });
 
