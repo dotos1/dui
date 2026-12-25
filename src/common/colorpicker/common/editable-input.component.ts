@@ -264,6 +264,7 @@ export class EditableInputComponent implements OnInit, OnChanges, OnDestroy {
    * @zh 订阅文档级别的鼠标移动/抬起事件，以支持通过拖拽标签调整数值。
    */
   subscribe() {
+    this.unsubscribe();
     this.mousemove = fromEvent(document, 'mousemove').subscribe((ev: Event) =>
       this.handleDrag(ev),
     );
@@ -278,9 +279,11 @@ export class EditableInputComponent implements OnInit, OnChanges, OnDestroy {
   unsubscribe() {
     if (this.mousemove) {
       this.mousemove.unsubscribe();
+      this.mousemove = undefined;
     }
     if (this.mouseup) {
       this.mouseup.unsubscribe();
+      this.mouseup = undefined;
     }
   }
   /**
@@ -300,7 +303,19 @@ export class EditableInputComponent implements OnInit, OnChanges, OnDestroy {
    */
   handleDrag($event) {
     if (this.dragLabel) {
-      const newValue = Math.round(this.value + $event.movementX);
+      if (
+        this.value === null
+        || this.value === undefined
+        || (typeof this.value === 'string' && this.value.trim() === '')
+      ) {
+        return;
+      }
+      const current = Number(this.value);
+      const movementX = Number($event?.movementX);
+      if (!Number.isFinite(current) || !Number.isFinite(movementX)) {
+        return;
+      }
+      const newValue = Math.round(current + movementX);
       if (newValue >= 0 && newValue <= this.dragMax) {
         this.onChange.emit({ data: { [this.label]: newValue }, $event });
       }

@@ -32,6 +32,12 @@ export interface ColorEvent {
 }
 
 /**
+ * Display-only color for a picker without a value.
+ * @zh 取色板没有值时仅用于显示的颜色。
+ */
+const EMPTY_COLOR: Pick<Color, 'hsl' | 'hsv' | 'rgb' | 'hex'> = { ...toState('#ffffff', 0), hex: '' };
+
+/**
  * Base class for all `color-*` picker style variants (chrome/sketch/circle/compact/github/...):
  * normalizes the bound `color` (hex/rgb/hsl/hsv) into hsl/hsv/rgb/hex state and dispatches
  * `onChange`/`onChangeComplete`/`onSwatchHover` events.
@@ -163,6 +169,16 @@ export class ColorWrap implements OnInit, OnChanges, OnDestroy {
   }
 
   /**
+   * Color the template draws. Without a value the panel still needs an hsl/hsv/rgb to position its sliders, so it
+   * falls back to white with a blank hex; `rgb` / `hex` themselves stay undefined and nothing is emitted.
+   * @zh 模板用来绘制的颜色。没有值时滑块、色域仍需要一个颜色来定位，按白色绘制且十六进制框留空；
+   * `rgb`、`hex` 本身保持未定义，也不对外发出变更。
+   */
+  get shown(): Pick<Color, 'hsl' | 'hsv' | 'rgb' | 'hex'> {
+    return this.rgb ? this : EMPTY_COLOR;
+  }
+
+  /**
    * Angular lifecycle hook invoked once after component or directive inputs are initialized.
    * @zh Angular 生命周期钩子：在组件或指令的输入属性初始化完成后调用一次。
    */
@@ -170,7 +186,11 @@ export class ColorWrap implements OnInit, OnChanges, OnDestroy {
     this.changes = this.onChange
       .pipe(debounceTime(100))
       .subscribe(x => this.onChangeComplete.emit(x));
-    this.setState(toState(this.color, 0));
+    if (this.color == undefined) {
+      this.setState(undefined);
+    } else {
+      this.setState(toState(this.color, 0));
+    }
     this.currentColor = this.hex;
   }
   /**
@@ -190,7 +210,7 @@ export class ColorWrap implements OnInit, OnChanges, OnDestroy {
    * @zh Angular 生命周期钩子：在组件、指令或服务销毁前调用，用于释放订阅与清理资源。
    */
   ngOnDestroy() {
-    this.changes.unsubscribe();
+    this.changes?.unsubscribe();
   }
   /**
    * Applies a resolved color state (hsl/hsv/rgb/hex/source) onto this instance, or clears it
@@ -212,9 +232,8 @@ export class ColorWrap implements OnInit, OnChanges, OnDestroy {
       this.rgb = data.rgb;
       this.hex = data.hex;
       this.source = data.source;
+      this.afterValidChange();
     }
-
-    this.afterValidChange();
   }
   /**
    * Validates and applies an incoming color change, emitting `onChange`.
@@ -265,7 +284,7 @@ export class ColorWrap implements OnInit, OnChanges, OnDestroy {
   _handleKeydown(event: KeyboardEvent): void {
     switch (event.keyCode) {
       case ESCAPE:
-        this.host.close();
+        this.host?.close();
         break;
       default:
         return;

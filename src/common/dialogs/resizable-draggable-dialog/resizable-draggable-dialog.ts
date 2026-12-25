@@ -144,6 +144,26 @@ export class ResizableDraggableDialog {
    * @zh 属性 `pointerDownSubs`（类型：`Subscription[]`），用于存储或配置指针向下子（默认值：`[]`）。
    */
   pointerDownSubs: Subscription[] = [];
+  /**
+   * Property `_mouseMoveSub` (`Subscription`) storing active window pointermove subscription (default: `null`).
+   * @zh 属性 `_mouseMoveSub`（类型：`Subscription`），用于存储当前活动中的窗口指针移动订阅（默认值：`null`）。
+   */
+  private _mouseMoveSub: Subscription | null = null;
+  /**
+   * Property `_mouseUpSub` (`Subscription`) storing active window pointerup/pointercancel subscription (default: `null`).
+   * @zh 属性 `_mouseUpSub`（类型：`Subscription`），用于存储当前活动中的窗口指针抬起或取消订阅（默认值：`null`）。
+   */
+  private _mouseUpSub: Subscription | null = null;
+  /**
+   * Property `_afterClosedSub` (`Subscription`) storing dialog afterClosed subscription (default: `null`).
+   * @zh 属性 `_afterClosedSub`（类型：`Subscription`），用于存储对话框关闭通知订阅（默认值：`null`）。
+   */
+  private _afterClosedSub: Subscription | null = null;
+  /**
+   * Property `_resizing` (`boolean`) tracking whether a resize drag is currently active (default: `false`).
+   * @zh 属性 `_resizing`（类型：`boolean`），用于标记当前是否正处于缩放拖拽中（默认值：`false`）。
+   */
+  private _resizing = false;
 
   /**
    * Creates an instance of `ResizableDraggableDialog` and initializes its dependencies and internal state.
@@ -161,6 +181,7 @@ export class ResizableDraggableDialog {
   ) {
     this._initialPositionReset();
     this._attachCorners();
+    this._subscribeAfterClosed();
   }
 
   /**
@@ -170,6 +191,7 @@ export class ResizableDraggableDialog {
   public attach(): void {
     this.detach();
     this._attachCorners();
+    this._subscribeAfterClosed();
   }
 
   /**
@@ -177,12 +199,62 @@ export class ResizableDraggableDialog {
    * @zh 执行 `detach`，用于卸载。
    */
   public detach(): void {
+    this._cleanupResizeListeners();
+    if (this._afterClosedSub) {
+      this._afterClosedSub.unsubscribe();
+      this._afterClosedSub = null;
+    }
     this.pointerDownSubs.forEach((sub: Subscription) => sub.unsubscribe());
     this.pointerDownSubs = [];
-    this.cornerElements.forEach((elem: HTMLElement) =>
-      this._renderer2.removeChild(this._getDialogWrapper(), elem)
-    );
+    const wrapper = this._getDialogWrapper();
+    this.cornerElements.forEach((elem: HTMLElement) => {
+      if (wrapper) {
+        this._renderer2.removeChild(wrapper, elem);
+      } else if (elem.parentNode) {
+        elem.parentNode.removeChild(elem);
+      }
+    });
     this.cornerElements = [];
+  }
+
+  /**
+   * Executes `_subscribeAfterClosed` to automatically detach when the associated dialog closes.
+   * @zh 执行 `_subscribeAfterClosed`，用于在关联对话框关闭时自动卸载缩放手柄与全局监听。
+   */
+  private _subscribeAfterClosed(): void {
+    if (this._afterClosedSub) {
+      this._afterClosedSub.unsubscribe();
+      this._afterClosedSub = null;
+    }
+    if (this._dialogRef && typeof this._dialogRef.afterClosed === 'function') {
+      this._afterClosedSub = this._dialogRef.afterClosed().subscribe(() => {
+        this.detach();
+      });
+    }
+  }
+
+  /**
+   * Executes `_cleanupResizeListeners` to unsubscribe active window pointer listeners and restore body user-select.
+   * @zh 执行 `_cleanupResizeListeners`，用于取消活动中的窗口指针监听并恢复 body 的 user-select 样式。
+   */
+  private _cleanupResizeListeners(): void {
+    if (this._mouseMoveSub) {
+      this._mouseMoveSub.unsubscribe();
+      this._mouseMoveSub = null;
+    }
+    if (this._mouseUpSub) {
+      this._mouseUpSub.unsubscribe();
+      this._mouseUpSub = null;
+    }
+    if (this._resizing) {
+      this._resizing = false;
+      if (this._document?.body) {
+        this._renderer2.removeStyle(
+          <HTMLElement>this._document.body,
+          'user-select'
+        );
+      }
+    }
   }
 
   /**
@@ -266,6 +338,10 @@ export class ResizableDraggableDialog {
    * @zh 执行 `_attachCorners`，用于挂载Corners。
    */
   private _attachCorners(): void {
+    const wrapper = this._getDialogWrapper();
+    if (!wrapper) {
+      return;
+    }
     Object.values(corners).forEach((corner: corners) => {
       const element: HTMLElement = this._renderer2.createElement('div');
       this.cornerElements = [...this.cornerElements, element];
@@ -273,7 +349,7 @@ export class ResizableDraggableDialog {
       this._renderer2.setStyle(element, 'width', cornerWidth);
       this._renderer2.setStyle(element, 'height', cornerWidth);
       this._renderer2.setStyle(element, 'z-index', 1);
-      this._renderer2.appendChild(this._getDialogWrapper(), element);
+      this._renderer2.appendChild(wrapper, element);
 
       let cursor: cursors;
       let topBottom: verticalAlignment;
@@ -333,11 +409,18 @@ export class ResizableDraggableDialog {
    * @param corner - corner parameter (`corners`) / corner参数（`corners`）
    */
   private _handleMouseDown(event: PointerEvent, corner: corners): void {
-    this._renderer2.setStyle(
-      <HTMLElement>this._document.body,
-      'user-select',
-      'none'
-    );
+    if (typeof event.button === 'number' && event.button !== 0) {
+      return;
+    }
+    this._cleanupResizeListeners();
+    this._resizing = true;
+    if (this._document?.body) {
+      this._renderer2.setStyle(
+        <HTMLElement>this._document.body,
+        'user-select',
+        'none'
+      );
+    }
     const { width: originalWidth, height: originalHeight } =
       this._getDialogWrapperDimensions();
     const originalMouseX: number = event.pageX;
@@ -350,7 +433,7 @@ export class ResizableDraggableDialog {
     const viewportWidth = this._getViewportDimensions()?.right ?? 0;
     const viewportHeight = this._getViewportDimensions()?.bottom ?? 0;
 
-    const mouseMoveSub: Subscription = fromEvent<PointerEvent>(
+    this._mouseMoveSub = fromEvent<PointerEvent>(
       window,
       'pointermove'
     ).subscribe((e: PointerEvent) => {
@@ -415,16 +498,11 @@ export class ResizableDraggableDialog {
       });
     });
 
-    const mouseUpSub: Subscription = merge(
+    this._mouseUpSub = merge(
       fromEvent(window, 'pointerup'),
       fromEvent(window, 'pointercancel')
     ).subscribe(() => {
-      this._renderer2.removeStyle(
-        <HTMLElement>this._document.body,
-        'user-select'
-      );
-      mouseMoveSub.unsubscribe();
-      mouseUpSub.unsubscribe();
+      this._cleanupResizeListeners();
     });
   }
 }

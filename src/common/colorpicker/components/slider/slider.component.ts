@@ -18,12 +18,12 @@ import { ColorWrap } from '@dotos1/dui/common/colorpicker/common';
   <div class="slider-picker {{ className }}">
     <div class="slider-hue">
       <color-hue
-        [hsl]="hsl" [radius]="radius" [pointer]="pointer"
+        [hsl]="shown.hsl" [radius]="radius" [pointer]="pointer"
         (onChange)="handlePickerChange($event)"
       ></color-hue>
     </div>
     <div class="slider-swatches">
-      <color-slider-swatches [hsl]="hsl"
+      <color-slider-swatches [hsl]="shown.hsl"
         (onClick)="handlePickerChange($event)"
       ></color-slider-swatches>
     </div>

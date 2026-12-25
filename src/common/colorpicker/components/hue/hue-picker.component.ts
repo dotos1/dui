@@ -17,7 +17,7 @@ import { ColorWrap, toState } from '@dotos1/dui/common/colorpicker/common';
   <div class="hue-picker {{ className }}"
     [style.width.px]="width" [style.height.px]="height"
   >
-    <color-hue [hsl]="hsl" [pointer]="pointer"
+    <color-hue [hsl]="shown.hsl" [pointer]="pointer"
       [direction]="direction" [radius]="radius"
       (onChange)="handlePickerChange($event)"
     ></color-hue>

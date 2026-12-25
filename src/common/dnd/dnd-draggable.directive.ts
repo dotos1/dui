@@ -190,6 +190,12 @@ export class DndDraggableDirective implements AfterViewInit, OnDestroy {
   private isDragStarted:boolean = false;
 
   /**
+   * Property `unregisterDragOnce` (`() => void`) storing the one-shot drag listener disposer.
+   * @zh 属性 `unregisterDragOnce`（类型：`() => void`），用于保存一次性拖拽监听器的注销回调。
+   */
+  private unregisterDragOnce?: () => void;
+
+  /**
    * Property `dragEventHandler` (`(event: DragEvent) => void`) storing drag event handler.
    * @zh 属性 `dragEventHandler`（类型：`(event: DragEvent) => void`），用于存储或配置拖拽事件处理器。
    */
@@ -248,8 +254,10 @@ export class DndDraggableDirective implements AfterViewInit, OnDestroy {
    */
   ngOnDestroy():void {
     this.elementRef.nativeElement.removeEventListener( "drag", this.dragEventHandler );
+    this.clearDragOnceListener();
     if(this.isDragStarted === true) {
-      endDrag()
+      endDrag();
+      this.isDragStarted = false;
     }
   }
 
@@ -284,9 +292,10 @@ export class DndDraggableDirective implements AfterViewInit, OnDestroy {
       setDragImage( event, this.dragImage, this.dndDragImageOffsetFunction );
     }
 
-    const unregister = this.renderer.listen( this.elementRef.nativeElement, "drag", () => {
+    this.clearDragOnceListener();
+    this.unregisterDragOnce = this.renderer.listen( this.elementRef.nativeElement, "drag", () => {
       this.renderer.addClass( this.elementRef.nativeElement, this.dndDraggingSourceClass );
-      unregister();
+      this.clearDragOnceListener();
     } );
 
     this.dndStart.emit( event );
@@ -310,6 +319,11 @@ export class DndDraggableDirective implements AfterViewInit, OnDestroy {
    */
   @HostListener( "dragend", [ "$event" ] )
   onDragEnd( event:DragEvent ) {
+    if( !this.isDragStarted ) {
+      return;
+    }
+
+    this.clearDragOnceListener();
 
     const dropEffect = dndState.dropEffect;
 
@@ -342,7 +356,10 @@ export class DndDraggableDirective implements AfterViewInit, OnDestroy {
 
     this.isDragStarted = false;
 
-    this.renderer.removeClass( this.dragImage, this.dndDraggingClass );
+    if( this.dragImage ) {
+      this.renderer.removeClass( this.dragImage, this.dndDraggingClass );
+      this.dragImage = undefined;
+    }
 
     // IE9 special hammering
     window.setTimeout( () => {
@@ -350,6 +367,18 @@ export class DndDraggableDirective implements AfterViewInit, OnDestroy {
     }, 0 );
 
     event.stopPropagation();
+  }
+
+  /**
+   * Executes `clearDragOnceListener` to dispose the registered one-shot drag listener if still active.
+   * @zh 执行 `clearDragOnceListener`，用于注销尚未触发的一次性拖拽监听器。
+   */
+  private clearDragOnceListener(): void {
+    if (this.unregisterDragOnce) {
+      const dispose = this.unregisterDragOnce;
+      this.unregisterDragOnce = undefined;
+      dispose();
+    }
   }
 
   /**
