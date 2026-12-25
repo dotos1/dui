@@ -8,7 +8,7 @@ import {  MatSelectChange } from '@angular/material/select';
 import { MatField } from '@dotos1/dui/form';
 
 import { FieldConfig } from '@dotos1/dui/core/form';
-import { FormControl } from '@angular/forms';
+import { AbstractControl, FormControl } from '@angular/forms';
 import { TranslateService } from '@dotos1/dui/translator';
 import { DotosConfigService } from '@dotos1/dui/theme';
 import { Subject } from 'rxjs';
@@ -79,6 +79,18 @@ export class LineSizeSelector<F extends FieldConfig = FieldConfig> extends MatFi
   private formControlUnbind?: () => void;
 
   /**
+   * Property `isUpdatingControl` (`boolean`) guarding against recursive FormControl updates (default: `false`).
+   * @zh 属性 `isUpdatingControl`（类型：`boolean`），防止回写表单控件时发生递归更新（默认值：`false`）。
+   */
+  private isUpdatingControl = false;
+
+  /**
+   * Property `isSyncingFromControl` (`boolean`) tracking whether setValue was triggered by FormControl model-to-view change (default: `false`).
+   * @zh 属性 `isSyncingFromControl`（类型：`boolean`），标记当前 setValue 是否由 FormControl 回调触发（默认值：`false`）。
+   */
+  private isSyncingFromControl = false;
+
+  /**
    * Input setter `field` updating field.
    * @zh 输入属性 `field` 的设置器，用于更新字段。
    * @param f - New field value (`any`) / 新的字段值（`any`）
@@ -98,9 +110,18 @@ export class LineSizeSelector<F extends FieldConfig = FieldConfig> extends MatFi
       // @angular/forms 的 cleanUpControl 也是这么解的),否则回调挂在长寿的
       // FormControl 上,组件销毁后还会被调用。
       const control = this._field.formControl as FormControl;
+      if (control.value != null && Number.isFinite(parseFloat(control.value))) {
+        this.inputValue = String(control.value);
+      }
       const onChange = (value) => {
-        if (value != null) {
+        if (this.isUpdatingControl || value == null) {
+          return;
+        }
+        this.isSyncingFromControl = true;
+        try {
           this.setValue(value);
+        } finally {
+          this.isSyncingFromControl = false;
         }
       };
       control.registerOnChange(onChange);
@@ -252,13 +273,15 @@ export class LineSizeSelector<F extends FieldConfig = FieldConfig> extends MatFi
 
    * @zh 当前值不在预设里（如道模板里的格线线宽 0.8 / 0.4）时补一个选项。
    */
-  private ensureOption(w: number) {
-    if (isNaN(w) || this.sizeOptions.some((o) => parseFloat(o.value) === w)) {
+  private ensureOption(w: number, detectChanges = true) {
+    if (!Number.isFinite(w) || this.sizeOptions.some((o) => parseFloat(o.value) === w)) {
       return;
     }
     this.sizeOptions = [...this.sizeOptions, { value: String(w) }]
       .sort((a, b) => parseFloat(a.value) - parseFloat(b.value));
-    this._changeDetectorRef.detectChanges();
+    if (detectChanges) {
+      this._changeDetectorRef.detectChanges();
+    }
   }
 
   /**
@@ -267,21 +290,43 @@ export class LineSizeSelector<F extends FieldConfig = FieldConfig> extends MatFi
    * @param value - value parameter (`any`) / 值参数（`any`）
    */
   setValue(value) {
-    let w = parseFloat(value);
-    this.ensureOption(w);
-    let canvas = this.lineSizeTriggerEl.nativeElement;
-    const ctx = canvas.getContext('2d');
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-    ctx.strokeStyle = this.lineColor;
-    ctx.beginPath();
-    ctx.moveTo(0, canvas.height/2-w/2);
-    ctx.lineTo(canvas.width-5, canvas.height/2-w/2);
-    ctx.lineWidth = w;
-    ctx.stroke();
+    const w = parseFloat(value);
+    if (!Number.isFinite(w)) {
+      return;
+    }
+    this.inputValue = String(value);
+    if (this._field) {
+      this._field.inputValue = value;
+    }
+    const control: AbstractControl | undefined = this._field?.formControl;
+    if (control && typeof control.setValue === 'function' && control.value !== w) {
+      this.isUpdatingControl = true;
+      try {
+        control.setValue(w, {
+          emitEvent: false,
+          emitModelToViewChange: !this.isSyncingFromControl,
+        });
+      } finally {
+        this.isUpdatingControl = false;
+      }
+    }
+    const canvas: HTMLCanvasElement | undefined = this.lineSizeTriggerEl?.nativeElement;
+    if (!canvas) {
+      this.ensureOption(w, false);
+      return;
+    }
+    this.ensureOption(w, true);
+    const ctx: CanvasRenderingContext2D | null = canvas.getContext('2d');
+    if (ctx) {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.strokeStyle = this.lineColor;
+      ctx.beginPath();
+      ctx.moveTo(0, canvas.height/2-w/2);
+      ctx.lineTo(canvas.width-5, canvas.height/2-w/2);
+      ctx.lineWidth = w;
+      ctx.stroke();
+    }
     this._changeDetectorRef.detectChanges();
-    this.inputValue = value;
-    this.field.inputValue = value;
-    this.field.formControl.value = w;
   }
 
   /**

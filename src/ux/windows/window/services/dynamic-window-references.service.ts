@@ -5,7 +5,7 @@
 
 import { Injectable, OnDestroy } from '@angular/core';
 import { merge, Observable, Subject } from 'rxjs';
-import { filter, map, takeUntil } from 'rxjs/operators';
+import { filter, map, take, takeUntil } from 'rxjs/operators';
 import { ɵDynamicWindowConfigModel, ɵDynamicWindowRefModel } from '../classes';
 import { DynamicWindowConfig as IDynamicWindowConfig } from '../interfaces';
 import { ɵWindowReferencesState } from '../states';
@@ -99,8 +99,8 @@ export class ɵDynamicWindowReferencesService implements OnDestroy {
      */
     private initHighestWindowActivityObserver(windowRef: ɵDynamicWindowRefModel): void {
         merge(
-            windowRef.isHidden$.pipe(filter(Boolean)),
-            windowRef.afterClosed$
+            windowRef.isHidden$.pipe(filter(Boolean), takeUntil(windowRef.afterClosed$)),
+            windowRef.afterClosed$.pipe(take(1))
         )
             .pipe(
                 map(() => this.orderingService.getHighestOpened()),
@@ -118,7 +118,8 @@ export class ɵDynamicWindowReferencesService implements OnDestroy {
         windowRef.isActive$
             .pipe(
                 filter(Boolean),
-                takeUntil(this.destroyed$)
+                // 窗口关掉就退订：否则每开关一次窗口就在根服务上多留一份引用
+                takeUntil(merge(windowRef.afterClosed$, this.destroyed$))
             )
             .subscribe(() => {
                 this.orderingService.moveToTop(windowRef.id);

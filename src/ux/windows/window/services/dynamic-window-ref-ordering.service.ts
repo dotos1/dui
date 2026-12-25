@@ -73,6 +73,10 @@ export class ɵDynamicWindowRefOrderingService {
      * @param id - id parameter (`string`) / 唯一标识参数（`string`）
      */
     public moveToTop(id: string): void {
+        if (!this.state.getById(id)) {
+            this.remove(id);
+            return;
+        }
         this.remove(id);
         this.windowOrderIds.push(id);
     }
@@ -87,6 +91,11 @@ export class ɵDynamicWindowRefOrderingService {
         while (index >= 0) {
             const currentWindowRefId = this.windowOrderIds[index];
             const currentWindowRef = this.state.getById(currentWindowRefId);
+            if (!currentWindowRef) {
+                this.windowOrderIds.splice(index, 1);
+                index--;
+                continue;
+            }
             if (!currentWindowRef.isHidden) {
                 return currentWindowRef;
             }

@@ -396,8 +396,9 @@ export class QueryBuilderComponent implements OnChanges, ControlValueAccessor, V
       const config = this.config || ({} as QueryBuilderConfig);
       const type = typeof config;
       if (type === 'object') {
-        this.fields = Object.keys(config.fields).map((value) => {
-          const field = config.fields[value];
+        const configFields = config.fields || {};
+        this.fields = Object.keys(configFields).map((value) => {
+          const field = configFields[value];
           field.value = field.value || value;
           return field;
         });
@@ -550,19 +551,26 @@ export class QueryBuilderComponent implements OnChanges, ControlValueAccessor, V
    * @returns Result of type `string[]` / 类型为 `string[]` 的返回值
    */
   getOperators(field: string): string[] {
+    if (!this.operatorsCache) {
+      this.operatorsCache = {};
+    }
     if (this.operatorsCache[field]) {
       return this.operatorsCache[field];
     }
     let operators = this.defaultEmptyList;
-    const fieldObject = this.config.fields[field];
+    const fieldObject = this.config?.fields?.[field];
 
-    if (this.config.getOperators) {
+    if (this.config?.getOperators) {
       return this.config.getOperators(field, fieldObject);
+    }
+
+    if (!fieldObject) {
+      return this.defaultEmptyList;
     }
 
     const type = fieldObject.type;
 
-    if (fieldObject && fieldObject.operators) {
+    if (fieldObject.operators) {
       operators = fieldObject.operators;
     } else if (type) {
       operators = (this.operatorMap && this.operatorMap[type]) || this.defaultOperatorMap[type] || this.defaultEmptyList;
@@ -590,12 +598,13 @@ export class QueryBuilderComponent implements OnChanges, ControlValueAccessor, V
    * @returns Result of type `Field[]` / 类型为 `Field[]` 的返回值
    */
   getFields(entity: string): Field[] {
+    const fields = this.fields || [];
     if (this.entities && entity) {
-      return this.fields.filter((field) => {
+      return fields.filter((field) => {
         return field && field.entity === entity;
       });
     } else {
-      return this.fields;
+      return fields;
     }
   }
 
@@ -607,15 +616,16 @@ export class QueryBuilderComponent implements OnChanges, ControlValueAccessor, V
    * @returns Result of type `string` / 类型为 `string` 的返回值
    */
   getInputType(field: string, operator: string): string {
-    if (this.config.getInputType) {
+    if (this.config?.getInputType) {
       return this.config.getInputType(field, operator);
     }
 
-    if (!this.config.fields[field]) {
-      throw new Error(`No configuration for field '${field}' could be found! Please add it to config.fields.`);
+    const fieldObject = this.config?.fields?.[field];
+    if (!fieldObject) {
+      return null;
     }
 
-    const type = this.config.fields[field].type;
+    const type = fieldObject.type;
     switch (operator) {
       case 'is null':
       case 'is not null':
@@ -635,10 +645,10 @@ export class QueryBuilderComponent implements OnChanges, ControlValueAccessor, V
    * @returns Result of type `Option[]` / 类型为 `Option[]` 的返回值
    */
   getOptions(field: string): Option[] {
-    if (this.config.getOptions) {
+    if (this.config?.getOptions) {
       return this.config.getOptions(field);
     }
-    return this.config.fields[field].options || this.defaultEmptyList;
+    return this.config?.fields?.[field]?.options || this.defaultEmptyList;
   }
 
   /**
@@ -665,7 +675,7 @@ export class QueryBuilderComponent implements OnChanges, ControlValueAccessor, V
     } else if (entity.defaultField !== undefined) {
       return this.getDefaultValue(entity.defaultField);
     } else {
-      const entityFields = this.fields.filter((field) => {
+      const entityFields = (this.fields || []).filter((field) => {
         return field && field.entity === entity.value;
       });
       if (entityFields && entityFields.length) {
@@ -685,7 +695,10 @@ export class QueryBuilderComponent implements OnChanges, ControlValueAccessor, V
    * @returns Result of type `string` / 类型为 `string` 的返回值
    */
   getDefaultOperator(field: Field): string {
-    if (field && field.defaultOperator !== undefined) {
+    if (!field) {
+      return null;
+    }
+    if (field.defaultOperator !== undefined) {
       return this.getDefaultValue(field.defaultOperator);
     } else {
       const operators = this.getOperators(field.value);
@@ -710,9 +723,12 @@ export class QueryBuilderComponent implements OnChanges, ControlValueAccessor, V
     }
 
     parent = parent || this.data;
-    if (this.config.addRule) {
+    if (this.config?.addRule) {
       this.config.addRule(parent);
     } else {
+      if (!this.fields || this.fields.length === 0) {
+        return;
+      }
       const field = this.fields[0];
       parent.rules = parent.rules.concat([{
         field: field.value,
@@ -724,6 +740,19 @@ export class QueryBuilderComponent implements OnChanges, ControlValueAccessor, V
 
     this.handleTouched();
     this.handleDataChange();
+  }
+
+  /**
+   * Removes cached template contexts associated with a rule.
+   * @zh 清理与规则关联的模板上下文缓存条目。
+   * @param rule - rule whose caches should be cleared (`Rule`) / 待清理缓存的规则（`Rule`）
+   */
+  private clearRuleContextCache(rule: Rule): void {
+    this.inputContextCache.delete(rule);
+    this.operatorContextCache.delete(rule);
+    this.fieldContextCache.delete(rule);
+    this.entityContextCache.delete(rule);
+    this.removeButtonContextCache.delete(rule);
   }
 
   /**
@@ -743,11 +772,7 @@ export class QueryBuilderComponent implements OnChanges, ControlValueAccessor, V
     } else {
       parent.rules = parent.rules.filter((r) => r !== rule);
     }
-    this.inputContextCache.delete(rule);
-    this.operatorContextCache.delete(rule);
-    this.fieldContextCache.delete(rule);
-    this.entityContextCache.delete(rule);
-    this.removeButtonContextCache.delete(rule);
+    this.clearRuleContextCache(rule);
 
     this.handleTouched();
     this.handleDataChange();
@@ -946,18 +971,30 @@ export class QueryBuilderComponent implements OnChanges, ControlValueAccessor, V
       return;
     }
 
-    const entity: Entity = this.entities.find((e) => e.value === entityValue);
+    const targetData = data || this.data;
+    if (!targetData || !Array.isArray(targetData.rules)) {
+      return;
+    }
+    const targetIndex = typeof index === 'number' ? index : targetData.rules.indexOf(rule);
+    if (targetIndex < 0 || targetIndex >= targetData.rules.length) {
+      return;
+    }
+
+    const entity: Entity = this.entities?.find((e) => e.value === entityValue);
     const defaultField: Field = this.getDefaultField(entity);
+    this.clearRuleContextCache(rule);
     if (defaultField) {
       const nextRule: Rule = {
         ...rule,
+        entity: entityValue,
         field: defaultField.value
       };
-      data.rules[index] = nextRule;
+      targetData.rules[targetIndex] = nextRule;
       this.changeField(defaultField.value, nextRule);
     } else {
-      data.rules[index] = {
+      targetData.rules[targetIndex] = {
         ...rule,
+        entity: entityValue,
         field: undefined
       };
       this.handleTouched();
@@ -1215,7 +1252,7 @@ export class QueryBuilderComponent implements OnChanges, ControlValueAccessor, V
         onChange: this.changeInput.bind(this),
         getDisabledState: this.getDisabledState,
         options: this.getOptions(rule.field),
-        field: this.config.fields[rule.field],
+        field: this.config?.fields?.[rule.field],
         $implicit: rule
       });
     }

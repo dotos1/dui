@@ -91,15 +91,13 @@ export class WStorageService {
    * @returns Result of type `boolean` / 类型为 `boolean` 的返回值
    */
   private setObject(storage: Storage, key: string, obj): boolean {
-    let jsonString: string;
     try {
-      jsonString = JSON.stringify(obj);
+      this.setItem(storage, key, JSON.stringify(obj));
+      return true;
     } catch (ex) {
+      // 序列化失败、配额用尽或浏览器禁用存储，都按「没存上」返回
       return false;
     }
-    this.setItem(storage, key, jsonString);
-
-    return true;
   }
 
   /**
