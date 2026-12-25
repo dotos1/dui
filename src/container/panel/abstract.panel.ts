@@ -729,8 +729,11 @@ export class AbstractPanel extends Container implements AfterViewInit,OnDestroy{
   override remove(c: ComponentBase | string | number, ad?: boolean): ComponentBase {
     const comp = super.remove(c, false);
     if (comp) {
-      const index = this.viewContainer.indexOf(comp.reference.hostView);
-      this.viewContainer.remove(index);
+      const index = this.viewContainer ? this.viewContainer.indexOf(comp.reference.hostView) : -1;
+      // remove(-1) 会删掉容器里最后一个视图，找不到时不删
+      if (index > -1) {
+        this.viewContainer.remove(index);
+      }
     }
     return comp;
   }
