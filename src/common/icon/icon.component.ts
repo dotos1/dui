@@ -19,7 +19,7 @@ import { ThemePalette } from '@angular/material/core';
 import { MatIconRegistry } from '@angular/material/icon';
 import { DomSanitizer } from '@angular/platform-browser';
 import { parseSanitizedSvg } from '@dotos1/dui/base';
-import { Subscription } from 'rxjs';
+import { Observable, Subscription, map, shareReplay, tap } from 'rxjs';
 import { FontLoaderService } from './font-loader.service';
 
 /**
@@ -30,29 +30,23 @@ import { FontLoaderService } from './font-loader.service';
 const DUI_SVG_NAMESPACE = 'dui-svg';
 
 /**
- * Strict allowlist pattern for SVG icon names.
- * @zh SVG 图标名称白名单正则。
+ * Matches the pathname of a static `.svg` shipped under an `assets/` directory.
+ * @zh 匹配随前端发布的 `assets/` 目录下静态 `.svg` 的路径（文件名可含空格、中文等，如井符号「34 OIL-COMPLETED.svg」）。
  */
-const SAFE_SVG_ICON_NAME_RE = /^[A-Za-z0-9_.-]+$/;
+const STATIC_SVG_PATH_RE = /^\/(?:[^/]+\/)*assets\/(?:[^/]+\/)*[^/]+\.svg$/i;
 
 /**
- * Strict allowlist pattern for same-origin static asset `.svg` pathnames.
- * @zh 同源静态资源 `.svg` 路径白名单正则。
+ * Per-registry cache of fetched-and-sanitized icons, so a list full of the same custom icon issues one request.
+ * @zh 按图标注册表缓存「拉取并净化」的图标，同一个自定义图标在列表里出现多次时只请求一次。
  */
-const SAFE_STATIC_SVG_PATH_RE = /^\/(?:[A-Za-z0-9_-]+\/)*assets\/(?:[A-Za-z0-9_.-]+\/)*[A-Za-z0-9_.-]+\.svg$/i;
-
-/**
- * Strict allowlist pattern for the controlled custom icon library endpoint pathname.
- * @zh 受控自定义图标库接口路径白名单正则（返回内容会经 DOM 净化后以 literal 注册）。
- */
-const SAFE_CUSTOM_ICON_API_PATH_RE = /^\/(?:[A-Za-z0-9_-]+\/)*lib\/icon\/svg$/i;
+const FETCHED_ICONS = new WeakMap<MatIconRegistry, Map<string, Observable<string>>>();
 
 /**
  * Result of validating a dynamic SVG icon URL.
  * @zh 动态 SVG 图标 URL 校验结果。
  */
 interface ValidatedSvgUrl {
-  kind: 'asset' | 'custom-api';
+  kind: 'asset' | 'fetch';
   url: string;
 }
 
@@ -70,10 +64,11 @@ function hashUrlKey(input: string): string {
 }
 
 /**
- * Validates an SVG URL against strict same-origin and controlled static/API path allowlists.
- * Rejects protocol-relative URLs (`//`), cross-origin URLs, dangerous schemes (`javascript:`,
- * `data:`, `vbscript:`, `blob:`, `file:`), control characters, backslashes, and path traversal (`..`).
- * @zh 对 SVG URL 执行严格的同源与受控路径白名单校验，拒绝协议相对地址、跨域地址、危险协议、控制字符、反斜杠及路径穿越。
+ * Validates an SVG URL. Same-origin static assets are registered directly; any other same-origin URL
+ * (custom icon library, uploaded files) is fetched and DOM-sanitized first. Protocol-relative and cross-origin
+ * URLs, non-http schemes, control characters, backslashes, and path traversal are rejected.
+ * @zh 校验 SVG 图标地址：同源静态资源直接注册；其余同源地址（自定义图标库、上传的文件）先拉取并净化再用；
+ * 协议相对地址、跨域地址、非 http 协议、控制字符、反斜杠和路径穿越一律拒绝。
  */
 function validateSvgIconUrl(rawUrl: string): ValidatedSvgUrl | null {
   if (typeof rawUrl !== 'string') {
@@ -85,7 +80,7 @@ function validateSvgIconUrl(rawUrl: string): ValidatedSvgUrl | null {
   }
   for (let i = 0; i < trimmed.length; i++) {
     const code = trimmed.charCodeAt(i);
-    if (code <= 0x20 || code === 0x7f) {
+    if (code < 0x20 || code === 0x7f) {
       return null;
     }
   }
@@ -120,15 +115,10 @@ function validateSvgIconUrl(rawUrl: string): ValidatedSvgUrl | null {
     return null;
   }
 
-  if (SAFE_STATIC_SVG_PATH_RE.test(parsed.pathname) && !parsed.search && !parsed.hash) {
-    return { kind: 'asset', url: trimmed };
-  }
-
-  if (SAFE_CUSTOM_ICON_API_PATH_RE.test(parsed.pathname) && !parsed.hash) {
-    return { kind: 'custom-api', url: trimmed };
-  }
-
-  return null;
+  // 现有配置里有 `/assets/svgicon//color/…` 这种多写一个斜杠的地址，按合并后的路径判断
+  const pathname = parsed.pathname.replace(/\/{2,}/g, '/');
+  const isAsset = STATIC_SVG_PATH_RE.test(pathname) && !parsed.search && !parsed.hash;
+  return { kind: isAsset ? 'asset' : 'fetch', url: trimmed };
 }
 
 /**
@@ -381,7 +371,8 @@ export class IconComponent implements OnDestroy {
     const name = (colonIdx === -1 ? rest : rest.slice(0, colonIdx)).trim();
     const rawUrl = colonIdx === -1 ? '' : rest.slice(colonIdx + 1).trim();
 
-    if (!name || !SAFE_SVG_ICON_NAME_RE.test(name)) {
+    // 名称只用作注册表的键，不进 DOM；图标库里的名称多为中文，不限制字符
+    if (!name) {
       this.resetIconState();
       return;
     }
@@ -404,48 +395,26 @@ export class IconComponent implements OnDestroy {
 
     if (validated.kind === 'asset') {
       const trustedUrl = this.domSanitizer.bypassSecurityTrustResourceUrl(validated.url);
-      if (typeof this.matIconRegistry.addSvgIconInNamespace === 'function') {
-        this.matIconRegistry.addSvgIconInNamespace(DUI_SVG_NAMESPACE, scopedName, trustedUrl);
-        this.iconType = 'SVG';
-        this._value = `${DUI_SVG_NAMESPACE}:${scopedName}`;
-      } else {
-        this.matIconRegistry.addSvgIcon(scopedName, trustedUrl);
-        this.iconType = 'SVG';
-        this._value = scopedName;
-      }
+      this.matIconRegistry.addSvgIconInNamespace(DUI_SVG_NAMESPACE, scopedName, trustedUrl);
+      this.iconType = 'SVG';
+      this._value = `${DUI_SVG_NAMESPACE}:${scopedName}`;
       return;
     }
 
-    // Controlled custom icon API endpoint: fetch and sanitize SVG DOM before registering as literal.
+    // 不是随前端发布的静态文件：拉取内容，净化后按 literal 注册
     if (!this.http) {
       this.resetIconState();
       return;
     }
     this.iconType = 'FONT';
     this._value = '';
-    this._svgSub = this.http.get(validated.url, { responseType: 'text' }).subscribe({
-      next: (rawSvg: string) => {
+    this._svgSub = this.loadSanitizedIcon(scopedName, validated.url).subscribe({
+      next: (iconName: string) => {
         if (this._destroyed || requestSeq !== this._asyncRequestSeq) {
           return;
         }
-        const sanitized = parseSanitizedSvg(rawSvg);
-        if (!sanitized) {
-          this.resetIconState();
-          return;
-        }
-        const trustedHtml = this.domSanitizer.bypassSecurityTrustHtml(sanitized.outerHTML);
-        if (typeof this.matIconRegistry.addSvgIconLiteralInNamespace === 'function') {
-          this.matIconRegistry.addSvgIconLiteralInNamespace(DUI_SVG_NAMESPACE, scopedName, trustedHtml);
-          this.iconType = 'SVG';
-          this._value = `${DUI_SVG_NAMESPACE}:${scopedName}`;
-        } else if (typeof this.matIconRegistry.addSvgIconLiteral === 'function') {
-          this.matIconRegistry.addSvgIconLiteral(scopedName, trustedHtml);
-          this.iconType = 'SVG';
-          this._value = scopedName;
-        } else {
-          this.resetIconState();
-          return;
-        }
+        this.iconType = 'SVG';
+        this._value = iconName;
         this._changeDetectorRef.detectChanges();
       },
       error: () => {
@@ -454,6 +423,38 @@ export class IconComponent implements OnDestroy {
         }
       }
     });
+  }
+
+  /**
+   * Fetches an SVG once per registry, sanitizes it, registers it as a literal, and emits its registered name.
+   * @zh 每个注册表对同一图标只拉取一次：净化后按 literal 注册，并发出注册名；失败不缓存，下次可重试。
+   */
+  private loadSanitizedIcon(scopedName: string, url: string): Observable<string> {
+    let cache = FETCHED_ICONS.get(this.matIconRegistry);
+    if (!cache) {
+      cache = new Map<string, Observable<string>>();
+      FETCHED_ICONS.set(this.matIconRegistry, cache);
+    }
+    const cached = cache.get(scopedName);
+    if (cached) {
+      return cached;
+    }
+    const icons = cache;
+    const request = this.http.get(url, { responseType: 'text' }).pipe(
+      map((rawSvg: string) => {
+        const sanitized = parseSanitizedSvg(rawSvg);
+        if (!sanitized) {
+          throw new Error(`Invalid SVG icon: ${url}`);
+        }
+        const trustedHtml = this.domSanitizer.bypassSecurityTrustHtml(sanitized.outerHTML);
+        this.matIconRegistry.addSvgIconLiteralInNamespace(DUI_SVG_NAMESPACE, scopedName, trustedHtml);
+        return `${DUI_SVG_NAMESPACE}:${scopedName}`;
+      }),
+      tap({ error: () => icons.delete(scopedName) }),
+      shareReplay(1),
+    );
+    cache.set(scopedName, request);
+    return request;
   }
 
   /**

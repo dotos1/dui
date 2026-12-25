@@ -52,7 +52,7 @@ describe('IconComponent (W5B1-D2: S05-01 & S05-02)', () => {
   });
 
   describe('S05-01: SVG URL allowlist, DOM sanitization, and global registry isolation', () => {
-    it('negative: blocks protocol-relative, cross-origin, script/data schemes, traversal, upload endpoints, and invalid names', () => {
+    it('negative: blocks protocol-relative, cross-origin, script/data schemes, and traversal', () => {
       const bypassSpy = spyOn(domSanitizer, 'bypassSecurityTrustResourceUrl').and.callThrough();
       const addSvgSpy = spyOn(matIconRegistry, 'addSvgIcon').and.callThrough();
       const addNsSpy = spyOn(matIconRegistry, 'addSvgIconInNamespace').and.callThrough();
@@ -64,11 +64,8 @@ describe('IconComponent (W5B1-D2: S05-01 & S05-02)', () => {
         'SVG:xss:http://evil.invalid/icon.svg',
         'SVG:xss:javascript:alert(1)',
         'SVG:xss:data:image/svg+xml,<svg onload=alert(1)>',
-        'SVG:xss:/api/utils/file/download?id=1',
-        'SVG:xss:/uploads/user-evil.svg',
         'SVG:xss:/assets/../uploads/xss.svg',
         'SVG:xss:/assets/%2e%2e/uploads/xss.svg',
-        'SVG:bad/name:/assets/svgicon/ok.svg',
       ];
 
       for (const bad of maliciousValues) {
@@ -121,6 +118,57 @@ describe('IconComponent (W5B1-D2: S05-01 & S05-02)', () => {
       expect(registeredHtml).not.toContain('onload');
       expect(registeredHtml).not.toContain('foreignObject');
       expect(registeredHtml).toContain('<path');
+    });
+
+    it('现有图标写法照常显示：中文名自定义图标、带空格的井符号、多写斜杠、相对地址', () => {
+      const fixture = TestBed.createComponent(IconHostComponent);
+      const iconCmp = (): IconComponent => fixture.debugElement.children[0].componentInstance as IconComponent;
+      const show = (value: string): void => {
+        fixture.componentInstance.iconValue = value;
+        fixture.detectChanges();
+      };
+      const svg = '<svg xmlns="http://www.w3.org/2000/svg"><path style="fill:#f00" d="M0 0"/></svg>';
+
+      show('SVG:基性喷发岩:/api/lib/icon/svg?id=7&type=lith_fill');
+      httpMock.expectOne('/api/lib/icon/svg?id=7&type=lith_fill').flush(svg);
+      expect(iconCmp().iconType).toBe('SVG');
+      expect(iconCmp().value.startsWith('dui-svg:基性喷发岩__')).toBe(true);
+      const path = fixture.nativeElement.querySelector('mat-icon svg path') as SVGElement;
+      expect(path?.getAttribute('style')).toBe('fill:#f00');
+
+      for (const url of [
+        '/assets/map/svg/point/well/34 OIL-COMPLETED.svg',
+        '/assets/svgicon//color/format-color-text.svg',
+        'assets/svgicon/ifc/hole.svg',
+      ]) {
+        show(`SVG:图标 (1):${url}`);
+        httpMock.expectOne(url).flush(svg);
+        expect(iconCmp().iconType).toBe('SVG');
+        expect(fixture.nativeElement.querySelector('mat-icon svg path')).not.toBeNull();
+      }
+    });
+
+    it('其它同源地址（上传的文件）先净化再显示；同一图标只请求一次，失败后可重试', () => {
+      const url = '/uploads/logo.svg';
+      const first = TestBed.createComponent(IconHostComponent);
+      first.componentInstance.iconValue = `SVG:logo:${url}`;
+      first.detectChanges();
+      httpMock.expectOne(url).flush('', { status: 500, statusText: 'error' });
+      expect((first.debugElement.children[0].componentInstance as IconComponent).value).toBe('');
+
+      const hosts = [1, 2].map(() => {
+        const fixture = TestBed.createComponent(IconHostComponent);
+        fixture.componentInstance.iconValue = `SVG:logo:${url}`;
+        fixture.detectChanges();
+        return fixture;
+      });
+      httpMock.expectOne(url).flush('<svg xmlns="http://www.w3.org/2000/svg" onload="alert(1)"><script>alert(1)</script><path d="M1 1"/></svg>');
+      for (const fixture of hosts) {
+        const el = fixture.nativeElement.querySelector('mat-icon svg') as SVGElement;
+        expect(el.querySelector('path')).not.toBeNull();
+        expect(el.querySelector('script')).toBeNull();
+        expect(el.hasAttribute('onload')).toBe(false);
+      }
     });
   });
 
