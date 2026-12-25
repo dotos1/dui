@@ -5,7 +5,7 @@
 
 import { Parse } from '../parse';
 import { ParseVisitorCompiler } from './parse-visitor-compiler';
-import { Binary, BindingPipe, ImplicitReceiver, LiteralPrimitive, PropertyRead } from '../angular';
+import { Binary, BindingPipe, ImplicitReceiver, LiteralPrimitive, PropertyRead, SafeMethodCall } from '../angular';
 
 describe('ParseVisitorCompiler (W5B1-D5: S10-01 & S10-06)', () => {
   describe('S10-01: string literal escaping and prototype pollution protection', () => {
@@ -41,6 +41,60 @@ describe('ParseVisitorCompiler (W5B1-D5: S10-01 & S10-06)', () => {
       expect(() => keyedDynamic({ obj: {}, k: 'constructor' })).toThrow();
       expect(() => keyedDynamic({ obj: {}, k: '__proto__' })).toThrow();
       expect(() => keyedDynamic({ obj: {}, k: 'prototype' })).toThrow();
+    });
+
+    it('blocks coerced array-literal keys, stateful toString() TOCTOU keys, and Function receiver/method calls', () => {
+      const parse = new Parse([]);
+
+      // Array-literal key coercion bypasses (e.g. ["constructor"] -> "constructor")
+      const arrayBypass = parse.eval('""[["constructor"]][["constructor"]].call(null, "return 1337")()');
+      expect(() => arrayBypass({})).toThrow();
+      expect(() => parse.eval('obj[["__proto__"]]')({ obj: {} })).toThrow();
+      expect(() => parse.eval('obj[["prototype"]]')({ obj: {} })).toThrow();
+      expect(() => parse.eval('obj[[["constructor"]]]')({ obj: {} })).toThrow();
+
+      // Custom toString() returning forbidden key on first call
+      const toStringConstructor = {
+        toString: () => 'constructor',
+      };
+      expect(() => parse.eval('obj[k]')({ obj: {}, k: toStringConstructor })).toThrow();
+
+      // Stateful toString() TOCTOU: returns safe key first, forbidden key second -> must coerce once and only read safe key
+      let calls = 0;
+      const toctouKey = {
+        toString: () => {
+          calls += 1;
+          return calls === 1 ? 'safe' : 'constructor';
+        },
+      };
+      expect(parse.eval('obj[k]')({ obj: { safe: 'ok' }, k: toctouKey })).toBe('ok');
+      expect(calls).toBe(1);
+
+      // Symbol keys continue to work without String(symbol) TypeError
+      const sym = Symbol('tag');
+      expect(parse.eval('obj[k]')({ obj: { [sym]: 'sym-ok' }, k: sym })).toBe('sym-ok');
+
+      // Direct Function references blocked in keyed read, property read, method call, and safe method call
+      expect(() => parse.eval('obj[k]')({ obj: { f: Function }, k: 'f' })).toThrow();
+      expect(() => parse.eval('obj.f')({ obj: { f: Function } })).toThrow();
+      expect(() => parse.eval('obj?.f')({ obj: { f: Function } })).toThrow();
+      expect(() => parse.eval('getFn().call(null, "return 1337")()')({ getFn: () => Function })).toThrow();
+      expect(() => parse.eval('getFn()?.call(null, "return 1337")()')({ getFn: () => Function })).toThrow();
+      expect(() => parse.eval('call(null, "return 1337")()')(Function)).toThrow();
+      expect(() => parse.eval('"".trim.call.call(getFn(), null, "return 1337")()')({ getFn: () => Function })).toThrow();
+      expect(() => parse.eval('obj.f("return 1337")')({ obj: { f: Function } })).toThrow();
+      expect(() => parse.eval('obj?.f("return 1337")')({ obj: { f: Function } })).toThrow();
+
+      // SafeMethodCall with receiver === Function directly
+      const compiler = new ParseVisitorCompiler();
+      const safeCallAst = new SafeMethodCall(
+        { start: 0, end: 1 },
+        new ImplicitReceiver({ start: 0, end: 0 }),
+        'call',
+        [new LiteralPrimitive({ start: 0, end: 1 }, null), new LiteralPrimitive({ start: 0, end: 1 }, 'return 1337')]
+      );
+      const compiledSafeCall = new Function('context', `return ${safeCallAst.visit(compiler)};`);
+      expect(() => compiledSafeCall(Function)).toThrow();
     });
 
     it('rejects crafted AST nodes with invalid identifier, pipe name, or binary operator', () => {

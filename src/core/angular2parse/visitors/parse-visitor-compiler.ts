@@ -160,7 +160,7 @@ export class ParseVisitorCompiler extends RecursiveAstVisitor {
         const target = ast.target.visit(this);
         const args = formatExpressionList(this.visitAll(ast.args));
 
-        return `((fn) => { if (fn === Function) { throw new Error('ParseVisitorCompiler: forbidden function call'); } return fn.apply(fn, ${args}); })(${target})`;
+        return `((fn) => { if (fn === Function) { throw new Error('ParseVisitorCompiler: forbidden function call'); } const res = fn.apply(fn, ${args}); if (res === Function) { throw new Error('ParseVisitorCompiler: forbidden function call'); } return res; })(${target})`;
     }
 
     /**
@@ -193,7 +193,7 @@ export class ParseVisitorCompiler extends RecursiveAstVisitor {
         const obj = ast.obj.visit(this);
         const key = ast.key.visit(this);
 
-        return `((o, k) => { if (k === '__proto__' || k === 'constructor' || k === 'prototype') { throw new Error('ParseVisitorCompiler: forbidden property access'); } return o[k]; })(${obj}, ${key})`;
+        return `((o, k) => { const ks = typeof k === 'symbol' ? k : String(k); if (ks === '__proto__' || ks === 'constructor' || ks === 'prototype') { throw new Error('ParseVisitorCompiler: forbidden property access'); } const v = o[ks]; if (v === Function) { throw new Error('ParseVisitorCompiler: forbidden property access'); } return v; })(${obj}, ${key})`;
     }
 
     /**
@@ -259,7 +259,7 @@ export class ParseVisitorCompiler extends RecursiveAstVisitor {
         const receiver = ast.receiver.visit(this);
         const args = formatExpressionList(this.visitAll(ast.args));
 
-        return `((r) => r[${methodName}].apply(r, ${args}))(${receiver})`;
+        return `((r) => { if (r === Function) { throw new Error('ParseVisitorCompiler: forbidden function call'); } const m = r[${methodName}]; if (m === Function) { throw new Error('ParseVisitorCompiler: forbidden function call'); } const res = m.apply(r, ${args}); if (res === Function) { throw new Error('ParseVisitorCompiler: forbidden function call'); } return res; })(${receiver})`;
     }
 
     /**
@@ -282,7 +282,7 @@ export class ParseVisitorCompiler extends RecursiveAstVisitor {
         const property = assertSafeIdentifier(ast.name, 'property');
         const receiver = ast.receiver.visit(this);
 
-        return `${receiver}[${property}]`;
+        return `((r) => { const v = r[${property}]; if (v === Function) { throw new Error('ParseVisitorCompiler: forbidden property access'); } return v; })(${receiver})`;
     }
 
     /**
@@ -305,7 +305,7 @@ export class ParseVisitorCompiler extends RecursiveAstVisitor {
         const property = assertSafeIdentifier(ast.name, 'property');
         const receiver = ast.receiver.visit(this);
 
-        return `((r) => r == null ? undefined : r[${property}])(${receiver})`;
+        return `((r) => { if (r == null) { return undefined; } const v = r[${property}]; if (v === Function) { throw new Error('ParseVisitorCompiler: forbidden property access'); } return v; })(${receiver})`;
     }
 
     /**
@@ -319,7 +319,7 @@ export class ParseVisitorCompiler extends RecursiveAstVisitor {
         const receiver = ast.receiver.visit(this);
         const args = formatExpressionList(this.visitAll(ast.args));
 
-        return `((r) => r == null || typeof r[${methodName}] !== 'function' ? undefined : r[${methodName}].apply(r, ${args}))(${receiver})`;
+        return `((r) => { if (r == null) { return undefined; } if (r === Function) { throw new Error('ParseVisitorCompiler: forbidden function call'); } const m = r[${methodName}]; if (m === Function) { throw new Error('ParseVisitorCompiler: forbidden function call'); } if (typeof m !== 'function') { return undefined; } const res = m.apply(r, ${args}); if (res === Function) { throw new Error('ParseVisitorCompiler: forbidden function call'); } return res; })(${receiver})`;
     }
 
     /**
