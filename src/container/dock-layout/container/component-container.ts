@@ -322,6 +322,10 @@ export class ComponentContainer extends EventEmitter {
                     const newSize = direction === 'height' ? height : width;
 
                     const totalPixel = currentSize * (1 / (ancestorChildItem.size / 100));
+                    // 当前尺寸或占比为 0（如布局不可见）时无法换算比例
+                    if (!(totalPixel > 0 && Number.isFinite(totalPixel))) {
+                        return false;
+                    }
                     const percentage = (newSize / totalPixel) * 100;
                     const delta = (ancestorChildItem.size - percentage) / (ancestorItem.contentItems.length - 1);
 

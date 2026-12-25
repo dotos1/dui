@@ -138,7 +138,12 @@ export function scroll(gridster: GridsterComponentInterface, left: number, top: 
 function startVertical(sign: number, calculateItemPosition: Function, lastMouse) {
   let clientY = lastMouse.clientY;
   return setInterval(() => {
-    if (!gridsterElement || sign === -1 && gridsterElement.scrollTop - scrollSpeed < 0) {
+    if (!gridsterElement) {
+      cancelVertical();
+      return;
+    }
+    // 到边界时停止定时器，但本次仍滚到头并更新位置
+    if (sign === -1 && gridsterElement.scrollTop - scrollSpeed < 0) {
       cancelVertical();
     }
     gridsterElement.scrollTop += sign * scrollSpeed;
@@ -158,7 +163,12 @@ function startVertical(sign: number, calculateItemPosition: Function, lastMouse)
 function startHorizontal(sign: number, calculateItemPosition: Function, lastMouse) {
   let clientX = lastMouse.clientX;
   return setInterval(() => {
-    if (!gridsterElement || sign === -1 && gridsterElement.scrollLeft - scrollSpeed < 0) {
+    if (!gridsterElement) {
+      cancelHorizontal();
+      return;
+    }
+    // 到边界时停止定时器，但本次仍滚到头并更新位置
+    if (sign === -1 && gridsterElement.scrollLeft - scrollSpeed < 0) {
       cancelHorizontal();
     }
     gridsterElement.scrollLeft += sign * scrollSpeed;

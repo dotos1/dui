@@ -317,7 +317,8 @@ export class MetaService {
       this.updateLocales(value, availableLocales);
       this.isMetaTagSet['og:locale:alternate'] = true;
     } else if (key === 'og:locale:alternate') {
-      const currentLocale = this.meta.getTag('property="og:locale"').content;
+      const localeTag = this.meta.getTag('property="og:locale"');
+      const currentLocale = localeTag ? localeTag.content : '';
 
       this.updateLocales(currentLocale, value);
       this.isMetaTagSet['og:locale'] = true;

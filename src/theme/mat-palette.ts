@@ -3,6 +3,7 @@
  * @zh 模块文件 `src/theme/mat-palette.ts`，提供Material调色板相关的定义与实现。
  */
 
+import { darkPrimaryText } from './constants';
 import { Palette } from './interfaces';
 
 /**
@@ -43,5 +44,5 @@ export function matPalette(basePalette: Palette, defaultColor: number | string =
  * @returns Result of type `string` / 类型为 `string` 的返回值
  */
 function matContrast(palette: Palette, hue: number | string): string {
-    return palette.contrast[hue];
+    return palette.contrast ? palette.contrast[hue] : darkPrimaryText;
 }

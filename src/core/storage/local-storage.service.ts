@@ -266,6 +266,9 @@ export class LocalStorageService {
     public length (): number {
         let count = 0;
         const storage = this.webStorage;
+        if (!storage) {
+            return 0;
+        }
         for (let i = 0; i < storage.length; i++) {
             if (storage.key(i).indexOf(this.prefix) === 0) {
                 count += 1;
@@ -316,7 +319,12 @@ export class LocalStorageService {
         if (value === undefined) {
             value = null;
         } else {
-            value = JSON.stringify(value);
+            try {
+                value = JSON.stringify(value);
+            } catch (e) {
+                this.errors.next(e.message);
+                return false;
+            }
         }
 
         if (!this.isSupported) {

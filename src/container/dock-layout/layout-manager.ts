@@ -692,6 +692,9 @@ export abstract class LayoutManager extends EventEmitter {
             throw new Error('Cannot add component before init');
         } else {
             const stack:Stack = this.findFirstStackComponentItemById(stackId) as unknown as Stack;
+            if (!stack) {
+                return undefined;
+            }
             let index=stack.contentItems.length;
             let addIdx= stack.addItem(itemConfig, index);
           

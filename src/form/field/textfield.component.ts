@@ -94,6 +94,12 @@ export class TextFieldComponent extends MatField implements OnInit, AfterViewIni
   private _lastRequestParams;
 
   /**
+   * Timer writing the initial display text into the input.
+   * @zh 回填初始显示文本的定时器，销毁时清除。
+   */
+  private _initValueTimer: ReturnType<typeof setTimeout> | undefined;
+
+  /**
    * Creates an instance of `TextFieldComponent` and initializes its dependencies and internal state.
    * @zh 创建 `TextFieldComponent` 实例，并初始化其依赖项与内部状态。
    * @param _elementRef - Injected or initial element ref (`ElementRef<any>`) / 注入或传入的元素引用（`ElementRef<any>`）
@@ -218,8 +224,11 @@ export class TextFieldComponent extends MatField implements OnInit, AfterViewIni
     let val = this.field.formControl.value;
     this.changeDetector.detectChanges();
     if (isObjectLike(val) && val.text) {
-      setTimeout(() => {
-        this._elementRef.nativeElement.children[0].value = val.text;
+      this._initValueTimer = setTimeout(() => {
+        const input = this._elementRef.nativeElement.children[0] as HTMLInputElement | undefined;
+        if (input) {
+          input.value = val.text;
+        }
         this.changeDetector.detectChanges();
       }, 300);
     }
@@ -245,6 +254,7 @@ export class TextFieldComponent extends MatField implements OnInit, AfterViewIni
    * @zh Angular 生命周期钩子：在组件、指令或服务销毁前调用，用于释放订阅与清理资源。
    */
   override ngOnDestroy() {
+    clearTimeout(this._initValueTimer);
     this.isAlive = false;
     this._onDestroy.next();
     this._onDestroy.complete();

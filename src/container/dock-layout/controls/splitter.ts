@@ -77,6 +77,7 @@ export class Splitter {
      * @zh 执行 `destroy`，用于销毁。
      */
     destroy(): void {
+        this._dragListener.destroy();
         this._element.remove();
     }
 
