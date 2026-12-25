@@ -1,6 +1,6 @@
 /**
- * @fileoverview Regression tests for Wave 5D dui-u3 S13-15: MomentDatetimeAdapter.createDatetime UTC alignment and optional options safety.
- * @zh Wave 5D dui-u3 S13-15 回归测试：验证 `MomentDatetimeAdapter` 遵循 `useUtc` 配置构造 UTC/本地 Moment、保留 locale，并安全处理 `@Optional()` 注入为 null/undefined。
+ * @fileoverview Regression tests for Wave 5D dui-u3 S13-15: MomentDatetimeAdapter.createDatetime local wall-clock semantics and optional options safety.
+ * @zh Wave 5D dui-u3 S13-15 回归测试：验证 `MomentDatetimeAdapter` 按本地时刻构造、保留 locale，并安全处理 `@Optional()` 注入为 null/undefined。
  */
 
 import { TestBed } from '@angular/core/testing';
@@ -28,26 +28,20 @@ function createMomentDelegate(
   return TestBed.inject(DateAdapter) as DateAdapter<Moment>;
 }
 
-describe('MomentDatetimeAdapter UTC & optional options (W5D dui-u3 S13-15)', () => {
-  it('positive: useUtc=true 时 createDatetime 返回 UTC Moment，ISO 序列化无时区偏移且保留 locale', () => {
+describe('MomentDatetimeAdapter local time & optional options (W5D dui-u3 S13-15)', () => {
+  it('positive: useUtc=true 时选取的仍是本地时刻，提交再回显不偏移', () => {
     const delegate = createMomentDelegate('zh-cn', { useUtc: true });
     const adapter = new MomentDatetimeAdapter('zh-cn', { useUtc: true }, delegate);
 
-    const dt = adapter.createDatetime(2026, 5, 10, 0, 30);
+    const dt = adapter.createDatetime(2026, 11, 26, 23, 59);
 
-    expect(dt.isUTC()).toBe(true);
-    expect(dt.toISOString()).toBe('2026-06-10T00:30:00.000Z');
-    expect(dt.year()).toBe(2026);
-    expect(dt.month()).toBe(5);
-    expect(dt.date()).toBe(10);
-    expect(dt.hour()).toBe(0);
-    expect(dt.minute()).toBe(30);
+    expect(dt.isUTC()).toBe(false);
     expect(dt.locale()).toBe('zh-cn');
-
-    // 与 MomentDateAdapter(useUtc: true).createDate 保持完全一致的 UTC 基准
-    const d = delegate.createDate(2026, 5, 10);
-    expect(d.isUTC()).toBe(true);
-    expect(dt.utcOffset()).toBe(d.utcOffset());
+    // 分享到期日的用法：选取 → toISOString 提交 → 按本地时间回显
+    const submitted = dt.toISOString();
+    expect(submitted).toBe(new Date(2026, 11, 26, 23, 59).toISOString());
+    const shown = new Date(submitted);
+    expect([shown.getMonth(), shown.getDate(), shown.getHours()]).toEqual([11, 26, 23]);
   });
 
   it('positive: useUtc=false 时 createDatetime 返回本地时区 Moment 并保留 locale', () => {
