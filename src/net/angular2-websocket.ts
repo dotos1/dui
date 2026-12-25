@@ -111,6 +111,16 @@ export class $WebSocket {
    * @zh 属性 `reconnectTimeoutId`（类型：`number`），用于存储或配置重连延时器唯一标识。
    */
   private reconnectTimeoutId: ReturnType<typeof setTimeout>;
+  /**
+   * Property `manuallyClosed` (`boolean`) marking explicit user-initiated close (default: `false`).
+   * @zh 属性 `manuallyClosed`（类型：`boolean`），标记是否由调用方显式手动关闭（默认值：`false`）。
+   */
+  private manuallyClosed = false;
+  /**
+   * Property `defaultMaxQueueSize` (`1000`) defining default bounded send queue capacity (default: `1000`).
+   * @zh 属性 `defaultMaxQueueSize`（类型：`1000`），定义发送队列默认容量上限（默认值：`1000`）。
+   */
+  private readonly defaultMaxQueueSize = 1000;
 
   /**
    * Creates an instance of `$WebSocket` and initializes its dependencies and internal state.
@@ -128,10 +138,13 @@ export class $WebSocket {
     if (!match) {
       throw new Error('Invalid url provided');
     }
-    this.config = Object.assign({ initialTimeout: 500, maxTimeout: 300000, reconnectIfNotNormalClose: false }, config);
+    this.config = Object.assign(
+      { initialTimeout: 500, maxTimeout: 300000, reconnectIfNotNormalClose: false, maxQueueSize: this.defaultMaxQueueSize },
+      config
+    );
     this.binaryType = binaryType || 'blob';
-    this.dataStream = new Subject();
-    this.errorMessages = new Subject();
+    this.dataStream = new Subject<MessageEvent>();
+    this.errorMessages = new Subject<Event>();
     this.connect(true);
   }
 
@@ -141,6 +154,13 @@ export class $WebSocket {
    * @param force - force parameter (`boolean`) / force参数（`boolean`）
    */
   connect(force = false) {
+    this.manuallyClosed = false;
+    if (!this.dataStream || this.dataStream.closed || this.dataStream.isStopped) {
+      this.dataStream = new Subject<MessageEvent>();
+    }
+    if (!this.errorMessages || this.errorMessages.closed || this.errorMessages.isStopped) {
+      this.errorMessages = new Subject<Event>();
+    }
 
     if (force || !this.socket || this.socket.readyState !== this.readyStateConstants.OPEN) {
       if (this.socket && (this.socket.readyState === this.readyStateConstants.OPEN || this.socket.readyState === this.readyStateConstants.CONNECTING)) {
@@ -190,17 +210,47 @@ export class $WebSocket {
    * @zh 执行 `send4Direct`，用于发送4Direct。
    */
   send4Direct(data, binary?: boolean): boolean {
-    if (this.getReadyState() !== this.readyStateConstants.OPEN
-      && this.getReadyState() !== this.readyStateConstants.CONNECTING) {
+    let state = this.getReadyState();
+    if (!this.manuallyClosed
+      && state !== this.readyStateConstants.OPEN
+      && state !== this.readyStateConstants.CONNECTING
+      && state !== this.readyStateConstants.RECONNECT_ABORTED) {
       this.connect();
+      state = this.getReadyState();
     }
-    this.sendQueue.push({ message: data, binary: binary });
-    if (this.socket.readyState === this.readyStateConstants.OPEN) {
+
+    if (state === this.readyStateConstants.OPEN
+      && this.socket
+      && this.socket.readyState === this.readyStateConstants.OPEN) {
+      this.sendQueue.push({ message: data, binary: binary });
       this.fireQueue();
       return true;
-    } else {
-      return false;
     }
+
+    if (state === this.readyStateConstants.CONNECTING
+      && this.socket
+      && this.socket.readyState === this.readyStateConstants.CONNECTING) {
+      const maxQueueSize = this.getMaxQueueSize();
+      if (this.sendQueue.length >= maxQueueSize) {
+        return false;
+      }
+      this.sendQueue.push({ message: data, binary: binary });
+      return true;
+    }
+
+    return false;
+  }
+
+  /**
+   * Resolves the effective bounded capacity for `sendQueue`.
+   * @zh 解析 `sendQueue` 的有效容量上限。
+   */
+  private getMaxQueueSize(): number {
+    const configured = this.config?.maxQueueSize;
+    if (typeof configured === 'number' && Number.isFinite(configured) && configured >= 0) {
+      return Math.floor(configured);
+    }
+    return this.defaultMaxQueueSize;
   }
 
   /**
@@ -474,8 +524,10 @@ export class $WebSocket {
    */
   onCloseHandler(event: CloseEvent) {
     this.notifyCloseCallbacks(event);
-    if ((this.config.reconnectIfNotNormalClose && event.code !== this.normalCloseCode)
-      || this.reconnectableStatusCodes.indexOf(event.code) > -1) {
+    const shouldReconnect = !this.manuallyClosed
+      && ((this.config.reconnectIfNotNormalClose && event.code !== this.normalCloseCode)
+        || this.reconnectableStatusCodes.indexOf(event.code) > -1);
+    if (shouldReconnect) {
       this.reconnect();
     } else {
       this.sendQueue = [];
@@ -498,6 +550,7 @@ export class $WebSocket {
    * @zh 执行 `reconnect`，用于重连。
    */
   reconnect() {
+    this.manuallyClosed = false;
     this.close(true, true);
     let backoffDelay = this.getBackoffDelay(++this.reconnectAttempts);
     // let backoffDelaySeconds = backoffDelay / 1000;
@@ -507,8 +560,8 @@ export class $WebSocket {
     }
     this.reconnectTimeoutId = setTimeout(() => {
       this.reconnectTimeoutId = null;
-      if (this.config.reconnectIfNotNormalClose) {
-        this.connect()
+      if (!this.manuallyClosed) {
+        this.connect();
       }
     }, backoffDelay);
     return this;
@@ -522,6 +575,7 @@ export class $WebSocket {
    */
   close(force: boolean = false, keepReconnectIfNotNormalClose?: boolean) {
     if (!keepReconnectIfNotNormalClose) {
+      this.manuallyClosed = true;
       this.config.reconnectIfNotNormalClose = false;
       if (this.reconnectTimeoutId) {
         clearTimeout(this.reconnectTimeoutId);
@@ -529,7 +583,7 @@ export class $WebSocket {
       }
     }
 
-    if (force || !this.socket.bufferedAmount) {
+    if (this.socket && (force || !this.socket.bufferedAmount)) {
       this.socket.close(this.normalCloseCode);
     }
     return this;
@@ -598,6 +652,11 @@ export interface WebSocketConfig {
    * @zh 属性 `reconnectIfNotNormalClose`（类型：`boolean`），用于存储或配置重连IfNotNormal关闭。
    */
   reconnectIfNotNormalClose?: boolean;
+  /**
+   * Property `maxQueueSize` (`number`) storing maximum buffered message count while connecting.
+   * @zh 属性 `maxQueueSize`（类型：`number`），用于配置连接期间发送队列的最大容量上限。
+   */
+  maxQueueSize?: number;
 }
 
 /**

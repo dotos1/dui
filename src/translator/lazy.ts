@@ -81,8 +81,15 @@ export function i18nLazy<T extends object>(factory: () => T): T {
     },
     getOwnPropertyDescriptor(_t, prop) {
       const d = Reflect.getOwnPropertyDescriptor(target() as object, prop);
-      // Proxy 不变式：报告出去的属性必须是可配置的，否则 Object.keys 会抛
-      return d ? { ...d, configurable: true } : d;
+      if (!d) {
+        return d;
+      }
+      const targetDesc = Reflect.getOwnPropertyDescriptor(_t, prop);
+      if (targetDesc && targetDesc.configurable === false) {
+        return { ...d, configurable: false };
+      }
+      // Proxy 不变式：目标对象上不存在的属性必须报告为可配置，否则 Object.keys 会抛
+      return { ...d, configurable: true };
     },
     set(_t, prop, value) {
       return Reflect.set(target() as object, prop, value);

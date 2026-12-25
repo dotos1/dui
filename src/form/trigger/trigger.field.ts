@@ -39,6 +39,42 @@ import { AbstractTrigger } from './abstract.trigger';
 import { DragRef } from '@angular/cdk/drag-drop';
 
 /**
+ * Matches allowlisted local static SVG asset paths under `assets/` (allowing spaces and localized names
+ * such as well symbols while forbidding query/hash/backslash/scheme separators).
+ * @zh 匹配允许的站内 `assets/` 静态 SVG 资源路径（兼容带空格或中文的静态图标名，禁止协议、查询串、锚点与反斜杠）。
+ */
+const SAFE_STATIC_SVG_PATH_RE = /^\/?assets\/(?:[^/?#\\:]+\/)*[^/?#\\:]+\.svg$/i;
+
+/**
+ * Validates that a trigger SVG icon path points strictly to a local static asset under `assets/`
+ * without scheme prefixes, protocol-relative URLs, control characters, backslashes, or path traversal.
+ * @zh 校验触发字段 SVG 图标路径仅允许站内 `assets/` 静态资源，拒绝协议头、协议相对地址、控制字符、反斜杠与路径穿越。
+ */
+function isSafeTriggerSvgPath(rawUrl: string): boolean {
+  if (typeof rawUrl !== 'string') {
+    return false;
+  }
+  for (let i = 0; i < rawUrl.length; i++) {
+    const code = rawUrl.charCodeAt(i);
+    if (code < 0x20 || code === 0x7f) {
+      return false;
+    }
+  }
+  const trimmed = rawUrl.trim();
+  if (!trimmed || trimmed.startsWith('//') || trimmed.includes('\\')) {
+    return false;
+  }
+  if (trimmed.includes('..') || /%2e|%2f|%5c/i.test(trimmed)) {
+    return false;
+  }
+  if (!SAFE_STATIC_SVG_PATH_RE.test(trimmed)) {
+    return false;
+  }
+  const segments = trimmed.replace(/^\/+/, '').split('/');
+  return segments.every((seg) => seg !== '' && seg !== '.' && seg !== '..');
+}
+
+/**
  * Angular component `TriggerField` (selector: 'trigger-field') providing trigger field presentation and interaction in `src/form/trigger`.
  * @zh Angular 组件 `TriggerField`（selector: 'trigger-field'），提供触发字段的视图渲染与交互逻辑（位于 `src/form/trigger`）。
  */
@@ -186,21 +222,27 @@ export class TriggerField extends AbstractTrigger implements AfterViewInit {
    */
   override init(): void {
     super.init();
-    if (this.field.icon && this.field.icon.indexOf('svg') != -1) {
-      let icon: string = this.field.icon;
-      // 只截到反斜杠为止,'/' 路径保留目录前缀(b8c5e5c 复核):
-      // 'assets/svg/foo.svg' 注册名是 'assets/svg/foo',仍含 'svg',模板靠
-      // field.icon.indexOf('svg') 选 svgIcon 分支。按 '/' 截成 'foo' 后
-      // 这个判断失效,图标位置显示成字面文字 "foo"。
-      let iconName = icon.substring(
-        icon.lastIndexOf('\\') + 1,
-        icon.lastIndexOf('.'),
-      );
-      this.matIconRegistry.addSvgIcon(
-        iconName,
-        this.domSanitizer.bypassSecurityTrustResourceUrl(icon),
-      );
-      this.field.icon = iconName;
+    if (typeof this.field.icon === 'string' && this.field.icon.indexOf('svg') !== -1) {
+      const rawIcon: string = this.field.icon;
+      if (isSafeTriggerSvgPath(rawIcon)) {
+        const icon: string = rawIcon.trim();
+        // 只截到反斜杠为止,'/' 路径保留目录前缀(b8c5e5c 复核):
+        // 'assets/svg/foo.svg' 注册名是 'assets/svg/foo',仍含 'svg',模板靠
+        // field.icon.indexOf('svg') 选 svgIcon 分支。按 '/' 截成 'foo' 后
+        // 这个判断失效,图标位置显示成字面文字 "foo"。
+        const iconName = icon.substring(
+          icon.lastIndexOf('\\') + 1,
+          icon.lastIndexOf('.'),
+        );
+        this.matIconRegistry.addSvgIcon(
+          iconName,
+          this.domSanitizer.bypassSecurityTrustResourceUrl(icon),
+        );
+        this.field.icon = iconName;
+      } else {
+        // 拒绝非法或外部协议的 SVG 资源 URL，清空图标配置防止绕过 Angular 安全清洗
+        this.field.icon = '';
+      }
     }
     Dui.applyIf(this, this.field);
     this.field['classFormField'] = 'trigger-form-field';

@@ -22,6 +22,63 @@ import { ComponentBase, Dui } from '@dotos1/dui/core';
 import {isFunction,isObjectLike}  from 'lodash-es';
 
 /**
+ * Matches allowlisted static `.svg` asset paths under an `assets/` directory.
+ * @zh 匹配 `assets/` 目录下受信任的静态 `.svg` 资源路径。
+ */
+const TOGGLE_STATIC_SVG_PATH_RE = /^\/(?:[^/]+\/)*assets\/(?:[^/]+\/)*[^/]+\.svg$/i;
+
+/**
+ * Validates that a toggle-button SVG URL points to a same-origin static `.svg` under `assets/`,
+ * rejecting non-http schemes, cross-origin/protocol-relative URLs, query/hash, control chars, backslashes, and path traversal.
+ * @zh 校验开关按钮 SVG 图标地址仅允许同源或相对 `assets/` 静态 `.svg` 资源，拒绝外域、危险协议与路径穿越。
+ */
+function isSafeToggleSvgUrl(rawUrl: string): boolean {
+  if (typeof rawUrl !== 'string') {
+    return false;
+  }
+  for (let i = 0; i < rawUrl.length; i++) {
+    const code = rawUrl.charCodeAt(i);
+    if (code < 0x20 || code === 0x7f) {
+      return false;
+    }
+  }
+  const trimmed = rawUrl.trim();
+  if (!trimmed || trimmed.startsWith('//') || trimmed.includes('\\')) {
+    return false;
+  }
+  if (/(^|\/)(\.|%2e){2}(\/|$|\?|#)/i.test(trimmed) || /%2f|%5c/i.test(trimmed)) {
+    return false;
+  }
+
+  const currentOrigin = (typeof window !== 'undefined' && window.location?.origin && window.location.origin !== 'null')
+    ? window.location.origin
+    : 'http://localhost';
+
+  const schemeMatch = /^([a-zA-Z][a-zA-Z0-9+.-]*):/.exec(trimmed);
+  let parsed: URL;
+  try {
+    if (schemeMatch) {
+      const scheme = schemeMatch[1].toLowerCase();
+      if (scheme !== 'http' && scheme !== 'https') {
+        return false;
+      }
+      parsed = new URL(trimmed);
+    } else {
+      parsed = new URL(trimmed, `${currentOrigin}/`);
+    }
+  } catch {
+    return false;
+  }
+
+  if (parsed.origin !== currentOrigin || parsed.search || parsed.hash) {
+    return false;
+  }
+
+  const pathname = parsed.pathname.replace(/\/{2,}/g, '/');
+  return TOGGLE_STATIC_SVG_PATH_RE.test(pathname);
+}
+
+/**
  * Angular component `ToggleButtonComponent` (selector: 'toggle-button') providing toggle button component presentation and interaction in `src/ui/button`.
  * @zh Angular 组件 `ToggleButtonComponent`（selector: 'toggle-button'），提供开关按钮组件的视图渲染与交互逻辑（位于 `src/ui/button`）。
  */
@@ -188,19 +245,32 @@ export class ToggleButtonComponent extends ComponentBase implements OnInit,DoChe
   override ngOnInit() {
     this.initFieldExpression(this.config);
     this.items.forEach(item => {
-      if (item.icon) {
-        if (item.icon.startsWith("SVG")) {
-          item.iconType = "SVG";
-          let vals = item.icon.split(":");
-          item.svgIcon = vals[1];
-          this.matIconRegistry.addSvgIcon(
-            vals[1],
-            this.domSanitizer.bypassSecurityTrustResourceUrl(vals[2])
-          );
-        } else if (item.icon.startsWith("FONT")) {
+      if (typeof item.icon === 'string' && item.icon) {
+        if (item.icon.startsWith("SVG:")) {
+          const rest: string = item.icon.slice("SVG:".length);
+          const colonIdx: number = rest.indexOf(":");
+          const iconName: string = (colonIdx === -1 ? rest : rest.slice(0, colonIdx)).trim();
+          const rawUrl: string = colonIdx === -1 ? "" : rest.slice(colonIdx + 1);
+          const trimmedUrl: string = rawUrl.trim();
+          if (iconName && trimmedUrl && isSafeToggleSvgUrl(rawUrl)) {
+            item.iconType = "SVG";
+            item.svgIcon = iconName;
+            this.matIconRegistry.addSvgIcon(
+              iconName,
+              this.domSanitizer.bypassSecurityTrustResourceUrl(trimmedUrl)
+            );
+          } else if (iconName && colonIdx === -1) {
+            item.iconType = "SVG";
+            item.svgIcon = iconName;
+          } else {
+            item.iconType = undefined;
+            item.svgIcon = undefined;
+            item.icon = "";
+          }
+        } else if (item.icon.startsWith("FONT:")) {
           item.iconType = "FONT";
-          let vals = item.icon.split(":");
-          item.icon = vals[1];
+          const colonIdx: number = item.icon.indexOf(":");
+          item.icon = item.icon.slice(colonIdx + 1);
         }
       }
       this.initFieldExpression(item);
