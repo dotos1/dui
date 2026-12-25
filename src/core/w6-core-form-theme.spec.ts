@@ -71,8 +71,8 @@ describe('Wave6 core/form/theme 加固', () => {
 
   it('matPalette 接受不带 contrast 的调色板', () => {
     const palette = matPalette({ 100: '#111', 500: '#555', 700: '#777' } as Palette);
-    expect((palette as unknown as Record<string, unknown>)['default-contrast']).toBe(darkPrimaryText);
+    expect(Reflect.get(palette, 'default-contrast')).toBe(darkPrimaryText);
     const withContrast = matPalette({ 500: '#555', contrast: { 500: 'white' } } as Palette);
-    expect((withContrast as unknown as Record<string, unknown>)['default-contrast']).toBe('white');
+    expect(Reflect.get(withContrast, 'default-contrast')).toBe('white');
   });
 });

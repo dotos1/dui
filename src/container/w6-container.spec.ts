@@ -53,9 +53,9 @@ describe('Wave6 container 加固', () => {
       get scrollTop() { return top; },
       set scrollTop(v: number) { top = Math.max(0, v); },
     };
-    const gridster = { el, $options: { scrollSensitivity: 10, scrollSpeed: 20, disableScrollHorizontal: true } };
+    const gridster: Partial<Record<keyof GridsterComponentInterface, unknown>> = { el, $options: { scrollSensitivity: 10, scrollSpeed: 20, disableScrollHorizontal: true } };
     const calculate = jasmine.createSpy('calculate');
-    scroll(gridster as unknown as GridsterComponentInterface, 0, 5, 10, 10,
+    scroll(gridster as GridsterComponentInterface, 0, 5, 10, 10,
       { clientY: 0 } as MouseEvent, { clientX: 0, clientY: 10 }, calculate);
     tick(200);
     expect(top).toBe(0);

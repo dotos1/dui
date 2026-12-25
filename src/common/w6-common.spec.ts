@@ -44,8 +44,11 @@ describe('Wave6 common 加固', () => {
   });
 
   describe('getDropData', () => {
-    const event = (raw: string) =>
-      ({ dataTransfer: { types: ['application/x-dnd'], getData: () => raw } }) as unknown as DragEvent;
+    const event = (raw: string): DragEvent => {
+      const e = new Event('drop');
+      Object.defineProperty(e, 'dataTransfer', { value: { types: ['application/x-dnd'], getData: () => raw } });
+      return e as DragEvent;
+    };
 
     it('空字符串或非 JSON 返回空对象', () => {
       spyOn(console, 'warn');
@@ -66,7 +69,7 @@ describe('Wave6 common 加固', () => {
     it('对队列里不存在的项操作不抛错', () => {
       const uploader = create();
       uploader.addToQueue([new File(['a'], 'a.txt')]);
-      const stranger = {} as unknown as FileItem;
+      const stranger = Object.create(FileItem.prototype) as FileItem;
       expect(() => uploader.removeFromQueue(stranger)).not.toThrow();
       expect(() => uploader.uploadItem(stranger)).not.toThrow();
       expect(() => uploader.cancelItem(stranger)).not.toThrow();
@@ -85,7 +88,7 @@ describe('Wave6 common 加固', () => {
       const xhr = { upload: {} as { onprogress?: (e: object) => void }, open: () => undefined, send: () => undefined, setRequestHeader: () => undefined };
       // 替身：构造器返回固定对象
       const original = window.XMLHttpRequest;
-      window.XMLHttpRequest = function () { return xhr; } as unknown as typeof XMLHttpRequest;
+      Object.assign(window, { XMLHttpRequest: function () { return xhr; } });
       const uploader = create();
       uploader.addToQueue([new File([], 'empty.txt')]);
       const seen: number[] = [];
