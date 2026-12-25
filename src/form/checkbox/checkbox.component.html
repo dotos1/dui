@@ -5,10 +5,9 @@
     [checked]="field.checked"
     [formAttributes]="field"
     [tabindex]="field.tabindex || 0"
-    (change)="change($event)"
     [indeterminate]="field.indeterminate && formControl.value === null"
     [color]="field.color"
-    [labelPosition]="field.align || field.labelPosition">
+    [labelPosition]="field.labelPosition || (field.align === 'end' ? 'before' : 'after')">
     {{ field.label|translate }}
     </mat-checkbox>
 

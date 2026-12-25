@@ -118,6 +118,12 @@ export class FormAction {
   public result;
 
   /**
+   * Property `loadingState` (`"idle" | "pending" | "resolved"`) tracking loading indicator registration lifecycle for this action instance (default: `'idle'`).
+   * @zh 属性 `loadingState`（类型：`"idle" | "pending" | "resolved"`），用于跟踪当前动作实例的加载遮罩登记与释放状态（默认值：`'idle'`）。
+   */
+  private loadingState: 'idle' | 'pending' | 'resolved' = 'idle';
+
+  /**
    * Creates an instance of `FormAction` and initializes its dependencies and internal state.
    * @zh 创建 `FormAction` 实例，并初始化其依赖项与内部状态。
    * @param http - Injected or initial http (`HttpClient`) / 注入或传入的HTTP（`HttpClient`）
@@ -129,6 +135,38 @@ export class FormAction {
   }
 
   /**
+   * Executes `createInstance` to create an isolated per-request action instance sharing stateless dependencies.
+   * @zh 执行 `createInstance`，用于创建独立的单次请求动作实例以避免单例共享状态串写。
+   * @returns Result of type `FormAction` / 类型为 `FormAction` 的返回值
+   */
+  protected createInstance(): FormAction {
+    return new FormAction(this.http, this.loadingService);
+  }
+
+  /**
+   * Executes `registerLoading` to register the loading overlay once for this action run.
+   * @zh 执行 `registerLoading`，为当前动作执行登记全局加载遮罩。
+   */
+  protected registerLoading(): void {
+    this.loadingState = 'pending';
+    this.loadingService.register();
+  }
+
+  /**
+   * Executes `resolveLoading` to release the loading overlay idempotently for this action run.
+   * @zh 执行 `resolveLoading`，幂等地释放当前动作执行登记的全局加载遮罩。
+   */
+  protected resolveLoading(): void {
+    if (this.loadingState === 'resolved') {
+      return;
+    }
+    if (this.loadingState === 'pending') {
+      this.loadingState = 'resolved';
+    }
+    this.loadingService.resolve();
+  }
+
+  /**
    * Executes `init` to handle init.
    * @zh 执行 `init`，用于初始化。
    * @param form - form parameter (`any`) / 表单参数（`any`）
@@ -136,9 +174,10 @@ export class FormAction {
    * @returns Result of type `FormAction` / 类型为 `FormAction` 的返回值
    */
   init(form, options): FormAction {
-    this.form = form;
-    this.options = options || {};
-    return this;
+    const instance = this.createInstance();
+    instance.form = form;
+    instance.options = options ? { ...options } : {};
+    return instance;
   }
 
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
@@ -164,10 +203,12 @@ export class FormAction {
    * @param result - result parameter (`any`) / 结果参数（`any`）
    */
   public failure(result) {
-    this.loadingService.resolve();
+    this.resolveLoading();
     this.result = result;
     this.failureType = FormAction.CONNECT_FAILURE;
-    this.form.afterAction(this, result, false);
+    if (this.form && typeof this.form.afterAction === 'function') {
+      this.form.afterAction(this, result, false);
+    }
   }
 
   /**
@@ -175,7 +216,7 @@ export class FormAction {
    * @zh 执行 `getUrl`，用于获取链接地址。
    */
   public getUrl() {
-    let url = this.options.url || this.form.url;
+    const url = (this.options ? this.options.url : undefined) || (this.form ? this.form.url : undefined);
     return url;
   }
   /**
@@ -183,7 +224,7 @@ export class FormAction {
    * @zh 执行 `getMethod`，用于获取方法。
    */
   public getMethod() {
-    return (this.options.method || this.form.method || 'POST').toUpperCase();
+    return ((this.options ? this.options.method : undefined) || (this.form ? this.form.method : undefined) || 'POST').toUpperCase();
   }
   // private
   /**
@@ -191,8 +232,8 @@ export class FormAction {
    * @zh 执行 `getParams`，用于获取参数集合。
    */
   public getParams() {
-    const bp = this.form.baseParams;
-    let p = this.options.params;
+    const bp = this.form ? this.form.baseParams : undefined;
+    let p = this.options ? this.options.params : undefined;
     if (p) {
       p = Dui.applyIf(p, bp);
     } else {

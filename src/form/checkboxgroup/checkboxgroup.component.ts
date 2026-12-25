@@ -5,7 +5,7 @@
 
 import { AfterViewInit, ChangeDetectionStrategy, Component, QueryList, ViewChildren } from '@angular/core';
 import { MatCheckbox } from '@angular/material/checkbox';
-import {includes,remove}  from 'lodash-es';
+import { includes } from 'lodash-es';
 import { MatField } from '../base/mat.field';
 
 /**
@@ -82,31 +82,34 @@ export class CheckboxGroupField extends MatField implements AfterViewInit {
    * @param event - event parameter (`any`) / 事件参数（`any`）
    */
   onChange(option, event) {
+    const checked = Boolean(event?.checked);
     if (this.field.type === 'array') {
-      let val = this.formControl.value || [];
-      if (event.checked) {
-        if (!includes(val, option.value)) {
-          val.push(option.value);
-        }
-      } else {
-        if (includes(val, option.value)) {
-          remove(val, function (v) {
-            return v === option.value;
-          });
-        }
-      }
+      const currentVal: unknown[] = Array.isArray(this.formControl.value)
+        ? [...(this.formControl.value as unknown[])]
+        : [];
+      const nextVal: unknown[] = checked
+        ? (includes(currentVal, option.value) ? currentVal : [...currentVal, option.value])
+        : currentVal.filter((v: unknown) => v !== option.value);
 
-      this.formControl.patchValue(val);
-      if (this.model) {
-        this.model[this.name] = val;
+      this.formControl.patchValue(nextVal);
+      if (this.model && this.name !== undefined) {
+        this.model[String(this.name)] = nextVal;
       }
     } else {
-      this.formControl.patchValue({ ...this.formControl.value, [option.value]: event.checked });
+      const prevObj: Record<string, unknown> =
+        this.formControl.value && typeof this.formControl.value === 'object'
+          ? (this.formControl.value as Record<string, unknown>)
+          : {};
+      this.formControl.patchValue({ ...prevObj, [option.value]: checked });
     }
     this.formControl.markAsTouched();
-    if (this.field.aferChange) {
-      option.checked = event.checked;
-      this.field.aferChange(option, this);
+    if (option) {
+      option.checked = checked;
+    }
+    const fieldRecord: Record<string, unknown> = this.field;
+    const afterChange: unknown = fieldRecord['afterChange'] ?? fieldRecord['aferChange'];
+    if (typeof afterChange === 'function') {
+      afterChange(option, this);
     }
   }
 

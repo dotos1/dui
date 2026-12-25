@@ -22,20 +22,11 @@ import { of } from 'rxjs';
  */
 export class FieldFormExtension implements FormExtension {
   /**
-   * Property `root` (`FieldConfigCache`) storing root.
-   * @zh 属性 `root`（类型：`FieldConfigCache`），用于存储或配置根节点。
-   */
-  private root: FieldConfigCache;
-
-  /**
    * Executes `prePopulate` to handle pre populate.
    * @zh 执行 `prePopulate`，用于prePopulate。
    * @param field - field parameter (`FieldConfigCache`) / 字段参数（`FieldConfigCache`）
    */
   prePopulate(field: FieldConfigCache) {
-    if (!this.root) {
-      this.root = field;
-    }
     if (field.parent) {
       Object.defineProperty(field, 'form', {
         get: () => field.parent.formControl,
@@ -61,10 +52,14 @@ export class FieldFormExtension implements FormExtension {
    * @param field - field parameter (`FieldConfigCache`) / 字段参数（`FieldConfigCache`）
    */
   postPopulate(field: FieldConfigCache) {
-    if (this.root !== field) {
+    if (
+      field.parent &&
+      (!field.parent.formControl ||
+        field.parent.formControl.validator === null ||
+        field.parent.formControl.asyncValidator === null)
+    ) {
       return;
     }
-    this.root = null;
     const fieldsToUpdate = this.setValidators(field);
     if (fieldsToUpdate.length === 0) {
       return;
@@ -72,7 +67,7 @@ export class FieldFormExtension implements FormExtension {
     if (fieldsToUpdate.length === 1) {
       fieldsToUpdate[0].formControl.updateValueAndValidity();
     } else {
-      (field.form as unknown as { _updateTreeValidity? })._updateTreeValidity();
+      (field.form as unknown as { _updateTreeValidity? })._updateTreeValidity?.();
     }
   }
   /**
