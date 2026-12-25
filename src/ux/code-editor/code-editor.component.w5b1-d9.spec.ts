@@ -5,7 +5,7 @@
 
 import { ElementRef, NgZone } from '@angular/core';
 import { ExtCodeEditorComponent } from './code-editor.component';
-import { MONACO_AMD_LOADER_KEY } from './monaco-amd-loader';
+import { MONACO_AMD_LOADER_KEY, ensureMonacoAmdLoader } from './monaco-amd-loader';
 
 interface MockDisposable {
   dispose: jasmine.Spy;
@@ -176,13 +176,54 @@ describe('ExtCodeEditorComponent CVA, registerLanguage, and loader recovery (S19
     expect(errSpy).toHaveBeenCalled();
     firstComp.ngOnDestroy();
 
-    // Now provide a working Monaco environment and mount a second instance -> must recover and initialize
-    installMockMonaco();
-    const secondComp = createComponent();
-    secondComp.ngAfterViewInit();
-    await secondComp.waitForMonaco();
+    // 第二关：loader.js 有了，但 editor.main 下载失败，网络恢复后新编辑器要能重试成功
+    // 与 Monaco 自带加载器一致：失败的模块会被记住，不 reset 就一直报错；reset 连配置一起清掉
+    let config: unknown = { paths: { vs: './assets/monaco/min/vs' }, 'vs/nls': { availableLanguages: { '*': 'zh-cn' } } };
+    const original = config;
+    let remembered = false;
+    let online = false;
+    const req = Object.assign(
+      (_deps: string[], cb: () => void, errback?: (e: unknown) => void): void => {
+        if (!online || remembered) {
+          remembered = true;
+          errback?.(new Error('load failed'));
+          return;
+        }
+        installMockMonaco();
+        cb();
+      },
+      {
+        config: (c: unknown): void => { config = c; },
+        getConfig: (): unknown => config,
+        reset: (): void => { remembered = false; config = undefined; },
+      },
+    );
+    Reflect.set(globalThis, MONACO_AMD_LOADER_KEY, Promise.resolve(req));
+
+    const first = createComponent();
+    first.ngAfterViewInit();
+    await first.waitForMonaco().then(() => fail('should reject'), () => undefined);
+    first.ngOnDestroy();
+    expect(config).toBe(original);
+
+    online = true;
+    const second = createComponent();
+    second.ngAfterViewInit();
+    await second.waitForMonaco();
     expect(createdEditors.length).toBe(1);
-    secondComp.ngOnDestroy();
+    second.ngOnDestroy();
+  });
+
+  it('a failed load never drops a newer retry already registered under the shared key', async () => {
+    let rejectOld: (e: unknown) => void = () => undefined;
+    const old = new Promise<never>((_resolve, reject) => { rejectOld = reject; });
+    Reflect.set(globalThis, MONACO_AMD_LOADER_KEY, old);
+    const waiting = ensureMonacoAmdLoader();
+    const retry = new Promise<never>(() => undefined);
+    Reflect.set(globalThis, MONACO_AMD_LOADER_KEY, retry);
+    rejectOld(new Error('old failed'));
+    await waiting.then(() => fail('should reject'), () => undefined);
+    expect(Reflect.get(globalThis, MONACO_AMD_LOADER_KEY)).toBe(retry);
   });
 
   it('upholds ControlValueAccessor contract: no echo on writeValue, safe null reset, single user edit & blur onTouched (T3_ts_dui-S19-04)', async () => {

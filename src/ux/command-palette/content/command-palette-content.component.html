@@ -1,6 +1,6 @@
 <ng-container *ngIf="groups && groups.length; else elseTemplate">
   <div *ngFor="let group of groups; let groupIndex = index; trackBy: trackByGroupTitle" class="command-palette__content-item-group">
-    @let groupOffset = groups.slice(0, groupIndex).reduce((acc, g) => acc + (g?.items?.length || 0), 0);
+    @let groupOffset = groupStartIndex(groupIndex);
     <div class="command-palette__content-item-group-header">
       <span>{{ group.title }}</span>
     </div>

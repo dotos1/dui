@@ -38,12 +38,6 @@ export class AvatarService {
   public avatarColors: string[] = defaultColors;
 
   /**
-   * Property `failedSources` (`Map<string, IAVatar>`) storing failed sources (default: `new Map<string, IAVatar>()`).
-   * @zh 属性 `failedSources`（类型：`Map<string, IAVatar>`），用于存储或配置失败源（默认值：`new Map<string, IAVatar>()`）。
-   */
-  private readonly failedSources = new Map<string, IAVatar>();
-
-  /**
    * Creates an instance of `AvatarService` and initializes its dependencies and internal state.
    * @zh 创建 `AvatarService` 实例，并初始化其依赖项与内部状态。
    * @param http - Injected or initial http (`HttpClient`) / 注入或传入的HTTP（`HttpClient`）
@@ -87,7 +81,7 @@ export class AvatarService {
    * @returns Result of type `boolean` / 类型为 `boolean` 的返回值
    */
   public isTextAvatar(source: IAVatar): boolean {
-    return source.src==undefined;
+    return !source.src;
   }
 
   /**

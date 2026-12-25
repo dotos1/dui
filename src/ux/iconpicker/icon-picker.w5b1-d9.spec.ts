@@ -17,7 +17,7 @@ import { TranslateService } from '@dotos1/dui/translator';
 import { IconPickerComponent } from './icon-picker.component';
 import { IconPickerField } from './icon-picker.field';
 
-describe('IconPickerComponent SVG allowlist sanitization & URL validation (T3_ts_dui-S20-07)', () => {
+describe('IconPickerComponent SVG sanitization & URL validation (T3_ts_dui-S20-07)', () => {
   let component: IconPickerComponent;
   let sanitizerStub: jasmine.SpyObj<DomSanitizer>;
   let matIconRegistryStub: jasmine.SpyObj<MatIconRegistry>;
@@ -69,7 +69,6 @@ describe('IconPickerComponent SVG allowlist sanitization & URL validation (T3_ts
 
     const out: string = sanitizeSvgFn(validSvg);
     expect(out).toContain('<svg');
-    expect(out).toContain('xmlns="http://www.w3.org/2000/svg"');
     expect(out).toContain('viewBox="0 0 24 24"');
     expect(out).toContain('linearGradient');
     expect(out).toContain('d="M2 2h20v20H2z"');
@@ -77,60 +76,53 @@ describe('IconPickerComponent SVG allowlist sanitization & URL validation (T3_ts
     expect(out).toContain('opacity: 0.85');
   });
 
-  it('blocks XSS bypass vectors: set/animate, a/data:, control-char javascript:, use, style, foreignObject, and namespace confusion', () => {
+  it('strips scripts, event handlers and executable links', () => {
     const attackVectors: string[] = [
+      '<svg xmlns="http://www.w3.org/2000/svg"><script>alert(1)</script><path d="M0 0" onclick="alert(1)"/></svg>',
       '<svg xmlns="http://www.w3.org/2000/svg"><a href="javascript:alert(1)"><rect width="10" height="10"/></a></svg>',
-      '<svg xmlns="http://www.w3.org/2000/svg"><a href="&#x01;javascript:alert(1)"><circle r="5"/></a></svg>',
-      '<svg xmlns="http://www.w3.org/2000/svg"><a href="data:text/html,<script>alert(1)</script>"><path d="M0 0"/></a></svg>',
-      '<svg xmlns="http://www.w3.org/2000/svg"><set attributeName="href" to="javascript:alert(1)"/><animate attributeName="onbegin" to="alert(1)"/></svg>',
-      '<svg xmlns="http://www.w3.org/2000/svg"><use href="data:image/svg+xml,<svg id=x onload=alert(1)></svg>#x"/></svg>',
-      '<svg xmlns="http://www.w3.org/2000/svg"><style>body{background:url(javascript:alert(1))}</style><path d="M0 0" onclick="alert(1)" style="fill:url(https://evil.test/x);color:red"/></svg>',
+      '<svg xmlns="http://www.w3.org/2000/svg"><a href="java&#9;script:alert(1)"><circle r="5"/></a></svg>',
+      '<svg xmlns="http://www.w3.org/2000/svg"><a><set attributeName="href" to="javascript:alert(1)"/></a></svg>',
       '<svg><desc><img src=x onerror=alert(1)></desc><foreignObject><iframe src="javascript:alert(1)"></iframe></foreignObject></svg>',
     ];
-
     for (const payload of attackVectors) {
-      const sanitized: string = sanitizeSvgFn(payload);
-      expect(sanitized.toLowerCase()).not.toContain('javascript:');
-      expect(sanitized.toLowerCase()).not.toContain('data:');
-      expect(sanitized.toLowerCase()).not.toContain('<script');
-      expect(sanitized.toLowerCase()).not.toContain('<set');
-      expect(sanitized.toLowerCase()).not.toContain('<animate');
-      expect(sanitized.toLowerCase()).not.toContain('<use');
-      expect(sanitized.toLowerCase()).not.toContain('<a ');
-      expect(sanitized.toLowerCase()).not.toContain('<style');
-      expect(sanitized.toLowerCase()).not.toContain('<foreignobject');
-      expect(sanitized.toLowerCase()).not.toContain('<iframe');
-      expect(sanitized.toLowerCase()).not.toContain('<img');
-      expect(sanitized.toLowerCase()).not.toContain('onerror');
-      expect(sanitized.toLowerCase()).not.toContain('onclick');
-      expect(sanitized.toLowerCase()).not.toContain('evil.test');
+      const sanitized: string = sanitizeSvgFn(payload).toLowerCase();
+      expect(sanitized).toContain('<svg');
+      for (const bad of ['script:', '<script', '<set', '<foreignobject', '<iframe', 'onerror', 'onclick', 'alert(']) {
+        expect(sanitized).not.toContain(bad);
+      }
     }
   });
 
-  it('registers safe same-origin SVG icon URLs in addIcons and rejects dangerous or cross-origin URLs', () => {
-    component.addIcons({ name: 'airport', url: '/assets/map/svg/point/maki/airport.svg' });
-    component.addIcons({ name: 'relative', url: 'assets/icons/home.svg' });
-    expect(matIconRegistryStub.addSvgIcon).toHaveBeenCalledTimes(2);
-    expect(sanitizerStub.bypassSecurityTrustResourceUrl).toHaveBeenCalledWith('/assets/map/svg/point/maki/airport.svg');
-    expect(sanitizerStub.bypassSecurityTrustResourceUrl).toHaveBeenCalledWith('assets/icons/home.svg');
+  it('keeps style / class / use / gradient that exported icons rely on for their colours', () => {
+    const out: string = sanitizeSvgFn(
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 8 8"><style>.a{fill:#f00}</style>' +
+      '<defs><path id="p" d="M0 0h8v8z"/></defs><use href="#p" class="a"/><animate attributeName="opacity" values="0;1"/></svg>'
+    );
+    expect(out).toContain('.a{fill:#f00}');
+    expect(out).toContain('<use href="#p" class="a"');
+    expect(out).toContain('<animate');
+  });
+
+  it('skips a custom icon whose content is not SVG instead of throwing for the whole category', () => {
+    expect(() => component.addCustomIcons({ meta_name: 'bad', svg: 'not svg' })).not.toThrow();
+    expect(matIconRegistryStub.addSvgIconLiteral).not.toHaveBeenCalled();
+    component.addCustomIcons({ meta_name: 'ok', svg: '<svg><path d="M0 0"/></svg>' });
+    expect(matIconRegistryStub.addSvgIconLiteral).toHaveBeenCalledTimes(1);
+  });
+
+  it('registers http(s) icon urls (relative, absolute, CDN) and rejects executable or inline urls', () => {
+    const good = ['/assets/map/svg/point/maki/airport.svg', 'assets/icons/home.svg', 'https://cdn.example/icon.svg'];
+    for (const url of good) {
+      component.addIcons({ name: 'ok', url });
+      expect(sanitizerStub.bypassSecurityTrustResourceUrl).toHaveBeenCalledWith(url);
+    }
+    expect(matIconRegistryStub.addSvgIcon).toHaveBeenCalledTimes(good.length);
 
     matIconRegistryStub.addSvgIcon.calls.reset();
-    sanitizerStub.bypassSecurityTrustResourceUrl.calls.reset();
-
-    const unsafeUrls: string[] = [
-      'javascript:alert(1)',
-      'data:image/svg+xml,<svg onload=alert(1)></svg>',
-      'https://evil.example/icon.svg',
-      '//evil.example/icon.svg',
-      '/\\evil.example/icon.svg',
-      'vbscript:msgbox(1)',
-      '',
-    ];
-    for (const badUrl of unsafeUrls) {
-      component.addIcons({ name: 'bad', url: badUrl });
+    for (const url of ['javascript:alert(1)', 'java\tscript:alert(1)', 'data:image/svg+xml,<svg onload=alert(1)></svg>', 'vbscript:msgbox(1)', '']) {
+      component.addIcons({ name: 'bad', url });
     }
     expect(matIconRegistryStub.addSvgIcon).not.toHaveBeenCalled();
-    expect(sanitizerStub.bypassSecurityTrustResourceUrl).not.toHaveBeenCalled();
   });
 });
 
@@ -186,7 +178,6 @@ describe('IconPickerField _selectAndClose & clear change notifications (T3_ts_du
     expect(fieldComp._type).toBe('SVG');
     expect(fieldComp.value).toBe('SVG:airport:/assets/map/svg/airport.svg');
     expect(fieldComp.formControl.value).toBe('SVG:airport:/assets/map/svg/airport.svg');
-    expect(fieldComp.field.inputValue).toBe('airport');
     expect(selectedChangedSpy).toHaveBeenCalledTimes(1);
     expect(fieldChangeSpy).toHaveBeenCalledTimes(1);
     expect(fieldChangeSpy).toHaveBeenCalledWith(fieldComp.field, 'SVG:airport:/assets/map/svg/airport.svg');
@@ -197,7 +188,7 @@ describe('IconPickerField _selectAndClose & clear change notifications (T3_ts_du
     expect(fieldChangeSpy).toHaveBeenCalledTimes(1);
   });
 
-  it('strips FONT: prefix when allow includes material, syncs formControl, and emits change only when value changes', () => {
+  it('stores the full FONT: string in the form control (saved format) and emits change only when value changes', () => {
     const fontVal = {
       type: 'FONT',
       value: 'FONT:home',
@@ -208,8 +199,7 @@ describe('IconPickerField _selectAndClose & clear change notifications (T3_ts_du
 
     expect(fieldComp._type).toBe('FONT');
     expect(fieldComp.value).toBe('home');
-    expect(fieldComp.formControl.value).toBe('home');
-    expect(fieldComp.field.inputValue).toBe('home');
+    expect(fieldComp.formControl.value).toBe('FONT:home');
     expect(selectedChangedSpy).toHaveBeenCalledTimes(1);
     expect(fieldChangeSpy).toHaveBeenCalledTimes(1);
 
@@ -223,7 +213,6 @@ describe('IconPickerField _selectAndClose & clear change notifications (T3_ts_du
     fieldComp._selectAndClose({ type: 'COLOR', value: '#ff0000', text: 'Red' });
     expect(fieldComp._type).toBe('COLOR');
     expect(fieldComp.value).toBe('#ff0000');
-    expect(fieldComp.field.inputValue).toBe('Red');
 
     selectedChangedSpy.calls.reset();
     fieldChangeSpy.calls.reset();

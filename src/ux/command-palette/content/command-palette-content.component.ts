@@ -134,6 +134,20 @@ export class CommandPaletteContentComponent implements OnChanges, OnInit, AfterV
   }
 
   /**
+   * Returns the flattened index of the first item of a group.
+   * @zh 该分组第一个条目在全部条目中的序号（前面各组条目数之和）。
+   * @param groupIndex - group index parameter (`number`) / 分组序号参数（`number`）
+   * @returns Result of type `number` / 类型为 `number` 的返回值
+   */
+  groupStartIndex(groupIndex: number): number {
+    let start = 0;
+    for (let i = 0; i < groupIndex; i++) {
+      start += this.groups[i]?.items?.length ?? 0;
+    }
+    return start;
+  }
+
+  /**
    * Executes `onMouseenter` to handle on mouseenter.
    * @zh 执行 `onMouseenter`，用于当鼠标进入。
    * @param index - index parameter (`number`) / 索引参数（`number`）

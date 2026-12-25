@@ -6,7 +6,7 @@
 import { Component, Input, Output, EventEmitter, OnInit, AfterViewInit, OnDestroy, ViewChild, ElementRef, forwardRef, NgZone, ChangeDetectionStrategy } from '@angular/core';
 import { NG_VALUE_ACCESSOR, ControlValueAccessor } from '@angular/forms';
 import { Observable, Subject } from 'rxjs';
-import { DEFAULT_MONACO_VS_PATH, MONACO_AMD_LOADER_KEY, ensureMonacoAmdLoader } from './monaco-amd-loader';
+import { DEFAULT_MONACO_VS_PATH, ensureMonacoAmdLoader, resetFailedMonacoModules } from './monaco-amd-loader';
 
 /**
  * Constant/variable `noop` defining noop in `src/ux/code-editor`.
@@ -525,34 +525,31 @@ export class ExtCodeEditorComponent implements OnInit, AfterViewInit, OnDestroy,
     } else {
         loadedMonaco = true;
         loadPromise = new Promise<void>((resolve, reject) => {
+            // 失败要复位，否则后来的编辑器永远等在一个不会完成的任务上
             const failLoad = (err: unknown): void => {
                 loadedMonaco = false;
-                loadPromise = undefined;
-                Reflect.deleteProperty(globalThis, MONACO_AMD_LOADER_KEY);
                 console.error(err);
                 reject(err);
             };
+            const finishLoad = (): void => {
+                try {
+                    this.initMonaco();
+                    resolve();
+                } catch (err: unknown) {
+                    failLoad(err);
+                }
+            };
             if (typeof((<{ monaco? }><unknown>window).monaco) === 'object') {
-                this.initMonaco();
-                resolve();
+                finishLoad();
                 return;
             }
             // 与 duix 的 Monaco 组件共用一个加载器（见 monaco-amd-loader.ts）：不重复注入 loader.js，也不改别人已配好的路径
             ensureMonacoAmdLoader(this.vsPath).then((req) => {
-                try {
-                    const amdReq: (deps: string[], cb: () => void, errback?: (err: unknown) => void) => void = req;
-                    amdReq(['vs/editor/editor.main'], () => {
-                        this.initMonaco();
-                        resolve();
-                    }, (err: unknown) => {
-                        failLoad(err);
-                    });
-                } catch (err: unknown) {
+                req(['vs/editor/editor.main'], finishLoad, (err: unknown) => {
+                    resetFailedMonacoModules(req);
                     failLoad(err);
-                }
-            }, (e: unknown) => {
-                failLoad(e);
-            });
+                });
+            }).catch(failLoad);
         });
         // Prevent unhandled rejection noise when no external caller awaits waitForMonaco()
         loadPromise.catch(() => undefined);

@@ -310,9 +310,14 @@ export class IconPickerField extends AbstractTrigger implements OnInit {
    * @param val - val parameter (`any`) / 值参数（`any`）
    */
   override _selectAndClose(val): void {
-    const prev: string | null = this._selected ?? (this._icon || null);
-    this.value = val;
-    if (this.value !== prev) {
+    const prev: string | null = this.formControl.value ?? null;
+    // 存库格式必须保持带前缀的完整串（FONT:home / SVG:name:url），所以按字符串赋值，不走对象分支（那里会去掉 FONT:）
+    const picked: { value?: string; type?: string } = isObject(val) ? val : { value: val };
+    this.value = picked.value;
+    if (picked.type) {
+      this._type = picked.type;
+    }
+    if ((this.formControl.value ?? null) !== prev) {
       this._emitChangeEvent();
     }
     this._mapInput?.focus();
@@ -325,17 +330,14 @@ export class IconPickerField extends AbstractTrigger implements OnInit {
    * @zh 执行 `clear`，用于清空。
    */
   clear(): void {
-    const prev: string | null = this._selected ?? (this._icon || null);
-    if (prev == null && !this._icon) {
+    if (!this.formControl.value && !this._icon) {
       return;
     }
     this.value = undefined;
     if (this.field) {
       this.field.inputValue = undefined;
     }
-    if (this.value !== prev) {
-      this._emitChangeEvent();
-    }
+    this._emitChangeEvent();
   }
 
   /**

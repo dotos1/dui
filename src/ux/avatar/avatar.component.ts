@@ -320,7 +320,8 @@ export class AvatarComponent implements OnChanges, OnDestroy {
       return false;
     }
     const header: string = rawUrl.slice(0, commaIdx).trim();
-    if (!/^data:image\/[a-z0-9.+-]+;base64$/i.test(header)) {
+    // 不限定 MIME：IM vCard 常见类型缺失或写错，浏览器在 <img> 里按内容识别，照样能显示
+    if (!/^data:[^,]*;base64$/i.test(header)) {
       return false;
     }
     const base64: string = rawUrl.slice(commaIdx + 1).replace(/\s+/g, '');

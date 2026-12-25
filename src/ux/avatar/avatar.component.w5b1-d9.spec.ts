@@ -88,6 +88,15 @@ describe('AvatarComponent image fallback & data URL handling (T3_ts_dui-S19-02)'
     expect(img?.getAttribute('src')).toBe(VALID_PNG_DATA_URL);
   });
 
+  it('still shows a base64 image whose MIME type is missing or generic (IM vCard photos)', () => {
+    for (const header of ['data:;base64', 'data:undefined;base64', 'data:application/octet-stream;base64']) {
+      const src = header + VALID_PNG_DATA_URL.slice(VALID_PNG_DATA_URL.indexOf(','));
+      setValueInput({ id: 'u2', name: 'Bob Jones', src, getAvatar: () => 'BJ' });
+      expect(component.isImageAvatar).toBe(true);
+      expect(fixture.nativeElement.querySelector('img')?.getAttribute('src')).toBe(src);
+    }
+  });
+
   it('falls back to initials text avatar once on HTTP image error without looping', () => {
     setValueInput({
       id: 'u3',
