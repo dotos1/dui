@@ -39,10 +39,11 @@ import { AbstractTrigger } from './abstract.trigger';
 import { DragRef } from '@angular/cdk/drag-drop';
 
 /**
- * Matches allowlisted local static SVG asset paths under `assets/`.
- * @zh 匹配允许的站内 `assets/` 静态 SVG 资源路径。
+ * Matches allowlisted local static SVG asset paths under `assets/` (allowing spaces and localized names
+ * such as well symbols while forbidding query/hash/backslash/scheme separators).
+ * @zh 匹配允许的站内 `assets/` 静态 SVG 资源路径（兼容带空格或中文的静态图标名，禁止协议、查询串、锚点与反斜杠）。
  */
-const SAFE_STATIC_SVG_PATH_RE = /^\/?assets\/[\w\-./]+\.svg$/i;
+const SAFE_STATIC_SVG_PATH_RE = /^\/?assets\/(?:[^/?#\\:]+\/)*[^/?#\\:]+\.svg$/i;
 
 /**
  * Validates that a trigger SVG icon path points strictly to a local static asset under `assets/`

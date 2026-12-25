@@ -142,6 +142,55 @@ function readStorageSafely(key: string): string {
 }
 
 /**
+ * Clones an `ArrayBufferView` (`DataView` or any `TypedArray`) into an independent backing buffer
+ * while preserving the original view constructor type.
+ * @zh 克隆 `ArrayBufferView`（`DataView` 或各类 `TypedArray`）至独立缓冲区并保留原始视图类型。
+ */
+function cloneArrayBufferView(view: ArrayBufferView): ArrayBufferView {
+  const srcBytes = new Uint8Array(view.buffer, view.byteOffset, view.byteLength);
+  const copiedBuf = new ArrayBuffer(view.byteLength);
+  new Uint8Array(copiedBuf).set(srcBytes);
+
+  if (view instanceof DataView) {
+    return new DataView(copiedBuf);
+  }
+  if (view instanceof Int8Array) {
+    return new Int8Array(copiedBuf);
+  }
+  if (view instanceof Uint8Array) {
+    return new Uint8Array(copiedBuf);
+  }
+  if (view instanceof Uint8ClampedArray) {
+    return new Uint8ClampedArray(copiedBuf);
+  }
+  if (view instanceof Int16Array) {
+    return new Int16Array(copiedBuf);
+  }
+  if (view instanceof Uint16Array) {
+    return new Uint16Array(copiedBuf);
+  }
+  if (view instanceof Int32Array) {
+    return new Int32Array(copiedBuf);
+  }
+  if (view instanceof Uint32Array) {
+    return new Uint32Array(copiedBuf);
+  }
+  if (view instanceof Float32Array) {
+    return new Float32Array(copiedBuf);
+  }
+  if (view instanceof Float64Array) {
+    return new Float64Array(copiedBuf);
+  }
+  if (typeof BigInt64Array !== 'undefined' && view instanceof BigInt64Array) {
+    return new BigInt64Array(copiedBuf);
+  }
+  if (typeof BigUint64Array !== 'undefined' && view instanceof BigUint64Array) {
+    return new BigUint64Array(copiedBuf);
+  }
+  return new Uint8Array(copiedBuf);
+}
+
+/**
  * Deep-clones response bodies so callers mutating `res.body` cannot corrupt cached entries.
  * @zh 深拷贝响应体，防止调用方修改 `res.body` 污染共享缓存条目。
  */
@@ -162,10 +211,7 @@ function cloneBody(value: unknown, seen = new WeakMap<object, unknown>()): unkno
     return value.slice(0);
   }
   if (ArrayBuffer.isView(value)) {
-    const view = new Uint8Array(value.buffer, value.byteOffset, value.byteLength);
-    const copy = new Uint8Array(view.byteLength);
-    copy.set(view);
-    return copy.buffer;
+    return cloneArrayBufferView(value);
   }
   if (typeof Blob !== 'undefined' && value instanceof Blob) {
     return value.slice(0, value.size, value.type);
@@ -303,7 +349,7 @@ export class CacheInterceptor implements HttpInterceptor {
       || reqMaxAge === 0
       || hasPragmaNoCache(req.headers);
 
-    const cacheKey = `${scopeKey}|${req.urlWithParams}`;
+    const cacheKey = `${scopeKey}|${req.responseType}|${req.urlWithParams}`;
     if (!skipLookup) {
       const cachedResponse = this.getFromCache(cacheKey);
       if (cachedResponse) {
@@ -313,10 +359,16 @@ export class CacheInterceptor implements HttpInterceptor {
 
     return next.handle(req).pipe(
       tap((event) => {
-        if (event instanceof HttpResponse && !reqNoStore) {
+        if (event instanceof HttpResponse) {
+          if (reqNoStore) {
+            this.cache.delete(cacheKey);
+            return;
+          }
           const ttl = this.resolveCacheTtl(req, event, reqMaxAge);
           if (ttl !== null && ttl > 0) {
             this.setInCache(cacheKey, event, scopeKey, req.urlWithParams, ttl);
+          } else {
+            this.cache.delete(cacheKey);
           }
         }
       })
@@ -359,7 +411,6 @@ export class CacheInterceptor implements HttpInterceptor {
     const scopeRaw = [
       `auth=${authFp}`,
       `cred=${req.withCredentials ? '1' : '0'}`,
-      `rt=${req.responseType}`,
       ...headerParts,
     ].join('\n');
     return fingerprint(scopeRaw);

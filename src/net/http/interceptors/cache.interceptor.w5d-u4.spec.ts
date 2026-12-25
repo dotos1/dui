@@ -251,4 +251,183 @@ describe('CacheInterceptor (Wave 5D dui-u4 / T3_ts_dui-S15-01)', () => {
     execSync(interceptor, otherReq, handler);
     expect(handler.calls).toBe(callsAfterDict + 2);
   });
+
+  it('invalidates cached GET entries across different responseTypes when write requests use text/json', () => {
+    const interceptor = new CacheInterceptor();
+    const headers = new HttpHeaders({ Authorization: 'Bearer token-cross-rt', 'X-Tenant-Id': 't9' });
+
+    // 场景 1：GET(json) 缓存后，DELETE(responseType: 'text') 必须失效该 GET(json) 缓存
+    const jsonHandler = new CountingHttpHandler((_req, call) =>
+      new HttpResponse({ status: 200, body: { version: call } })
+    );
+    const getJsonReq = new HttpRequest('GET', '/api/records', { headers, responseType: 'json' });
+    expect((execSync(interceptor, getJsonReq, jsonHandler).body as { version: number }).version).toBe(1);
+    expect((execSync(interceptor, getJsonReq, jsonHandler).body as { version: number }).version).toBe(1);
+    expect(jsonHandler.calls).toBe(1);
+
+    const deleteTextReq = new HttpRequest('DELETE', '/api/records/1', { headers, responseType: 'text' });
+    execSync(interceptor, deleteTextReq, jsonHandler);
+    expect((execSync(interceptor, getJsonReq, jsonHandler).body as { version: number }).version).toBe(3);
+
+    // 场景 2：GET(blob) 缓存后，POST(responseType: 'json') 必须失效该 GET(blob) 缓存，且 GET(json) 与 GET(blob) 互不串用
+    const blobHandler = new CountingHttpHandler((req, call) =>
+      req.responseType === 'blob'
+        ? new HttpResponse<Blob>({ status: 200, body: new Blob([`blob-${call}`], { type: 'text/plain' }) })
+        : new HttpResponse({ status: 200, body: { call } })
+    );
+    const getBlobReq = new HttpRequest('GET', '/api/files/1', { headers, responseType: 'blob' });
+    const getSameUrlJsonReq = new HttpRequest('GET', '/api/files/1', { headers, responseType: 'json' });
+
+    const blob1 = execSync(interceptor, getBlobReq, blobHandler);
+    expect(blob1.body instanceof Blob).toBe(true);
+    const jsonSameUrl = execSync(interceptor, getSameUrlJsonReq, blobHandler);
+    expect(jsonSameUrl.body).toEqual({ call: 2 });
+    expect(blobHandler.calls).toBe(2);
+
+    // POST(json) 应同时失效 GET(blob) 与 GET(json) 缓存
+    const postJsonReq = new HttpRequest('POST', '/api/files/1', { name: 'updated' }, { headers, responseType: 'json' });
+    execSync(interceptor, postJsonReq, blobHandler);
+
+    const callsBeforeReload = blobHandler.calls;
+    execSync(interceptor, getBlobReq, blobHandler);
+    expect(blobHandler.calls).toBe(callsBeforeReload + 1);
+    execSync(interceptor, getSameUrlJsonReq, blobHandler);
+    expect(blobHandler.calls).toBe(callsBeforeReload + 2);
+  });
+
+  it('deep-clones Blob, ArrayBuffer, Uint8Array, DataView, and circular objects preserving exact view types', () => {
+    const interceptor = new CacheInterceptor();
+
+    // Uint8Array 保留 Uint8Array 实例类型且相互独立
+    const u8Handler = new CountingHttpHandler(() =>
+      new HttpResponse<Uint8Array>({ status: 200, body: new Uint8Array([10, 20, 30, 40]) })
+    );
+    const u8Req = new HttpRequest('GET', '/api/bin/u8');
+    const u8First = execSync(interceptor, u8Req, u8Handler);
+    expect(u8First.body instanceof Uint8Array).toBe(true);
+    const u8FirstBody = u8First.body as Uint8Array;
+    u8FirstBody[0] = 255;
+
+    const u8Second = execSync(interceptor, u8Req, u8Handler);
+    expect(u8Handler.calls).toBe(1);
+    expect(u8Second.body instanceof Uint8Array).toBe(true);
+    expect(Array.from(u8Second.body as Uint8Array)).toEqual([10, 20, 30, 40]);
+
+    // DataView 保留 DataView 实例类型且底层 buffer 独立
+    const dvBuf = new ArrayBuffer(8);
+    const dvSrc = new DataView(dvBuf, 2, 4);
+    dvSrc.setUint32(0, 0x12345678);
+    const dvHandler = new CountingHttpHandler(() =>
+      new HttpResponse<DataView>({ status: 200, body: dvSrc })
+    );
+    const dvReq = new HttpRequest('GET', '/api/bin/dv');
+    const dvFirst = execSync(interceptor, dvReq, dvHandler);
+    expect(dvFirst.body instanceof DataView).toBe(true);
+    const dvFirstBody = dvFirst.body as DataView;
+    expect(dvFirstBody.byteLength).toBe(4);
+    expect(dvFirstBody.getUint32(0)).toBe(0x12345678);
+    dvFirstBody.setUint32(0, 0xdeadbeef);
+
+    const dvSecond = execSync(interceptor, dvReq, dvHandler);
+    expect(dvHandler.calls).toBe(1);
+    expect(dvSecond.body instanceof DataView).toBe(true);
+    expect((dvSecond.body as DataView).getUint32(0)).toBe(0x12345678);
+
+    // ArrayBuffer 独立副本
+    const abSrc = new Uint8Array([1, 2, 3]).buffer;
+    const abHandler = new CountingHttpHandler(() =>
+      new HttpResponse<ArrayBuffer>({ status: 200, body: abSrc })
+    );
+    const abReq = new HttpRequest('GET', '/api/bin/ab');
+    const abFirst = execSync(interceptor, abReq, abHandler);
+    expect(abFirst.body instanceof ArrayBuffer).toBe(true);
+    new Uint8Array(abFirst.body as ArrayBuffer)[0] = 99;
+
+    const abSecond = execSync(interceptor, abReq, abHandler);
+    expect(abHandler.calls).toBe(1);
+    expect(abSecond.body instanceof ArrayBuffer).toBe(true);
+    expect(Array.from(new Uint8Array(abSecond.body as ArrayBuffer))).toEqual([1, 2, 3]);
+
+    // Blob 独立副本
+    const blobHandler = new CountingHttpHandler(() =>
+      new HttpResponse<Blob>({ status: 200, body: new Blob(['hello-blob'], { type: 'text/plain' }) })
+    );
+    const blobReq = new HttpRequest('GET', '/api/bin/blob');
+    const blobFirst = execSync(interceptor, blobReq, blobHandler);
+    const blobSecond = execSync(interceptor, blobReq, blobHandler);
+    expect(blobHandler.calls).toBe(1);
+    expect(blobFirst.body instanceof Blob).toBe(true);
+    expect(blobSecond.body instanceof Blob).toBe(true);
+    expect(blobSecond.body).not.toBe(blobFirst.body);
+    expect((blobSecond.body as Blob).size).toBe(10);
+    expect((blobSecond.body as Blob).type).toBe('text/plain');
+
+    // 循环引用对象深拷贝不栈溢出且引用隔离
+    interface CircularNode {
+      name: string;
+      self?: CircularNode;
+    }
+    const circHandler = new CountingHttpHandler(() => {
+      const node: CircularNode = { name: 'root' };
+      node.self = node;
+      return new HttpResponse<CircularNode>({ status: 200, body: node });
+    });
+    const circReq = new HttpRequest('GET', '/api/circular');
+    const circFirst = execSync(interceptor, circReq, circHandler).body as CircularNode;
+    expect(circFirst.self).toBe(circFirst);
+    circFirst.name = 'tampered';
+
+    const circSecond = execSync(interceptor, circReq, circHandler).body as CircularNode;
+    expect(circHandler.calls).toBe(1);
+    expect(circSecond.self).toBe(circSecond);
+    expect(circSecond.name).toBe('root');
+  });
+
+  it('evicts stale cached entry when a revalidation GET carries no-store or receives a non-cacheable response', () => {
+    const interceptor = new CacheInterceptor();
+    let mode: 'cacheable' | 'no-store' | 'private' = 'cacheable';
+    const handler = new CountingHttpHandler((_req, call) => {
+      if (mode === 'no-store') {
+        return new HttpResponse({
+          status: 200,
+          headers: new HttpHeaders({ 'Cache-Control': 'no-store' }),
+          body: { call },
+        });
+      }
+      if (mode === 'private') {
+        return new HttpResponse({
+          status: 200,
+          headers: new HttpHeaders({ 'Cache-Control': 'private' }),
+          body: { call },
+        });
+      }
+      return new HttpResponse({ status: 200, body: { call } });
+    });
+
+    const plainReq = new HttpRequest('GET', '/api/dynamic-policy');
+    // 1. 先缓存一条响应（call=1）
+    expect((execSync(interceptor, plainReq, handler).body as { call: number }).call).toBe(1);
+    expect((execSync(interceptor, plainReq, handler).body as { call: number }).call).toBe(1);
+    expect(handler.calls).toBe(1);
+
+    // 2. 携带 Cache-Control: no-store 发起请求，即使响应未带禁止头也应清除旧缓存
+    const reqNoStore = new HttpRequest('GET', '/api/dynamic-policy', {
+      headers: new HttpHeaders({ 'Cache-Control': 'no-store' }),
+    });
+    expect((execSync(interceptor, reqNoStore, handler).body as { call: number }).call).toBe(2);
+    // 后续普通 GET 必须重新请求而非命中旧的 call=1
+    expect((execSync(interceptor, plainReq, handler).body as { call: number }).call).toBe(3);
+    expect(handler.calls).toBe(3);
+
+    // 3. 携带 Cache-Control: no-cache 刷新，服务端返回 Cache-Control: private（不可缓存），应清除旧缓存 call=3
+    mode = 'private';
+    const reqNoCache = new HttpRequest('GET', '/api/dynamic-policy', {
+      headers: new HttpHeaders({ 'Cache-Control': 'no-cache' }),
+    });
+    expect((execSync(interceptor, reqNoCache, handler).body as { call: number }).call).toBe(4);
+    mode = 'cacheable';
+    // 旧缓存 call=3 已被删除，后续普通 GET 必须重新请求拿到 call=5
+    expect((execSync(interceptor, plainReq, handler).body as { call: number }).call).toBe(5);
+    expect(handler.calls).toBe(5);
+  });
 });

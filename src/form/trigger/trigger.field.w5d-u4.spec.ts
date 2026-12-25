@@ -79,6 +79,10 @@ describe('TriggerField.init SVG URL allowlist (Wave 5D dui-u4 / T3_ts_dui-S15-09
       { input: 'assets/svg/calendar.svg', expectedName: 'assets/svg/calendar' },
       { input: '/assets/svgicon/account/user-profile.svg', expectedName: '/assets/svgicon/account/user-profile' },
       { input: '  assets/icons/my_icon.v2.svg  ', expectedName: 'assets/icons/my_icon.v2' },
+      {
+        input: 'assets/map/svg/point/well/34 OIL-COMPLETED.svg',
+        expectedName: 'assets/map/svg/point/well/34 OIL-COMPLETED',
+      },
     ];
 
     for (const item of allowedPaths) {
