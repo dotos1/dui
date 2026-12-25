@@ -961,7 +961,10 @@ export class TreeModel implements ITreeModel, OnDestroy {
    if (nodesToLoad.length > 0) {
       setTimeout(() => {
         nodesToLoad.forEach(node => {
-          node.loadNodeChildren();
+          // 展开状态变化时节点已自动加载过；这里只补没加载到的
+          if (!node.children) {
+            node.loadNodeChildren();
+          }
         });
       }, 10);
     }

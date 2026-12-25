@@ -271,7 +271,12 @@ export class TreeComponent implements OnChanges {
     * Property `globalListeners` (`(() => void)[]`) storing global listeners (default: `[]`).
     * @zh 属性 `globalListeners`（类型：`(() => void)[]`），用于存储或配置全局监听器列表（默认值：`[]`）。
     */
-   private globalListeners: (() => void)[] =[];
+   private globalListeners: (() => void)[] = [];
+   /**
+    * Whether this component has been destroyed.
+    * @zh 标识当前组件是否已销毁。
+    */
+   private _destroyed = false;
 
   /**
    * Creates an instance of `TreeComponent` and initializes its dependencies and internal state.
@@ -322,7 +327,9 @@ export class TreeComponent implements OnChanges {
    * @zh Angular 生命周期钩子：在组件、指令或服务销毁前调用，用于释放订阅与清理资源。
    */
   ngOnDestroy() {
+    this._destroyed = true;
     this.globalListeners.forEach(cleanup => cleanup());
+    this.globalListeners = [];
   }
 
   /**
@@ -582,21 +589,40 @@ setActiveNodeLabel(label: string) {
    * Executes `loadPath` to handle load path.
    * @zh 执行 `loadPath`，用于加载路径。
    * @param paths - paths parameter (`any`) / 路径参数（`any`）
+   * @param visited - visited parameter (`Set<string>`) / 已尝试加载过的节点ID集合（`Set<string>`）
    */
-  public loadPath(paths) {
+  public loadPath(paths, visited: Set<string> = new Set<string>()) {
+    if (this._destroyed || !Array.isArray(paths) || paths.length === 0) {
+      return;
+    }
     let treeModel = this.treeModel;
-    let startNode = null;
+    let startNode: TreeNode | null = null;
     for (let i = 0; i < paths.length; i++) {
-      let lastnode = treeModel.getNodeByPath([paths[i]], startNode)
+      let lastnode = treeModel.getNodeByPath([paths[i]], startNode);
       if (lastnode) {
         lastnode.expand();
-        if (i == paths.length - 1){
+        if (i == paths.length - 1) {
           lastnode.setIsActive(true);
         }
         startNode = lastnode;
       } else {
-        if (startNode)
-          startNode.loadNodeChildren().then(() => this.loadPath(paths));
+        if (startNode) {
+          const nodeKey = String(startNode.id);
+          if (visited.has(nodeKey)) {
+            break;
+          }
+          visited.add(nodeKey);
+          startNode.loadNodeChildren().then(
+            () => {
+              if (!this._destroyed) {
+                this.loadPath(paths, visited);
+              }
+            },
+            () => {
+              // stop path loading when child fetch fails
+            }
+          );
+        }
         break;
       }
     }

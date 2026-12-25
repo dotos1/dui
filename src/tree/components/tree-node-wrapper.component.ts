@@ -79,7 +79,12 @@ export class TreeNodeWrapperComponent implements OnInit, OnDestroy {
    * Property `cleanupListeners` (`(() => void)[]`) storing cleanup listeners (default: `[]`).
    * @zh 属性 `cleanupListeners`（类型：`(() => void)[]`），用于存储或配置cleanup监听器列表（默认值：`[]`）。
    */
-  private cleanupListeners: (() => void)[] =[];
+  private cleanupListeners: (() => void)[] = [];
+  /**
+   * Whether this component has been destroyed.
+   * @zh 标识当前组件是否已销毁。
+   */
+  private destroyed = false;
 
   /**
    * Creates an instance of `TreeNodeWrapperComponent` and initializes its dependencies and internal state.
@@ -101,17 +106,20 @@ export class TreeNodeWrapperComponent implements OnInit, OnDestroy {
     this.ngZone.runOutsideAngular(() => {
       const nativeEl = this.el.nativeElement;
       const createHandler = (actionName: string, runInZone: boolean) => (event: MouseEvent) => {
+        if (this.destroyed) {
+          return;
+        }
         const wrapper = nativeEl.querySelector('.node-content-wrapper');
         if (wrapper && wrapper.contains(event.target as Node)) {
           if (this.node && this.node.mouseAction) {
             if (runInZone) {
-                setTimeout(() => {
-                  this.ngZone.run(() => {
-                    this.node.mouseAction(actionName, event);
-                  });
-                }, 0);
+              this.ngZone.run(() => {
+                if (!this.destroyed && this.node && this.node.mouseAction) {
+                  this.node.mouseAction(actionName, event);
+                }
+              });
             } else {
-               this.node.mouseAction(actionName, event);
+              this.node.mouseAction(actionName, event);
             }
           }
         }
@@ -145,6 +153,7 @@ export class TreeNodeWrapperComponent implements OnInit, OnDestroy {
    * @zh Angular 生命周期钩子：在组件、指令或服务销毁前调用，用于释放订阅与清理资源。
    */
   ngOnDestroy() {
+    this.destroyed = true;
     this.cleanupListeners.forEach(cleanup => cleanup());
     this.cleanupListeners = [];
   }
