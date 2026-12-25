@@ -10,7 +10,6 @@ import {
   isFunction,
   defineHiddenProp,
   observe,
-  reduceFormUpdateValidityCalls,
   getFieldValue,
   assignFieldValue,
 } from '../../utils';
@@ -99,24 +98,58 @@ export class FieldExpressionExtension implements FormExtension {
           return;
         }
         checkLocked = true;
-        let form;
-        if(f.form){
-          form=f.form;
-        }else{
-          form=f.formControl;
-        }
-        reduceFormUpdateValidityCalls(form, () => this.checkExpressions(f, ignoreCache));
+        const form: { _updateTreeValidity?: (opts?: { emitEvent?: boolean }) => void } | undefined =
+          (f.form ? f.form : f.formControl) as { _updateTreeValidity?: (opts?: { emitEvent?: boolean }) => void } | undefined;
         const option = field.option;
-        option._hiddenFieldsForCheck
-          .sort((f) => (f.hide ? -1 : 1))
-          .forEach((f) => this.changeHideState(f, f.hide, !ignoreCache));
-        option._hiddenFieldsForCheck = [];
-        checkLocked = false;
+        try {
+          if (form && typeof form._updateTreeValidity === 'function') {
+            this.reduceUpdateValiditySafely(form, () => this.checkExpressions(f, ignoreCache));
+          } else {
+            this.checkExpressions(f, ignoreCache);
+          }
+          option._hiddenFieldsForCheck
+            .sort((item) => (item.hide ? -1 : 1))
+            .forEach((item) => this.changeHideState(item, item.hide, !ignoreCache));
+        } finally {
+          option._hiddenFieldsForCheck = [];
+          checkLocked = false;
+        }
       };
       field.option._checkField = (f, ignoreCache) => {
         // console.warn(`Form: 'option._checkField' is deprecated since v6.0, use 'option.checkExpressions' instead.`);
         field.option.checkExpressions(f, ignoreCache);
       };
+    }
+  }
+
+  /**
+   * Executes `reduceUpdateValiditySafely` to batch `_updateTreeValidity` calls with guaranteed restoration on error.
+   * @zh 执行 `reduceUpdateValiditySafely`，在 `try/finally` 保护下归约 `_updateTreeValidity` 调用并保证异常后恢复原方法。
+   * @param form - form parameter (`{ _updateTreeValidity?: (opts?: { emitEvent?: boolean; }) => void; }`) / 表单参数（`{ _updateTreeValidity?: (opts?: { emitEvent?: boolean; }) => void; }`）
+   * @param action - action parameter (`() => void`) / 动作参数（`() => void`）
+   */
+  private reduceUpdateValiditySafely(
+    form: { _updateTreeValidity?: (opts?: { emitEvent?: boolean }) => void },
+    action: () => void,
+  ): void {
+    const hadOwn: boolean = Object.prototype.hasOwnProperty.call(form, '_updateTreeValidity');
+    const origUpdateValidity = form._updateTreeValidity;
+    const boundUpdateValidity: (opts?: { emitEvent?: boolean }) => void = origUpdateValidity.bind(form);
+    let updateValidityArgs: { called: boolean; emitEvent: boolean } = { called: false, emitEvent: false };
+    form._updateTreeValidity = ({ emitEvent } = { emitEvent: true }) => {
+      updateValidityArgs = { called: true, emitEvent: emitEvent || updateValidityArgs.emitEvent };
+    };
+    try {
+      action();
+    } finally {
+      if (hadOwn) {
+        form._updateTreeValidity = origUpdateValidity;
+      } else {
+        delete form._updateTreeValidity;
+      }
+      if (updateValidityArgs.called) {
+        boundUpdateValidity({ emitEvent: updateValidityArgs.emitEvent });
+      }
     }
   }
 
@@ -145,7 +178,7 @@ export class FieldExpressionExtension implements FormExtension {
 
     expr = expr || (() => false);
     if (typeof expr === 'string') {
-      expr = evalStringExpression(expr, ['model', 'formState', 'field']);
+      expr = evalStringExpression(expr, ['model', 'formState', 'field']) || (() => false);
     }
 
     let currentValue;

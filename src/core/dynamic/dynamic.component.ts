@@ -40,7 +40,6 @@ import {
   ViewEncapsulation,
   ɵcompileComponent,
 } from '@angular/core';
-import { SafeurlPipe } from './safeurl.pipe';
 
 /**
  * Constant `DYNAMIC_COMMON_IMPORTS` (`readonly Type<unknown>[]`) listing standalone Angular common directives and pipes preserved under `ngJitMode=false` production builds.
@@ -81,8 +80,8 @@ const DYNAMIC_COMMON_IMPORTS: ReadonlyArray<Type<unknown>> = [
 })
 export class DynamicComponent implements OnInit, OnChanges, OnDestroy {
   /**
-   * Input property `tmpl` (`string`) configuring tmpl.
-   * @zh 输入属性 `tmpl`（类型：`string`），用于配置模板字符串。
+   * Input property `tmpl` (`string`) configuring the Angular template; it is trusted developer code and must never contain user-entered values (pass those through `data`).
+   * @zh 输入属性 `tmpl`（类型：`string`），用于配置 Angular 模板字符串；模板是开发人员编写的可信代码，用户填写的内容一律经 `data` 传入，不得拼进模板。
    */
   @Input()
   tmpl: string = '';
@@ -102,8 +101,8 @@ export class DynamicComponent implements OnInit, OnChanges, OnDestroy {
   extraImports: ReadonlyArray<Type<unknown>> = [];
 
   /**
-   * Property `template` (`string`) storing template.
-   * @zh 属性 `template`（类型：`string`），用于存储或配置已清洗的模板字符串。
+   * Property `template` (`string`) storing the template currently compiled.
+   * @zh 属性 `template`（类型：`string`），用于存储当前编译的模板字符串。
    */
   template: string = '';
 
@@ -128,13 +127,9 @@ export class DynamicComponent implements OnInit, OnChanges, OnDestroy {
   /**
    * Creates an instance of `DynamicComponent` and initializes its dependencies and internal state.
    * @zh 创建 `DynamicComponent` 实例，并初始化其依赖项与内部状态。
-   * @param safeUrl - Injected or initial safe url (`SafeurlPipe`) / 注入或传入的安全链接地址（`SafeurlPipe`）
    * @param detectChange - Injected or initial detect change (`ChangeDetectorRef`) / 注入或传入的检测变更（`ChangeDetectorRef`）
    */
-  constructor(
-    private safeUrl: SafeurlPipe,
-    public detectChange: ChangeDetectorRef
-  ) {}
+  constructor(public detectChange: ChangeDetectorRef) {}
 
   /**
    * Angular lifecycle hook invoked once after component or directive inputs are initialized.
@@ -180,10 +175,9 @@ export class DynamicComponent implements OnInit, OnChanges, OnDestroy {
    * @zh 使用当前的 `tmpl`、`extraImports` 与 `data` 编译并将动态组件挂载至 `viewRef`。
    */
   private mountDynamicComponent(): void {
-    const safe = this.safeUrl.transform(this.tmpl ?? '', 'html') as {
-      changingThisBreaksApplicationSecurity?: string;
-    };
-    this.template = safe.changingThisBreaksApplicationSecurity ?? '';
+    // 模板是开发人员在元数据里写的代码（看板、主页、自定义面板），事件绑定、管道、指令、样式、svg 都在用，这里原样编译，不做剥离。
+    // 业务数据只经 data 输入传入，由 Angular 插值转义；调用方不得把用户填写的内容拼进 tmpl。
+    this.template = this.tmpl ?? '';
     if (this.componentRef) {
       this.componentRef.destroy();
       this.componentRef = undefined;
