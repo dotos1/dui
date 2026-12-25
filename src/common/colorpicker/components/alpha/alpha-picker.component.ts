@@ -17,8 +17,8 @@ import { ColorWrap, toState } from '@dotos1/dui/common/colorpicker/common';
     <div class="alpha-picker {{ className }}"
       [style.width.px]="width" [style.height.px]="height">
       <color-alpha
-        [hsl]="hsl"
-        [rgb]="rgb"
+        [hsl]="shown.hsl"
+        [rgb]="shown.rgb"
         [pointer]="pointer"
         [direction]="direction"
         (onChange)="handlePickerChange($event)"

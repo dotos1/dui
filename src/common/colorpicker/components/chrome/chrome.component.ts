@@ -20,8 +20,8 @@ import { TriggerPopup } from '@dotos1/dui/common/trigger';
   <div class="chrome-picker {{ className }}">
     <div class="saturation">
       <color-saturation
-        [hsl]="hsl"
-        [hsv]="hsv"
+        [hsl]="shown.hsl"
+        [hsv]="shown.hsv"
         [circle]="circle"
         (onChange)="handleValueChange($event)"
       ></color-saturation>
@@ -31,7 +31,7 @@ import { TriggerPopup } from '@dotos1/dui/common/trigger';
         <div class="chrome-color">
           <div class="chrome-swatch">
             <div class="chrome-active"
-              [style.background]="activeBackground"
+              [style.background]="rgb ? activeBackground : null"
             ></div>
             <color-checkboard></color-checkboard>
           </div>
@@ -40,21 +40,21 @@ import { TriggerPopup } from '@dotos1/dui/common/trigger';
           <div class="chrome-hue">
             <color-hue
               [radius]="2"
-              [hsl]="hsl"
+              [hsl]="shown.hsl"
               [pointer]="pointer"
               (onChange)="handleValueChange($event)"
             ></color-hue>
           </div>
           <div class="chrome-alpha" *ngIf="!disableAlpha">
             <color-alpha
-              [radius]="2" [rgb]="rgb" [hsl]="hsl"
+              [radius]="2" [rgb]="shown.rgb" [hsl]="shown.hsl"
               [pointer]="pointer" (onChange)="handleValueChange($event)"
             ></color-alpha>
           </div>
         </div>
       </div>
       <color-chrome-fields
-        [rgb]="rgb" [hsl]="hsl" [hex]="hex"
+        [rgb]="shown.rgb" [hsl]="shown.hsl" [hex]="shown.hex"
         [disableAlpha]="disableAlpha"
         (onChange)="handleValueChange($event)"
       ></color-chrome-fields>

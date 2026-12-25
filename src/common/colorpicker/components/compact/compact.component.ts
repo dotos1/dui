@@ -29,14 +29,14 @@ import { TriggerPopup } from '@dotos1/dui/common/trigger';
      <div>
         <color-compact-color
           *ngFor="let color of colors" [color]="color"
-          [active]="color.toLowerCase() === hex.toLowerCase()"
+          [active]="color.toLowerCase() === shown.hex.toLowerCase()"
           (onClick)="handleBlockChange($event)"
         ></color-compact-color>
         <div class="compact-clear"></div>
       </div>
       <color-compact-fields
-        [hex]="hex"
-        [rgb]="rgb"
+        [hex]="shown.hex"
+        [rgb]="shown.rgb"
         (onChange)="handleValueChange($event)"
       ></color-compact-fields>
     </div>

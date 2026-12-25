@@ -32,6 +32,12 @@ export interface ColorEvent {
 }
 
 /**
+ * Display-only color for a picker without a value.
+ * @zh 取色板没有值时仅用于显示的颜色。
+ */
+const EMPTY_COLOR: Pick<Color, 'hsl' | 'hsv' | 'rgb' | 'hex'> = { ...toState('#ffffff', 0), hex: '' };
+
+/**
  * Base class for all `color-*` picker style variants (chrome/sketch/circle/compact/github/...):
  * normalizes the bound `color` (hex/rgb/hsl/hsv) into hsl/hsv/rgb/hex state and dispatches
  * `onChange`/`onChangeComplete`/`onSwatchHover` events.
@@ -160,6 +166,16 @@ export class ColorWrap implements OnInit, OnChanges, OnDestroy {
     if(v.config){
       Object.assign(this,v.config);
     }
+  }
+
+  /**
+   * Color the template draws. Without a value the panel still needs an hsl/hsv/rgb to position its sliders, so it
+   * falls back to white with a blank hex; `rgb` / `hex` themselves stay undefined and nothing is emitted.
+   * @zh 模板用来绘制的颜色。没有值时滑块、色域仍需要一个颜色来定位，按白色绘制且十六进制框留空；
+   * `rgb`、`hex` 本身保持未定义，也不对外发出变更。
+   */
+  get shown(): Pick<Color, 'hsl' | 'hsv' | 'rgb' | 'hex'> {
+    return this.rgb ? this : EMPTY_COLOR;
   }
 
   /**

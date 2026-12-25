@@ -20,7 +20,7 @@ import { TriggerPopup } from '@dotos1/dui/common/trigger';
   template: `
   <div class="sketch-picker {{ className }}" [style.width]="width">
     <div class="sketch-saturation">
-      <color-saturation [hsl]="hsl" [hsv]="hsv"
+      <color-saturation [hsl]="shown.hsl" [hsv]="shown.hsv"
         (onChange)="handleValueChange($event)"
       >
       </color-saturation>
@@ -28,25 +28,25 @@ import { TriggerPopup } from '@dotos1/dui/common/trigger';
     <div class="sketch-controls">
       <div class="sketch-sliders">
         <div class="sketch-hue">
-          <color-hue [hsl]="hsl"
+          <color-hue [hsl]="shown.hsl"
             (onChange)="handleValueChange($event)"
           ></color-hue>
         </div>
         <div class="sketch-alpha" *ngIf="disableAlpha === false">
           <color-alpha
-            [radius]=2 [rgb]="rgb" [hsl]="hsl"
+            [radius]=2 [rgb]="shown.rgb" [hsl]="shown.hsl"
             (onChange)="handleValueChange($event)"
           ></color-alpha>
         </div>
       </div>
       <div class="sketch-color">
         <color-checkboard></color-checkboard>
-        <div class="sketch-active" [style.background]="activeBackground"></div>
+        <div class="sketch-active" [style.background]="rgb ? activeBackground : null"></div>
       </div>
     </div>
     <div class="sketch-controls">
       <color-sketch-fields
-        [rgb]="rgb" [hsl]="hsl" [hex]="hex"
+        [rgb]="shown.rgb" [hsl]="shown.hsl" [hex]="shown.hex"
         [disableAlpha]="disableAlpha"
         (onChange)="handleValueChange($event)"
       ></color-sketch-fields>

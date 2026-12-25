@@ -18,8 +18,8 @@ import { ColorWrap, toState } from '@dotos1/dui/common/colorpicker/common';
     <div class="shade-slider {{ className || '' }}"
       [style.width.px]="width" [style.height.px]="height">
       <color-shade
-        [hsl]="hsl"
-        [rgb]="rgb"
+        [hsl]="shown.hsl"
+        [rgb]="shown.rgb"
         [pointer]="pointer"
         (onChange)="handlePickerChange($event)"
       ></color-shade>
