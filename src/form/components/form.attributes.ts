@@ -12,9 +12,11 @@ import {
   Renderer2,
   DoCheck,
   Inject,
-  OnDestroy,} from '@angular/core';
+  OnDestroy,
+  Optional,} from '@angular/core';
 import { FieldConfig } from '@dotos1/dui/core/form';
 import { defineHiddenProp, FORM_VALIDATORS , observe, IObserver} from '@dotos1/dui/core/form';
+import { TranslateService } from '@dotos1/dui/translator';
 import { DOCUMENT } from '@angular/common';
 
 /**
@@ -104,11 +106,13 @@ export class FormAttributes implements OnChanges, DoCheck, OnDestroy {
    * @param renderer - Injected or initial renderer (`Renderer2`) / 注入或传入的渲染器（`Renderer2`）
    * @param elementRef - Injected or initial element ref (`ElementRef<any>`) / 注入或传入的元素引用（`ElementRef<any>`）
    * @param _document - Injected or initial document (`any`) / 注入或传入的文档对象（`any`）
+   * @param translate - Injected or initial translate (`TranslateService`) / 注入或传入的翻译服务（`TranslateService`）
    */
   constructor(
     private renderer: Renderer2,
     private elementRef: ElementRef,
     @Inject(DOCUMENT) _document,
+    @Optional() private translate?: TranslateService,
   ) {
     this.document = _document;
   }
@@ -173,7 +177,12 @@ export class FormAttributes implements OnChanges, DoCheck, OnDestroy {
    */
   ngDoCheck() {
     this.uiAttributes.forEach(attr => {
-      const value = this.field ? this.field[attr] : undefined;
+      const rawValue = this.field ? this.field[attr] : undefined;
+      let value = rawValue;
+      if (attr === 'placeholder' && typeof rawValue === 'string' && rawValue.length > 0 && this.translate) {
+        const translated = this.translate.instant(rawValue);
+        value = typeof translated === 'string' ? translated : rawValue;
+      }
       const prev = this.uiAttributesCache[attr];
       if (prev !== value) {
         this.uiAttributesCache[attr] = value;

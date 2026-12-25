@@ -6,6 +6,7 @@
 import { ElementRef, Renderer2, SimpleChange } from '@angular/core';
 import { FormControl } from '@angular/forms';
 import { FieldConfig } from '@dotos1/dui/core/form';
+import { TranslateService } from '@dotos1/dui/translator';
 import { FormAttributes } from './form.attributes';
 
 function createMockRenderer(): {
@@ -131,5 +132,44 @@ describe('FormAttributes (Wave 5B-1 D7 / T3_ts_dui-S13-01)', () => {
     expect(blurSpy).toHaveBeenCalledWith(dir.field, blurEv);
     expect(changeSpy).toHaveBeenCalledWith(dir.field, 'abc');
     expect(control.dirty).toBe(true);
+  });
+
+  it('translates placeholder i18n keys via TranslateService instead of overwriting with raw keys', () => {
+    const input = document.createElement('input');
+    // Simulate MatInput setting the translated placeholder first during CD
+    input.setAttribute('placeholder', 'Enter MFA code');
+
+    const { renderer, attrs } = createMockRenderer();
+    let dict: Record<string, string> = {
+      'LOGIN.MFA_CODE_PLACEHOLDER': 'Enter MFA code',
+    };
+    const instantSpy = jasmine.createSpy('instant').and.callFake((key: string) => dict[key] ?? key);
+    const translate: TranslateService = Object.assign(Object.create(TranslateService.prototype), {
+      instant: instantSpy,
+    });
+
+    const dir = new FormAttributes(renderer, new ElementRef(input), document, translate);
+    dir.field = {
+      placeholder: 'LOGIN.MFA_CODE_PLACEHOLDER',
+    };
+
+    dir.ngDoCheck();
+    expect(instantSpy).toHaveBeenCalledWith('LOGIN.MFA_CODE_PLACEHOLDER');
+    expect(attrs.get('placeholder')).toBe('Enter MFA code');
+    expect(input.getAttribute('placeholder')).toBe('Enter MFA code');
+
+    // Language switch updates the translated placeholder on subsequent CD cycles
+    dict = {
+      'LOGIN.MFA_CODE_PLACEHOLDER': '请输入动态验证码',
+    };
+    dir.ngDoCheck();
+    expect(input.getAttribute('placeholder')).toBe('请输入动态验证码');
+
+    // Clearing placeholder to empty string removes the attribute without calling instant('')
+    instantSpy.calls.reset();
+    dir.field.placeholder = '';
+    dir.ngDoCheck();
+    expect(instantSpy).not.toHaveBeenCalled();
+    expect(input.hasAttribute('placeholder')).toBe(false);
   });
 });

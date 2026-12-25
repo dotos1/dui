@@ -5,13 +5,13 @@
   [attr.min]="field.min"
   [attr.max]="field.max"
   [errorStateMatcher]="errorStateMatcher"
-  [formControl]="formControl"
+  [formControl]="inputControl"
   [formAttributes]="field"
   [tabIndex]="field.tabindex"
-  [value]="field.inputValue ?? ''"
   [placeholder]="field.placeholder|translate"
   autocomplete="off"
   (change)="onChange($event)"
+  (blur)="onBlur()"
     matTooltip={{toolTip|translate}}
     matTooltipPosition='below'
   />

@@ -5,7 +5,7 @@
 
 
 import { AfterViewInit, ChangeDetectionStrategy, Component, ElementRef, OnDestroy, ViewEncapsulation } from '@angular/core';
-import { FormControl } from '@angular/forms';
+import { FormControl, TouchedChangeEvent } from '@angular/forms';
 import { Dui } from '@dotos1/dui/core';
 import { TranslateService } from '@dotos1/dui/translator';
 import {isObjectLike}  from 'lodash-es';
@@ -134,7 +134,7 @@ export class NumberFieldComponent extends MatField implements AfterViewInit, OnD
    * Gets the control bound to the template `<input>` (`_displayControl` when unit conversion is active, otherwise `field.formControl`).
    * @zh 获取模板输入框绑定的表单控件（启用单位换算时为 `_displayControl`，否则为 `field.formControl`）。
    */
-  override get formControl() {
+  get inputControl() {
     return this._displayControl ?? this.field.formControl;
   }
 
@@ -338,6 +338,17 @@ export class NumberFieldComponent extends MatField implements AfterViewInit, OnD
       });
     }
 
+    if (displayCtrl.events) {
+      displayCtrl.events.pipe(takeUntil(this._unitDestroy$)).subscribe((event) => {
+        if (event instanceof TouchedChangeEvent && event.touched && modelCtrl) {
+          if (!modelCtrl.touched && typeof modelCtrl.markAsTouched === 'function') {
+            modelCtrl.markAsTouched();
+          }
+          this.stateChanges.next();
+        }
+      });
+    }
+
     if (modelCtrl?.statusChanges) {
       modelCtrl.statusChanges.pipe(takeUntil(this._unitDestroy$)).subscribe(() => {
         if (modelCtrl.disabled && !displayCtrl.disabled) {
@@ -345,7 +356,21 @@ export class NumberFieldComponent extends MatField implements AfterViewInit, OnD
         } else if (!modelCtrl.disabled && displayCtrl.disabled) {
           displayCtrl.enable({ emitEvent: false });
         }
+        this.stateChanges.next();
       });
+    }
+  }
+
+  /**
+   * Propagates input blur to `field.formControl` and notifies `stateChanges` so validation error UI reflects touched state.
+   * @zh 将输入框失焦事件同步到 `field.formControl` 并触发 `stateChanges`，确保校验错误状态正确响应 `touched`。
+   */
+  public onBlur(): void {
+    if (this._displayControl && this.field.formControl) {
+      if (!this.field.formControl.touched && typeof this.field.formControl.markAsTouched === 'function') {
+        this.field.formControl.markAsTouched();
+      }
+      this.stateChanges.next();
     }
   }
 
