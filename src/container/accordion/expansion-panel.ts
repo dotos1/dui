@@ -143,6 +143,7 @@ export class ExpansionPanelBase extends Container implements OnChanges,OnDestroy
     }
     this.addConfiguredItems();
     this._accordion = this.ownerCt;
+    this._removeUniqueSelectionListener();
     this._removeUniqueSelectionListener =
       this._expansionDispatcher.listen((id: string, accordionId: string) => {
         if (this._accordion && !this._accordion.multi &&
@@ -203,7 +204,8 @@ export class ExpansionPanelBase extends Container implements OnChanges,OnDestroy
       this._expanded = expanded;
       if (expanded) {
         this.opened.emit();
-        if (this.ownerCt && this.ownerCt.items) {
+        const isMulti = Boolean(this._accordion?.multi || (this.ownerCt as Accordion | undefined)?.multi);
+        if (!isMulti && this.ownerCt && this.ownerCt.items) {
           this.ownerCt.items.each( (item)=> {
             if (item.xtype == 'expansion-panel' && item != this) {
               item.expanded = false;
@@ -422,6 +424,7 @@ export class ExpansionPanel extends _ExpansionPanelMixinBase
    * @param changes - changes parameter (`{ [propName: string]: SimpleChange<any>; }`) / 变更集合参数（`{ [propName: string]: SimpleChange<any>; }`）
    */
   override ngOnChanges(changes: SimpleChanges) {
+    super.ngOnChanges(changes);
     this._inputChanges.next(changes);
   }
 

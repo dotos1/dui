@@ -107,16 +107,25 @@ export class SelectContainerComponent implements AfterViewInit, OnDestroy, After
    */
   host: SelectContainerHost;
   /**
+   * Internal subject backing `selectBoxStyles$` so template async pipe does not subscribe to DOM events inside NgZone.
+   * @zh 内部主题对象，支撑 `selectBoxStyles$`，避免模板 async 管道在 NgZone 内直接订阅 DOM 事件流。
+   */
+  private _selectBoxStyles$ = new Subject<SelectBox<string>>();
+  /**
+   * Internal subject backing `selectBoxClasses$` so template async pipe does not subscribe to DOM events inside NgZone.
+   * @zh 内部主题对象，支撑 `selectBoxClasses$`，避免模板 async 管道在 NgZone 内直接订阅 DOM 事件流。
+   */
+  private _selectBoxClasses$ = new Subject<{ [key: string]: boolean }>();
+  /**
    * Property `selectBoxStyles$` (`Observable<SelectBox<string>>`) storing select box styles.
    * @zh 内部使用，绑定到选框元素的样式流。
-   * @zh 内部使用，绑定到选框元素的样式流。
    */
-  selectBoxStyles$: Observable<SelectBox<string>>;
+  selectBoxStyles$: Observable<SelectBox<string>> = this._selectBoxStyles$.asObservable();
   /**
-   * @zh 内部使用，绑定到选框元素的 CSS 类流。
+   * Property `selectBoxClasses$` (`Observable<{ [key: string]: boolean; }>`) storing select box classes.
    * @zh 内部使用，绑定到选框元素的 CSS 类流。
    */
-  selectBoxClasses$: Observable<{ [key: string]: boolean }>;
+  selectBoxClasses$: Observable<{ [key: string]: boolean }> = this._selectBoxClasses$.asObservable();
 
   /**
    * Template/content query reference `$selectBox` (`ElementRef<any>`) targeting select box.
@@ -317,117 +326,131 @@ export class SelectContainerComponent implements AfterViewInit, OnDestroy, After
       this._observeBoundingRectChanges();
       this._observeSelectableItems();
 
-      const mouseup$ = this.keyboardEvents.mouseup$.pipe(
-        filter(() => !this.disabled),
-        tap(() => this._onMouseUp()),
-        share()
-      );
+      this.ngZone.runOutsideAngular(() => {
+        const mouseup$ = this.keyboardEvents.mouseup$.pipe(
+          filter(() => !this.disabled),
+          tap(() => this._onMouseUp()),
+          share()
+        );
 
-      const mousemove$ = this.keyboardEvents.mousemove$.pipe(
-        filter(() => !this.disabled),
-        share()
-      );
+        const mousemove$ = this.keyboardEvents.mousemove$.pipe(
+          filter(() => !this.disabled),
+          share()
+        );
 
-      const mousedown$ = fromEvent<MouseEvent>(this.host, 'mousedown').pipe(
-        filter(event => event.button === 0), // only emit left mouse
-        filter(() => !this.disabled),
-        filter((event) => this.selectOnClick || event.target === this.host),
-        tap(event => this._onMouseDown(event)),
-        share()
-      );
+        const mousedown$ = fromEvent<MouseEvent>(this.host, 'mousedown').pipe(
+          filter(event => event.button === 0), // only emit left mouse
+          filter(() => !this.disabled),
+          filter((event) => this.selectOnClick || event.target === this.host),
+          tap(event => this.ngZone.run(() => this._onMouseDown(event))),
+          share()
+        );
 
-      const dragging$ = mousedown$.pipe(
-        filter(event => !this.shortcuts.disableSelection(event)),
-        filter(() => !this.selectMode),
-        filter(() => !this.disableDrag),
-         filter((event) => this.dragOverItems || event.target === this.host),
-        switchMap(() => mousemove$.pipe(takeUntil(mouseup$))),
-        share()
-      );
+        const dragging$ = mousedown$.pipe(
+          filter(event => !this.shortcuts.disableSelection(event)),
+          filter(() => !this.selectMode),
+          filter(() => !this.disableDrag),
+          filter((event) => this.dragOverItems || event.target === this.host),
+          switchMap(() => mousemove$.pipe(takeUntil(mouseup$))),
+          share()
+        );
 
-      const currentMousePosition$: Observable<MousePosition> = mousedown$.pipe(
-        map((event: MouseEvent) => getRelativeMousePosition(event, this.host))
-      );
+        const currentMousePosition$: Observable<MousePosition> = mousedown$.pipe(
+          map((event: MouseEvent) => getRelativeMousePosition(event, this.host))
+        );
 
-      const show$ = dragging$.pipe(mapTo(1));
-      const hide$ = mouseup$.pipe(mapTo(0));
-      const opacity$ = merge(show$, hide$).pipe(distinctUntilChanged());
+        const show$ = dragging$.pipe(mapTo(1));
+        const hide$ = mouseup$.pipe(mapTo(0));
+        const opacity$ = merge(show$, hide$).pipe(distinctUntilChanged());
 
-      const selectBox$ = combineLatest([dragging$, opacity$, currentMousePosition$]).pipe(
-        createSelectBox(this.host),
-        share()
-      );
+        const selectBox$ = combineLatest([dragging$, opacity$, currentMousePosition$]).pipe(
+          createSelectBox(this.host),
+          share()
+        );
 
-      this.selectBoxClasses$ = merge(
-        dragging$,
-        mouseup$,
-        this.keyboardEvents.distinctKeydown$,
-        this.keyboardEvents.distinctKeyup$
-      ).pipe(
-        auditTime(AUDIT_TIME),
-        withLatestFrom(selectBox$),
-        map(([event, selectBox]) => {
-          return {
-            'dts-adding': hasMinimumSize(selectBox, 0, 0) && !this.shortcuts.removeFromSelection(event),
-            'dts-removing': this.shortcuts.removeFromSelection(event)
-          };
-        }),
-        distinctUntilChanged((a, b) => JSON.stringify(a) === JSON.stringify(b))
-      );
-
-      const selectOnMouseUp$ = dragging$.pipe(
-        filter(() => !this.selectOnDrag),
-        filter(() => !this.selectMode),
-        filter(event => this._cursorWithinHost(event)),
-        switchMap(() => mouseup$.pipe(first())),
-        filter(
-          event =>
-            (!this.shortcuts.disableSelection(event) && !this.shortcuts.toggleSingleItem(event)) ||
-            this.shortcuts.removeFromSelection(event)
+        merge(
+          dragging$,
+          mouseup$,
+          this.keyboardEvents.distinctKeydown$,
+          this.keyboardEvents.distinctKeyup$
         )
-      );
+          .pipe(
+            auditTime(AUDIT_TIME),
+            withLatestFrom(selectBox$),
+            map(([event, selectBox]) => {
+              return {
+                'dts-adding': hasMinimumSize(selectBox, 0, 0) && !this.shortcuts.removeFromSelection(event),
+                'dts-removing': this.shortcuts.removeFromSelection(event)
+              };
+            }),
+            distinctUntilChanged((a, b) => JSON.stringify(a) === JSON.stringify(b)),
+            takeUntil(this.destroy$)
+          )
+          .subscribe(classes => {
+            this.ngZone.run(() => this._selectBoxClasses$.next(classes));
+          });
 
-      const selectOnDrag$ = selectBox$.pipe(
-        auditTime(AUDIT_TIME),
-        withLatestFrom(mousemove$, (selectBox, event: MouseEvent) => ({
-          selectBox,
-          event
-        })),
-        filter(() => this.selectOnDrag),
-        filter(({ selectBox }) => hasMinimumSize(selectBox)),
-        map(({ event }) => event)
-      );
+        const selectOnMouseUp$ = dragging$.pipe(
+          filter(() => !this.selectOnDrag),
+          filter(() => !this.selectMode),
+          filter(event => this._cursorWithinHost(event)),
+          switchMap(() => mouseup$.pipe(first())),
+          filter(
+            event =>
+              (!this.shortcuts.disableSelection(event) && !this.shortcuts.toggleSingleItem(event)) ||
+              this.shortcuts.removeFromSelection(event)
+          )
+        );
 
-      const selectOnKeyboardEvent$ = merge(
-        this.keyboardEvents.distinctKeydown$,
-        this.keyboardEvents.distinctKeyup$
-      ).pipe(
-        auditTime(AUDIT_TIME),
-        whenSelectBoxVisible(selectBox$),
-        tap(event => {
-          if (this._isExtendedSelection(event)) {
-            this._tmpItems.clear();
-          } else {
-            this._flushItems();
-          }
-        })
-      );
+        const selectOnDrag$ = selectBox$.pipe(
+          auditTime(AUDIT_TIME),
+          withLatestFrom(dragging$, (selectBox, event: MouseEvent) => ({
+            selectBox,
+            event
+          })),
+          filter(() => this.selectOnDrag),
+          filter(({ selectBox }) => hasMinimumSize(selectBox)),
+          map(({ event }) => event)
+        );
 
-      merge(selectOnMouseUp$, selectOnDrag$, selectOnKeyboardEvent$)
-        .pipe(takeUntil(this.destroy$))
-        .subscribe(event => this._selectItems(event));
+        const selectOnKeyboardEvent$ = merge(
+          this.keyboardEvents.distinctKeydown$,
+          this.keyboardEvents.distinctKeyup$
+        ).pipe(
+          auditTime(AUDIT_TIME),
+          whenSelectBoxVisible(selectBox$),
+          tap(event => {
+            if (this._isExtendedSelection(event)) {
+              this._tmpItems.clear();
+            } else {
+              this.ngZone.run(() => this._flushItems());
+            }
+          })
+        );
 
-      this.selectBoxStyles$ = selectBox$.pipe(
-        map(selectBox => ({
-          top: `${selectBox.top}px`,
-          left: `${selectBox.left}px`,
-          width: `${selectBox.width}px`,
-          height: `${selectBox.height}px`,
-          opacity: selectBox.opacity
-        }))
-      );
+        merge(selectOnMouseUp$, selectOnDrag$, selectOnKeyboardEvent$)
+          .pipe(takeUntil(this.destroy$))
+          .subscribe(event => {
+            this.ngZone.run(() => this._selectItems(event));
+          });
 
-      this._initSelectionOutputs(mousedown$, mouseup$);
+        selectBox$
+          .pipe(
+            map(selectBox => ({
+              top: `${selectBox.top}px`,
+              left: `${selectBox.left}px`,
+              width: `${selectBox.width}px`,
+              height: `${selectBox.height}px`,
+              opacity: selectBox.opacity
+            })),
+            takeUntil(this.destroy$)
+          )
+          .subscribe(styles => {
+            this.ngZone.run(() => this._selectBoxStyles$.next(styles));
+          });
+
+        this._initSelectionOutputs(mousedown$, mouseup$);
+      });
     }
   }
 
@@ -510,6 +533,8 @@ export class SelectContainerComponent implements AfterViewInit, OnDestroy, After
   ngOnDestroy() {
     this.destroy$.next();
     this.destroy$.complete();
+    this._selectBoxStyles$.complete();
+    this._selectBoxClasses$.complete();
   }
 
   /**
@@ -623,14 +648,14 @@ export class SelectContainerComponent implements AfterViewInit, OnDestroy, After
     mousedown$
       .pipe(
         filter(event => this._cursorWithinHost(event)),
-        tap(() => this.selectionStarted.emit()),
+        tap(() => this.ngZone.run(() => this.selectionStarted.emit())),
         concatMapTo(mouseup$.pipe(first())),
         withLatestFrom(this._selectedItems$),
         map(([, items]) => items),
         takeUntil(this.destroy$)
       )
       .subscribe(items => {
-        this.selectionEnded.emit(items);
+        this.ngZone.run(() => this.selectionEnded.emit(items));
       });
   }
 
@@ -656,7 +681,9 @@ export class SelectContainerComponent implements AfterViewInit, OnDestroy, After
    * @zh 执行 `_onMouseUp`，用于当鼠标向上。
    */
   private _onMouseUp() {
-    this._flushItems();
+    if (this._tmpItems.size > 0) {
+      this.ngZone.run(() => this._flushItems());
+    }
     this.renderer.removeClass(document.body, NO_SELECT_CLASS);
   }
 

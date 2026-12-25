@@ -57,6 +57,11 @@ export class DockLayoutHostComponent implements OnInit,OnDestroy {
    * @zh 属性 `_windowResizeListener`（类型：`() => void`），用于存储或配置窗口调整尺寸监听器（默认值：`() => this.handleWindowResizeEvent()`）。
    */
   private _windowResizeListener = () => this.handleWindowResizeEvent();
+  /**
+   * Whether the whole host is being torn down (the page is left), as opposed to a single panel being closed.
+   * @zh 是否正在销毁整个宿主（离开页面），用于和「用户关闭单个面板」区分。
+   */
+  private _hostDestroying = false;
 
   /**
    * Output event emitter `layoutChanged` (`EventEmitter<void>`) firing when layout changed occurs.
@@ -144,6 +149,7 @@ export class DockLayoutHostComponent implements OnInit,OnDestroy {
    */
   ngOnDestroy() {
     globalThis.removeEventListener("resize", this._windowResizeListener);
+    this._hostDestroying = true;
     this._dockLayout.destroy();
   }
 
@@ -195,6 +201,12 @@ export class DockLayoutHostComponent implements OnInit,OnDestroy {
       throw new Error("Could not release component. Container not found");
     } else {
       this.appRef.detachView(componentRef.hostView);
+      if (this._hostDestroying) {
+        // 离开页面不等于关闭面板：面板的 dispose / ngOnDestroy 会被恢复池当成「用户关掉了」并删掉已保存的打开记录
+        // （idos 的 Jupyter 页靠它在返回时重新打开笔记本），所以这里只停掉变更检测并释放引用
+        this._containerMap.delete(container);
+        return;
+      }
       let comp = componentRef.instance as { parent?: { dispose?: () => void } };
       if(comp.parent&&comp.parent.dispose){
         comp.parent.dispose();

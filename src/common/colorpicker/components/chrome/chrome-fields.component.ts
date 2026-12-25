@@ -256,7 +256,12 @@ export class ChromeFieldsComponent implements OnInit {
    * @zh 根据发生变化的字段，归一化后以 `onChange` 发出。
    */
   handleChange({ data, $event }) {
-    if (data.hex) {
+    if (!data) {
+      return;
+    }
+    // 数字 0 是有效输入；输入框被删空时沿用原值
+    const isFilled = (v: unknown): boolean => v !== undefined && v !== null && String(v).trim() !== '';
+    if (data.hex !== undefined) {
       if (isValidHex(data.hex)) {
         const color = new TinyColor(data.hex);
         this.onChange.emit({
@@ -267,25 +272,33 @@ export class ChromeFieldsComponent implements OnInit {
           $event,
         });
       }
-    } else if (data.r || data.g || data.b) {
+    } else if (data.r !== undefined || data.g !== undefined || data.b !== undefined) {
       this.onChange.emit({
         data: {
-          r: data.r || this.rgb.r,
-          g: data.g || this.rgb.g,
-          b: data.b || this.rgb.b,
+          r: isFilled(data.r) ? data.r : this.rgb.r,
+          g: isFilled(data.g) ? data.g : this.rgb.g,
+          b: isFilled(data.b) ? data.b : this.rgb.b,
           source: 'rgb',
         },
         $event,
       });
-    } else if (data.a) {
-      if (data.a < 0) {
-        data.a = 0;
-      } else if (data.a > 1) {
-        data.a = 1;
+    } else if (data.a !== undefined) {
+      // 删空输入框时保持原透明度，不当成 0
+      if (!isFilled(data.a)) {
+        return;
+      }
+      let a = Number(data.a);
+      if (isNaN(a)) {
+        return;
+      }
+      if (a < 0) {
+        a = 0;
+      } else if (a > 1) {
+        a = 1;
       }
 
       if (this.disableAlpha) {
-        data.a = 1;
+        a = 1;
       }
 
       this.onChange.emit({
@@ -293,19 +306,38 @@ export class ChromeFieldsComponent implements OnInit {
           h: this.hsl.h,
           s: this.hsl.s,
           l: this.hsl.l,
-          a: Math.round(data.a * 100) / 100,
+          a: Math.round(a * 100) / 100,
           source: 'rgb',
         },
         $event,
       });
-    } else if (data.h || data.s || data.l) {
-      const s = data.s && data.s.replace('%', '');
-      const l = data.l && data.l.replace('%', '');
+    } else if (data.h !== undefined || data.s !== undefined || data.l !== undefined) {
+      const parsePercent = (val: unknown, fallbackRatio: number): string => {
+        const fallback = `${Math.round(fallbackRatio * 100)}%`;
+        if (val === undefined) {
+          return fallback;
+        }
+        const cleaned = String(val).replace(/%/g, '').trim();
+        if (cleaned === '') {
+          return fallback;
+        }
+        const num = Number(cleaned);
+        if (isNaN(num)) {
+          return fallback;
+        }
+        const clamped = Math.max(0, Math.min(100, Math.round(num)));
+        return `${clamped}%`;
+      };
+      const hRaw = data.h !== undefined ? String(data.h).trim() : '';
+      const hNum = hRaw !== '' ? Number(hRaw) : NaN;
+      const h = !isNaN(hNum) ? hNum : this.hsl.h;
+      const s = parsePercent(data.s, this.hsl.s);
+      const l = parsePercent(data.l, this.hsl.l);
       this.onChange.emit({
         data: {
-          h: data.h || this.hsl.h,
-          s: Number(s || this.hsl.s),
-          l: Number(l || this.hsl.l),
+          h,
+          s,
+          l,
           source: 'hsl',
         },
         $event,

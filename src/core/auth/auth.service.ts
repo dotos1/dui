@@ -314,8 +314,11 @@ export class AuthService {
         return oauth2AuthPromise;
     } else {
       const processPromise = this.commonAuth.login(username, password, ticket);
-      processPromise.then((ticket) => {
-        this.config.setSetting('ticket', ticket);
+      processPromise.then((loginResult) => {
+        const resolvedTicket = this.commonAuth.getTicket() || (typeof loginResult === 'string' ? loginResult : null);
+        if (resolvedTicket) {
+          this.config.setSetting('ticket', resolvedTicket);
+        }
       },
         () => {
           console.log('login BPM error');
@@ -448,11 +451,8 @@ export class AuthService {
    * @zh 执行 `invalidateSession`，用于invalidate会话。
    */
   invalidateSession() {
-    if (this.oauth2Auth) {
-      this.oauth2Auth.invalidateSession();
-    } else {
-      this.commonAuth.invalidateSession();
-    }
+    this.oauth2Auth?.invalidateSession();
+    this.commonAuth?.invalidateSession();
   }
 
   /**

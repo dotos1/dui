@@ -319,6 +319,9 @@ export class DuiBase {
     return (!isUndefined(str) && !isNull(str)) && /^\d+$/.test(str);
   }
 
+  // 下面三个 eval* 方法执行的是开发人员在元数据里维护的按钮脚本、显隐 / 禁用表达式和地图菜单脚本，必须支持完整 JS
+  //（多语句、箭头函数、任意方法、全局命名空间），不要换成只认部分语法的解释器：现场脚本会直接失效。
+  // 使用边界：只许传控件定义里的脚本，绝不许传用户填写的数据值。
   /**
    * Executes `evalFunctionExpression` to handle eval function expression.
    * @zh 执行 `evalFunctionExpression`，用于求值函数表达式。
@@ -404,22 +407,32 @@ export class DuiBase {
    * @zh 执行 `isEmpty`，用于是否为空。
    * @param v - v parameter (`unknown`) / v参数（`unknown`）
    * @param allowBlank - allow blank parameter (`boolean`) / 允许Blank参数（`boolean`）
+   * @returns Result of type `boolean` / 类型为 `boolean` 的返回值
    */
   public static isEmpty(v: unknown, allowBlank?: boolean): boolean {
-    if (isObjectLike(v)) {
-      let empty = true;
-      for (const i in v as object) {
-        if ((v as Record<string, unknown>)[i]) {
-          empty = false;
-        }
-      }
-      return empty;
-    } else {
-      return v === null
-        || v === undefined
-        || ((Array.isArray(v) && !v.length))
-        || (!allowBlank ? v === '' : false);
+    if (v === null || v === undefined) {
+      return true;
     }
+    if (typeof v === 'string') {
+      return !allowBlank ? v === '' : false;
+    }
+    if (Array.isArray(v)) {
+      return v.length === 0;
+    }
+    if (v instanceof RegExp || v instanceof Date) {
+      return false;
+    }
+    if (v instanceof Map || v instanceof Set) {
+      return v.size === 0;
+    }
+    if (isObjectLike(v)) {
+      const proto: unknown = Object.getPrototypeOf(v);
+      if (proto === Object.prototype || proto === null) {
+        return Object.keys(v as object).length === 0;
+      }
+      return false;
+    }
+    return false;
   }
 
   /**

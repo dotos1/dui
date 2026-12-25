@@ -15,7 +15,7 @@ import {
     Type
 } from '@angular/core';
 import { Observable } from 'rxjs';
-import { delay, tap } from 'rxjs/operators';
+import { delay, take, tap } from 'rxjs/operators';
 import { ɵDynamicWindowInjector, ɵDynamicWindowRefModel } from '../classes';
 import { ɵDynamicWindowComponent } from '../components';
 import { DynamicWindowConfig, DynamicWindowRef, ɵDynamicWindowInputParams } from '../interfaces';
@@ -188,6 +188,7 @@ export class DynamicWindowService {
 
         windowRef.afterClosed$
             .pipe(
+                take(1),
                 tap(() => this.referencesService.remove(windowRef)),
                 delay(destroyDelayInMs)
             )

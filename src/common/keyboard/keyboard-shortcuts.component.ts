@@ -49,19 +49,31 @@ export class KeyboardShortcutsComponent implements OnChanges, OnDestroy {
     private _disabled = false;
 
     /**
+     * Pending timer handle for deferred shortcut registration, cancelled on destroy/disable/re-change.
+     * @zh 延迟注册快捷键的定时器句柄，在销毁、禁用或再次变更时取消。
+     */
+    private pendingTimer: ReturnType<typeof setTimeout> | null = null;
+
+    /**
+     * Tracks whether this component has been destroyed.
+     * @zh 标记本组件是否已销毁。
+     */
+    private destroyed = false;
+
+    /**
      * Disables (and unregisters) all shortcuts when set to true.
      * @zh 设为 true 时禁用（并注销）全部快捷键。
      */
-    @Input() set disabled(value) {
-        this._disabled = value;
-        if (this.clearIds) {
-            this.keyboard.remove(this.clearIds);
-            this.clearIds = [];
-        }
-        if (value) {
+    @Input() set disabled(value: boolean) {
+        this._disabled = !!value;
+        this.cancelPendingTimer();
+        this.clearRegisteredShortcuts();
+        if (this._disabled || this.destroyed) {
             return;
         }
-        this.clearIds = this.keyboard.add(this.shortcuts);
+        if (this.shortcuts && (!Array.isArray(this.shortcuts) || this.shortcuts.length > 0)) {
+            this.clearIds = this.keyboard.add(this.shortcuts);
+        }
     }
 
 
@@ -71,6 +83,28 @@ export class KeyboardShortcutsComponent implements OnChanges, OnDestroy {
      * @param keyboard - Injected or initial keyboard (`KeyboardShortcutsService`) / 注入或传入的键盘（`KeyboardShortcutsService`）
      */
     constructor(private keyboard: KeyboardShortcutsService) {
+    }
+
+    /**
+     * Cancels any pending deferred registration timer.
+     * @zh 取消尚未执行的延迟注册定时器。
+     */
+    private cancelPendingTimer(): void {
+        if (this.pendingTimer !== null) {
+            clearTimeout(this.pendingTimer);
+            this.pendingTimer = null;
+        }
+    }
+
+    /**
+     * Removes all currently registered shortcut ids tracked by this component.
+     * @zh 注销当前组件已注册并追踪的全部快捷键 ID。
+     */
+    private clearRegisteredShortcuts(): void {
+        if (this.clearIds && this.clearIds.length > 0) {
+            this.keyboard.remove(this.clearIds);
+            this.clearIds = [];
+        }
     }
 
     /**
@@ -87,15 +121,23 @@ export class KeyboardShortcutsComponent implements OnChanges, OnDestroy {
      * @param changes - changes parameter (`{ [propName: string]: SimpleChange<any>; }`) / 变更集合参数（`{ [propName: string]: SimpleChange<any>; }`）
      */
     ngOnChanges(changes: SimpleChanges): void {
-       if (!changes['shortcuts'] || !changes['shortcuts'].currentValue) {
+        if (!changes['shortcuts']) {
             return;
         }
-        if (this.clearIds) {
-            this.keyboard.remove(this.clearIds);
+        this.cancelPendingTimer();
+        this.clearRegisteredShortcuts();
+        const nextShortcuts = changes['shortcuts'].currentValue;
+        if (!nextShortcuts || this._disabled || this.destroyed) {
+            return;
         }
-        if (!this._disabled) {
-            setTimeout(() => (this.clearIds = this.keyboard.add(changes['shortcuts'].currentValue)));
-        }
+        this.pendingTimer = setTimeout(() => {
+            this.pendingTimer = null;
+            if (this.destroyed || this._disabled) {
+                return;
+            }
+            this.clearRegisteredShortcuts();
+            this.clearIds = this.keyboard.add(nextShortcuts);
+        });
     }
 
     /**
@@ -103,6 +145,8 @@ export class KeyboardShortcutsComponent implements OnChanges, OnDestroy {
      * @zh Angular 生命周期钩子：在组件、指令或服务销毁前调用，用于释放订阅与清理资源。
      */
     ngOnDestroy(): void {
-        this.keyboard.remove(this.clearIds);
+        this.destroyed = true;
+        this.cancelPendingTimer();
+        this.clearRegisteredShortcuts();
     }
 }

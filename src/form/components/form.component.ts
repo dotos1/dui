@@ -834,7 +834,7 @@ export class FormComponent implements DoCheck, OnChanges, OnDestroy {
     //   });
     // }
     this.resetAllFields();
-    this.form.clearValidators();
+    this.form.updateValueAndValidity({ emitEvent: false });
     this.form.markAsUntouched({ onlySelf: false });
     this.form.markAsPristine({ onlySelf: false });
   }

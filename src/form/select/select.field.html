@@ -49,8 +49,8 @@
 </mat-select> 
 
 <ng-template #matSuffix>
-  <button *ngIf="(field.required===undefined|| field.required===false)&&value" mat-icon-button type="button" [attr.aria-label]="'CORE.CLOSE' | translate" (click)="clear()">
-    <mat-icon (click)="clear()">close</mat-icon>
+  <button *ngIf="(field.required===undefined|| field.required===false) && value && !disabled && !field.readonly && !formControl?.disabled" mat-icon-button type="button" [disabled]="disabled || field.readonly || formControl?.disabled" [attr.aria-label]="'CORE.CLOSE' | translate" (click)="clear($event)">
+    <mat-icon>close</mat-icon>
   </button>
 </ng-template>
 <input type="hidden"  class="mdc-text-field__input" value="true"/>

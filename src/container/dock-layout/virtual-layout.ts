@@ -146,10 +146,14 @@ export class VirtualLayout extends LayoutManager {
      * @zh 执行 `destroy`，用于销毁。
      */
     override destroy(): void {
-        this.bindComponentEvent = undefined;
-        this.unbindComponentEvent = undefined;
-
-        super.destroy();
+        try {
+            super.destroy();
+        } finally {
+            this.bindComponentEvent = undefined;
+            this.unbindComponentEvent = undefined;
+            this.getComponentEvent = undefined;
+            this.releaseComponentEvent = undefined;
+        }
     }
 
 

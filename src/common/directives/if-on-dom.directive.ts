@@ -3,7 +3,7 @@
  * @zh 模块文件 `src/common/directives/if-on-dom.directive.ts`，提供if当DOM节点指令相关的定义与实现。
  */
 
-import { AfterContentChecked, Directive, ElementRef, TemplateRef, ViewContainerRef } from '@angular/core';
+import { AfterContentChecked, Directive, ElementRef, OnDestroy, TemplateRef, ViewContainerRef } from '@angular/core';
 
 /**
  * Structural-like directive that creates its embedded view only once the host element is
@@ -16,7 +16,7 @@ import { AfterContentChecked, Directive, ElementRef, TemplateRef, ViewContainerR
     selector: '[duiIfOnDom]',
     standalone: false
 })
-export class DuiIfOnDomDirective implements AfterContentChecked
+export class DuiIfOnDomDirective implements AfterContentChecked, OnDestroy
 {
     /**
      * Whether the embedded view has currently been created (i.e. the host element is attached to the DOM).
@@ -24,6 +24,17 @@ export class DuiIfOnDomDirective implements AfterContentChecked
      */
     isCreated: boolean;
 
+    /**
+     * Pending timer handle scheduled to lazily create the embedded view.
+     * @zh 延迟创建内嵌视图的定时器句柄。
+     */
+    private _timer: ReturnType<typeof setTimeout> | null = null;
+
+    /**
+     * Whether this directive instance has been destroyed.
+     * @zh 标记当前指令实例是否已销毁。
+     */
+    private _destroyed = false;
 
     /**
      * Creates an instance of `DuiIfOnDomDirective` and initializes its dependencies and internal state.
@@ -48,17 +59,61 @@ export class DuiIfOnDomDirective implements AfterContentChecked
      */
     ngAfterContentChecked(): void
     {
-        if ( document.body.contains(this._elementRef.nativeElement) && !this.isCreated )
+        if ( this._destroyed )
         {
-            setTimeout(() => {
+            return;
+        }
+
+        const onDom = typeof document !== 'undefined'
+            && !!document.body
+            && document.body.contains(this._elementRef.nativeElement);
+
+        if ( onDom && !this.isCreated )
+        {
+            this._clearPendingTimer();
+            this.isCreated = true;
+            this._timer = setTimeout(() => {
+                this._timer = null;
+                if ( this._destroyed || !this.isCreated )
+                {
+                    return;
+                }
+                if ( typeof document === 'undefined' || !document.body || !document.body.contains(this._elementRef.nativeElement) )
+                {
+                    this.isCreated = false;
+                    return;
+                }
                 this._viewContainerRef.createEmbeddedView(this._templateRef);
             }, 300);
-            this.isCreated = true;
         }
-        else if ( this.isCreated && !document.body.contains(this._elementRef.nativeElement) )
+        else if ( this.isCreated && !onDom )
         {
+            this._clearPendingTimer();
             this._viewContainerRef.clear();
             this.isCreated = false;
+        }
+    }
+
+    /**
+     * Angular lifecycle hook invoked just before the directive is destroyed to cancel any pending timer.
+     * @zh Angular 生命周期钩子：在指令销毁前取消待执行的延迟创建定时器。
+     */
+    ngOnDestroy(): void
+    {
+        this._destroyed = true;
+        this._clearPendingTimer();
+    }
+
+    /**
+     * Cancels and resets the pending delayed view-creation timer if any.
+     * @zh 若存在待执行的延迟创建视图定时器，则取消并清空句柄。
+     */
+    private _clearPendingTimer(): void
+    {
+        if ( this._timer !== null )
+        {
+            clearTimeout(this._timer);
+            this._timer = null;
         }
     }
 }

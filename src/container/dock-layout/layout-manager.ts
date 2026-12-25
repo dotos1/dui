@@ -1899,7 +1899,10 @@ export abstract class LayoutManager extends EventEmitter {
      * @param node - node parameter (`ContentItem`) / 节点参数（`ContentItem`）
      */
     private addChildContentItemsToContainer(container: ContentItem, node: ContentItem) {
-        const contentItems = node.contentItems;
+        if (node === container) {
+            return;
+        }
+        const contentItems = node.contentItems.slice();
         if (node instanceof Stack) {
             for (let i = 0; i < contentItems.length; i++) {
                 const item = contentItems[i];

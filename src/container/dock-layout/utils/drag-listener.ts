@@ -88,6 +88,11 @@ export class DragListener extends EventEmitter {
      * @zh 属性 `_pointerUpEventListener`（类型：`(ev: PointerEvent) => void`），用于存储或配置指针向上事件监听器。
      */
     private _pointerUpEventListener = (ev: PointerEvent) => this.onPointerUp(ev);
+    /**
+     * Listener handling `pointercancel` on the document to abort tracking and active drag state.
+     * @zh 处理文档级 `pointercancel` 事件的监听器，用于中止指针追踪并清理拖拽状态。
+     */
+    private _pointerCancelEventListener = (ev: PointerEvent) => this.onPointerUp(ev);
 
     /**
      * Creates an instance of `DragListener` and initializes its dependencies and internal state.
@@ -135,7 +140,11 @@ export class DragListener extends EventEmitter {
      * @zh 执行 `destroy`，用于销毁。
      */
     destroy(): void {
+        this.clearTimeoutIfSet();
         this.checkRemovePointerTrackingEventListeners();
+        if (this._dragging) {
+            this.clearDraggingState();
+        }
 
         this._eElement.removeEventListener('pointerdown', this._pointerDownEventListener);
     }
@@ -166,12 +175,16 @@ export class DragListener extends EventEmitter {
      * @param coordinates - coordinates parameter (`DragListener.PointerCoordinates`) / 坐标参数（`DragListener.PointerCoordinates`）
      */
     private processPointerDown(coordinates: DragListener.PointerCoordinates) {
+        this.clearTimeoutIfSet();
         this._nOriginalX = coordinates.x;
         this._nOriginalY = coordinates.y;
 
-        this._oDocument.addEventListener('pointermove', this._pointerMoveEventListener);
-        this._oDocument.addEventListener('pointerup', this._pointerUpEventListener, { passive: true });
-        this._pointerTracking = true;
+        if (!this._pointerTracking) {
+            this._oDocument.addEventListener('pointermove', this._pointerMoveEventListener);
+            this._oDocument.addEventListener('pointerup', this._pointerUpEventListener, { passive: true });
+            this._oDocument.addEventListener('pointercancel', this._pointerCancelEventListener, { passive: true });
+            this._pointerTracking = true;
+        }
 
         this._timeout = setTimeout(
             () => {
@@ -236,18 +249,12 @@ export class DragListener extends EventEmitter {
      * @param dragEvent - drag event parameter (`PointerEvent`) / 拖拽事件参数（`PointerEvent`）
      */
     private processDragStop(dragEvent?: PointerEvent) {
-        if (this._timeout !== undefined) {
-            clearTimeout(this._timeout);
-            this._timeout = undefined;
-        }
+        this.clearTimeoutIfSet();
 
         this.checkRemovePointerTrackingEventListeners();
-    
+
         if (this._dragging === true) {
-            this._eBody.classList.remove(DomConstants.ClassName.Dragging);
-            this._eElement.classList.remove(DomConstants.ClassName.Dragging);
-            this._oDocument.querySelector('iframe')?.style.setProperty('pointer-events', '');
-            this._dragging = false;
+            this.clearDraggingState();
             this.emit('dragStop', dragEvent);
         }
     }
@@ -260,8 +267,31 @@ export class DragListener extends EventEmitter {
         if (this._pointerTracking) {
             this._oDocument.removeEventListener('pointermove', this._pointerMoveEventListener);
             this._oDocument.removeEventListener('pointerup', this._pointerUpEventListener);
+            this._oDocument.removeEventListener('pointercancel', this._pointerCancelEventListener);
             this._pointerTracking = false;
-        }    
+        }
+    }
+
+    /**
+     * Clears any pending delayed-drag timer.
+     * @zh 清除尚未触发的延迟拖拽定时器。
+     */
+    private clearTimeoutIfSet(): void {
+        if (this._timeout !== undefined) {
+            clearTimeout(this._timeout);
+            this._timeout = undefined;
+        }
+    }
+
+    /**
+     * Restores global body/element dragging classes and iframe pointer-events state.
+     * @zh 清理 body/元素上的拖拽样式并恢复 iframe 的 pointer-events 状态。
+     */
+    private clearDraggingState(): void {
+        this._eBody.classList.remove(DomConstants.ClassName.Dragging);
+        this._eElement.classList.remove(DomConstants.ClassName.Dragging);
+        this._oDocument.querySelector('iframe')?.style.setProperty('pointer-events', '');
+        this._dragging = false;
     }
 
     /**
@@ -269,10 +299,7 @@ export class DragListener extends EventEmitter {
      * @zh 执行 `startDrag`，用于开始拖拽。
      */
     private startDrag() {
-        if (this._timeout !== undefined) {
-            clearTimeout(this._timeout);
-            this._timeout = undefined;
-        }
+        this.clearTimeoutIfSet();
         this._dragging = true;
         this._eBody.classList.add(DomConstants.ClassName.Dragging);
         this._eElement.classList.add(DomConstants.ClassName.Dragging);

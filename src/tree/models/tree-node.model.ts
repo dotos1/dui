@@ -22,7 +22,22 @@ export class TreeNode implements ITreeNode {
    * @zh 属性 `handler`（类型：`IReactionDisposer`），用于存储或配置处理器。
    */
   private handler: IReactionDisposer;
-  
+  /**
+   * Whether this node has been disposed.
+   * @zh 标识当前节点是否已释放。
+   */
+  private _disposed = false;
+  /**
+   * Monotonic sequence number for async child-loading requests.
+   * @zh 异步加载子级列表的请求序号，用于忽略过期响应。
+   */
+  private _loadSeq = 0;
+  /**
+   * In-flight promise returned by `loadNodeChildren` for deduplication.
+   * @zh 进行中的 `loadNodeChildren` Promise，用于并发去重。
+   */
+  private _loadingPromise: Promise<void> | null = null;
+
   /**
    * Gets the current is hidden (`isHidden: boolean`).
    * @zh 获取当前是否为隐藏（`isHidden: boolean`）。
@@ -661,6 +676,9 @@ export class TreeNode implements ITreeNode {
    * @param children - children parameter (`any`) / 子级列表参数（`any`）
    */
   setNodeChildren(children) {
+    if (this._disposed || !this.treeModel) {
+      return;
+    }
     if (children) {
       this.setField('hasChildren', children.length > 0);
       this.setField('children', children);
@@ -681,12 +699,20 @@ export class TreeNode implements ITreeNode {
    * Executes `loadNodeChildren` to handle load node children.
    * @zh 执行 `loadNodeChildren`，用于加载节点子级列表。
    */
-  loadNodeChildren() {
-    if (!this.options.getChildren) {
+  loadNodeChildren(): Promise<void> {
+    if (this._disposed || !this.treeModel || !this.options?.getChildren) {
       return Promise.resolve();
     }
-    return Promise.resolve(this.options.getChildren(this))
+    if (this._loadingPromise) {
+      return this._loadingPromise;
+    }
+
+    const seq = ++this._loadSeq;
+    const promise = Promise.resolve(this.options.getChildren(this))
       .then((children) => {
+        if (this._disposed || seq !== this._loadSeq || !this.treeModel) {
+          return;
+        }
         if (children) {
           this.setField('hasChildren', children.length > 0);
           this.setField('children', children);
@@ -700,12 +726,26 @@ export class TreeNode implements ITreeNode {
             }
           });
         }
-      }).then(() => {
+      })
+      .then(() => {
+        if (this._disposed || seq !== this._loadSeq || !this.treeModel) {
+          return;
+        }
+        // 先放开去重标记再发事件：监听方在回调里再次刷新时应当真的重新请求
+        this._loadingPromise = null;
         this.fireEvent({
           eventName: TREE_EVENTS.loadNodeChildren,
           node: this
         });
+      })
+      .finally(() => {
+        if (this._loadingPromise === promise) {
+          this._loadingPromise = null;
+        }
       });
+
+    this._loadingPromise = promise;
+    return promise;
   }
 
   /**
@@ -825,8 +865,8 @@ export class TreeNode implements ITreeNode {
     this.handler = reaction(
       () => this.isExpanded,
       (isExpanded) => {
-        if (!this.children && this.hasChildren && isExpanded) {
-          this.loadNodeChildren();
+        if (!this._disposed && !this.children && this.hasChildren && isExpanded) {
+          void this.loadNodeChildren();
         }
       },
       { fireImmediately: true }
@@ -839,15 +879,26 @@ export class TreeNode implements ITreeNode {
    * @zh 执行 `dispose`，用于释放。
    */
   dispose() {
+    if (this._disposed) {
+      return;
+    }
+    this._disposed = true;
+    this._loadSeq++;
+    this._loadingPromise = null;
+
     if (this.children) {
       this.children.forEach((child) => child.dispose());
     }
     if (this.handler) {
       this.handler();
+      this.handler = null;
     }
 
-    if (this.id !== undefined && this.id !== null && this.treeModel) {
-      this.treeModel.nodeRegistry.delete(this.id.toString());
+    if (this.treeModel && this.id !== undefined && this.id !== null) {
+      const idKey = this.id.toString();
+      if (this.treeModel.nodeRegistry.get(idKey) === this) {
+        this.treeModel.nodeRegistry.delete(idKey);
+      }
     }
 
     this.parent = null;
@@ -1027,6 +1078,9 @@ export class TreeNode implements ITreeNode {
    * @zh 执行 `_initChildren`，用于初始化子级列表。
    */
   @action _initChildren() {
+    if (this._disposed || !this.treeModel) {
+      return;
+    }
     if (this.children) {
       this.children.forEach(c => c.dispose());
     }

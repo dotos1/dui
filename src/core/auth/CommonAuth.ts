@@ -49,15 +49,38 @@ export class CommonAuth  {
         this.setConfig();
     }
     /**
+     * Checks whether a ticket string is a Basic Auth credential (Base64-encoded username:password).
+     * @zh 检查票据字符串是否为 Basic Auth 凭据（含 Base64 编码的明文口令）。
+     * @param value - Candidate ticket value (`unknown`) / 待检查的票据值（`unknown`）
+     * @returns Result of type `boolean` / 类型为 `boolean` 的返回值
+     */
+    private isBasicAuthCredential(value: unknown): boolean {
+        return typeof value === 'string' && /^\s*Basic\s+/i.test(value);
+    }
+
+    /**
+     * Builds the local "logged in" marker used when the server issues no ticket. It carries no credential and changes with the user, so other tabs still notice an account switch.
+     * @zh 生成服务端不下发票据时使用的本地「已登录」标记：不含口令；随用户名变化，其它标签页仍能察觉换了账号。
+     * @param username - Signed-in user name (`unknown`) / 登录用户名（`unknown`）
+     * @returns Result of type `string` / 类型为 `string` 的返回值
+     */
+    private sessionMarker(username: unknown): string {
+        return typeof username === 'string' && username ? `session:${username}` : 'session';
+    }
+
+    /**
      * Executes `setConfig` to handle set config.
      * @zh 执行 `setConfig`，用于集合配置。
      */
     setConfig() {
         this.ticket = undefined;
-        if (this.config.getSettings('ticket')) {
-            this.setTicket(this.config.getSettings('ticket'));
-        } else if (this.storage.get('ticket')) {
-            this.setTicket(this.storage.get('ticket'));
+        // 旧版本把「Basic 用户名:口令」存在本地；升级后换成不含口令的标记，已登录的用户不会因此掉线
+        const configTicket = this.config.getSettings('ticket');
+        const storageTicket = this.storage.get('ticket');
+        if (typeof configTicket === 'string' && configTicket) {
+            this.setTicket(configTicket);
+        } else if (typeof storageTicket === 'string' && storageTicket) {
+            this.setTicket(storageTicket);
         }
     }
 
@@ -130,11 +153,11 @@ export class CommonAuth  {
      */
     login(username: string, password: string, ticket: string) {
         this.authentications.basicAuth.username = username;
-        this.authentications.basicAuth.password = password;
+        this.authentications.basicAuth.password = null;
 
         const body = new HttpParams()
-        .set(`username`,  this.authentications.basicAuth.username)
-        .set(`password`, this.authentications.basicAuth.password)
+        .set(`username`, username)
+        .set(`password`, password)
         .set(`remember_me`, "true")
         .set(`lt`, ticket);
 
@@ -150,12 +173,48 @@ export class CommonAuth  {
                   headers:headers
                 }
             ).toPromise().then(
-                () => {
+                (response: {
+                  success?: boolean;
+                  ticket?: string;
+                  token?: string;
+                  entry?: { id?: string };
+                  message?: string;
+                  reason?: string;
+                  [key: string]: unknown;
+                } | boolean | null) => {
+                    this.authentications.basicAuth.password = null;
+                    const isFailedObject =
+                      response !== null &&
+                      typeof response === 'object' &&
+                      'success' in response &&
+                      !response.success;
+                    if (response === false || isFailedObject) {
+                        // 只报失败，不动原有票据：锁屏输错口令、换账号没成功时，本机其它标签页的会话仍然有效
+                        this.saveUsername('');
+                        const errObj = response !== null && typeof response === 'object' ? response : {};
+                        const reason = errObj.reason || errObj.message || 'Login failed';
+                        reject({
+                          type: 'unauthorized',
+                          reason,
+                          ...errObj,
+                          success: false
+                        });
+                        return;
+                    }
                     this.saveUsername(username);
-                    let ticket = this.basicAuth(
-                      this.authentications.basicAuth.username,  this.authentications.basicAuth.password);
-                    this.setTicket(ticket);
-                    resolve(ticket);
+                    let sessionTicket = '';
+                    if (response !== null && typeof response === 'object') {
+                        if (typeof response.ticket === 'string' && response.ticket && !this.isBasicAuthCredential(response.ticket)) {
+                            sessionTicket = response.ticket;
+                        } else if (typeof response.token === 'string' && response.token && !this.isBasicAuthCredential(response.token)) {
+                            sessionTicket = response.token;
+                        } else if (typeof response.entry?.id === 'string' && response.entry.id && !this.isBasicAuthCredential(response.entry.id)) {
+                            sessionTicket = response.entry.id;
+                        }
+                    }
+                    const resolvedMarker = sessionTicket || this.sessionMarker(username);
+                    this.setTicket(resolvedMarker);
+                    resolve(response !== null && typeof response === 'object' ? response : resolvedMarker);
                 },
                 (error) => {
                     this.authentications.basicAuth.password = null;
@@ -224,10 +283,17 @@ export class CommonAuth  {
      * @param ticket - ticket parameter (`string`) / ticket参数（`string`）
      */
     setTicket(ticket: string) {
+        if (this.isBasicAuthCredential(ticket)) {
+            ticket = this.sessionMarker(this.storage.get('USERNAME'));
+        }
         this.authentications.basicAuth.ticket = ticket;
         this.authentications.basicAuth.password = null;
-        this.config.setSetting('ticket',ticket);
-        this.storage.set('ticket', ticket);
+        this.config.setSetting('ticket', ticket);
+        if (ticket) {
+            this.storage.set('ticket', ticket);
+        } else {
+            this.storage.remove('ticket');
+        }
         this.ticket = ticket;
     }
 

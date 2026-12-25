@@ -164,6 +164,15 @@ export function ensureElementPositionAbsolute(element: HTMLElement): void {
 }
 
 /**
+ * Checks whether a property key could pollute prototypes when copied onto a target object.
+ * @internal
+ * @zh 判断属性键是否可能引发原型链污染。
+ */
+function isUnsafeKey(key: string): boolean {
+    return key === '__proto__' || key === 'constructor' || key === 'prototype';
+}
+
+/**
  * Replacement for JQuery $.extend(target, obj)
  * @internal
 
@@ -171,7 +180,7 @@ export function ensureElementPositionAbsolute(element: HTMLElement): void {
  */
 export function extend(target: Record<string, unknown>, obj: Record<string, unknown>): Record<string, unknown> {
     for (const key in obj) {
-        if (obj.hasOwnProperty(key)) {
+        if (Object.prototype.hasOwnProperty.call(obj, key) && !isUnsafeKey(key)) {
             target[key] = obj[key];
         }
     }
@@ -185,11 +194,11 @@ export function extend(target: Record<string, unknown>, obj: Record<string, unkn
  * @zh 执行 `deepExtend`，用于deepExtend。
  */
 export function deepExtend(target: Record<string, unknown>, obj: Record<string, unknown> | undefined): Record<string, unknown> {
-    if (obj !== undefined) {
+    if (obj !== undefined && obj !== null) {
         for (const key in obj) {
-            if (obj.hasOwnProperty(key)) {
+            if (Object.prototype.hasOwnProperty.call(obj, key) && !isUnsafeKey(key)) {
                 const value = obj[key];
-                const existingTarget = target[key];
+                const existingTarget = Object.prototype.hasOwnProperty.call(target, key) ? target[key] : undefined;
                 target[key] = deepExtendValue(existingTarget, value);
             }
         }

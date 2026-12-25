@@ -3,13 +3,13 @@
  * @zh 模块文件 `src/ux/iconpicker/icon-picker.component.ts`，提供图标选择器组件相关的定义与实现。
  */
 
-import { DuiStyle } from '@dotos1/dui/base';
+import { DuiStyle, parseSanitizedSvg } from '@dotos1/dui/base';
 import { ChangeDetectionStrategy, ChangeDetectorRef, Component, ElementRef, Inject, OnDestroy, OnInit, Renderer2, ViewChild, ViewEncapsulation } from '@angular/core';
 
 import { ESCAPE } from '@angular/cdk/keycodes';
 import { HttpClient } from '@angular/common/http';
 import { MatIconRegistry } from "@angular/material/icon";
-import { DomSanitizer } from "@angular/platform-browser";
+import { DomSanitizer, SafeHtml } from "@angular/platform-browser";
 import { Subject, takeUntil } from 'rxjs';
 
 import { FontLoaderService, Icon, IconPickerService, IconType, SVGIcon } from '@dotos1/dui/common/icon';
@@ -366,25 +366,29 @@ export class IconPickerComponent implements TriggerPopup, OnInit, OnDestroy {
    * Executes `sanitizeSvg` to handle sanitize svg.
    * @zh 执行 `sanitizeSvg`，用于sanitizeSVG矢量图。
    * @param rawSvg - raw svg parameter (`string`) / 原始SVG矢量图参数（`string`）
+   * @returns Result of type `SafeHtml` / 类型为 `SafeHtml` 的返回值，不是 SVG 时为 undefined
    */
-  private sanitizeSvg(rawSvg: string) {
-    let doc = new DOMParser().parseFromString(rawSvg ?? '', 'image/svg+xml');
-    if (doc.querySelector('parsererror')) {
-      doc = new DOMParser().parseFromString(rawSvg ?? '', 'text/html');
+  private sanitizeSvg(rawSvg: string): SafeHtml | undefined {
+    // 与 inline-svg 共用同一份净化：去脚本、事件属性与可执行链接，图标自带的 style / use / 渐变照常保留
+    const svg = parseSanitizedSvg(rawSvg);
+    return svg ? this.domSanitizer.bypassSecurityTrustHtml(svg.outerHTML) : undefined;
+  }
+
+  /**
+   * Checks that an icon url is loaded over http(s) and is not an executable or inline url.
+   * @zh 图标地址只接受 http(s)（含相对路径），拒绝 `javascript:`、`data:` 等；图标放在别的域名（如 CDN）照常可用。
+   * @param url - url parameter (`string`) / 链接地址参数（`string`）
+   * @returns Result of type `boolean` / 类型为 `boolean` 的返回值
+   */
+  private isHttpUrl(url: string | undefined): boolean {
+    if (!url) {
+      return false;
     }
-    doc.querySelectorAll('script, foreignObject, iframe, object, embed').forEach(el => el.remove());
-    doc.querySelectorAll('*').forEach(el => {
-      Array.from(el.attributes).forEach(attr => {
-        if (
-          /^on/i.test(attr.name) ||
-          (/^(href|xlink:href)$/i.test(attr.name) && /^\s*javascript:/i.test(attr.value))
-        ) {
-          el.removeAttribute(attr.name);
-        }
-      });
-    });
-    const svgRoot = doc.querySelector('svg');
-    return this.domSanitizer.bypassSecurityTrustHtml(svgRoot ? svgRoot.outerHTML : '');
+    try {
+      return /^https?:$/.test(new URL(url, document.baseURI).protocol);
+    } catch {
+      return false;
+    }
   }
   /**
    * Executes `showCustomIcons` to handle show custom icons.
@@ -416,10 +420,11 @@ export class IconPickerComponent implements TriggerPopup, OnInit, OnDestroy {
    * @param icon - icon parameter (`any`) / 图标参数（`any`）
    */
   addCustomIcons(icon) {
-    this.matIconRegistry.addSvgIconLiteral(
-      icon.meta_name,
-      this.sanitizeSvg(icon.svg)
-    );
+    const svg = this.sanitizeSvg(icon.svg);
+    // 内容不是 SVG 时跳过：登记空内容会抛错，整个分类的图标都显示不出来
+    if (svg) {
+      this.matIconRegistry.addSvgIconLiteral(icon.meta_name, svg);
+    }
   }
   /**
    * Executes `loadIcon` to handle load icon.
@@ -452,6 +457,9 @@ export class IconPickerComponent implements TriggerPopup, OnInit, OnDestroy {
    * @param icon - icon parameter (`SVGIcon`) / 图标参数（`SVGIcon`）
    */
   addIcons(icon: SVGIcon) {
+    if (!icon?.name || !this.isHttpUrl(icon.url)) {
+      return;
+    }
     this.matIconRegistry.addSvgIcon(
       icon.name,
       this.domSanitizer.bypassSecurityTrustResourceUrl(icon.url)

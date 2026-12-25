@@ -5,8 +5,8 @@
 
 /* eslint-disable @typescript-eslint/no-unused-vars */
 import { EventEmitter, Inject, Injectable, InjectionToken } from "@angular/core";
-import { concat, forkJoin, isObservable, Observable, of, defer } from "rxjs";
-import { concatMap, map, shareReplay, switchMap, take } from "rxjs/operators";
+import { concat, forkJoin, isObservable, Observable, of, defer, ReplaySubject } from "rxjs";
+import { catchError, concatMap, map, share, switchMap, take } from "rxjs/operators";
 import { MissingTranslationHandler, MissingTranslationHandlerParams } from "./missing-translation-handler";
 import { TranslateCompiler } from "./translate.compiler";
 import { TranslateLoader } from "./translate.loader";
@@ -166,13 +166,23 @@ export class TranslateService {
    */
   /** 语种 → 进行中的加载请求 */
   private _translationRequests: Record<string, Observable<Object>> = {};
+  /**
+   * Property `_pendingTranslations` (`Record<string, Observable<Object>>`) storing in-flight compiled translation streams per language (default: `{}`).
+   * @zh 属性 `_pendingTranslations`（类型：`Record<string, Observable<Object>>`），按语种存储进行中的已编译翻译流（默认值：`{}`）。
+   */
+  private _pendingTranslations: Record<string, Observable<Object>> = {};
+  /**
+   * Target language currently being switched to by `use()` while its translations are loading.
+   * @zh `use()` 正在切换加载中的目标语种。
+   */
+  private _pendingUseLang?: string;
 
   /**
    * Gets the current on translation change (`onTranslationChange: EventEmitter<TranslationChangeEvent>`).
    * @zh 获取当前当翻译文本变更（`onTranslationChange: EventEmitter<TranslationChangeEvent>`）。
    */
   get onTranslationChange(): EventEmitter<TranslationChangeEvent> {
-    return this.isolate ? this._onTranslationChange : this.store.onTranslationChange;
+    return this.isolate ? this._onTranslationChange : this.store?.onTranslationChange;
   }
 
   /**
@@ -180,7 +190,7 @@ export class TranslateService {
    * @zh 获取当前当语言变更（`onLangChange: EventEmitter<LangChangeEvent>`）。
    */
   get onLangChange(): EventEmitter<LangChangeEvent> {
-    return this.isolate ? this._onLangChange : this.store.onLangChange;
+    return this.isolate ? this._onLangChange : this.store?.onLangChange;
   }
 
 
@@ -189,7 +199,7 @@ export class TranslateService {
    * @zh 获取当前当默认语言变更（`onDefaultLangChange: any`）。
    */
   get onDefaultLangChange() {
-    return this.isolate ? this._onDefaultLangChange : this.store.onDefaultLangChange;
+    return this.isolate ? this._onDefaultLangChange : this.store?.onDefaultLangChange;
   }
 
 
@@ -198,7 +208,7 @@ export class TranslateService {
    * @zh 获取当前默认语言（`defaultLang: string`）。
    */
   get defaultLang(): string {
-    return this.isolate ? this._defaultLang : this.store.defaultLang;
+    return this.isolate ? this._defaultLang : this.store?.defaultLang;
   }
 
   /**
@@ -220,7 +230,7 @@ export class TranslateService {
    * @zh 获取当前当前语言（`currentLang: string`）。
    */
   get currentLang(): string {
-    return this.isolate ? this._currentLang : this.store.currentLang;
+    return this.isolate ? this._currentLang : this.store?.currentLang;
   }
 
   /**
@@ -242,7 +252,7 @@ export class TranslateService {
    * @zh 获取当前语言（`langs: string[]`）。
    */
   get langs(): string[] {
-    return this.isolate ? this._langs : this.store.langs;
+    return this.isolate ? this._langs : this.store?.langs;
   }
 
   /**
@@ -264,7 +274,7 @@ export class TranslateService {
    * @zh 获取当前翻译文本（`translations: any`）。
    */
   get translations() {
-    return this.isolate ? this._translations : this.store.translations;
+    return this.isolate ? this._translations : this.store?.translations;
   }
 
   /**
@@ -315,7 +325,7 @@ export class TranslateService {
    * @zh 执行 `setDefaultLang`，用于集合默认语言。
    */
   public setDefaultLang(lang: string): void {
-    if (lang === this.defaultLang) {
+    if (lang === this.defaultLang && (typeof this.translations[lang] !== 'undefined' || this._translationRequests[lang])) {
       return;
     }
 
@@ -328,8 +338,13 @@ export class TranslateService {
       }
 
       pending.pipe(take(1))
-        .subscribe((res) => {
-          this.changeDefaultLang(lang);
+        .subscribe({
+          next: () => {
+            this.changeDefaultLang(lang);
+          },
+          error: () => {
+            // error handled via cache cleanup so subsequent attempts can retry
+          }
         });
     } else { // we already have this language
       this.changeDefaultLang(lang);
@@ -351,9 +366,14 @@ export class TranslateService {
    * @zh 执行 `use`，用于使用。
    */
   public use(lang: string) {
-    // don't change the language if the language given is already selected
+    // don't change the language if the language given is already selected and loaded
     if (lang === this.currentLang) {
-      return of(this.translations[lang]);
+      if (typeof this.translations[lang] !== "undefined" && !this.extend) {
+        return of(this.translations[lang]);
+      }
+      if (this._pendingUseLang === lang && this._translationRequests[lang]) {
+        return this._translationRequests[lang];
+      }
     }
 
     let pending = this.retrieveTranslations(lang);
@@ -363,14 +383,27 @@ export class TranslateService {
       if (!this.currentLang) {
         this.currentLang = lang;
       }
+      this._pendingUseLang = lang;
 
       pending.pipe(take(1))
-        .subscribe((res) => {
-          this.changeLang(lang);
+        .subscribe({
+          next: () => {
+            if (this._pendingUseLang === lang) {
+              this._pendingUseLang = undefined;
+            }
+            this.changeLang(lang);
+          },
+          error: () => {
+            if (this._pendingUseLang === lang) {
+              this._pendingUseLang = undefined;
+            }
+            // error is propagated to the returned observable subscriber
+          }
         });
 
       return pending;
     } else { // we have this language, return an Observable
+      this._pendingUseLang = undefined;
       this.changeLang(lang);
 
       return of(this.translations[lang]);
@@ -387,8 +420,7 @@ export class TranslateService {
 
     // if this language is unavailable or extend is true, ask for it
     if (typeof this.translations[lang] === "undefined" || this.extend) {
-      this._translationRequests[lang] = this._translationRequests[lang] || this.getTranslation(lang);
-      pending = this._translationRequests[lang];
+      pending = this._translationRequests[lang] || this.getTranslation(lang);
     }
 
     return pending;
@@ -401,29 +433,57 @@ export class TranslateService {
    * @zh 执行 `getTranslation`，用于获取翻译文本。
    */
   public getTranslation(lang: string) {
-    this.pending = true;
     const loadingTranslations = this.currentLoader.getTranslation(lang).pipe(
-      shareReplay(1),
       take(1),
+      share({
+        connector: () => new ReplaySubject<Object>(1),
+        resetOnError: false,
+        resetOnComplete: false,
+        resetOnRefCountZero: false,
+      }),
     );
 
-    this.loadingTranslations = loadingTranslations.pipe(
+    const compiledTranslations = loadingTranslations.pipe(
       map((res: Object) => this.compiler.compileTranslations(res, lang)),
-      shareReplay(1),
       take(1),
+      share({
+        connector: () => new ReplaySubject<Object>(1),
+        resetOnError: false,
+        resetOnComplete: false,
+        resetOnRefCountZero: false,
+      }),
     );
 
-    this.loadingTranslations
+    this._pendingTranslations[lang] = compiledTranslations;
+    this.loadingTranslations = compiledTranslations;
+    this.pending = true;
+
+    let failed = false;
+    compiledTranslations
       .subscribe({
         next: (res: Object) => {
           this.translations[lang] = this.extend && this.translations[lang] ? { ...res, ...this.translations[lang] } : res;
           this.updateLangs();
-          this.pending = false;
+          if (this._pendingTranslations[lang] === compiledTranslations) {
+            delete this._pendingTranslations[lang];
+          }
+          this.pending = Object.keys(this._pendingTranslations).length > 0;
         },
-        error: (err) => {
-          this.pending = false;
+        error: () => {
+          failed = true;
+          if (this._pendingTranslations[lang] === compiledTranslations) {
+            delete this._pendingTranslations[lang];
+          }
+          if (this._translationRequests[lang] === loadingTranslations) {
+            delete this._translationRequests[lang];
+          }
+          this.pending = Object.keys(this._pendingTranslations).length > 0;
         }
       });
+
+    if (!failed) {
+      this._translationRequests[lang] = loadingTranslations;
+    }
 
     return loadingTranslations;
   }
@@ -540,9 +600,13 @@ export class TranslateService {
     if (!isDefined(key) || !key.length) {
       throw new Error(`Parameter "key" required`);
     }
-    // check if we are loading a new translation to use
-    if (this.pending) {
-      return this.loadingTranslations.pipe(
+    // check if we are loading translations for the active language
+    const targetLang = this._pendingUseLang || this.currentLang || this.defaultLang;
+    const currentPending = targetLang ? this._pendingTranslations[targetLang] : undefined;
+    if (currentPending) {
+      return currentPending.pipe(
+        // 加载失败时按现有词典（含默认语言）取值；translate 管道订阅时不带 error 处理，把错误抛出去会每个词条报一次未捕获异常
+        catchError(() => of(this.translations[this.currentLang])),
         concatMap((res) => {
           res = this.getParsedResult(res, key, interpolateParams);
           return isObservable(res) ? res : of(res);
@@ -562,7 +626,7 @@ export class TranslateService {
    * @param interpolateParams - interpolate params parameter (`Object`) / interpolate参数集合参数（`Object`）
    * @returns Result of type `Observable<unknown>` / 类型为 `Observable<unknown>` 的返回值
    */
-  public getStreamOnTranslationChange(key: string | Array<string>, interpolateParams?: Object) {
+  public getStreamOnTranslationChange(key: string | Array<string>, interpolateParams?: Object): Observable<unknown> {
     if (!isDefined(key) || !key.length) {
       throw new Error(`Parameter "key" required`);
     }
@@ -686,8 +750,13 @@ export class TranslateService {
    * @param lang - lang parameter (`string`) / 语言参数（`string`）
    */
   public resetLang(lang: string): void {
-    this._translationRequests[lang] = undefined;
+    delete this._translationRequests[lang];
+    delete this._pendingTranslations[lang];
+    if (this._pendingUseLang === lang) {
+      this._pendingUseLang = undefined;
+    }
     this.translations[lang] = undefined;
+    this.pending = Object.keys(this._pendingTranslations).length > 0;
   }
 
 

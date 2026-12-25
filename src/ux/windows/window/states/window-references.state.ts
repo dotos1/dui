@@ -70,10 +70,17 @@ export class ɵWindowReferencesState {
      * @param windowRef - window ref parameter (`ɵDynamicWindowRefModel`) / 窗口引用参数（`ɵDynamicWindowRefModel`）
      */
     public remove(windowRef: ɵDynamicWindowRefModel): void {
+        if (!windowRef) {
+            return;
+        }
         const targetWindowRefIndex = this.data.indexOf(windowRef);
+        if (targetWindowRefIndex === -1) {
+            this.windowRefMap.delete(windowRef.id);
+            return;
+        }
 
-        this.data.splice(targetWindowRefIndex, 1);
+        const nextData = this.data.filter((ref) => ref !== windowRef);
         this.windowRefMap.delete(windowRef.id);
-        this._data$.next([...this.data]);
+        this._data$.next(nextData);
     }
 }

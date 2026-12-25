@@ -226,7 +226,7 @@ export class DuiToolbarComponent extends Container implements OnChanges, AfterCo
    */
   addSeparator(): MenuItem {
     let comp = this.createComponent({
-      xtype: 'separator',
+      xtype: 'divider',
       vertical: true
     });
     return this.add(comp) as MenuItem;
@@ -239,7 +239,7 @@ export class DuiToolbarComponent extends Container implements OnChanges, AfterCo
    */
   addSpacer(): Spacer {
     let comp = this.createComponent({
-      xtype: 'spacer',
+      xtype: 'tbspacer',
       width: 2
     });
     return this.add(comp) as Spacer;

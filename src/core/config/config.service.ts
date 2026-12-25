@@ -166,19 +166,20 @@ export class ConfigService {
   /**
    * Executes `init` to handle init.
    * @zh 执行 `init`，用于初始化。
+   * @returns Result of type `Promise<void>` / 类型为 `Promise<void>` 的返回值
    */
-  init() {
-    this.loader.loadSettings().then((res) => {
+  init(): Promise<void> {
+    return this.loader.loadSettings().then((res) => {
       if (this.config) {
         DuiBase.apply(this.config, res);
       } else {
-        this.config = res
+        this.config = res;
       }
-      this.localStore.set("config",this.config);
+      this.localStore.set("config", this.config);
       this.onLoadSubject.next(this.config);
-    }).catch( error => {
+    }).catch(error => {
       this.onErrorSubject.next(error);
-   });;
+    });
   }
   /**
    * Executes `loadFromStore` to handle load from store.

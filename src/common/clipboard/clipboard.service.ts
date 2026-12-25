@@ -29,12 +29,12 @@ export class ClipboardService {
   /**
    * Creates an instance of `ClipboardService` and initializes its dependencies and internal state.
    * @zh 创建 `ClipboardService` 实例，并初始化其依赖项与内部状态。
-   * @param document - Injected or initial document (`any`) / 注入或传入的文档对象（`any`）
+   * @param document - Injected or initial document (`Document`) / 注入或传入的文档对象（`Document`）
    * @param logService - Injected or initial log service (`LogService`) / 注入或传入的日志服务（`LogService`）
    * @param notificationService - Injected or initial notification service (`ToastrService`) / 注入或传入的通知服务（`ToastrService`）
    */
   constructor(
-    @Inject(DOCUMENT) private document,
+    @Inject(DOCUMENT) private document: Document,
     private logService: LogService,
     private notificationService: ToastrService) { }
 
@@ -53,18 +53,29 @@ export class ClipboardService {
 
   /**
    * Selects the full text of an input/textarea element and copies it to the clipboard.
-   * @zh 选中 input/textarea 元素的全部文本并复制到剪贴板。
+   * @zh 选中 input/textarea 元素的全部文本并复制到剪贴板，返回是否复制成功。
+   * @param target - target parameter (`HTMLInputElement | HTMLTextAreaElement`) / 目标输入元素参数（`HTMLInputElement | HTMLTextAreaElement`）
+   * @param message - message parameter (`string`) / 成功提示消息参数（`string`）
+   * @returns Result of type `boolean` / 类型为 `boolean` 的返回值
    */
-  copyToClipboard(target: HTMLInputElement | HTMLTextAreaElement, message?: string) {
-    if (this.isTargetValid(target)) {
-      try {
-        target.select();
-        target.setSelectionRange(0, target.value.length);
-        this.document.execCommand('copy');
+  copyToClipboard(target: HTMLInputElement | HTMLTextAreaElement, message?: string): boolean {
+    if (!this.isTargetValid(target)) {
+      return false;
+    }
+    try {
+      target.select();
+      target.setSelectionRange(0, target.value.length);
+      const copied = typeof this.document?.execCommand === 'function'
+        && Boolean(this.document.execCommand('copy'));
+      if (copied) {
         this.notify(message);
-      } catch (error) {
-        this.logService.error(error);
+        return true;
       }
+      this.tryAsyncClipboardWrite(target.value, message);
+      return false;
+    } catch (error) {
+      this.logService.error(error);
+      return false;
     }
   }
 
@@ -72,35 +83,74 @@ export class ClipboardService {
   /**
    * Copies arbitrary content (string or object, which is JSON-stringified) to the clipboard,
    * without requiring a source input/textarea element.
-   * @zh 将任意内容（字符串或对象，对象会被 JSON 序列化）复制到剪贴板，无需依赖某个 input/textarea 元素。
+   * @zh 将任意内容（字符串或对象，对象会被 JSON 序列化）复制到剪贴板，无需依赖某个 input/textarea 元素，返回是否复制成功。
+   * @param content - content parameter (`unknown`) / 待复制内容参数（`unknown`）
+   * @param message - message parameter (`string`) / 成功提示消息参数（`string`）
+   * @returns Result of type `boolean` / 类型为 `boolean` 的返回值
    */
-  copyContentToClipboard(content, message?: string) {
-    const handler = (e: ClipboardEvent) => {
-      if(typeof(content)!='string'){
-        content=JSON.stringify(content);
+  copyContentToClipboard(content: unknown, message?: string): boolean {
+    const serialized = typeof content === 'string'
+      ? content
+      : (JSON.stringify(content) ?? '');
+    const handler = (e: ClipboardEvent): void => {
+      if (e.clipboardData) {
+        e.clipboardData.setData('text/plain', serialized);
+        e.preventDefault();
       }
-      e.clipboardData.setData('text/plain', (content));
-      e.preventDefault();
     };
+    const doc = this.document;
+    this.data = content;
     try {
-      this.data= content;
-      document.addEventListener('copy', handler, { once: true });
-      document.execCommand('copy');
-      if(message){
-        this.notify(message);
+      if (!doc || typeof doc.execCommand !== 'function') {
+        this.tryAsyncClipboardWrite(serialized, message);
+        return false;
       }
+      doc.addEventListener('copy', handler, { once: true });
+      const copied = Boolean(doc.execCommand('copy'));
+      if (copied) {
+        if (message) {
+          this.notify(message);
+        }
+        return true;
+      }
+      this.tryAsyncClipboardWrite(serialized, message);
+      return false;
     } catch (error) {
       this.logService.error(error);
-      document.removeEventListener('copy', handler);
+      return false;
+    } finally {
+      doc?.removeEventListener('copy', handler);
+    }
+  }
+
+  /**
+   * Attempts asynchronous clipboard write via `navigator.clipboard.writeText` when `execCommand` is unavailable or fails.
+   * @zh 在 `execCommand` 不可用或返回失败时，尝试通过 `navigator.clipboard.writeText` 异步写入剪贴板，仅在成功时提示。
+   * @param text - text parameter (`string`) / 待写入文本参数（`string`）
+   * @param message - message parameter (`string`) / 成功提示消息参数（`string`）
+   */
+  private tryAsyncClipboardWrite(text: string, message?: string): void {
+    const nav = this.document?.defaultView?.navigator;
+    if (nav?.clipboard && typeof nav.clipboard.writeText === 'function') {
+      nav.clipboard.writeText(text).then(
+        () => {
+          if (message) {
+            this.notify(message);
+          }
+        },
+        (error: unknown) => {
+          this.logService.error(error);
+        },
+      );
     }
   }
 
   /**
    * Executes `notify` to handle notify.
    * @zh 执行 `notify`，用于通知。
-   * @param message - message parameter (`any`) / 消息参数（`any`）
+   * @param message - message parameter (`string`) / 消息参数（`string`）
    */
-  private notify(message) {
+  private notify(message?: string): void {
     if (message) {
       this.notificationService.success(message);
     }
