@@ -20,14 +20,20 @@ import { TabPanel } from './tabpanel.component';
 interface FakeViewContainer {
   vc: ViewContainerRef;
   insertedViews: ViewRef[];
+  removedIndices: number[];
+  detachedIndices: number[];
   clearCount: number;
 }
 
 function createFakeViewContainer(): FakeViewContainer {
   const insertedViews: ViewRef[] = [];
+  const removedIndices: number[] = [];
+  const detachedIndices: number[] = [];
   const state: FakeViewContainer = {
     vc: {} as ViewContainerRef,
     insertedViews,
+    removedIndices,
+    detachedIndices,
     clearCount: 0,
   };
   const partial: Partial<ViewContainerRef> = {
@@ -40,8 +46,17 @@ function createFakeViewContainer(): FakeViewContainer {
     },
     remove(index?: number): void {
       if (typeof index === 'number' && index >= 0 && index < insertedViews.length) {
+        removedIndices.push(index);
         insertedViews.splice(index, 1);
       }
+    },
+    detach(index?: number): ViewRef | null {
+      if (typeof index === 'number' && index >= 0 && index < insertedViews.length) {
+        detachedIndices.push(index);
+        const [detached] = insertedViews.splice(index, 1);
+        return detached;
+      }
+      return null;
     },
     clear(): void {
       state.clearCount++;
@@ -192,5 +207,26 @@ describe('TabPanel lifecycle, addOne & disabled alignment (W5D dui-u3 S10-16)', 
     expect(panel.tabs[0]).toEqual({ title: 'Standard', disabled: true });
     expect(panel.tabs[1]).toEqual({ title: 'Legacy', disabled: true });
     expect('disable' in panel.tabs[0]).toBe(false);
+  });
+
+  it('positive & negative: remove(comp, false) 仅 detach 不销毁子组件，remove(comp, true) 移除并销毁子组件', () => {
+    const { panel, containers } = createTabPanelHarness();
+    const keepChild = createFakeRenderedChild('keep-1', 'Keep');
+    const dropChild = createFakeRenderedChild('drop-2', 'Drop');
+    panel.init({ items: [keepChild.comp, dropChild.comp] });
+
+    // autoDestroy=false 时仅 detach，不调用 vc.remove 且不销毁组件
+    panel.remove(keepChild.comp, false);
+    expect(containers[0].detachedIndices).toEqual([0]);
+    expect(containers[0].removedIndices).toEqual([]);
+    expect(keepChild.destroyed()).toBe(false);
+    expect(panel.items.length).toBe(1);
+
+    // autoDestroy=true 时调用 vc.remove 并销毁组件
+    panel.remove(dropChild.comp, true);
+    expect(containers[1].removedIndices).toEqual([0]);
+    expect(containers[1].detachedIndices).toEqual([]);
+    expect(dropChild.destroyed()).toBe(true);
+    expect(panel.items.length).toBe(0);
   });
 });

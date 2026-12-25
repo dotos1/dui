@@ -200,12 +200,17 @@ export class TabPanel extends AbstractPanel implements OnChanges, OnDestroy {
     if (!comp) {
       return comp;
     }
+    const shouldDestroy = ad === true || (ad !== false && this.autoDestroy);
     if (this._tabContainer && comp.reference?.hostView) {
       const containers = this._tabContainer.toArray();
       for (const vc of containers) {
         const viewIndex = vc.indexOf(comp.reference.hostView);
         if (viewIndex !== -1) {
-          vc.remove(viewIndex);
+          if (shouldDestroy) {
+            vc.remove(viewIndex);
+          } else {
+            vc.detach(viewIndex);
+          }
           break;
         }
       }

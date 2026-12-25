@@ -8,12 +8,16 @@ import { DomSanitizer, SafeHtml, SafeResourceUrl, SafeStyle, SafeUrl } from '@an
 import { isScriptUrl, sanitizeHtmlString } from '@dotos1/dui/base';
 
 const URL_SCHEME_RE = /^([a-zA-Z][a-zA-Z0-9+.-]*):/;
+const PROTOCOL_RELATIVE_PREFIX_RE = /^[/\\]{2}/;
 const HTTP_HTTPS_URL_RE = /^https?:\/\/[^/\s]/i;
 const BLOB_URL_RE = /^blob:(?:https?:\/\/[^/\s]+|null)\/\S+$/i;
 const CSS_COMMENT_RE = /\/\*[\s\S]*?\*\//g;
 const CSS_ESCAPE_RE = /\\([0-9a-fA-F]{1,6})\s?|\\([^\r\n\f0-9a-fA-F])/g;
-const UNSAFE_CSS_PATTERN_RE = /(?:expression\s*\(|javascript\s*:|vbscript\s*:|@import\b|-moz-binding\b|behavior\s*:)/i;
-const CSS_URL_CALL_RE = /url\s*\(\s*(['"]?)([\s\S]*?)\1\s*\)/gi;
+const UNSAFE_CSS_PATTERN_RE =
+  /(?:expression\s*\(|javascript\s*:|vbscript\s*:|@import\b|-moz-binding\b|behavior\s*:|(?:^|[^a-z0-9_-])(?:(?:-webkit-)?image-set|src)\s*\()/i;
+const CSS_URL_OPEN_RE = /(?:^|[^a-z0-9_-])url\s*\(/gi;
+const CSS_URL_CLOSED_RE =
+  /(?:^|[^a-z0-9_-])url\s*\(\s*(?:"([^"\\]*(?:\\.[^"\\]*)*)"|'([^'\\]*(?:\\.[^'\\]*)*)'|([^'"()\s][^()]*?))\s*\)/gi;
 
 /**
  * Checks whether a string contains ASCII control characters (0x00-0x1F or 0x7F).
@@ -32,13 +36,35 @@ function hasAsciiControlChar(text: string): boolean {
 }
 
 /**
- * Decodes CSS escape sequences and strips comments so dangerous style payloads cannot evade inspection.
- * @zh 解码 CSS 反斜杠转义并去除注释，防止样式注入载荷通过混淆绕过检查。
+ * Checks whether a CSS style string contains disallowed control characters (allowing normal whitespace `\t`, `\n`, `\f`, `\r`).
+ * @zh 检查 CSS 样式字符串是否包含非法控制字符（允许常规空白 `\t`、`\n`、`\f`、`\r`）。
+ * @param text - text parameter (`string`) / 样式文本参数（`string`）
+ * @returns Result of type `boolean` / 类型为 `boolean` 的返回值
+ */
+function hasDisallowedStyleControlChar(text: string): boolean {
+  for (let i = 0; i < text.length; i++) {
+    const code = text.charCodeAt(i);
+    if (code === 0x09 || code === 0x0a || code === 0x0c || code === 0x0d) {
+      continue;
+    }
+    if (code <= 0x1f || code === 0x7f) {
+      return true;
+    }
+  }
+  return false;
+}
+
+/**
+ * Decodes CSS escape sequences and strips comments so dangerous style payloads cannot evade inspection; returns `null` on unclosed comments.
+ * @zh 解码 CSS 反斜杠转义并去除注释，防止样式注入载荷通过混淆绕过检查；若存在未闭合注释则返回 `null`。
  * @param style - style parameter (`string`) / 样式字符串参数（`string`）
  * @returns Result of type `string` / 类型为 `string` 的返回值
  */
-function normalizeCssForCheck(style: string): string {
+function normalizeCssForCheck(style: string): string | null {
   const withoutComments = style.replace(CSS_COMMENT_RE, '');
+  if (withoutComments.includes('/*')) {
+    return null;
+  }
   return withoutComments.replace(CSS_ESCAPE_RE, (_m: string, hex: string, ch: string) => {
     if (hex) {
       const code = parseInt(hex, 16);
@@ -69,8 +95,8 @@ export function isAllowedSafeUrl(rawUrl: string, allowBlob = false): boolean {
   if (isScriptUrl(trimmed)) {
     return false;
   }
-  // 禁止协议相对路径（//host/...）及反斜杠伪装路径（\\host/...）
-  if (trimmed.startsWith('//') || trimmed.startsWith('\\\\')) {
+  // 禁止任何 / 与 \ 组合开头的协议相对路径（如 //host、/\host、\/host、\\host）及反斜杠开头路径
+  if (PROTOCOL_RELATIVE_PREFIX_RE.test(trimmed) || trimmed.startsWith('\\')) {
     return false;
   }
   // 明确的相对路径：单斜杠根相对、点相对、查询串或片段
@@ -108,23 +134,38 @@ export function isAllowedSafeUrl(rawUrl: string, allowBlob = false): boolean {
  * @returns Result of type `boolean` / 类型为 `boolean` 的返回值
  */
 function isSafeInlineStyle(rawStyle: string, allowBlob = false): boolean {
-  if (hasAsciiControlChar(rawStyle)) {
+  if (hasDisallowedStyleControlChar(rawStyle)) {
     return false;
   }
   const normalized = normalizeCssForCheck(rawStyle);
+  if (normalized === null) {
+    return false;
+  }
   if (UNSAFE_CSS_PATTERN_RE.test(normalized)) {
     return false;
   }
-  CSS_URL_CALL_RE.lastIndex = 0;
-  let match: RegExpExecArray | null = CSS_URL_CALL_RE.exec(normalized);
+  // Fail-closed：每一个 url( 都必须完整闭合且通过严格 URL 白名单，防止未闭合 EOF 补全绕过
+  CSS_URL_OPEN_RE.lastIndex = 0;
+  let openCount = 0;
+  while (CSS_URL_OPEN_RE.exec(normalized) !== null) {
+    openCount++;
+  }
+  if (openCount === 0) {
+    return true;
+  }
+  CSS_URL_CLOSED_RE.lastIndex = 0;
+  let matchedCount = 0;
+  let match: RegExpExecArray | null = CSS_URL_CLOSED_RE.exec(normalized);
   while (match !== null) {
-    const candidate = (match[2] || '').trim();
+    matchedCount++;
+    const rawCandidate = match[1] ?? match[2] ?? match[3] ?? '';
+    const candidate = rawCandidate.trim();
     if (!isAllowedSafeUrl(candidate, allowBlob)) {
       return false;
     }
-    match = CSS_URL_CALL_RE.exec(normalized);
+    match = CSS_URL_CLOSED_RE.exec(normalized);
   }
-  return true;
+  return matchedCount === openCount;
 }
 
 /**

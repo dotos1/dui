@@ -56,6 +56,10 @@ describe('SafeurlPipe security guard (W5D dui-u3 S11-09)', () => {
       'data:text/html,<script>alert(1)</script>',
       'file:///etc/passwd',
       '//evil.example.com/xss.js',
+      '/\\evil.com/xss',
+      '\\/evil.com/xss',
+      '\\\\evil.com/xss',
+      '\\evil.com/xss',
       'blob:https://example.com/550e8400-e29b-41d4-a716-446655440000',
     ];
 
@@ -88,17 +92,29 @@ describe('SafeurlPipe security guard (W5D dui-u3 S11-09)', () => {
     expect(container.querySelector('a')?.hasAttribute('href')).toBe(false);
   });
 
-  it('positive & negative: style 分支放行安全内联样式，拦截 expression/javascript/注释混淆/转义绕过', () => {
+  it('positive & negative: style 分支放行合法多行与安全内联样式，拦截未闭合 url(/注释、image-set/src 及各类注入绕过', () => {
     expect(unwrapSafeValue(pipe.transform('color: #333; background-image: url(/assets/bg.png)', 'style'))).toBe(
       'color: #333; background-image: url(/assets/bg.png)',
     );
 
+    // 合法多行样式（含 \n 与 \t）应正常放行
+    const multilineSafeStyle = 'color: #222;\n\tbackground-image: url("https://example.com/bg.png");\n\tpadding: 8px;';
+    expect(unwrapSafeValue(pipe.transform(multilineSafeStyle, 'style'))).toBe(multilineSafeStyle);
+
     const dangerousStyles = [
       'width: expression(alert(1))',
       'width: expr/*bypass*/ession(alert(1))',
+      'color: red; /* unclosed comment',
       'background: url(javascript:alert(1))',
       'background: url(j\\61vascript:alert(1))',
       'background: url(data:text/html,<script>alert(1)</script>)',
+      'background: url("data:image/svg+xml,<svg onload=alert(1)>',
+      'background: url(//evil.com/x',
+      'background: url(/ok.png), url(//evil.com/unclosed',
+      'background: image-set("data:image/svg+xml,<svg/>" 1x)',
+      'background: -webkit-image-set("data:image/svg+xml,<svg/>" 1x)',
+      'background: src("data:image/svg+xml,<svg/>")',
+      'background: url(/ok.png); color: red\u0000;',
       '@import url(https://evil.example.com/a.css)',
       'behavior: url(xss.htc)',
     ];
