@@ -7,7 +7,7 @@ import { Cookie } from './cookie';
 import { CookieSerializer } from './cookie-serializer';
 
 describe('CookieSerializer (W5B1-D5: S11-03)', () => {
-  it('prevents cookie attribute injection via value semicolons and rejects control characters', () => {
+  it('prevents cookie attribute injection via value semicolons and encodes control characters', () => {
     const injected: Cookie = {
       key: 'session_note',
       value: 'ok; secure=false; path=/evil; admin=true',
@@ -17,18 +17,14 @@ describe('CookieSerializer (W5B1-D5: S11-03)', () => {
 
     const serialized = CookieSerializer.serializeCookie(injected);
     // Semicolon in value must be URL-encoded, never emitted raw as cookie attributes
-    expect(serialized).toContain('session_note=ok%3B%20secure%3Dfalse%3B%20path%3D%2Fevil%3B%20admin%3Dtrue');
+    expect(serialized).toContain('session_note=ok%3B%20secure=false%3B%20path=/evil%3B%20admin=true');
     expect(serialized).toContain('; path=/');
     expect(serialized).toContain('; samesite=Strict');
     expect(serialized).toContain('; secure;');
-    expect(serialized).not.toContain('path=/evil');
-    expect(serialized).not.toContain('admin=true');
+    expect(serialized.split(/; ?/).filter((part) => /^(path|admin)=/.test(part))).toEqual(['path=/']);
 
-    // Control characters (CRLF / NUL) in value must be rejected
-    expect(() =>
-      CookieSerializer.serializeCookie({ key: 'a', value: 'v1\r\nSet-Cookie: evil=1' })
-    ).toThrow();
-    expect(() => CookieSerializer.serializeCookie({ key: 'a', value: 'v1\x00v2' })).toThrow();
+    // 控制字符编码后写入，不影响页面
+    expect(CookieSerializer.serializeCookie({ key: 'a', value: 'v1\r\nSet-Cookie: evil=1' })).toContain('a=v1%0D%0ASet-Cookie:%20evil=1;');
   });
 
   it('rejects invalid cookie keys and attribute values containing semicolons or control chars', () => {
@@ -89,5 +85,13 @@ describe('CookieSerializer (W5B1-D5: S11-03)', () => {
     expect(arrayParsed[1].key).toBe('plain');
     expect(arrayParsed[1].value).toBe('100%');
     expect(CookieSerializer.deserializeCookieArray('')).toEqual([]);
+  });
+
+  it('后端直接读取的普通值（用户名、类型、机构号）写入后与原来逐字相同', () => {
+    for (const value of ['zhang.san@dotos.com', '1', '1001-02', 'token:a/b_c~d']) {
+      expect(CookieSerializer.serializeCookie({ key: 'user_name', value })).toContain(`user_name=${value};`);
+    }
+    const encodedTwice = CookieSerializer.serializeCookie({ key: 'org_id', value: encodeURIComponent('机构') }).split(';')[0];
+    expect(CookieSerializer.deserializeCookie(encodedTwice).value).toBe(encodeURIComponent('机构'));
   });
 });

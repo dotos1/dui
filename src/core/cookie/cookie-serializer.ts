@@ -5,10 +5,11 @@
 
 import { Cookie } from './cookie';
 
-const CONTROL_CHAR_RE = /[\x00-\x1f\x7f]/;
 const INVALID_COOKIE_KEY_RE = /[\x00-\x20\x7f;=,]/;
 const INVALID_ATTR_VALUE_RE = /[\x00-\x1f\x7f;]/;
-const ALLOWED_SAME_SITE = new Set(['Strict', 'Lax', 'None']);
+const ALLOWED_SAME_SITE = new Set(['strict', 'lax', 'none']);
+/** 只编码 RFC 6265 不允许直接出现的字符和 %；字母数字、@ : / 等保持原样，后端直接读 Cookie 的地方结果不变 */
+const COOKIE_VALUE_ESCAPE_RE = /[^\x21\x23-\x24\x26-\x2b\x2d-\x3a\x3c-\x5b\x5d-\x7e]/gu;
 
 /**
  * Class `CookieSerializer` encapsulating cookie serializer data structures and logic in `src/core/cookie`.
@@ -43,11 +44,8 @@ export class CookieSerializer {
 			throw new Error('CookieSerializer: invalid cookie key');
 		}
 		const rawValue = cookie.value === undefined || cookie.value === null ? '' : String(cookie.value);
-		if (CONTROL_CHAR_RE.test(rawValue)) {
-			throw new Error('CookieSerializer: invalid cookie value');
-		}
 
-		let result = encodeURIComponent(cookie.key) + '=' + encodeURIComponent(rawValue);
+		let result = cookie.key + '=' + rawValue.replace(COOKIE_VALUE_ESCAPE_RE, (ch) => encodeURIComponent(ch));
 		if (cookie.expires !== undefined && cookie.expires !== null && cookie.expires !== '') {
 			let expires: string;
 			if (cookie.expires instanceof Date) {
@@ -64,10 +62,11 @@ export class CookieSerializer {
 			result += '; expires=' + expires;
 		}
 		if (cookie.maxAge !== undefined && cookie.maxAge !== null) {
-			if (typeof cookie.maxAge !== 'number' || !Number.isFinite(cookie.maxAge)) {
+			const maxAge = Math.floor(Number(cookie.maxAge));
+			if (!Number.isFinite(maxAge)) {
 				throw new Error('CookieSerializer: invalid maxAge attribute');
 			}
-			result += '; max-age=' + Math.floor(cookie.maxAge);
+			result += '; max-age=' + maxAge;
 		}
 		const path = cookie.path ? String(cookie.path) : '/';
 		if (INVALID_ATTR_VALUE_RE.test(path)) {
@@ -82,7 +81,7 @@ export class CookieSerializer {
 			result += '; domain=' + domain;
 		}
 		if (cookie.sameSite) {
-			if (!ALLOWED_SAME_SITE.has(cookie.sameSite)) {
+			if (!ALLOWED_SAME_SITE.has(String(cookie.sameSite).toLowerCase())) {
 				throw new Error('CookieSerializer: invalid sameSite attribute');
 			}
 			result += '; samesite=' + cookie.sameSite;
@@ -127,11 +126,11 @@ export class CookieSerializer {
 		const eqIdx: number = cookieString.indexOf('=');
 		const resultCookie: Cookie = new Cookie();
 		if (eqIdx === -1) {
-			resultCookie.key = CookieSerializer.safeDecode(cookieString);
+			resultCookie.key = cookieString;
 			resultCookie.value = '';
 			return resultCookie;
 		}
-		resultCookie.key = CookieSerializer.safeDecode(cookieString.substring(0, eqIdx));
+		resultCookie.key = cookieString.substring(0, eqIdx);
 		let rawValue: string = cookieString.substring(eqIdx + 1);
 		while (rawValue.length >= 2 && rawValue.startsWith('"') && rawValue.endsWith('"')) {
 			rawValue = rawValue.substring(1, rawValue.length - 1);
