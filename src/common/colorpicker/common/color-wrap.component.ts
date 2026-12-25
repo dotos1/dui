@@ -170,7 +170,11 @@ export class ColorWrap implements OnInit, OnChanges, OnDestroy {
     this.changes = this.onChange
       .pipe(debounceTime(100))
       .subscribe(x => this.onChangeComplete.emit(x));
-    this.setState(toState(this.color, 0));
+    if (this.color == undefined) {
+      this.setState(undefined);
+    } else {
+      this.setState(toState(this.color, 0));
+    }
     this.currentColor = this.hex;
   }
   /**
@@ -190,7 +194,7 @@ export class ColorWrap implements OnInit, OnChanges, OnDestroy {
    * @zh Angular 生命周期钩子：在组件、指令或服务销毁前调用，用于释放订阅与清理资源。
    */
   ngOnDestroy() {
-    this.changes.unsubscribe();
+    this.changes?.unsubscribe();
   }
   /**
    * Applies a resolved color state (hsl/hsv/rgb/hex/source) onto this instance, or clears it
@@ -265,7 +269,7 @@ export class ColorWrap implements OnInit, OnChanges, OnDestroy {
   _handleKeydown(event: KeyboardEvent): void {
     switch (event.keyCode) {
       case ESCAPE:
-        this.host.close();
+        this.host?.close();
         break;
       default:
         return;

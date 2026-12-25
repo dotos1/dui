@@ -105,6 +105,9 @@ export class AlphaComponent implements OnChanges {
    * @zh Angular 生命周期钩子：当数据绑定的输入属性发生变更时调用。
    */
   ngOnChanges() {
+    if (!this.rgb) {
+      return;
+    }
     if (this.direction === 'vertical') {
       this.pointerLeft = 0;
       this.pointerTop = this.rgb.a * 100;
@@ -129,8 +132,14 @@ export class AlphaComponent implements OnChanges {
    * @zh 根据拖拽/点击位置计算新的透明度值并发出 `onChange`。
    */
   handleChange({ top, left, containerHeight, containerWidth, $event }) {
+    if (!this.hsl) {
+      return null;
+    }
     let data;
     if (this.direction === 'vertical') {
+      if (!Number.isFinite(containerHeight) || containerHeight <= 0 || !Number.isFinite(top)) {
+        return null;
+      }
       let a: number;
       if (top < 0) {
         a = 0;
@@ -150,6 +159,9 @@ export class AlphaComponent implements OnChanges {
         };
       }
     } else {
+      if (!Number.isFinite(containerWidth) || containerWidth <= 0 || !Number.isFinite(left)) {
+        return null;
+      }
       let a: number;
       if (left < 0) {
         a = 0;

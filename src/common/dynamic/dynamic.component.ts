@@ -9,6 +9,8 @@ import {
   Input,
   ViewChild,
   ViewContainerRef,
+  TemplateRef,
+  EmbeddedViewRef,
   OnDestroy,
   OnChanges,
   SimpleChanges,
@@ -23,7 +25,7 @@ import { Dui } from '@dotos1/dui/core';
  */
 @Component({
   selector: 'dui-dynamic-component',
-  template: `<div   #content></div>`,
+  template: `<ng-template #keepGuard></ng-template><ng-container #keepGuardHost></ng-container><div   #content></div>`,
   host: {
     hostID: "dui-dynamic-component" + Math.random().toString(36).substring(2, 15)
   },
@@ -31,6 +33,20 @@ import { Dui } from '@dotos1/dui/core';
   changeDetection: ChangeDetectionStrategy.Default
 })
 export class DynamicExtensionComponent implements OnChanges, OnDestroy {
+  /**
+   * Template query reference `keepGuardTemplate` (`TemplateRef<unknown>`) used to anchor a pre-destroy view before `#content`.
+   * @zh 模板引用 `keepGuardTemplate`（`@ViewChild`），用于在 `#content` 销毁前执行视图解绑守卫。
+   */
+  @ViewChild('keepGuard', { static: true })
+  private keepGuardTemplate?: TemplateRef<unknown>;
+
+  /**
+   * ViewContainerRef `keepGuardHost` (`ViewContainerRef`) positioned before `#content` so its `onDestroy` fires before `#content` views are destroyed.
+   * @zh 位于 `#content` 之前的视图容器引用 `keepGuardHost`（`@ViewChild`），确保其销毁回调先于 `#content` 子视图执行。
+   */
+  @ViewChild('keepGuardHost', { static: true, read: ViewContainerRef })
+  private keepGuardHost?: ViewContainerRef;
+
   /**
    * Template/content query reference `content` (`ViewContainerRef`) targeting content.
    * @zh 承载动态创建组件的视图容器。
@@ -73,6 +89,11 @@ export class DynamicExtensionComponent implements OnChanges, OnDestroy {
    * @zh 属性 `loaded`（类型：`boolean`），用于存储或配置已加载（默认值：`false`）。
    */
   private loaded: boolean = false;
+  /**
+   * Property `keepGuardView` (`EmbeddedViewRef<unknown>`) storing the pre-destroy guard view (default: `null`).
+   * @zh 属性 `keepGuardView`（类型：`EmbeddedViewRef<unknown>`），用于保存前置销毁守卫视图引用（默认值：`null`）。
+   */
+  private keepGuardView: EmbeddedViewRef<unknown> | null = null;
 
   /**
    * Creates an instance of `DynamicExtensionComponent` and initializes its dependencies and internal state.
@@ -93,10 +114,24 @@ export class DynamicExtensionComponent implements OnChanges, OnDestroy {
       }
       if(config.rendered){
         this.loaded=true;
-        this.content.clear();
-        this.componentRef = config.reference;
-        this.content.insert(this.componentRef.hostView);
-        if(this.config['id']) this.id= this.config.id;
+        this.config = config;
+        const nextRef: ComponentRef<unknown> | undefined = config.reference;
+        if (nextRef && nextRef.hostView) {
+          const existingIndex: number = this.content.indexOf(nextRef.hostView);
+          if (existingIndex === -1) {
+            if (this.keep) {
+              while (this.content.length > 0) {
+                this.content.detach(0);
+              }
+            } else {
+              this.content.clear();
+            }
+            this.content.insert(nextRef.hostView);
+          }
+          this.componentRef = nextRef;
+          this.ensureKeepGuardView();
+        }
+        if(config['id']) this.id= config.id;
       }else{
         this.config = changes['config'].currentValue;
         if(this.config['id']) this.id= this.config.id;
@@ -124,6 +159,7 @@ export class DynamicExtensionComponent implements OnChanges, OnDestroy {
       const component = factory.componentType;
       this.content.clear();
       this.componentRef = this.content.createComponent(component, { index: 0 });
+      this.ensureKeepGuardView();
     } else {
       throw new Error(this.xtype + ' not exits in factory');
     }
@@ -134,9 +170,44 @@ export class DynamicExtensionComponent implements OnChanges, OnDestroy {
    * @zh Angular 生命周期钩子：在组件、指令或服务销毁前调用，用于释放订阅与清理资源。
    */
   ngOnDestroy() {
-    if (this.componentCreated()&&!this.keep) {
-      this.componentRef.destroy();
-      this.componentRef = null;
+    if (this.componentCreated()) {
+      if (this.keep) {
+        this.detachKeptView();
+      } else {
+        this.componentRef.destroy();
+        this.componentRef = null;
+      }
+    }
+  }
+
+  /**
+   * Executes `ensureKeepGuardView` to attach an empty guard view ahead of `#content` so keep-mode views are detached before Angular destroys `#content`.
+   * @zh 执行 `ensureKeepGuardView`，在 `#content` 之前挂载空守卫视图，确保宿主销毁时能在 Angular 销毁 `#content` 子视图前解除保活视图托管。
+   */
+  private ensureKeepGuardView(): void {
+    if (this.keepGuardView || !this.keepGuardHost || !this.keepGuardTemplate) {
+      return;
+    }
+    const guardView = this.keepGuardHost.createEmbeddedView(this.keepGuardTemplate);
+    this.keepGuardView = guardView;
+    guardView.onDestroy(() => {
+      this.keepGuardView = null;
+      if (this.keep) {
+        this.detachKeptView();
+      }
+    });
+  }
+
+  /**
+   * Executes `detachKeptView` to detach the active component's hostView from `#content` without destroying it.
+   * @zh 执行 `detachKeptView`，将当前保活组件的 hostView 从 `#content` 视图容器解除托管而不销毁它。
+   */
+  private detachKeptView(): void {
+    if (this.componentCreated() && this.content && this.componentRef.hostView) {
+      const viewIndex: number = this.content.indexOf(this.componentRef.hostView);
+      if (viewIndex !== -1) {
+        this.content.detach(viewIndex);
+      }
     }
   }
   /**

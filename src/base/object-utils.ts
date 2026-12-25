@@ -24,7 +24,7 @@ export class ObjectUtils {
    */
   static getValue(source: unknown, key: string): unknown {
 
-    if (!source) {
+    if (!source || typeof source !== 'object') {
       return undefined;
     }
 
@@ -35,7 +35,7 @@ export class ObjectUtils {
     do {
       key += keys.shift();
       const value = asDict(target as object)[key];
-      if (value !== undefined && (typeof value === 'object' || !keys.length)) {
+      if (value !== undefined && ((value !== null && typeof value === 'object') || !keys.length)) {
         target = value;
         key = '';
       } else if (!keys.length) {
@@ -103,7 +103,7 @@ export class ObjectUtils {
       .split('.');
     let current: unknown = obj;
     while (keysArray.length) {
-      if (typeof current !== 'object') {
+      if (current === null || typeof current !== 'object') {
         return undefined;
       }
       current = asDict(current)[keysArray.shift()];
@@ -204,22 +204,51 @@ export class ObjectUtils {
    * @returns Result of type `T` / 类型为 `T` 的返回值
    */
   static copyDeep<T>(src: T): T {
+    return this.copyDeepInternal(src, new WeakMap<object, unknown>()) as T;
+  }
+
+  /**
+   * Executes `copyDeepInternal` to deep clone values while preserving built-ins, filtering unsafe keys, and handling circular references.
+   * @zh 执行 `copyDeepInternal`，用于递归深拷贝值并处理内建对象、原型污染键名与循环引用。
+   * @param src - src parameter (`unknown`) / 源值参数（`unknown`）
+   * @param seen - seen parameter (`WeakMap<object, unknown>`) / 已访问对象映射表参数（`WeakMap<object, unknown>`）
+   * @returns Result of type `unknown` / 类型为 `unknown` 的返回值
+   */
+  private static copyDeepInternal(src: unknown, seen: WeakMap<object, unknown>): unknown {
+    if (src === null || typeof src !== 'object') {
+      return src;
+    }
+    if (src instanceof Date) {
+      return new Date(src.getTime());
+    }
+    if (src instanceof RegExp) {
+      const cloned = new RegExp(src.source, src.flags);
+      cloned.lastIndex = src.lastIndex;
+      return cloned;
+    }
+    if (seen.has(src)) {
+      return seen.get(src);
+    }
     if (Array.isArray(src)) {
-      return src.map((value: unknown) => (value && typeof value === 'object' ? this.copyDeep(value) : value)) as T;
+      const targetArr: unknown[] = [];
+      seen.set(src, targetArr);
+      for (let i = 0; i < src.length; i++) {
+        targetArr[i] = this.copyDeepInternal(src[i], seen);
+      }
+      return targetArr;
     }
     const target: Dict = {};
-    const source = asDict(src as object);
+    seen.set(src, target);
+    const source = asDict(src);
     for (const prop in source) {
       if (Object.prototype.hasOwnProperty.call(source, prop)) {
-        const value = source[prop];
-        if (value && typeof value === 'object') {
-          target[prop] = this.copyDeep(value);
-        } else {
-          target[prop] = value;
+        if (ObjectUtils.isUnsafeKey(prop)) {
+          continue;
         }
+        target[prop] = this.copyDeepInternal(source[prop], seen);
       }
     }
-    return target as T;
+    return target;
   }
 
   /**

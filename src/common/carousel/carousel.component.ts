@@ -3,7 +3,7 @@
  * @zh 模块文件 `src/common/carousel/carousel.component.ts`，提供carousel组件相关的定义与实现。
  */
 
-import { animate, style, AnimationBuilder } from '@angular/animations';
+import { animate, style, AnimationBuilder, AnimationPlayer } from '@angular/animations';
 import { ListKeyManager } from '@angular/cdk/a11y';
 import { isPlatformBrowser } from '@angular/common';
 import {
@@ -351,6 +351,16 @@ export class MatCarouselComponent
    * @zh 属性 `playing`（类型：`boolean`），用于存储或配置playing（默认值：`false`）。
    */
   private playing = false;
+  /**
+   * Property `activeAnimation` (`AnimationPlayer`) storing the active animation player (default: `null`).
+   * @zh 属性 `activeAnimation`（类型：`AnimationPlayer`），用于存储当前活动中的动画播放器（默认值：`null`）。
+   */
+  private activeAnimation: AnimationPlayer | null = null;
+  /**
+   * Property `destroyed` (`boolean`) marking whether the component has been destroyed (default: `false`).
+   * @zh 属性 `destroyed`（类型：`boolean`），用于标记组件是否已销毁（默认值：`false`）。
+   */
+  private destroyed = false;
 
   /**
    * Creates an instance of `MatCarouselComponent` and initializes its dependencies and internal state.
@@ -422,8 +432,13 @@ export class MatCarouselComponent
    * @zh Angular 生命周期钩子：在组件、指令或服务销毁前调用，用于释放订阅与清理资源。
    */
   public ngOnDestroy(): void {
+    this.destroyed = true;
+    this.destroyActiveAnimation();
+    this.stopTimer();
+    this.timerStop$.complete();
     this.destroy$.next();
     this.destroy$.complete();
+    this.listKeyManager?.destroy();
   }
 
   /**
@@ -746,14 +761,25 @@ export class MatCarouselComponent
    * @zh 执行 `playAnimation`，用于play动画。
    */
   private playAnimation(): void {
+    if (this.destroyed) {
+      return;
+    }
+    this.destroyActiveAnimation();
     const translation = this.getTranslation(this.getOffset());
     const factory = this.animationBuilder.build(
       animate(this.timings, style({ transform: translation }))
     );
     const animation = factory.create(this.carouselList.nativeElement);
+    this.activeAnimation = animation;
 
     animation.onStart(() => (this.playing = true));
     animation.onDone(() => {
+      if (this.activeAnimation === animation) {
+        this.activeAnimation = null;
+      }
+      if (this.destroyed) {
+        return;
+      }
       this.change.emit(this.currentIndex);
       this.playing = false;
       this.renderer.setStyle(
@@ -764,6 +790,19 @@ export class MatCarouselComponent
       animation.destroy();
     });
     animation.play();
+  }
+
+  /**
+   * Executes `destroyActiveAnimation` to cancel and release any in-flight animation player.
+   * @zh 执行 `destroyActiveAnimation`，用于取消并销毁当前运行中的动画播放器。
+   */
+  private destroyActiveAnimation(): void {
+    if (this.activeAnimation) {
+      const player = this.activeAnimation;
+      this.activeAnimation = null;
+      this.playing = false;
+      player.destroy();
+    }
   }
 
   /**
@@ -790,7 +829,8 @@ export class MatCarouselComponent
    * @param autoplay - autoplay parameter (`boolean`) / autoplay参数（`boolean`）
    */
   private startTimer(autoplay: boolean): void {
-    if (!autoplay) {
+    this.stopTimer();
+    if (!autoplay || !this.timer$ || this.destroyed) {
       return;
     }
 
