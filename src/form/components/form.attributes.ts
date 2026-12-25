@@ -12,9 +12,11 @@ import {
   Renderer2,
   DoCheck,
   Inject,
-  OnDestroy,} from '@angular/core';
+  OnDestroy,
+  Optional,} from '@angular/core';
 import { FieldConfig } from '@dotos1/dui/core/form';
 import { defineHiddenProp, FORM_VALIDATORS , observe, IObserver} from '@dotos1/dui/core/form';
+import { TranslateService } from '@dotos1/dui/translator';
 import { DOCUMENT } from '@angular/common';
 
 /**
@@ -58,7 +60,8 @@ export class FormAttributes implements OnChanges, DoCheck, OnDestroy {
    * @zh 属性 `uiAttributes`（类型：`string[]`），用于存储或配置界面属性列表。
    */
   private uiAttributes = [
-    ...FORM_VALIDATORS,
+    // maxLength 不写成 DOM 属性：浏览器会把粘贴的超长内容悄悄截断，用户看不到「超过 N 个字符」的提示，存下去就丢字
+    ...FORM_VALIDATORS.filter((name) => name !== 'maxLength'),
     'tabindex',
     'placeholder',
     'readonly',
@@ -104,11 +107,13 @@ export class FormAttributes implements OnChanges, DoCheck, OnDestroy {
    * @param renderer - Injected or initial renderer (`Renderer2`) / 注入或传入的渲染器（`Renderer2`）
    * @param elementRef - Injected or initial element ref (`ElementRef<any>`) / 注入或传入的元素引用（`ElementRef<any>`）
    * @param _document - Injected or initial document (`any`) / 注入或传入的文档对象（`any`）
+   * @param translate - Injected or initial translate (`TranslateService`) / 注入或传入的翻译服务（`TranslateService`）
    */
   constructor(
     private renderer: Renderer2,
     private elementRef: ElementRef,
     @Inject(DOCUMENT) _document,
+    @Optional() private translate?: TranslateService,
   ) {
     this.document = _document;
   }
@@ -120,10 +125,10 @@ export class FormAttributes implements OnChanges, DoCheck, OnDestroy {
    */
   ngOnChanges(changes: SimpleChanges) {
     if (changes['field']) {
-      if(typeof this.field.name =='string'){
+      this.uiEvents.listeners.forEach(listener => listener());
+      this.uiEvents.listeners = [];
+      if (this.field && typeof this.field.name == 'string') {
         this.field.name && this.setAttribute('name', this.field.name);
-        this.uiEvents.listeners.forEach(listener => listener());
-        this.uiEvents.listeners = [];
         this.uiEvents.events.forEach(eventName => {
           if (this.field[eventName]) {
             this.uiEvents.listeners.push(
@@ -150,12 +155,15 @@ export class FormAttributes implements OnChanges, DoCheck, OnDestroy {
 
       this.detachElementRef(changes['field'].previousValue);
       this.attachElementRef(changes['field'].currentValue);
-      if (this.fieldAttrElements.length === 1) {
+      if (this.field && this.fieldAttrElements.length === 1) {
         !this.id && this.field.id && this.setAttribute('id', this.field.id);
         this.focusObserver && this.focusObserver.unsubscribe();
         this.focusObserver = observe<boolean>(this.field, ['focused'], ({ currentValue }) => {
           this.toggleFocus(currentValue);
         });
+      } else if (!this.field) {
+        this.focusObserver && this.focusObserver.unsubscribe();
+        this.focusObserver = undefined;
       }
     }
     if (changes['id']) {
@@ -170,12 +178,18 @@ export class FormAttributes implements OnChanges, DoCheck, OnDestroy {
    */
   ngDoCheck() {
     this.uiAttributes.forEach(attr => {
-      const value = this[attr];
-      if (this.uiAttributesCache[attr] !== value) {
+      const rawValue = this.field ? this.field[attr] : undefined;
+      let value = rawValue;
+      if (attr === 'placeholder' && typeof rawValue === 'string' && rawValue.length > 0 && this.translate) {
+        const translated = this.translate.instant(rawValue);
+        value = typeof translated === 'string' ? translated : rawValue;
+      }
+      const prev = this.uiAttributesCache[attr];
+      if (prev !== value) {
         this.uiAttributesCache[attr] = value;
         if (value || value === 0) {
           this.setAttribute(attr, value === true ? attr : `${value}`);
-        } else {
+        } else if (prev || prev === 0) {
           this.removeAttribute(attr);
         }
       }
@@ -223,7 +237,7 @@ export class FormAttributes implements OnChanges, DoCheck, OnDestroy {
   onFocus($event) {
     // 第二个参数：通知 MatField 等其它监听者，让 mat-form-field 刷新聚焦态（Material 22 只认 stateChanges）。
     this.focusObserver && this.focusObserver.setValue(true, true);
-    if (this.field.focus) {
+    if (this.field?.focus) {
       this.field.focus(this.field, $event);
     }
   }
@@ -235,7 +249,7 @@ export class FormAttributes implements OnChanges, DoCheck, OnDestroy {
    */
   onBlur($event) {
     this.focusObserver && this.focusObserver.setValue(false, true);
-    if (this.field.blur) {
+    if (this.field?.blur) {
       this.field.blur(this.field, $event);
     }
   }
@@ -247,8 +261,11 @@ export class FormAttributes implements OnChanges, DoCheck, OnDestroy {
    * @param $event - event parameter (`any`) / 事件参数（`any`）
    */
   onChange($event) {
+    if (!this.field) {
+      return;
+    }
     if (this.field.change) {
-      this.field.change(this.field,this.field.formControl.value);
+      this.field.change(this.field, this.field.formControl?.value);
     }
     if (this.field.formControl) {
       this.field.formControl.markAsDirty();

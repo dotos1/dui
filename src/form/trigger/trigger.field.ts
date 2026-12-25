@@ -246,12 +246,9 @@ export class TriggerField extends AbstractTrigger implements AfterViewInit {
     this.value = val;
     if (oldValue != this._selected) {
       this._emitChangeEvent();
-      if (this.field.change && typeof this.field.change == 'function') {
-        this.field.change(this, val);
-      }
     }
-    this._mapInput.focus();
-    this._mapInput.ngDoCheck();
+    this._mapInput?.focus();
+    this._mapInput?.ngDoCheck();
     this.close();
   }
 

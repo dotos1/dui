@@ -340,6 +340,8 @@ export class FieldSelect extends MatField implements OnInit,OnDestroy {
    * @zh Angular 生命周期钩子：在组件、指令或服务销毁前调用，用于释放订阅与清理资源。
    */
   override ngOnDestroy() {
+    this._backGuard?.release();
+    this._backGuard = undefined;
     this.isAlive = false;
     this._onDestroy.next();
     this._onDestroy.complete();
@@ -445,6 +447,7 @@ export class FieldSelect extends MatField implements OnInit,OnDestroy {
       return;
     }
     if (opened) {
+      this._backGuard?.release();
       this._backGuard = guardPhoneBack(() => this.matSelect?.close());
     } else {
       this._backGuard?.release();
@@ -563,8 +566,15 @@ export class FieldSelect extends MatField implements OnInit,OnDestroy {
   /**
    * Executes `clear` to handle clear.
    * @zh 执行 `clear`，用于清空。
+   * @param event - Optional DOM click event (`Event`) / 可选的 DOM 点击事件（`Event`）
    */
-  clear() {
+  clear(event?: Event) {
+    if (event) {
+      event.stopPropagation();
+    }
+    if (this.disabled || this.field?.disabled || this.field?.readonly || this.formControl?.disabled) {
+      return;
+    }
     this.value = undefined;
     this.field.inputValue = undefined;
   }
