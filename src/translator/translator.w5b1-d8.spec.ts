@@ -1,0 +1,367 @@
+/**
+ * @fileoverview Regression tests for translator services (Wave 5B-1 Batch D8: S17-01, S17-02, S17-03, S17-04).
+ * @zh 翻译模块回归单测（Wave 5B-1 Batch D8: S17-01, S17-02, S17-03, S17-04）。
+ */
+
+import { HttpClient } from '@angular/common/http';
+import { Observable, Subject, of, throwError } from 'rxjs';
+import { MissingTranslationHandler } from './missing-translation-handler';
+import { TranslateFakeCompiler } from './translate.compiler';
+import { TranslateLoader } from './translate.loader';
+import { TranslateLoaderService } from './translate-loader.service';
+import { TranslateDefaultParser } from './translate.parser';
+import { TranslateService } from './translate.service';
+import { TranslateStore } from './translate.store';
+import { TranslationService } from './translation.service';
+
+class NoopMissingTranslationHandler implements MissingTranslationHandler {
+  handle(): undefined {
+    return undefined;
+  }
+}
+
+function createTranslateService(loader: TranslateLoader): TranslateService {
+  return new TranslateService(
+    new TranslateStore(),
+    loader,
+    new TranslateFakeCompiler(),
+    new TranslateDefaultParser(),
+    new NoopMissingTranslationHandler(),
+    true,
+    false,
+    false,
+    ''
+  );
+}
+
+function createHttpStub(handler: (url: string) => Observable<unknown>): HttpClient {
+  const http: HttpClient = Object.create(HttpClient.prototype);
+  Object.defineProperty(http, 'get', { value: handler, configurable: true });
+  return http;
+}
+
+describe('Translator services (W5B1-D8: S17-01 ~ S17-04)', () => {
+  afterEach(() => {
+    document.cookie = 'localex=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/';
+    document.documentElement.removeAttribute('dir');
+    document.documentElement.removeAttribute('lang');
+    document.body.removeAttribute('dir');
+  });
+
+  describe('T3_ts_dui-S17-01: TranslateLoaderService.getTranslation error propagation & teardown', () => {
+    it('negative: does not emit {} before error so TranslateService take(1) propagates failure and falls back to defaultLang', async () => {
+      const http = createHttpStub((url: string) => {
+        if (url.includes('/fr_FR.json')) {
+          return throwError(() => ({ status: 404 }));
+        }
+        if (url.includes('/zh_CN.json')) {
+          return of({ GREETING: '你好' });
+        }
+        return throwError(() => ({ status: 404 }));
+      });
+      const loader = new TranslateLoaderService(http);
+      const translate = createTranslateService(loader);
+      translate.getBrowserCultureLang = () => 'zh_CN';
+      const service = new TranslationService(translate, loader, [
+        { name: 'app', source: 'assets/i18n' },
+      ]);
+
+      let nextCount = 0;
+      let errSeen = false;
+      await new Promise<void>((resolve) => {
+        translate.getTranslation('fr_FR').subscribe({
+          next: () => {
+            nextCount++;
+          },
+          error: () => {
+            errSeen = true;
+            resolve();
+          },
+          complete: () => resolve(),
+        });
+      });
+
+      expect(nextCount).toBe(0);
+      expect(errSeen).toBe(true);
+      expect(translate.translations['fr_FR']).toBeUndefined();
+
+      // Re-test fallback via loadTranslation on another failing language (ja_JP -> zh_CN)
+      service.userLang = 'ja_JP';
+      await service.loadTranslation('ja_JP', 'zh_CN');
+      expect(translate.currentLang).toBe('zh_CN');
+      expect(service.instant('GREETING')).toBe('你好');
+    });
+
+    it('negative: unsubscribing from getTranslation tears down in-flight HTTP subscriptions', () => {
+      let unsubscribed = false;
+      const http = createHttpStub(
+        () =>
+          new Observable(() => {
+            return () => {
+              unsubscribed = true;
+            };
+          })
+      );
+      const loader = new TranslateLoaderService(http);
+      loader.registerProvider('core', 'assets/i18n');
+
+      const sub = loader.getTranslation('en_US').subscribe();
+      expect(unsubscribed).toBe(false);
+      sub.unsubscribe();
+      expect(unsubscribed).toBe(true);
+    });
+
+    it('positive: emits merged translations and completes when all providers succeed', async () => {
+      const http = createHttpStub((url: string) => {
+        if (url.includes('/core/en_US.json')) {
+          return of({ A: 'from-core', SHARED: 'core' });
+        }
+        if (url.includes('/app/en_US.json')) {
+          return of({ B: 'from-app', SHARED: 'app' });
+        }
+        return throwError(() => ({ status: 404 }));
+      });
+      const loader = new TranslateLoaderService(http);
+      loader.registerProvider('core', 'assets/i18n');
+      loader.registerProvider('app', 'assets/i18n');
+
+      const emitted: Record<string, unknown>[] = [];
+      let completed = false;
+      await new Promise<void>((resolve, reject) => {
+        loader.getTranslation('en_US').subscribe({
+          next: (data) => emitted.push(data),
+          error: reject,
+          complete: () => {
+            completed = true;
+            resolve();
+          },
+        });
+      });
+
+      expect(completed).toBe(true);
+      expect(emitted).toEqual([{ A: 'from-core', B: 'from-app', SHARED: 'app' }]);
+    });
+  });
+
+  describe('T3_ts_dui-S17-02: TranslateService per-lang pending isolation & error cache eviction', () => {
+    it('negative: concurrent multi-lang loads do not cross-contaminate get() or prematurely clear pending', () => {
+      const zh$ = new Subject<Record<string, string>>();
+      const en$ = new Subject<Record<string, string>>();
+      const loader: TranslateLoader = {
+        getTranslation(lang: string) {
+          return lang === 'zh_CN' ? zh$.asObservable() : en$.asObservable();
+        },
+      };
+      const translate = createTranslateService(loader);
+
+      translate.setDefaultLang('zh_CN');
+      translate.use('en_US');
+      // Start zh_CN finished first while en_US is still pending
+      zh$.next({ TITLE: '中文标题' });
+      zh$.complete();
+
+      const results: string[] = [];
+      translate.get('TITLE').subscribe((val) => results.push(String(val)));
+      // Must still wait for en_US rather than returning raw key or zh_CN immediately
+      expect(results).toEqual([]);
+
+      en$.next({ TITLE: 'English Title' });
+      en$.complete();
+      expect(results).toEqual(['English Title']);
+    });
+
+    it('negative: failed language request is evicted from _translationRequests so subsequent use() retries', () => {
+      let attempts = 0;
+      const asyncFail$ = new Subject<Record<string, string>>();
+      const loader: TranslateLoader = {
+        getTranslation(lang: string) {
+          attempts++;
+          if (lang === 'de_DE' && attempts === 1) {
+            return asyncFail$.asObservable();
+          }
+          if (lang === 'es_ES' && attempts === 3) {
+            return throwError(() => new Error('sync 500'));
+          }
+          return of({ OK: `loaded-${lang}-${attempts}` });
+        },
+      };
+      const translate = createTranslateService(loader);
+
+      // Async failure then retry
+      let firstErr: unknown;
+      translate.use('de_DE').subscribe({ error: (e) => (firstErr = e) });
+      asyncFail$.error(new Error('network down'));
+      expect(firstErr).toBeDefined();
+
+      // Switch currentLang away and retry de_DE
+      translate.currentLang = '';
+      let retryVal: unknown;
+      translate.use('de_DE').subscribe((v) => (retryVal = v));
+      expect(retryVal).toEqual({ OK: 'loaded-de_DE-2' });
+
+      // Sync failure then retry
+      let syncErr: unknown;
+      translate.use('es_ES').subscribe({ error: (e) => (syncErr = e) });
+      expect(syncErr).toBeDefined();
+
+      translate.currentLang = '';
+      let syncRetryVal: unknown;
+      translate.use('es_ES').subscribe((v) => (syncRetryVal = v));
+      expect(syncRetryVal).toEqual({ OK: 'loaded-es_ES-4' });
+    });
+
+    it('positive: normal get() returns compiled translation for active language and keeps loadingTranslations populated', () => {
+      const loader: TranslateLoader = {
+        getTranslation: () => of({ HELLO: 'Hello {{name}}' }),
+      };
+      const translate = createTranslateService(loader);
+      translate.use('en_US');
+
+      let text = '';
+      translate.get('HELLO', { name: 'World' }).subscribe((v) => (text = String(v)));
+      expect(text).toBe('Hello World');
+      expect(translate.loadingTranslations).toBeDefined();
+    });
+  });
+
+  describe('T3_ts_dui-S17-03: TranslationService.loadTranslation stale guard & real await', () => {
+    it('negative: rapid changeLang discards stale slower response and preserves latest language', async () => {
+      const en$ = new Subject<Record<string, string>>();
+      const zh$ = new Subject<Record<string, string>>();
+      const http = createHttpStub((url: string) => {
+        if (url.includes('/en_US.json')) {
+          return en$.asObservable();
+        }
+        if (url.includes('/zh_CN.json')) {
+          return zh$.asObservable();
+        }
+        return of({});
+      });
+      const loader = new TranslateLoaderService(http);
+      const translate = createTranslateService(loader);
+      translate.getBrowserCultureLang = () => 'zh_CN';
+
+      const svc = new TranslationService(translate, loader, []);
+      loader.registerProvider('app', 'assets/i18n');
+
+      const emittedLangs: string[] = [];
+      translate.onTranslationChange.subscribe((e) => emittedLangs.push(e.lang));
+
+      // Switch to en_US (slow), then immediately switch to zh_CN (fast)
+      svc.changeLang('en_US');
+      svc.changeLang('zh_CN');
+
+      zh$.next({ KEY: '中文' });
+      zh$.complete();
+      await Promise.resolve();
+      await Promise.resolve();
+
+      expect(translate.currentLang).toBe('zh_CN');
+      expect(document.documentElement.getAttribute('lang')).toBe('zh-CN');
+
+      // Now stale en_US resolves late: must NOT revert currentLang or emit en_US
+      en$.next({ KEY: 'English' });
+      en$.complete();
+      await Promise.resolve();
+      await Promise.resolve();
+
+      expect(svc.userLang).toBe('zh_CN');
+      expect(translate.currentLang).toBe('zh_CN');
+      expect(document.documentElement.getAttribute('lang')).toBe('zh-CN');
+      expect(emittedLangs).toEqual(['zh_CN']);
+    });
+
+    it('negative & positive: await loadTranslation genuinely waits for async Observable completion', async () => {
+      const en$ = new Subject<Record<string, string>>();
+      const http = createHttpStub(() => en$.asObservable());
+      const loader = new TranslateLoaderService(http);
+      const translate = createTranslateService(loader);
+      translate.getBrowserCultureLang = () => 'en_US';
+
+      const svc = new TranslationService(translate, loader, []);
+      loader.registerProvider('app', 'assets/i18n');
+
+      let resolved = false;
+      const p = svc.loadTranslation('en_US').then(() => {
+        resolved = true;
+      });
+
+      await Promise.resolve();
+      await Promise.resolve();
+      expect(resolved).toBe(false);
+
+      en$.next({ BTN: 'Save' });
+      en$.complete();
+      await p;
+
+      expect(resolved).toBe(true);
+      expect(translate.currentLang).toBe('en_US');
+      expect(svc.instant('BTN')).toBe('Save');
+    });
+  });
+
+  describe('T3_ts_dui-S17-04: TranslationService registers providers before setDefaultLang', () => {
+    it('negative: non-default browser language (en_US) still populates defaultLang (zh_CN) for fallback and use("zh_CN")', async () => {
+      const requestedUrls: string[] = [];
+      const http = createHttpStub((url: string) => {
+        requestedUrls.push(url.split('?')[0]);
+        if (url.includes('/zh_CN.json')) {
+          return of({ COMMON: '通用', ONLY_ZH: '仅中文兜底' });
+        }
+        if (url.includes('/en_US.json')) {
+          return of({ COMMON: 'Common' });
+        }
+        return throwError(() => ({ status: 404 }));
+      });
+
+      const loader = new TranslateLoaderService(http);
+      const translate = createTranslateService(loader);
+      translate.getBrowserCultureLang = () => 'en_US';
+
+      const svc = new TranslationService(translate, loader, [
+        { name: 'app', source: 'assets/i18n' },
+      ]);
+      await Promise.resolve();
+      await Promise.resolve();
+
+      // Default language dictionary must NOT be an empty placeholder {}
+      expect(translate.translations['zh_CN']).toEqual({ COMMON: '通用', ONLY_ZH: '仅中文兜底' });
+      expect(translate.currentLang).toBe('en_US');
+      // Existing key uses en_US; missing key falls back to defaultLang zh_CN
+      expect(svc.instant('COMMON')).toBe('Common');
+      expect(svc.instant('ONLY_ZH')).toBe('仅中文兜底');
+
+      // Switching directly via use('zh_CN') renders real Chinese dictionary
+      svc.use('zh_CN');
+      expect(svc.instant('COMMON')).toBe('通用');
+      expect(requestedUrls.some((u) => u.endsWith('/app/zh_CN.json'))).toBe(true);
+      expect(requestedUrls.some((u) => u.endsWith('/app/en_US.json'))).toBe(true);
+    });
+
+    it('positive: providers registered later via addTranslationFolder clear empty defaultLang cache so use("zh_CN") loads real dict', async () => {
+      const http = createHttpStub((url: string) => {
+        if (url.includes('/zh_CN.json')) {
+          return of({ SAVE: '保存' });
+        }
+        if (url.includes('/en_US.json')) {
+          return of({ SAVE: 'Save' });
+        }
+        return throwError(() => ({ status: 404 }));
+      });
+      const loader = new TranslateLoaderService(http);
+      const translate = createTranslateService(loader);
+      translate.getBrowserCultureLang = () => 'en_US';
+
+      const svc = new TranslationService(translate, loader, []);
+      svc.addTranslationFolder('app', 'assets/i18n');
+      await Promise.resolve();
+      await Promise.resolve();
+
+      expect(svc.instant('SAVE')).toBe('Save');
+
+      // Switching to zh_CN must NOT be stuck on empty {} placeholder
+      svc.use('zh_CN');
+      expect(svc.instant('SAVE')).toBe('保存');
+    });
+  });
+});

@@ -6,7 +6,7 @@
 
 import { Inject, Injectable, InjectionToken, Optional } from '@angular/core';
 import { getLocaleDirection } from '@angular/common';
-import { Observable } from 'rxjs';
+import { firstValueFrom, Observable } from 'rxjs';
 import { CookieStorage } from '@dotos1/dui/core/cookie';
 import { TranslateService } from './translate.service';
 import { TranslateLoaderService } from './translate-loader.service';
@@ -54,6 +54,16 @@ export class TranslationService {
    * @zh 属性 `userLang`（类型：`string`），用于存储或配置用户语言。
    */
   userLang: string;
+  /**
+   * Monotonic language-switch generation counter used to discard stale async load responses.
+   * @zh 单调递增的语言切换世代号，用于丢弃过期的异步加载响应。
+   */
+  private _langEpoch = 0;
+  /**
+   * Currently targeted language for active `loadTranslation` requests.
+   * @zh 当前 `loadTranslation` 请求对应的目标语言。
+   */
+  private _activeTargetLang?: string;
 
   /**
    * Creates an instance of `TranslationService` and initializes its dependencies and internal state.
@@ -68,7 +78,6 @@ export class TranslationService {
 
     this.translate.currentLoader = customLoader;
     this.defaultLang = 'zh_CN';
-    translate.setDefaultLang(this.defaultLang);
     this.customLoader.setDefaultLang(this.defaultLang);
 
     // 先定下 userLang，再注册 TRANSLATION_PROVIDER：addTranslationFolder 靠 userLang 决定加载哪种语言，
@@ -89,14 +98,44 @@ export class TranslationService {
       }
     }
 
-    if (providers && providers.length > 0) {
+    // 先完成所有 TRANSLATION_PROVIDER 注册，再调用 setDefaultLang，
+    // 避免 customLoader.providers 为空时将 translations[defaultLang] 永久占位成空对象 {}。
+    const hasProviders = Boolean(providers && providers.length > 0);
+    if (hasProviders) {
       for (const provider of providers) {
-        this.addTranslationFolder(provider.name, provider.source);
+        if (!this.customLoader.providerRegistered(provider.name)) {
+          this.customLoader.registerProvider(provider.name, provider.source);
+        }
       }
     }
-    this.use(this.userLang);
+
+    translate.setDefaultLang(this.defaultLang);
+
+    if (hasProviders && this.userLang && this.userLang !== this.defaultLang) {
+      this.applyDocumentDirection(this.userLang);
+      void this.loadTranslation(this.userLang, this.defaultLang);
+    } else {
+      this.use(this.userLang);
+    }
   }
 
+
+  /**
+   * Clears empty placeholder translation caches so newly registered providers can be loaded on demand.
+   * @zh 清理空对象词典缓存占位，使新注册提供者在后续加载或切换语言时可正常拉取。
+   */
+  private resetEmptyLangCaches(): void {
+    const translations = this.translate?.translations;
+    if (!translations || typeof this.translate?.resetLang !== 'function') {
+      return;
+    }
+    for (const lang of Object.keys(translations)) {
+      const dict = translations[lang];
+      if (dict && typeof dict === 'object' && Object.keys(dict).length === 0) {
+        this.translate.resetLang(lang);
+      }
+    }
+  }
 
   /**
    * Executes `addI10Folder` to handle add i10 folder.
@@ -107,6 +146,7 @@ export class TranslationService {
   addI10Folder(name: string = '', path: string = '') {
     if (!this.customLoader.providerRegistered(name)) {
       this.customLoader.registerProvider(name, path);
+      this.resetEmptyLangCaches();
       if (this.userLang) {
         this.loadI10(this.userLang, this.defaultLang);
       } else {
@@ -150,12 +190,13 @@ export class TranslationService {
    addTranslationFolder(name: string = '', path: string = '') {
     if (!this.customLoader.providerRegistered(name)) {
       this.customLoader.registerProvider(name, path);
+      this.resetEmptyLangCaches();
     }
     if (this.userLang) {
-      this.loadTranslation(this.userLang, this.defaultLang);
-   } else {
-       this.loadTranslation(this.defaultLang);
-   }
+      void this.loadTranslation(this.userLang, this.defaultLang);
+    } else {
+      void this.loadTranslation(this.defaultLang);
+    }
   }
   /**
    * Executes `changeLang` to handle change lang.
@@ -164,9 +205,11 @@ export class TranslationService {
    */
   changeLang(lang: string) {
     this.userLang = lang;
+    this._activeTargetLang = lang;
+    this._langEpoch++;
     this.applyDocumentDirection(lang);
     //load file
-    this.loadTranslation(lang);
+    void this._loadTranslationWithEpoch(lang, undefined, this._langEpoch);
   }
 
   /**
@@ -223,21 +266,41 @@ export class TranslationService {
    * @param lang - lang parameter (`string`) / 语言参数（`string`）
    * @param fallback - fallback parameter (`string`) / fallback参数（`string`）
    */
-  async  loadTranslation(lang: string, fallback?: string) {
-    await this.translate.getTranslation(lang).subscribe(
-      () => {
-        // 真正切到哪个语言（含加载失败后退回的 fallback）就按它同步方向：
-        // changeLang 只按「请求的」语言设过方向，退回时若不重设，会出现中文词条配 rtl（R6）
-        this.applyDocumentDirection(lang);
-        this.translate.use(lang);
-        this.onTranslationChanged(lang);
-      },
-      () => {
-        if (fallback && fallback !== lang) {
-          this.loadTranslation(fallback);
-        }
+  async loadTranslation(lang: string, fallback?: string): Promise<void> {
+    if (this._activeTargetLang !== lang) {
+      this._langEpoch++;
+      this._activeTargetLang = lang;
+    }
+    const epoch = this._langEpoch;
+    await this._loadTranslationWithEpoch(lang, fallback, epoch);
+  }
+
+  /**
+   * Loads translations for a language under a specific generation epoch, discarding stale completions.
+   * @zh 在指定世代号下加载翻译文本，若期间发生新的语言切换则丢弃过期结果。
+   * @param lang - lang parameter (`string`) / 语言参数（`string`）
+   * @param fallback - fallback parameter (`string`) / 回退语言参数（`string`）
+   * @param epoch - epoch parameter (`number`) / 语言切换世代号（`number`）
+   */
+  private async _loadTranslationWithEpoch(lang: string, fallback: string | undefined, epoch: number): Promise<void> {
+    try {
+      await firstValueFrom(this.translate.getTranslation(lang));
+      if (epoch !== this._langEpoch) {
+        return;
       }
-    );
+      // 真正切到哪个语言（含加载失败后退回的 fallback）就按它同步方向：
+      // changeLang 只按「请求的」语言设过方向，退回时若不重设，会出现中文词条配 rtl（R6）
+      this.applyDocumentDirection(lang);
+      this.translate.use(lang);
+      this.onTranslationChanged(lang);
+    } catch {
+      if (epoch !== this._langEpoch) {
+        return;
+      }
+      if (fallback && fallback !== lang) {
+        await this._loadTranslationWithEpoch(fallback, undefined, epoch);
+      }
+    }
   }
 
 
@@ -247,9 +310,9 @@ export class TranslationService {
    * @param lang - lang parameter (`string`) / 语言参数（`string`）
    */
   onTranslationChanged(lang: string): void {
-    this.translate.onTranslationChange.next({
+    this.translate?.onTranslationChange?.next({
       lang: lang,
-      translations: this.customLoader.getFullTranslationJSON(lang)
+      translations: this.customLoader?.getFullTranslationJSON?.(lang) ?? {}
     });
   }
 
@@ -263,6 +326,14 @@ export class TranslationService {
   use(lang: string) {
     this.customLoader.init(lang);
     this.applyDocumentDirection(lang);
+    if (
+      lang !== this.translate.currentLang &&
+      typeof this.customLoader.hasUnfetchedProviders === 'function' &&
+      this.customLoader.hasUnfetchedProviders(lang) &&
+      typeof this.translate.resetLang === 'function'
+    ) {
+      this.translate.resetLang(lang);
+    }
     return this.translate.use(lang);
   }
 

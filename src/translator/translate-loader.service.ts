@@ -195,6 +195,19 @@ export class TranslateLoaderService implements TranslateLoader {
   }
 
   /**
+   * Checks whether any registered provider has not yet been queued/fetched for the given language.
+   * @zh 检查是否存在尚未为指定语言拉取的已注册提供者。
+   * @param lang - lang parameter (`string`) / 语言参数（`string`）
+   * @returns Result of type `boolean` / 类型为 `boolean` 的返回值
+   */
+  hasUnfetchedProviders(lang: string): boolean {
+    if (!Array.isArray(this.providers) || this.providers.length === 0) {
+      return false;
+    }
+    return this.providers.some((component) => !this.isComponentInQueue(lang, component.name));
+  }
+
+  /**
    * Executes `getFullTranslationJSON` to handle get full translation json.
    * @zh 执行 `getFullTranslationJSON`，用于获取完整翻译文本JSON。
    * @param lang - lang parameter (`string`) / 语言参数（`string`）
@@ -202,6 +215,9 @@ export class TranslateLoaderService implements TranslateLoader {
    */
   getFullTranslationJSON(lang: string) {
     let result: Record<string, unknown> = {};
+    if (!Array.isArray(this.providers)) {
+      return result;
+    }
     this.providers
       .slice(0)
       .sort((a, b) => {
@@ -226,45 +242,45 @@ export class TranslateLoaderService implements TranslateLoader {
    * Executes `getTranslation` to handle get translation.
    * @zh 执行 `getTranslation`，用于获取翻译文本。
    * @param lang - lang parameter (`string`) / 语言参数（`string`）
-   * @returns Result of type `Observable<unknown>` / 类型为 `Observable<unknown>` 的返回值
+   * @returns Result of type `Observable<Record<string, unknown>>` / 类型为 `Observable<Record<string, unknown>>` 的返回值
    */
-  getTranslation(lang: string) {
-    let hasFailures = false;
-    const batch = [
-      ...this.getComponentToFetch(lang).map((observable) => {
+  getTranslation(lang: string): Observable<Record<string, unknown>> {
+    return new Observable<Record<string, unknown>>((observer) => {
+      let hasFailures = false;
+      const batch = this.getComponentToFetch(lang).map((observable) => {
         return observable.pipe(
           catchError((error) => {
-            // console.warn(error);
             hasFailures = true;
             return of(error);
           })
         );
-      })
-    ];
+      });
 
-    return new Observable((observer) => {
       if (batch.length > 0) {
-        forkJoin(batch).subscribe(
-          () => {
+        const subscription = forkJoin(batch).subscribe({
+          next: () => {
+            if (hasFailures) {
+              observer.error('Failed to load some resources');
+              return;
+            }
             const fullTranslation = this.getFullTranslationJSON(lang);
             if (fullTranslation) {
               observer.next(fullTranslation);
             }
-            if (hasFailures) {
-              observer.error('Failed to load some resources');
-            } else {
-              observer.complete();
-            }
+            observer.complete();
           },
-          () => {
+          error: () => {
             observer.error('Failed to load some resources');
-          });
+          }
+        });
+        return () => subscription.unsubscribe();
       } else {
         const fullTranslation = this.getFullTranslationJSON(lang);
-          if (fullTranslation) {
+        if (fullTranslation) {
           observer.next(fullTranslation);
-          observer.complete();
         }
+        observer.complete();
+        return undefined;
       }
     });
   }

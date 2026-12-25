@@ -22,6 +22,31 @@ export class TreeNode implements ITreeNode {
    * @zh 属性 `handler`（类型：`IReactionDisposer`），用于存储或配置处理器。
    */
   private handler: IReactionDisposer;
+  /**
+   * Whether this node has been disposed.
+   * @zh 标识当前节点是否已释放。
+   */
+  private _disposed = false;
+  /**
+   * Monotonic sequence number for async child-loading requests.
+   * @zh 异步加载子级列表的请求序号，用于忽略过期响应。
+   */
+  private _loadSeq = 0;
+  /**
+   * In-flight promise returned by `loadNodeChildren` for deduplication.
+   * @zh 进行中的 `loadNodeChildren` Promise，用于并发去重。
+   */
+  private _loadingPromise: Promise<void> | null = null;
+  /**
+   * Guards against duplicate immediate `loadNodeChildren` calls after initial MobX auto-load.
+   * @zh 抑制初始 MobX 自动展开加载后的紧随重复触发。
+   */
+  private _pendingRedundantAutoLoad = false;
+  /**
+   * Timestamp when the initial MobX auto-load started.
+   * @zh 初始 MobX 自动展开加载的启动时间戳。
+   */
+  private _autoLoadAt = 0;
   
   /**
    * Gets the current is hidden (`isHidden: boolean`).
@@ -661,6 +686,9 @@ export class TreeNode implements ITreeNode {
    * @param children - children parameter (`any`) / 子级列表参数（`any`）
    */
   setNodeChildren(children) {
+    if (this._disposed || !this.treeModel) {
+      return;
+    }
     if (children) {
       this.setField('hasChildren', children.length > 0);
       this.setField('children', children);
@@ -682,11 +710,46 @@ export class TreeNode implements ITreeNode {
    * @zh 执行 `loadNodeChildren`，用于加载节点子级列表。
    */
   loadNodeChildren() {
-    if (!this.options.getChildren) {
+    if (
+      this._pendingRedundantAutoLoad &&
+      this.children !== undefined &&
+      Date.now() - this._autoLoadAt <= 50
+    ) {
+      this._pendingRedundantAutoLoad = false;
       return Promise.resolve();
     }
-    return Promise.resolve(this.options.getChildren(this))
+    return this._startLoadNodeChildren(false);
+  }
+
+  /**
+   * Starts or deduplicates async loading of child nodes with disposal and staleness checks.
+   * @zh 启动或去重异步加载子节点，并在回调前校验节点未销毁且为最新请求。
+   * @param fromInitialExpand - from initial expand parameter (`boolean`) / 是否由初始展开自动触发（`boolean`）
+   * @returns Result of type `Promise<void>` / 类型为 `Promise<void>` 的返回值
+   */
+  private _startLoadNodeChildren(fromInitialExpand: boolean): Promise<void> {
+    if (this._disposed || !this.treeModel || !this.options?.getChildren) {
+      return Promise.resolve();
+    }
+    if (this._loadingPromise) {
+      if (!fromInitialExpand) {
+        this._pendingRedundantAutoLoad = false;
+      }
+      return this._loadingPromise;
+    }
+    if (fromInitialExpand) {
+      this._pendingRedundantAutoLoad = true;
+      this._autoLoadAt = Date.now();
+    } else {
+      this._pendingRedundantAutoLoad = false;
+    }
+
+    const seq = ++this._loadSeq;
+    const promise = Promise.resolve(this.options.getChildren(this))
       .then((children) => {
+        if (this._disposed || seq !== this._loadSeq || !this.treeModel) {
+          return;
+        }
         if (children) {
           this.setField('hasChildren', children.length > 0);
           this.setField('children', children);
@@ -700,12 +763,24 @@ export class TreeNode implements ITreeNode {
             }
           });
         }
-      }).then(() => {
+      })
+      .then(() => {
+        if (this._disposed || seq !== this._loadSeq || !this.treeModel) {
+          return;
+        }
         this.fireEvent({
           eventName: TREE_EVENTS.loadNodeChildren,
           node: this
         });
+      })
+      .finally(() => {
+        if (this._loadingPromise === promise) {
+          this._loadingPromise = null;
+        }
       });
+
+    this._loadingPromise = promise;
+    return promise;
   }
 
   /**
@@ -825,8 +900,11 @@ export class TreeNode implements ITreeNode {
     this.handler = reaction(
       () => this.isExpanded,
       (isExpanded) => {
-        if (!this.children && this.hasChildren && isExpanded) {
-          this.loadNodeChildren();
+        if (!this._disposed && !this.children && this.hasChildren && isExpanded) {
+          const fromInitialExpand = Boolean(
+            this.data && this.treeModel && this.data[this.options.isExpandedField]
+          );
+          void this._startLoadNodeChildren(fromInitialExpand);
         }
       },
       { fireImmediately: true }
@@ -839,19 +917,29 @@ export class TreeNode implements ITreeNode {
    * @zh 执行 `dispose`，用于释放。
    */
   dispose() {
+    this._disposed = true;
+    this._loadSeq++;
+    this._loadingPromise = null;
+    this._pendingRedundantAutoLoad = false;
+
     if (this.children) {
       this.children.forEach((child) => child.dispose());
     }
     if (this.handler) {
       this.handler();
+      this.handler = null;
     }
 
     if (this.id !== undefined && this.id !== null && this.treeModel) {
-      this.treeModel.nodeRegistry.delete(this.id.toString());
+      const idKey = this.id.toString();
+      if (this.treeModel.nodeRegistry.get(idKey) === this) {
+        this.treeModel.nodeRegistry.delete(idKey);
+      }
     }
 
     this.parent = null;
     this.children = null;
+    this.treeModel = null;
   }
 
   /**
@@ -1027,6 +1115,9 @@ export class TreeNode implements ITreeNode {
    * @zh 执行 `_initChildren`，用于初始化子级列表。
    */
   @action _initChildren() {
+    if (this._disposed || !this.treeModel) {
+      return;
+    }
     if (this.children) {
       this.children.forEach(c => c.dispose());
     }

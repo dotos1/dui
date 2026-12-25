@@ -4,10 +4,11 @@
  */
 
 
-import { Injectable, Injector, ComponentRef, Inject } from '@angular/core';
+import { Injectable, Injector, ComponentRef, Inject, OnDestroy } from '@angular/core';
 import { Overlay, OverlayConfig, OverlayRef } from '@angular/cdk/overlay';
 import { Directionality } from '@angular/cdk/bidi';
 import { ComponentPortal } from '@angular/cdk/portal';
+import { Subscription } from 'rxjs';
 
 import { ContextMenuOverlayRef } from './context-menu-overlay';
 import { ContextMenuComponent } from './context-menu.component';
@@ -21,7 +22,18 @@ import { CONTEXT_MENU_DIRECTION } from './direction.token';
 @Injectable({
   providedIn: 'root'
 })
-export class ContextMenuService {
+export class ContextMenuService implements OnDestroy {
+  /**
+   * Currently open context menu overlay reference tracked to prevent leaked overlays.
+   * @zh 当前打开的上下文菜单浮层引用，用于避免重复打开导致浮层与监听泄漏。
+   */
+  private activeOverlayRef: ContextMenuOverlayRef | null = null;
+  /**
+   * Subscriptions attached to the active overlay lifecycle (`detachments` / `backdropClick`).
+   * @zh 当前活跃浮层的生命周期订阅集合。
+   */
+  private activeOverlayCleanup: Subscription | null = null;
+
   /**
    * Creates an instance of `ContextMenuService` and initializes its dependencies and internal state.
    * @zh 创建 `ContextMenuService` 实例，并初始化其依赖项与内部状态。
@@ -37,16 +49,71 @@ export class ContextMenuService {
   }
 
   /**
+   * Closes the currently active context menu overlay if one is open.
+   * @zh 若存在已打开的上下文菜单浮层，则关闭并释放其资源。
+   */
+  private closeActive(): void {
+    const prev = this.activeOverlayRef;
+    this.activeOverlayRef = null;
+    if (this.activeOverlayCleanup) {
+      this.activeOverlayCleanup.unsubscribe();
+      this.activeOverlayCleanup = null;
+    }
+    if (prev) {
+      prev.close();
+    }
+  }
+
+  /**
+   * Angular lifecycle hook invoked when the service is destroyed to release any active overlay.
+   * @zh Angular 生命周期钩子：服务销毁时释放当前活跃的上下文菜单浮层。
+   */
+  ngOnDestroy(): void {
+    this.closeActive();
+  }
+
+  /**
    * Executes `open` to handle open.
    * @zh 执行 `open`，用于打开。
    * @param config - config parameter (`ContextmenuOverlayConfig`) / 配置参数（`ContextmenuOverlayConfig`）
    * @returns Result of type `ContextMenuOverlayRef` / 类型为 `ContextMenuOverlayRef` 的返回值
    */
   open(config: ContextmenuOverlayConfig): ContextMenuOverlayRef {
+    this.closeActive();
     const overlay = this.createOverlay(config);
     const overlayRef = new ContextMenuOverlayRef(overlay);
-    let contextMenu = this.attachDialogContainer(overlay, overlayRef);
+    let contextMenu: ContextMenuComponent;
+    try {
+      contextMenu = this.attachDialogContainer(overlay, overlayRef);
+    } catch (err) {
+      overlay.dispose();
+      throw err;
+    }
     contextMenu.children = config.children;
+    this.activeOverlayRef = overlayRef;
+
+    const cleanup = new Subscription();
+    if (typeof overlay.detachments === 'function') {
+      cleanup.add(
+        overlay.detachments().subscribe(() => {
+          if (this.activeOverlayRef === overlayRef) {
+            this.activeOverlayRef = null;
+            if (this.activeOverlayCleanup === cleanup) {
+              this.activeOverlayCleanup = null;
+            }
+            cleanup.unsubscribe();
+          }
+        })
+      );
+    }
+    if (config.hasBackdrop && typeof overlay.backdropClick === 'function') {
+      cleanup.add(
+        overlay.backdropClick().subscribe(() => {
+          overlayRef.close();
+        })
+      );
+    }
+    this.activeOverlayCleanup = cleanup;
     return overlayRef;
   }
 
