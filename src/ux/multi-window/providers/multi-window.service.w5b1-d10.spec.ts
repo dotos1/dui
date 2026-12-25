@@ -63,7 +63,7 @@ describe('MultiWindowService (W5B1-D10 / T3_ts_dui-S20-18 & T3_ts_dui-S20-19)', 
     svc?.clear();
   });
 
-  it('S20-18 negative + positive: expired peer messages are dropped after cleanup, while active peer messages are delivered', () => {
+  it('S20-18 negative + positive: an expired peer is unregistered once, but its last message is still delivered exactly once', () => {
     const svc = createService(storageService, { windowTimeout: 2000 });
     const received: Message[] = [];
     svc.onMessage().subscribe((msg) => received.push(msg));
@@ -82,6 +82,17 @@ describe('MultiWindowService (W5B1-D10 / T3_ts_dui-S20-18 & T3_ts_dui-S20-19)', 
           type: MessageType.MESSAGE,
           event: 'staleEvent',
           data: { stale: true },
+          payload: true,
+        },
+        {
+          messageId: 'stale-msg-2',
+          recipientId: 'someone-else',
+          senderId: 'expired1',
+          sendTime: now - 10_000,
+          type: MessageType.MESSAGE,
+          event: 'staleEvent',
+          data: {},
+          payload: true,
         },
       ],
     };
@@ -101,6 +112,8 @@ describe('MultiWindowService (W5B1-D10 / T3_ts_dui-S20-18 & T3_ts_dui-S20-19)', 
         },
       ],
     };
+    storageService.setLocalObject('dotos_payload_stale-msg-1', { rows: 3 });
+    storageService.setLocalObject('dotos_payload_stale-msg-2', { rows: 4 });
     storageService.setLocalObject('dotos_w_expired1', expiredPeer);
     storageService.setLocalObject('dotos_w_active1', activePeer);
 
@@ -109,9 +122,14 @@ describe('MultiWindowService (W5B1-D10 / T3_ts_dui-S20-18 & T3_ts_dui-S20-19)', 
     Reflect.apply(Reflect.get(svc, 'heartbeat') as () => void, svc, []);
 
     expect(window.localStorage.getItem('dotos_w_expired1')).toBeNull();
-    expect(received.length).toBe(1);
-    expect(received[0].messageId).toBe('fresh-msg-1');
-    expect(received[0].event).toBe('freshEvent');
+    // 子窗口「保存并关闭」时本页可能在后台被浏览器降频，醒来才读到它最后一条刷新消息，不能丢
+    expect(received.map((m) => m.messageId).sort()).toEqual(['fresh-msg-1', 'stale-msg-1']);
+    expect(received.find((m) => m.messageId === 'stale-msg-1')?.payload).toEqual({ rows: 3 });
+    expect(window.localStorage.getItem('dotos_payload_stale-msg-1')).toBeNull();
+    expect(window.localStorage.getItem('dotos_payload_stale-msg-2')).toBeNull();
+
+    Reflect.apply(Reflect.get(svc, 'heartbeat') as () => void, svc, []);
+    expect(received.length).toBe(2);
     svc.clear();
   });
 
@@ -194,6 +212,16 @@ describe('MultiWindowService (W5B1-D10 / T3_ts_dui-S20-18 & T3_ts_dui-S20-19)', 
     });
     expect(() => Reflect.apply(heartbeatFn, svc, [])).not.toThrow();
     expect(payloadError).toBe('StorageError');
+  });
+
+  it('S20-19: storage service reports false when the quota is exhausted or the value is not serializable', () => {
+    const circular: Record<string, unknown> = {};
+    circular['self'] = circular;
+    expect(storageService.setLocalObject('k', circular)).toBe(false);
+    expect(storageService.setLocalObject('k', { a: 1 })).toBe(true);
+    const setItem = spyOn(Storage.prototype, 'setItem').and.throwError(new DOMException('Quota exceeded', 'QuotaExceededError'));
+    expect(storageService.setLocalObject('k', { a: 2 })).toBe(false);
+    setItem.and.callThrough();
   });
 
   it('S20-19 positive: normal message with payload is delivered and its payload key is cleaned up on receipt', () => {

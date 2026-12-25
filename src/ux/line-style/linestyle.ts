@@ -108,6 +108,9 @@ export class LineStyleSelector<F extends FieldConfig = FieldConfig>
       // @angular/forms 的 cleanUpControl 也是这么解的),否则回调挂在长寿的
       // FormControl 上,组件销毁后还会被调用。
       const control = this._field.formControl as FormControl;
+      if (control.value != null) {
+        this.inputValue = control.value;
+      }
       const onChange = (value) => {
         if (value != null) {
           this.setValue(value);
@@ -244,11 +247,22 @@ export class LineStyleSelector<F extends FieldConfig = FieldConfig>
    * @param value - value parameter (`any`) / 值参数（`any`）
    */
   setValue(value) {
+    this.inputValue = value;
+    this.field.inputValue = value;
+    const control: FormControl | undefined = this.field.formControl;
+    if (control && control.value !== value) {
+      // value 是只读属性，直接赋值不会同步到父表单；不回调视图，免得又绕回本方法
+      control.setValue(value, { emitEvent: false, emitModelToViewChange: false });
+    }
+    // 视图还没建好时只记值，ngAfterViewInit 会再画一次
+    const canvas: HTMLCanvasElement | undefined = this.lineStyleTriggerEl?.nativeElement;
+    if (!canvas) {
+      return;
+    }
     let dashs = [];
     if(isString(value)){
       dashs= value.split(',');
     }
-    let canvas = this.lineStyleTriggerEl.nativeElement;
     const ctx = canvas.getContext('2d');
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     ctx.strokeStyle = this.lineColor;
@@ -261,9 +275,6 @@ export class LineStyleSelector<F extends FieldConfig = FieldConfig>
     ctx.stroke();
 
     this._changeDetectorRef.detectChanges();
-    this.inputValue = value;
-    this.field.inputValue = value;
-    this.field.formControl.value = value;
   }
   /**
    * Executes `compareWith` to handle compare with.

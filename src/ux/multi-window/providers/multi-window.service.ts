@@ -516,6 +516,7 @@ export class MultiWindowService {
   private heartbeat = () => {
     const now = new Date().getTime();
     const receivedMessages: string[] = [];
+    const expired: AppWindow[] = [];
     this.knownWindows.forEach(windowData => {
       const appWindow = this.storageService.getLocalObject<AppWindow>(this.generateWindowKey(windowData.id));
       if (appWindow === null) {
@@ -531,16 +532,11 @@ export class MultiWindowService {
         return;
       }
       if (now - appWindow.heartbeat > this.config.windowTimeout) {
+        // 只摘登记、不提前返回：本页在后台时浏览器把定时器降到每分钟一次，子窗口「保存并关闭」发来的
+        // 刷新消息这时才读到，丢掉的话列表就不刷新。窗口键已删，同一条消息不会再处理第二次。
         this.safeRemoveLocalItem(this.generateWindowKey(appWindow.id));
-        if (Array.isArray(appWindow.messages)) {
-          appWindow.messages.forEach((msg) => {
-            if (msg && msg.payload === true) {
-              this.safeRemoveLocalItem(this.generatePayloadKey(msg));
-            }
-          });
-        }
         this.cleanupWindowRelations(appWindow.id);
-        return;
+        expired.push(appWindow);
       }
       windowData.name = appWindow.name;
       windowData.heartbeat = appWindow.heartbeat;
@@ -589,6 +585,13 @@ export class MultiWindowService {
         });
       }
     });
+
+    // 已失联窗口留下的消息附件不会再有人来取，一并清掉（发给本窗口的上面已经取走）
+    expired.forEach((appWindow) => (appWindow.messages || []).forEach((msg) => {
+      if (msg?.payload) {
+        this.safeRemoveLocalItem(this.generatePayloadKey(msg));
+      }
+    }));
 
     // Iterate over the outbox to clean it up, process timeouts and payloads
     Object.keys(this.outboxCache).forEach(messageId => {
