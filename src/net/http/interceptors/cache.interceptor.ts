@@ -3,7 +3,7 @@
  * @zh 模块文件 `src/net/http/interceptors/cache.interceptor.ts`，提供缓存拦截器相关的定义与实现。
  */
 
-import { Injectable } from "@angular/core";
+import { Injectable, Optional } from "@angular/core";
 import {
   HttpEvent,
   HttpHeaders,
@@ -14,6 +14,7 @@ import {
 } from "@angular/common/http";
 import { Observable, of } from "rxjs";
 import { tap } from "rxjs/operators";
+import { LocalStorageService } from "@dotos1/dui/core/storage";
 
 /**
  * Headers that partition cached responses across authentication, tenant, user, and locale contexts.
@@ -43,7 +44,6 @@ const AUTH_STORAGE_KEYS: readonly string[] = ['access_token', 'tenant_id', 'tena
 interface CacheEntry {
   response: HttpResponse<unknown>;
   expiry: number;
-  scopeKey: string;
   urlWithParams: string;
 }
 
@@ -280,12 +280,24 @@ export class CacheInterceptor implements HttpInterceptor {
    * @zh 属性 `lastAuthFingerprint`（类型：`string`），用于追踪最近一次请求的认证/租户上下文指纹。
    */
   private lastAuthFingerprint: string | null = null;
+  /**
+   * Bumped whenever cached data becomes stale, so a GET already in flight cannot store its old response.
+   * @zh 缓存数据变旧时加一；此前已发出、尚未返回的 GET 不得再把旧响应写回缓存。
+   */
+  private generation = 0;
+
+  /**
+   * @param storage - app storage service; applications prefix their keys (e.g. `dotos.access_token`), so the
+   *   login identity must be read through it / 应用的存储服务；各应用给存储键配了前缀，登录身份必须经它读取
+   */
+  constructor(@Optional() private readonly storage?: LocalStorageService) {}
 
   /**
    * Clears all cached HTTP responses (e.g. on logout, account switch, or tenant switch).
    * @zh 清空全部内存 HTTP 缓存（供登出、切换账号或切换租户时调用）。
    */
   clear(): void {
+    this.generation += 1;
     this.cache.clear();
   }
 
@@ -299,6 +311,7 @@ export class CacheInterceptor implements HttpInterceptor {
       this.clear();
       return;
     }
+    this.generation += 1;
     for (const [key, entry] of this.cache.entries()) {
       if (entry.urlWithParams.startsWith(urlPrefix)) {
         this.cache.delete(key);
@@ -320,18 +333,18 @@ export class CacheInterceptor implements HttpInterceptor {
     const scopeKey = this.buildScopeKey(req);
     const method = req.method.toUpperCase();
 
-    // 写请求（POST/PUT/PATCH/DELETE 等）先失效当前作用域缓存，并在响应返回后再次失效以防并发脏读
+    // 写请求（POST/PUT/PATCH/DELETE 等）让全部缓存失效（同一份数据可能按不同语言各缓存了一份），响应返回后再失效一次
     if (method !== 'GET' && method !== 'HEAD' && method !== 'OPTIONS') {
-      this.invalidateScope(scopeKey);
+      this.clear();
       return next.handle(req).pipe(
         tap({
           next: (event) => {
             if (event instanceof HttpResponse) {
-              this.invalidateScope(scopeKey);
+              this.clear();
             }
           },
           error: () => {
-            this.invalidateScope(scopeKey);
+            this.clear();
           },
         })
       );
@@ -357,16 +370,20 @@ export class CacheInterceptor implements HttpInterceptor {
       }
     }
 
+    const generation = this.generation;
     return next.handle(req).pipe(
       tap((event) => {
         if (event instanceof HttpResponse) {
+          if (generation !== this.generation) {
+            return;
+          }
           if (reqNoStore) {
             this.cache.delete(cacheKey);
             return;
           }
           const ttl = this.resolveCacheTtl(req, event, reqMaxAge);
           if (ttl !== null && ttl > 0) {
-            this.setInCache(cacheKey, event, scopeKey, req.urlWithParams, ttl);
+            this.setInCache(cacheKey, event, req.urlWithParams, ttl);
           } else {
             this.cache.delete(cacheKey);
           }
@@ -390,9 +407,9 @@ export class CacheInterceptor implements HttpInterceptor {
 
     const storageParts: string[] = [];
     for (const key of AUTH_STORAGE_KEYS) {
-      const val = readStorageSafely(key);
+      const val = this.storage?.get<unknown>(key) ?? readStorageSafely(key);
       if (val && val !== 'null' && val !== 'undefined') {
-        storageParts.push(`${key}=${val}`);
+        storageParts.push(`${key}=${String(val)}`);
       }
     }
 
@@ -404,7 +421,7 @@ export class CacheInterceptor implements HttpInterceptor {
 
     // 同一 SPA 会话切换账号/登出时自动清空前一位用户的全部内存缓存
     if (this.lastAuthFingerprint !== null && this.lastAuthFingerprint !== authFp) {
-      this.cache.clear();
+      this.clear();
     }
     this.lastAuthFingerprint = authFp;
 
@@ -466,18 +483,6 @@ export class CacheInterceptor implements HttpInterceptor {
   }
 
   /**
-   * Removes all cached entries belonging to the given scope.
-   * @zh 清除指定隔离作用域下的全部缓存条目。
-   */
-  private invalidateScope(scopeKey: string): void {
-    for (const [key, entry] of this.cache.entries()) {
-      if (entry.scopeKey === scopeKey) {
-        this.cache.delete(key);
-      }
-    }
-  }
-
-  /**
    * Executes `getFromCache` to handle get from cache.
    * @zh 执行 `getFromCache`，用于获取从缓存。
    * @param cacheKey - cacheKey parameter (`string`) / 缓存键参数（`string`）
@@ -500,14 +505,12 @@ export class CacheInterceptor implements HttpInterceptor {
    * @zh 执行 `setInCache`，用于集合在缓存。
    * @param cacheKey - cacheKey parameter (`string`) / 缓存键参数（`string`）
    * @param response - response parameter (`HttpResponse<unknown>`) / 响应参数（`HttpResponse<unknown>`）
-   * @param scopeKey - scopeKey parameter (`string`) / 作用域键参数（`string`）
    * @param urlWithParams - urlWithParams parameter (`string`) / 请求地址参数（`string`）
    * @param ttlMs - ttlMs parameter (`number`) / 过期毫秒数参数（`number`）
    */
   private setInCache(
     cacheKey: string,
     response: HttpResponse<unknown>,
-    scopeKey: string,
     urlWithParams: string,
     ttlMs: number
   ): void {
@@ -520,7 +523,6 @@ export class CacheInterceptor implements HttpInterceptor {
     this.cache.set(cacheKey, {
       response: cloneHttpResponse(response),
       expiry: Date.now() + ttlMs,
-      scopeKey,
       urlWithParams,
     });
   }

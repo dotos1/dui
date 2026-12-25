@@ -10,7 +10,9 @@ import {
   HttpRequest,
   HttpResponse,
 } from '@angular/common/http';
-import { Observable, of } from 'rxjs';
+import { Observable, Subject, of } from 'rxjs';
+import { TestBed } from '@angular/core/testing';
+import { LocalStorageService } from '@dotos1/dui/core/storage';
 import { CacheInterceptor } from './cache.interceptor';
 
 interface MockResponsePayload {
@@ -429,5 +431,46 @@ describe('CacheInterceptor (Wave 5D dui-u4 / T3_ts_dui-S15-01)', () => {
     // 旧缓存 call=3 已被删除，后续普通 GET 必须重新请求拿到 call=5
     expect((execSync(interceptor, plainReq, handler).body as { call: number }).call).toBe(5);
     expect(handler.calls).toBe(5);
+  });
+
+  it('drops the previous user cache when the app stores its token under a prefixed key and requests carry no Authorization', () => {
+    const storage = new LocalStorageService({ prefix: 'dotos', storageType: 'localStorage' });
+    TestBed.configureTestingModule({ providers: [{ provide: LocalStorageService, useValue: storage }] });
+    const interceptor = TestBed.inject(CacheInterceptor);
+    const handler = new CountingHttpHandler((_req, call) => new HttpResponse({ status: 200, body: { call } }));
+    const req = new HttpRequest('GET', '/api/me');
+
+    storage.set('access_token', 'token-A');
+    expect(window.localStorage.getItem('access_token')).toBeNull();
+    expect(execSync(interceptor, req, handler).body).toEqual({ call: 1 });
+    expect(execSync(interceptor, req, handler).body).toEqual({ call: 1 });
+
+    storage.set('access_token', 'token-B');
+    expect(execSync(interceptor, req, handler).body).toEqual({ call: 2 });
+
+    storage.remove('access_token');
+    expect(execSync(interceptor, req, handler).body).toEqual({ call: 3 });
+  });
+
+  it('does not let a GET that was in flight during a write store its stale response', () => {
+    const interceptor = new CacheInterceptor();
+    const pending = new Subject<HttpEvent<unknown>>();
+    const req = new HttpRequest('GET', '/api/orders');
+    interceptor.intercept(req, { handle: () => pending }).subscribe();
+
+    const handler = new CountingHttpHandler((_req, call) => new HttpResponse({ status: 200, body: { call } }));
+    execSync(interceptor, new HttpRequest('POST', '/api/orders', {}), handler);
+    pending.next(new HttpResponse({ status: 200, body: { stale: true } }));
+
+    expect(execSync(interceptor, req, handler).body).toEqual({ call: 2 });
+  });
+
+  it('invalidates entries cached under another language when a write happens', () => {
+    const interceptor = new CacheInterceptor();
+    const handler = new CountingHttpHandler((_req, call) => new HttpResponse({ status: 200, body: { call } }));
+    const zh = new HttpRequest('GET', '/api/dict', { headers: new HttpHeaders({ 'Accept-Language': 'zh' }) });
+    expect(execSync(interceptor, zh, handler).body).toEqual({ call: 1 });
+    execSync(interceptor, new HttpRequest('POST', '/api/dict', {}, { headers: new HttpHeaders({ 'Accept-Language': 'en' }) }), handler);
+    expect(execSync(interceptor, zh, handler).body).toEqual({ call: 3 });
   });
 });
