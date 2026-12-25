@@ -26,7 +26,66 @@ import {
     SafeMethodCall,
     Quote
 } from '../angular';
-import { compileToJSON } from '../util';
+
+const FORBIDDEN_PROPERTIES = new Set(['__proto__', 'constructor', 'prototype']);
+const ALLOWED_BINARY_OPS = new Set([
+    '==', '===', '!=', '!==', '&&', '||',
+    '+', '-', '/', '*', '%', '<', '<=', '>', '>='
+]);
+const IDENTIFIER_PATTERN = /^[A-Za-z_$][A-Za-z0-9_$]*$/;
+const PIPE_NAME_PATTERN = /^[A-Za-z_$][A-Za-z0-9_$-]*$/;
+
+/**
+ * Serializes a string literal safely for code generation.
+ * @zh 安全序列化字符串字面量，防止代码注入。
+ * @param value - String value to serialize (`string`) / 待序列化的字符串（`string`）
+ * @returns Escaped JS string literal (`string`) / 转义后的 JS 字符串字面量（`string`）
+ */
+function serializeStringLiteral(value: string): string {
+    return JSON.stringify(value)
+        .replace(/\u2028/g, '\\u2028')
+        .replace(/\u2029/g, '\\u2029');
+}
+
+/**
+ * Validates a property or method identifier against the allowlist and forbidden prototype keys.
+ * @zh 校验属性或方法标识符是否在白名单内，并阻断原型链敏感属性。
+ * @param name - Identifier name (`string`) / 标识符名称（`string`）
+ * @param kind - Identifier kind for error reporting (`string`) / 标识符类别（`string`）
+ * @returns Escaped JS string literal (`string`) / 转义后的 JS 字符串字面量（`string`）
+ */
+function assertSafeIdentifier(name: string, kind: string): string {
+    if (typeof name !== 'string' || !IDENTIFIER_PATTERN.test(name)) {
+        throw new Error(`ParseVisitorCompiler: invalid ${kind} name`);
+    }
+    if (FORBIDDEN_PROPERTIES.has(name)) {
+        throw new Error(`ParseVisitorCompiler: forbidden ${kind} access "${name}"`);
+    }
+    return serializeStringLiteral(name);
+}
+
+/**
+ * Validates a pipe name against the allowlist.
+ * @zh 校验管道名称是否在白名单内。
+ * @param name - Pipe name (`string`) / 管道名称（`string`）
+ * @returns Escaped JS string literal (`string`) / 转义后的 JS 字符串字面量（`string`）
+ */
+function assertSafePipeName(name: string): string {
+    if (typeof name !== 'string' || !PIPE_NAME_PATTERN.test(name)) {
+        throw new Error(`ParseVisitorCompiler: invalid pipe name`);
+    }
+    return serializeStringLiteral(name);
+}
+
+/**
+ * Formats an array of compiled expression fragments as a JS array literal.
+ * @zh 将编译后的表达式片段列表格式化为 JS 数组字面量。
+ * @param items - Compiled expression items (`unknown[]`) / 编译后的表达式项列表（`unknown[]`）
+ * @returns JS array literal string (`string`) / JS 数组字面量字符串（`string`）
+ */
+function formatExpressionList(items: unknown[]): string {
+    return `[${items.map((item) => String(item)).join(', ')}]`;
+}
 
 /**
  * Class `ParseVisitorCompiler` encapsulating parse visitor compiler data structures and logic in `src/core/angular2parse/visitors`.
@@ -41,10 +100,13 @@ export class ParseVisitorCompiler extends RecursiveAstVisitor {
      * @returns Result of type `string` / 类型为 `string` 的返回值
      */
     override visitBinary(ast: Binary) {
+        if (!ALLOWED_BINARY_OPS.has(ast.operation)) {
+            throw new Error(`ParseVisitorCompiler: unsupported binary operator "${ast.operation}"`);
+        }
         const left = ast.left.visit(this);
         const right = ast.right.visit(this);
 
-        return `${left} ${ast.operation} ${right}`;
+        return `(${left} ${ast.operation} ${right})`;
     }
 
     // TODO
@@ -55,7 +117,7 @@ export class ParseVisitorCompiler extends RecursiveAstVisitor {
      * @returns Result of type `string` / 类型为 `string` 的返回值
      */
     override visitChain(ast: Chain) {
-        return compileToJSON(this.visitAll(ast.expressions));
+        return formatExpressionList(this.visitAll(ast.expressions));
     }
 
     /**
@@ -69,7 +131,7 @@ export class ParseVisitorCompiler extends RecursiveAstVisitor {
         const trueExp = ast.trueExp.visit(this);
         const falseExp = ast.falseExp.visit(this);
 
-        return `${condition} ? ${trueExp} : ${falseExp}`;
+        return `(${condition} ? ${trueExp} : ${falseExp})`;
     }
 
     /**
@@ -79,12 +141,12 @@ export class ParseVisitorCompiler extends RecursiveAstVisitor {
      * @returns Result of type `string` / 类型为 `string` 的返回值
      */
     override visitPipe(ast: BindingPipe) {
-        const pipe = ast.name;
+        const pipe = assertSafePipeName(ast.name);
         const args = this.visitAll(ast.args);
         const value = ast.exp.visit(this);
         args.unshift(value);
 
-        return `pipesCache.get('${pipe}').transform.apply(null, ${compileToJSON(args)})`;
+        return `pipesCache.get(${pipe}).transform.apply(null, ${formatExpressionList(args)})`;
     }
 
     // TODO
@@ -96,9 +158,9 @@ export class ParseVisitorCompiler extends RecursiveAstVisitor {
      */
     override visitFunctionCall(ast: FunctionCall) {
         const target = ast.target.visit(this);
-        const args = compileToJSON(this.visitAll(ast.args));
+        const args = formatExpressionList(this.visitAll(ast.args));
 
-        return `${target}.apply(${target}, ${args})`;
+        return `((fn) => fn.apply(fn, ${args}))(${target})`;
     }
 
     /**
@@ -131,7 +193,7 @@ export class ParseVisitorCompiler extends RecursiveAstVisitor {
         const obj = ast.obj.visit(this);
         const key = ast.key.visit(this);
 
-        return `${obj}[${key}]`;
+        return `((o, k) => { const ks = typeof k === 'symbol' ? k : String(k); if (ks === '__proto__' || ks === 'constructor' || ks === 'prototype') { throw new Error('ParseVisitorCompiler: forbidden property access'); } return o[ks]; })(${obj}, ${key})`;
     }
 
     /**
@@ -151,7 +213,7 @@ export class ParseVisitorCompiler extends RecursiveAstVisitor {
      * @returns Result of type `string` / 类型为 `string` 的返回值
      */
     override visitLiteralArray(ast: LiteralArray) {
-        return compileToJSON(this.visitAll(ast.expressions));
+        return formatExpressionList(this.visitAll(ast.expressions));
     }
 
     /**
@@ -161,15 +223,23 @@ export class ParseVisitorCompiler extends RecursiveAstVisitor {
      * @returns Result of type `string` / 类型为 `string` 的返回值
      */
     override visitLiteralMap(ast: LiteralMap) {
-        const result: Record<string, unknown> = {};
         const keys = ast.keys;
         const values = this.visitAll(ast.values);
+        const entries: string[] = [];
 
         for (let i = 0, length = keys.length; i < length; i++) {
-            result[keys[i]] = values[i];
+            const key = String(keys[i]);
+            // 对象末尾多写一个逗号时解析器会补一个空键、空值，现有图层配置普遍这么写，跳过即可
+            if (key === '' && values[i] === undefined) {
+                continue;
+            }
+            if (FORBIDDEN_PROPERTIES.has(key)) {
+                throw new Error(`ParseVisitorCompiler: forbidden literal map key "${key}"`);
+            }
+            entries.push(`${serializeStringLiteral(key)}: ${String(values[i])}`);
         }
 
-        return compileToJSON(result);
+        return `({${entries.join(', ')}})`;
     }
 
     /**
@@ -179,7 +249,7 @@ export class ParseVisitorCompiler extends RecursiveAstVisitor {
      * @returns Result of type `any` / 类型为 `any` 的返回值
      */
     override visitLiteralPrimitive(ast: LiteralPrimitive) {
-        return typeof ast.value === 'string' ? `'${ast.value}'` : ast.value;
+        return typeof ast.value === 'string' ? serializeStringLiteral(ast.value) : ast.value;
     }
 
     /**
@@ -189,21 +259,21 @@ export class ParseVisitorCompiler extends RecursiveAstVisitor {
      * @returns Result of type `string` / 类型为 `string` 的返回值
      */
     override visitMethodCall(ast: MethodCall) {
-        const methodName = ast.name;
+        const methodName = assertSafeIdentifier(ast.name, 'method');
         const receiver = ast.receiver.visit(this);
-        const args = compileToJSON(this.visitAll(ast.args));
+        const args = formatExpressionList(this.visitAll(ast.args));
 
-        return `${receiver}['${methodName}'].apply(${receiver}, ${args})`;
+        return `((r) => r[${methodName}].apply(r, ${args}))(${receiver})`;
     }
 
     /**
      * Executes `visitPrefixNot` to handle visit prefix not.
      * @zh 执行 `visitPrefixNot`，用于访问前缀Not。
      * @param ast - ast parameter (`PrefixNot`) / 抽象语法树参数（`PrefixNot`）
-     * @returns Result of type `any` / 类型为 `any` 的返回值
+     * @returns Result of type `string` / 类型为 `string` 的返回值
      */
     override visitPrefixNot(ast: PrefixNot) {
-        return ast.expression.visit(this);
+        return `!(${ast.expression.visit(this)})`;
     }
 
     /**
@@ -213,10 +283,10 @@ export class ParseVisitorCompiler extends RecursiveAstVisitor {
      * @returns Result of type `string` / 类型为 `string` 的返回值
      */
     override visitPropertyRead(ast: PropertyRead) {
-        const property = ast.name;
+        const property = assertSafeIdentifier(ast.name, 'property');
         const receiver = ast.receiver.visit(this);
 
-        return `${receiver}['${property}']`;
+        return `${receiver}[${property}]`;
     }
 
     /**
@@ -236,10 +306,10 @@ export class ParseVisitorCompiler extends RecursiveAstVisitor {
      * @returns Result of type `string` / 类型为 `string` 的返回值
      */
     override visitSafePropertyRead(ast: SafePropertyRead) {
-        const property = ast.name;
+        const property = assertSafeIdentifier(ast.name, 'property');
         const receiver = ast.receiver.visit(this);
 
-        return `${receiver}['${property}']`;
+        return `${receiver}?.[${property}]`;
     }
 
     /**
@@ -249,11 +319,11 @@ export class ParseVisitorCompiler extends RecursiveAstVisitor {
      * @returns Result of type `string` / 类型为 `string` 的返回值
      */
     override visitSafeMethodCall(ast: SafeMethodCall) {
-        const methodName = ast.name;
+        const methodName = assertSafeIdentifier(ast.name, 'method');
         const receiver = ast.receiver.visit(this);
-        const args = compileToJSON(this.visitAll(ast.args));
+        const args = formatExpressionList(this.visitAll(ast.args));
 
-        return `${receiver}['${methodName}'].apply(${receiver}, ${args})`;
+        return `((r) => typeof r?.[${methodName}] === 'function' ? r[${methodName}].apply(r, ${args}) : undefined)(${receiver})`;
     }
 
     /**
