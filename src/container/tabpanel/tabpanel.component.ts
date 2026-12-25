@@ -23,7 +23,50 @@ import {
 import { MatTabChangeEvent, MatTabHeaderPosition } from '@angular/material/tabs';
 import { AbstractPanel } from '../panel/abstract.panel';
 import { ComponentBase } from '@dotos1/dui/core';
+import { MixedCollection } from '@dotos1/dui/core/cache';
 import { ContainerItem } from '../container.main';
+
+/**
+ * Interface `TabMetaLike` describing optional tab metadata fields read from configs or rendered components.
+ * @zh 接口 `TabMetaLike`，描述从页签配置或已渲染组件上读取的可选页签元信息字段。
+ */
+interface TabMetaLike {
+  /**
+   * Property `id` (`string`) storing tab id.
+   * @zh 属性 `id`（类型：`string`），用于存储页签唯一标识。
+   */
+  id?: string;
+  /**
+   * Property `objectId` (`unknown`) storing tab objectId.
+   * @zh 属性 `objectId`（类型：`unknown`），用于存储页签对象标识。
+   */
+  objectId?: unknown;
+  /**
+   * Property `title` (`unknown`) storing tab title.
+   * @zh 属性 `title`（类型：`unknown`），用于存储页签标题。
+   */
+  title?: unknown;
+  /**
+   * Property `titile` (`unknown`) storing legacy misspelled tab title.
+   * @zh 属性 `titile`（类型：`unknown`），用于兼容历史拼写的页签标题字段。
+   */
+  titile?: unknown;
+  /**
+   * Property `disabled` (`unknown`) storing disabled state.
+   * @zh 属性 `disabled`（类型：`unknown`），用于存储页签禁用状态。
+   */
+  disabled?: unknown;
+  /**
+   * Property `disable` (`unknown`) storing legacy disable state.
+   * @zh 属性 `disable`（类型：`unknown`），用于兼容历史拼写的页签禁用字段。
+   */
+  disable?: unknown;
+  /**
+   * Property `hidden` (`unknown`) storing hidden state.
+   * @zh 属性 `hidden`（类型：`unknown`），用于存储页签隐藏状态。
+   */
+  hidden?: unknown;
+}
 
 const isRenderedItem = (c: ContainerItem): c is ComponentBase => !!(c as ComponentBase).reference;
 import { PanelComponent } from '../panel/panel.component';
@@ -133,10 +176,47 @@ export class TabPanel extends AbstractPanel implements OnChanges, OnDestroy {
    * @param config - config parameter (`any`) / 配置参数（`any`）
    */
   override init(config) {
-    this.tabs = config.items;
+    if (this.items instanceof MixedCollection) {
+      this.removeAll(true);
+    }
+    if (this._tabContainer) {
+      this._tabContainer.forEach((vc: ViewContainerRef) => vc.clear());
+    }
+    this.tabs = Array.isArray(config?.items) ? config.items.slice() : [];
     this.detectRef.detectChanges();
     delete this.items;
-    super.init(config);
+    super.init(config || {});
+  }
+
+  /**
+   * Executes `remove` to remove a child tab component from `_tabContainer` and destroy it when requested.
+   * @zh 执行 `remove`，从 `_tabContainer` 中移除子页签组件并按需销毁。
+   * @param c - c parameter (`string | number | ComponentBase`) / 子组件或其标识参数（`string | number | ComponentBase`）
+   * @param ad - ad parameter (`boolean`) / 自动销毁参数（`boolean`）
+   * @returns Result of type `ComponentBase` / 类型为 `ComponentBase` 的返回值
+   */
+  override remove(c: ComponentBase | string | number, ad?: boolean): ComponentBase {
+    const comp = this.getComponent(c);
+    if (!comp) {
+      return comp;
+    }
+    const shouldDestroy = ad === true || (ad !== false && this.autoDestroy);
+    if (this._tabContainer && comp.reference?.hostView) {
+      const containers = this._tabContainer.toArray();
+      for (const vc of containers) {
+        const viewIndex = vc.indexOf(comp.reference.hostView);
+        if (viewIndex !== -1) {
+          if (shouldDestroy) {
+            vc.remove(viewIndex);
+          } else {
+            vc.detach(viewIndex);
+          }
+          break;
+        }
+      }
+    }
+    this.doRemove(comp, ad);
+    return comp;
   }
 
   /**
@@ -144,6 +224,9 @@ export class TabPanel extends AbstractPanel implements OnChanges, OnDestroy {
    * @zh Angular 生命周期钩子：在组件、指令或服务销毁前调用，用于释放订阅与清理资源。
    */
   public override ngOnDestroy(): void {
+    if (this._tabContainer) {
+      this._tabContainer.forEach((vc: ViewContainerRef) => vc.clear());
+    }
     super.ngOnDestroy();
   }
 
@@ -156,17 +239,40 @@ export class TabPanel extends AbstractPanel implements OnChanges, OnDestroy {
   /** 标签页：子组件插到对应标签的视图容器里，不走 Container 的 onAdded/onAdd 流程（沿用原行为） */
   protected override addOne(comp: ContainerItem): ComponentBase {
     const component = isRenderedItem(comp) ? comp : this.lookupComponent(this.applyDefaults(comp));
+    if (!component) {
+      return null;
+    }
     const index = this.items.length;
-    const tabArray = this._tabContainer.toArray();
+    if (!Array.isArray(this.tabs)) {
+      this.tabs = [];
+    }
+    if (index >= this.tabs.length) {
+      const compMeta: TabMetaLike = comp;
+      const renderedMeta: TabMetaLike = component;
+      this.tabs.push({
+        id: compMeta.id ?? renderedMeta.id,
+        objectId: compMeta.objectId ?? renderedMeta.objectId,
+        title: compMeta.title ?? compMeta.titile ?? renderedMeta.title ?? renderedMeta.titile ?? '',
+        disabled: Boolean(compMeta.disabled ?? compMeta.disable ?? renderedMeta.disabled ?? renderedMeta.disable ?? false),
+        hidden: Boolean(compMeta.hidden ?? renderedMeta.hidden ?? false),
+      });
+      this.detectRef.detectChanges();
+    }
+    const tabArray = this._tabContainer ? this._tabContainer.toArray() : [];
     this.items.add(component);
-    tabArray[index].insert(component.reference.hostView);
+    if (tabArray[index] && component.reference?.hostView) {
+      tabArray[index].insert(component.reference.hostView);
+    }
     this.trigger('add', { panel: this, component: comp, index: index });
     return component;
   }
 
   override onAdd(c) {
     super.onAdd(c);
-    this.tabs.push({ title: c.title ?? c.titile, disable: c.disable });
+    if (!Array.isArray(this.tabs)) {
+      this.tabs = [];
+    }
+    this.tabs.push({ title: c.title ?? c.titile, disabled: Boolean(c.disabled ?? c.disable) });
   }
 
   // eslint-disable-next-line @typescript-eslint/no-unused-vars

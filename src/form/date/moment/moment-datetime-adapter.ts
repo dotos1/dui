@@ -68,8 +68,8 @@ export class MomentDatetimeAdapter extends DatetimeAdapter<Moment> {
               @Optional() @Inject(MAT_MOMENT_DATE_ADAPTER_OPTIONS) matMomentAdapterOptions: MatMomentDateAdapterOptions,
               _delegate: DateAdapter<Moment>) {
     super(_delegate);
+    this._useUtc = matMomentAdapterOptions?.useUtc ?? false;
     this.setLocale(matDateLocale || moment.locale());
-    this._useUtc = matMomentAdapterOptions.useUtc;
   }
 
   /**
@@ -154,11 +154,11 @@ export class MomentDatetimeAdapter extends DatetimeAdapter<Moment> {
       throw Error(`Invalid minute "${minute}". Minute has to be between 0 and 59.`);
     }
 
-    // const result = moment({year, month, date, hour, minute}).locale(this.locale);
-    let result = moment({year, month, date, hour, minute});
-    // if (this._useUtc) {
-    //   result = result.utc();
-    // }
+    const locale: string = this.locale || moment.locale();
+    // 即使配置了 useUtc 也按本地时刻构造：kmos、idos 的分享到期日和 duix 的日期范围都把选中的值
+    // 当本地时刻换算，改成 moment.utc 会整体偏一个时区（东八区多 8 小时，回显差一天）。
+    // 要改必须和这些使用方一起改、一起发版。
+    const result = moment({ year, month, date, hour, minute }).locale(locale);
 
     // If the result isn't valid, the date must have been out of bounds for this month.
     if (!result.isValid()) {

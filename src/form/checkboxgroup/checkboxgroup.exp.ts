@@ -210,6 +210,11 @@ export class MatCheckGroup extends MatField implements AfterContentInit, Control
    */
   set labelPosition(v) {
     this._labelPosition = (v === 'before') ? 'before' : 'after';
+    if (this._checks) {
+      this._checks.forEach((check: MatCheckbox) => {
+        check.labelPosition = this._labelPosition;
+      });
+    }
     this._markChecksForCheck();
   }
 
@@ -245,6 +250,11 @@ export class MatCheckGroup extends MatField implements AfterContentInit, Control
    */
   override set disabled(value) {
     this._disabled =  coerceBooleanProperty (value);
+    if (this._checks) {
+      this._checks.forEach((check: MatCheckbox) => {
+        check.disabled = this._disabled;
+      });
+    }
     this._markChecksForCheck();
   }
 
@@ -261,6 +271,11 @@ export class MatCheckGroup extends MatField implements AfterContentInit, Control
    */
   override set required(value: boolean) {
     this._required =  coerceBooleanProperty (value);
+    if (this._checks) {
+      this._checks.forEach((check: MatCheckbox) => {
+        check.required = this._required;
+      });
+    }
     this._markChecksForCheck();
   }
 
@@ -276,16 +291,21 @@ export class MatCheckGroup extends MatField implements AfterContentInit, Control
    * @param selected - New selected value (`MatCheckbox[]`) / 新的已选中值（`MatCheckbox[]`）
    */
   set selected(selected: Array<MatCheckbox> | null) {
-    this._selected = selected;
     if (selected) {
-      this.value = [];
-      this.selected.forEach(check => {
-        this.value.push(check.value);
-      });
+      const nextValues: Array<string> = selected.map((check: MatCheckbox) => check.value);
+      this._value = nextValues;
+      if (this._checks != null) {
+        this._checks.forEach((check: MatCheckbox) => {
+          check.checked = selected.indexOf(check) >= 0;
+        });
+      }
+      this._selected = selected.slice();
+      this._checkSelectedCheck();
     } else {
-      this.value = null;
+      this._value = null;
+      this._selected = null;
+      this._updateSelectedCheckFromValue();
     }
-    this._checkSelectedCheck();
   }
 
   /**
@@ -313,12 +333,31 @@ export class MatCheckGroup extends MatField implements AfterContentInit, Control
    * @zh 执行 `_updateSelectedCheckFromValue`，用于更新已选中检查从值。
    */
   private _updateSelectedCheckFromValue(): void {
-    // If the value already matches the selected radio, do nothing.
-    const isAlreadySelected = this._selected != null && null == this._value;
-    if (this._checks != null && !isAlreadySelected) {
+    if (this._checks == null) {
+      return;
+    }
+    const targetValues: Array<string> = Array.isArray(this._value) ? this._value : [];
+    // 仅当已选集合和所有子复选框的勾选状态已与当前 _value 完全一致时才跳过更新
+    let isAlreadySelected = this._selected != null && this._selected.length === targetValues.length;
+    if (isAlreadySelected) {
+      let checkedCount = 0;
+      this._checks.forEach((check: MatCheckbox) => {
+        const shouldBeChecked = indexOf(targetValues, check.value) >= 0;
+        if (check.checked !== shouldBeChecked) {
+          isAlreadySelected = false;
+        }
+        if (check.checked) {
+          checkedCount++;
+        }
+      });
+      if (checkedCount !== this._selected.length) {
+        isAlreadySelected = false;
+      }
+    }
+    if (!isAlreadySelected) {
       this._selected = [];
-      this._checks.forEach(check => {
-        check.checked = indexOf(this.value, check.value) >= 0;
+      this._checks.forEach((check: MatCheckbox) => {
+        check.checked = indexOf(targetValues, check.value) >= 0;
         if (check.checked) {
           this._selected.push(check);
         }
@@ -382,9 +421,7 @@ export class MatCheckGroup extends MatField implements AfterContentInit, Control
    * @zh 执行 `_markChecksForCheck`，用于标记检查用于检查。
    */
   _markChecksForCheck() {
-    if (this._checks) {
-      this._checks.forEach(check => check._onLabelTextChange());
-    }
+    this._changeDetector.markForCheck();
   }
 
   /**

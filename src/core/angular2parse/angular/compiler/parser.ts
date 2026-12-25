@@ -61,12 +61,6 @@ function _createInterpolateRegExp(config: InterpolationConfig): RegExp {
  */
 export class Parser {
     /**
-     * Property `errors` (`ParserError[]`) storing errors (default: `[]`).
-     * @zh 属性 `errors`（类型：`ParserError[]`），用于存储或配置错误列表（默认值：`[]`）。
-     */
-    private errors: ParserError[] = [];
-
-    /**
      * Creates an instance of `Parser` and initializes its dependencies and internal state.
      * @zh 创建 `Parser` 实例，并初始化其依赖项与内部状态。
      * @param _lexer - Injected or initial lexer (`Lexer`) / 注入或传入的lexer（`Lexer`）
@@ -84,14 +78,15 @@ export class Parser {
     parseAction(
         input: string, location,
         interpolationConfig: InterpolationConfig = DEFAULT_INTERPOLATION_CONFIG): ASTWithSource {
-        this._checkNoInterpolation(input, location, interpolationConfig);
+        const errors: ParserError[] = [];
+        this._checkNoInterpolation(input, location, interpolationConfig, errors);
         const sourceToLex = this._stripComments(input);
         const tokens = this._lexer.tokenize(this._stripComments(input));
         const ast = new _ParseAST(
-            input, location, tokens, sourceToLex.length, true, this.errors,
+            input, location, tokens, sourceToLex.length, true, errors,
             input.length - sourceToLex.length)
             .parseChain();
-        return new ASTWithSource(ast, input, location, this.errors);
+        return new ASTWithSource(ast, input, location, errors);
     }
 
     /**
@@ -105,8 +100,9 @@ export class Parser {
     parseBinding(
         input: string, location,
         interpolationConfig: InterpolationConfig = DEFAULT_INTERPOLATION_CONFIG): ASTWithSource {
-        const ast = this._parseBindingAst(input, location, interpolationConfig);
-        return new ASTWithSource(ast, input, location, this.errors);
+        const errors: ParserError[] = [];
+        const ast = this._parseBindingAst(input, location, interpolationConfig, errors);
+        return new ASTWithSource(ast, input, location, errors);
     }
 
     /**
@@ -120,13 +116,14 @@ export class Parser {
     parseSimpleBinding(
         input: string, location: string,
         interpolationConfig: InterpolationConfig = DEFAULT_INTERPOLATION_CONFIG): ASTWithSource {
-        const ast = this._parseBindingAst(input, location, interpolationConfig);
-        const errors = SimpleExpressionChecker.check(ast);
-        if (errors.length > 0) {
+        const errors: ParserError[] = [];
+        const ast = this._parseBindingAst(input, location, interpolationConfig, errors);
+        const simpleErrors = SimpleExpressionChecker.check(ast);
+        if (simpleErrors.length > 0) {
             this._reportError(
-                `Host binding expression cannot contain ${errors.join(' ')}`, input, location);
+                `Host binding expression cannot contain ${simpleErrors.join(' ')}`, input, location, undefined, errors);
         }
-        return new ASTWithSource(ast, input, location, this.errors);
+        return new ASTWithSource(ast, input, location, errors);
     }
 
     /**
@@ -136,9 +133,10 @@ export class Parser {
      * @param input - input parameter (`string`) / 输入属性参数（`string`）
      * @param errLocation - err location parameter (`string`) / 错误Location参数（`string`）
      * @param ctxLocation - ctx location parameter (`any`) / 上下文Location参数（`any`）
+     * @param errors - errors parameter (`ParserError[]`) / 错误列表参数（`ParserError[]`）
      */
-    private _reportError(message: string, input: string, errLocation: string, ctxLocation?) {
-        this.errors.push(new ParserError(message, input, errLocation, ctxLocation));
+    private _reportError(message: string, input: string, errLocation: string, ctxLocation?, errors: ParserError[] = []) {
+        errors.push(new ParserError(message, input, errLocation, ctxLocation));
     }
 
     /**
@@ -147,10 +145,11 @@ export class Parser {
      * @param input - input parameter (`string`) / 输入属性参数（`string`）
      * @param location - location parameter (`string`) / location参数（`string`）
      * @param interpolationConfig - interpolation config parameter (`InterpolationConfig`) / interpolation配置参数（`InterpolationConfig`）
+     * @param errors - errors parameter (`ParserError[]`) / 错误列表参数（`ParserError[]`）
      * @returns Result of type `AST` / 类型为 `AST` 的返回值
      */
     private _parseBindingAst(
-        input: string, location: string, interpolationConfig: InterpolationConfig): AST {
+        input: string, location: string, interpolationConfig: InterpolationConfig, errors: ParserError[]): AST {
         // Quotes expressions use 3rd-party expression language. We don't want to use
         // our lexer or parser for that, so we check for that ahead of time.
         const quote = this._parseQuote(input, location);
@@ -159,11 +158,11 @@ export class Parser {
             return quote;
         }
 
-        this._checkNoInterpolation(input, location, interpolationConfig);
+        this._checkNoInterpolation(input, location, interpolationConfig, errors);
         const sourceToLex = this._stripComments(input);
         const tokens = this._lexer.tokenize(sourceToLex);
         return new _ParseAST(
-            input, location, tokens, sourceToLex.length, false, this.errors,
+            input, location, tokens, sourceToLex.length, false, errors,
             input.length - sourceToLex.length)
             .parseChain();
     }
@@ -195,6 +194,7 @@ export class Parser {
      */
     parseTemplateBindings(prefixToken: string, input: string, location):
     TemplateBindingParseResult {
+        const errors: ParserError[] = [];
         const tokens = this._lexer.tokenize(input);
         if (prefixToken) {
             // Prefix the tokens with the tokens from prefixToken but have them take no space (0 index).
@@ -204,7 +204,7 @@ export class Parser {
             });
             tokens.unshift(...prefixTokens);
         }
-        return new _ParseAST(input, location, tokens, input.length, false, this.errors, 0)
+        return new _ParseAST(input, location, tokens, input.length, false, errors, 0)
             .parseTemplateBindings();
     }
 
@@ -219,7 +219,8 @@ export class Parser {
     parseInterpolation(
         input: string, location,
         interpolationConfig: InterpolationConfig = DEFAULT_INTERPOLATION_CONFIG): ASTWithSource {
-        const split = this.splitInterpolation(input, location, interpolationConfig);
+        const errors: ParserError[] = [];
+        const split = this.splitInterpolation(input, location, interpolationConfig, errors);
         if (split == null) return null;
 
         const expressions: AST[] = [];
@@ -229,7 +230,7 @@ export class Parser {
             const sourceToLex = this._stripComments(expressionText);
             const tokens = this._lexer.tokenize(this._stripComments(split.expressions[i]));
             const ast = new _ParseAST(
-                input, location, tokens, sourceToLex.length, false, this.errors,
+                input, location, tokens, sourceToLex.length, false, errors,
                 split.offsets[i] + (expressionText.length - sourceToLex.length))
                 .parseChain();
             expressions.push(ast);
@@ -238,7 +239,7 @@ export class Parser {
         return new ASTWithSource(
             new Interpolation(
                 new ParseSpan(0, isBlank(input) ? 0 : input.length), split.strings, expressions),
-            input, location, this.errors);
+            input, location, errors);
     }
 
     /**
@@ -247,11 +248,13 @@ export class Parser {
      * @param input - input parameter (`string`) / 输入属性参数（`string`）
      * @param location - location parameter (`string`) / location参数（`string`）
      * @param interpolationConfig - interpolation config parameter (`InterpolationConfig`) / interpolation配置参数（`InterpolationConfig`）
+     * @param errors - errors parameter (`ParserError[]`) / 错误列表参数（`ParserError[]`）
      * @returns Result of type `SplitInterpolation` / 类型为 `SplitInterpolation` 的返回值
      */
     splitInterpolation(
         input: string, location: string,
-        interpolationConfig: InterpolationConfig = DEFAULT_INTERPOLATION_CONFIG): SplitInterpolation {
+        interpolationConfig: InterpolationConfig = DEFAULT_INTERPOLATION_CONFIG,
+        errors: ParserError[] = []): SplitInterpolation {
         const regexp = _createInterpolateRegExp(interpolationConfig);
         const parts = input.split(regexp);
         if (parts.length <= 1) {
@@ -276,7 +279,7 @@ export class Parser {
                 this._reportError(
                     'Blank expressions are not allowed in interpolated strings', input,
                     `at column ${this._findInterpolationErrorColumn(parts, i, interpolationConfig)} in`,
-                    location);
+                    location, errors);
                 expressions.push('$implict');
                 offsets.push(offset);
             }
@@ -294,7 +297,7 @@ export class Parser {
     wrapLiteralPrimitive(input: string, location): ASTWithSource {
         return new ASTWithSource(
             new LiteralPrimitive(new ParseSpan(0, isBlank(input) ? 0 : input.length), input), input,
-            location, this.errors);
+            location, []);
     }
 
     /**
@@ -337,9 +340,10 @@ export class Parser {
      * @param input - input parameter (`string`) / 输入属性参数（`string`）
      * @param location - location parameter (`any`) / location参数（`any`）
      * @param interpolationConfig - interpolation config parameter (`InterpolationConfig`) / interpolation配置参数（`InterpolationConfig`）
+     * @param errors - errors parameter (`ParserError[]`) / 错误列表参数（`ParserError[]`）
      */
     private _checkNoInterpolation(
-        input: string, location, interpolationConfig: InterpolationConfig): void {
+        input: string, location, interpolationConfig: InterpolationConfig, errors: ParserError[] = []): void {
         const regexp = _createInterpolateRegExp(interpolationConfig);
         const parts = input.split(regexp);
         if (parts.length > 1) {
@@ -347,7 +351,7 @@ export class Parser {
                 `Got interpolation (${interpolationConfig.start}${interpolationConfig.end}) where expression was expected`,
                 input,
                 `at column ${this._findInterpolationErrorColumn(parts, 1, interpolationConfig)} in`,
-                location);
+                location, errors);
         }
     }
 

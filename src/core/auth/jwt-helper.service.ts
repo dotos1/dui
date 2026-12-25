@@ -165,8 +165,9 @@ export class JwtHelperService {
      * @returns Result of type `string[]` / 类型为 `string[]` 的返回值
      */
     getRealmRoles(): string[] {
-        const access = this.getValueFromLocalAccessToken(JwtHelperService.REALM_ACCESS);
-        return access ? access['roles'] : [];
+        const access = this.getValueFromLocalAccessToken<Record<string, unknown>>(JwtHelperService.REALM_ACCESS);
+        const roles = access && typeof access === 'object' ? access['roles'] : undefined;
+        return Array.isArray(roles) ? roles : [];
     }
 
 
@@ -177,9 +178,10 @@ export class JwtHelperService {
      * @returns Result of type `string[]` / 类型为 `string[]` 的返回值
      */
     getClientRoles(clientName: string): string[] {
-        const resourceAccess = this.getValueFromLocalAccessToken(JwtHelperService.RESOURCE_ACCESS);
-        const clientRole = resourceAccess ? resourceAccess[clientName] : undefined;
-        return clientRole ? clientRole['roles'] : [];
+        const resourceAccess = this.getValueFromLocalAccessToken<Record<string, Record<string, unknown>>>(JwtHelperService.RESOURCE_ACCESS);
+        const clientRole = resourceAccess && typeof resourceAccess === 'object' ? resourceAccess[clientName] : undefined;
+        const roles = clientRole && typeof clientRole === 'object' ? clientRole['roles'] : undefined;
+        return Array.isArray(roles) ? roles : [];
     }
 
     /**

@@ -8,7 +8,7 @@ import { MAT_INPUT_VALUE_ACCESSOR } from '@angular/material/input';
 import {clone}  from 'lodash-es';
 import { Observable, of } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
-import { TextFieldComponent } from '../field';
+import { OptionsService, TextFieldComponent } from '../field';
 
 /**
  * Angular component `ArrayInputComponent` (selector: 'array-input-field') providing array input component presentation and interaction in `src/form/array-input`.
@@ -19,6 +19,7 @@ import { TextFieldComponent } from '../field';
   templateUrl: './array-input.component.html',
   styleUrls: ['./array-input.component.scss'],
   providers: [
+    OptionsService,
     { provide: MAT_INPUT_VALUE_ACCESSOR, useExisting: ArrayInputComponent },
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,

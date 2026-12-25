@@ -5,6 +5,7 @@
 
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { TextFieldComponent } from './textfield.component';
+import { OptionsService } from './options.service';
 import { MAT_INPUT_VALUE_ACCESSOR } from '@angular/material/input';
 
 /**
@@ -15,6 +16,7 @@ import { MAT_INPUT_VALUE_ACCESSOR } from '@angular/material/input';
   selector: 'textarea-field',
   templateUrl: './textarea.component.html',
   providers: [
+    OptionsService,
     { provide: MAT_INPUT_VALUE_ACCESSOR, useExisting: TextAreaComponent },
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,

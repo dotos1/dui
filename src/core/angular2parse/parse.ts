@@ -47,6 +47,18 @@ export class Parse {
    */
   private _pipesCache = new Map<string, unknown>();
   /**
+   * Property `MAX_CACHE_SIZE` (`number`) storing maximum LRU entries per expression cache (default: `500`).
+   * @zh 属性 `MAX_CACHE_SIZE`（类型：`number`），每个表达式缓存的最大 LRU 容量（默认值：`500`）。
+   */
+  static readonly MAX_CACHE_SIZE: number = 500;
+
+  /**
+   * Property `_maxCacheSize` (`number`) storing max cache size (default: `Parse.MAX_CACHE_SIZE`).
+   * @zh 属性 `_maxCacheSize`（类型：`number`），用于存储或配置最大缓存容量（默认值：`Parse.MAX_CACHE_SIZE`）。
+   */
+  private readonly _maxCacheSize: number = Parse.MAX_CACHE_SIZE;
+
+  /**
    * Property `_evalCache` (`Map<string, Function>`) storing eval cache (default: `new Map<string, Function>()`).
    * @zh 属性 `_evalCache`（类型：`Map<string, Function>`），用于存储或配置eval缓存（默认值：`new Map<string, Function>()`）。
    */
@@ -72,14 +84,51 @@ export class Parse {
   }
 
   /**
+   * Executes `_getFromCache` to read an entry and refresh its LRU recency.
+   * @zh 执行 `_getFromCache`，从缓存读取并刷新 LRU 访问顺序。
+   * @param cache - cache parameter (`Map<string, Function>`) / 缓存映射参数（`Map<string, Function>`）
+   * @param key - key parameter (`string`) / 键参数（`string`）
+   * @returns Result of type `Function` / 类型为 `Function` 的返回值
+   */
+  private _getFromCache(cache: Map<string, Function>, key: string): Function | undefined {
+    if (!cache.has(key)) {
+      return undefined;
+    }
+    const cached = cache.get(key);
+    cache.delete(key);
+    cache.set(key, cached);
+    return cached;
+  }
+
+  /**
+   * Executes `_setCache` to write an entry with bounded LRU eviction.
+   * @zh 执行 `_setCache`，以有界 LRU 策略写入缓存并在超限时淘汰最久未用项。
+   * @param cache - cache parameter (`Map<string, Function>`) / 缓存映射参数（`Map<string, Function>`）
+   * @param key - key parameter (`string`) / 键参数（`string`）
+   * @param value - value parameter (`Function`) / 值参数（`Function`）
+   */
+  private _setCache(cache: Map<string, Function>, key: string, value: Function): void {
+    if (cache.has(key)) {
+      cache.delete(key);
+    } else if (cache.size >= this._maxCacheSize) {
+      const oldestKey: string | undefined = cache.keys().next().value;
+      if (oldestKey !== undefined) {
+        cache.delete(oldestKey);
+      }
+    }
+    cache.set(key, value);
+  }
+
+  /**
    * Executes `eval` to handle eval.
    * @zh 执行 `eval`，用于求值。
    * @param expression - expression parameter (`string`) / 表达式参数（`string`）
    * @returns Result of type `Function` / 类型为 `Function` 的返回值
    */
   eval(expression: string): Function {
-    if (this._evalCache.has(expression)) {
-      return this._evalCache.get(expression);
+    const cached = this._getFromCache(this._evalCache, expression);
+    if (cached) {
+      return cached;
     }
 
     const visitor = new ParseVisitorCompiler();
@@ -98,7 +147,7 @@ export class Parse {
       return getFn(context, pipesCache);
     };
 
-    this._evalCache.set(expression, evalParse);
+    this._setCache(this._evalCache, expression, evalParse);
 
     return evalParse;
   }
@@ -110,8 +159,9 @@ export class Parse {
    * @returns Result of type `Function` / 类型为 `Function` 的返回值
    */
   calc(expression: string): Function {
-    if (this._calcCache.has(expression)) {
-      return this._calcCache.get(expression);
+    const cached = this._getFromCache(this._calcCache, expression);
+    if (cached) {
+      return cached;
     }
 
     const visitor = new ParseVisitorResolver(this._pipesCache);
@@ -126,7 +176,7 @@ export class Parse {
       return ast.visit(visitor, context);
     };
 
-    this._calcCache.set(expression, calcParse);
+    this._setCache(this._calcCache, expression, calcParse);
 
     return calcParse;
   }
