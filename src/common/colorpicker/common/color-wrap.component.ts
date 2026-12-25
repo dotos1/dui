@@ -216,9 +216,8 @@ export class ColorWrap implements OnInit, OnChanges, OnDestroy {
       this.rgb = data.rgb;
       this.hex = data.hex;
       this.source = data.source;
+      this.afterValidChange();
     }
-
-    this.afterValidChange();
   }
   /**
    * Validates and applies an incoming color change, emitting `onChange`.

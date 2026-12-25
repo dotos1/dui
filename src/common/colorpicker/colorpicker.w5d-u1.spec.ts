@@ -7,6 +7,8 @@ import { ESCAPE } from '@angular/cdk/keycodes';
 import { AlphaComponent } from './common/alpha.component';
 import { ColorWrap } from './common/color-wrap.component';
 import { EditableInputComponent } from './common/editable-input.component';
+import { ChromeComponent } from './components/chrome/chrome.component';
+import { SketchComponent } from './components/sketch/sketch.component';
 
 describe('ColorWrap null-safety (T3_ts_dui-S01-17)', () => {
   it('initializes valid color normally and closes host on Escape', () => {
@@ -52,6 +54,53 @@ describe('ColorWrap null-safety (T3_ts_dui-S01-17)', () => {
 
     expect(() => wrap._handleKeydown(escEvent)).not.toThrow();
     expect(() => wrap.ngOnDestroy()).not.toThrow();
+  });
+
+  it('handles empty/null init and clear ngOnChanges safely in SketchComponent and ChromeComponent subclasses', () => {
+    const createSubclasses = (): Array<SketchComponent | ChromeComponent> => [
+      new SketchComponent(),
+      new ChromeComponent(),
+    ];
+
+    for (const picker of createSubclasses()) {
+      const afterValidSpy = spyOn(picker, 'afterValidChange').and.callThrough();
+
+      // Empty undefined initial color -> ngOnInit must not throw or call afterValidChange
+      picker.color = undefined;
+      expect(() => picker.ngOnInit()).not.toThrow();
+      expect(picker.rgb).toBeUndefined();
+      expect(afterValidSpy).not.toHaveBeenCalled();
+
+      // Null initial color -> ngOnChanges must not throw or call afterValidChange
+      picker.color = JSON.parse('null');
+      expect(() => picker.ngOnChanges()).not.toThrow();
+      expect(afterValidSpy).not.toHaveBeenCalled();
+
+      // Valid color -> calls afterValidChange and computes activeBackground
+      picker.color = '#336699';
+      expect(() => picker.ngOnChanges()).not.toThrow();
+      expect(afterValidSpy).toHaveBeenCalledTimes(1);
+      expect(picker.activeBackground).toBe('rgba(51, 102, 153, 1)');
+
+      // Clearing color -> resets rgb without throwing or calling afterValidChange again
+      afterValidSpy.calls.reset();
+      picker.color = undefined;
+      expect(() => picker.ngOnChanges()).not.toThrow();
+      expect(picker.rgb).toBeUndefined();
+      expect(afterValidSpy).not.toHaveBeenCalled();
+
+      picker.ngOnDestroy();
+    }
+
+    // Null color directly on fresh ngOnInit for both subclasses
+    for (const picker of createSubclasses()) {
+      const afterValidSpy = spyOn(picker, 'afterValidChange').and.callThrough();
+      picker.color = JSON.parse('null');
+      expect(() => picker.ngOnInit()).not.toThrow();
+      expect(picker.rgb).toBeUndefined();
+      expect(afterValidSpy).not.toHaveBeenCalled();
+      picker.ngOnDestroy();
+    }
   });
 });
 
