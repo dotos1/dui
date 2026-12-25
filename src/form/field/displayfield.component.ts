@@ -5,6 +5,7 @@
 
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { TextFieldComponent } from './textfield.component';
+import { OptionsService } from './options.service';
 
 /**
  * Angular component `DisplayFieldComponent` (selector: 'display-field') providing display field component presentation and interaction in `src/form/field`.
@@ -13,6 +14,7 @@ import { TextFieldComponent } from './textfield.component';
 @Component({
   selector: 'display-field',
   templateUrl: './displayfield.component.html',
+  providers: [OptionsService],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
     hostID: 'display-field' + Math.random().toString(36).substring(2, 15),

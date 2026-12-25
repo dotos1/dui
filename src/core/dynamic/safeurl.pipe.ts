@@ -4,7 +4,129 @@
  */
 
 import { Pipe, PipeTransform } from '@angular/core';
-import { DomSanitizer, SafeHtml, SafeResourceUrl, SafeScript, SafeStyle, SafeUrl } from '@angular/platform-browser';
+import { DomSanitizer, SafeHtml, SafeResourceUrl, SafeStyle, SafeUrl } from '@angular/platform-browser';
+import { isScriptUrl, sanitizeHtmlString } from '@dotos1/dui/base';
+
+const URL_SCHEME_RE = /^([a-zA-Z][a-zA-Z0-9+.-]*):/;
+const HTTP_HTTPS_URL_RE = /^https?:\/\/[^/\s]/i;
+const BLOB_URL_RE = /^blob:(?:https?:\/\/[^/\s]+|null)\/\S+$/i;
+const CSS_COMMENT_RE = /\/\*[\s\S]*?\*\//g;
+const CSS_ESCAPE_RE = /\\([0-9a-fA-F]{1,6})\s?|\\([^\r\n\f0-9a-fA-F])/g;
+const UNSAFE_CSS_PATTERN_RE = /(?:expression\s*\(|javascript\s*:|vbscript\s*:|@import\b|-moz-binding\b|behavior\s*:)/i;
+const CSS_URL_CALL_RE = /url\s*\(\s*(['"]?)([\s\S]*?)\1\s*\)/gi;
+
+/**
+ * Checks whether a string contains ASCII control characters (0x00-0x1F or 0x7F).
+ * @zh 检查字符串是否包含 ASCII 控制字符（0x00-0x1F 或 0x7F）。
+ * @param text - text parameter (`string`) / 文本参数（`string`）
+ * @returns Result of type `boolean` / 类型为 `boolean` 的返回值
+ */
+function hasAsciiControlChar(text: string): boolean {
+  for (let i = 0; i < text.length; i++) {
+    const code = text.charCodeAt(i);
+    if (code <= 0x1f || code === 0x7f) {
+      return true;
+    }
+  }
+  return false;
+}
+
+/**
+ * Decodes CSS escape sequences and strips comments so dangerous style payloads cannot evade inspection.
+ * @zh 解码 CSS 反斜杠转义并去除注释，防止样式注入载荷通过混淆绕过检查。
+ * @param style - style parameter (`string`) / 样式字符串参数（`string`）
+ * @returns Result of type `string` / 类型为 `string` 的返回值
+ */
+function normalizeCssForCheck(style: string): string {
+  const withoutComments = style.replace(CSS_COMMENT_RE, '');
+  return withoutComments.replace(CSS_ESCAPE_RE, (_m: string, hex: string, ch: string) => {
+    if (hex) {
+      const code = parseInt(hex, 16);
+      if (Number.isFinite(code) && code > 0 && code <= 0x10ffff) {
+        return String.fromCodePoint(code);
+      }
+      return '';
+    }
+    return ch || '';
+  });
+}
+
+/**
+ * Validates a URL against a strict protocol allowlist (relative paths, `http:`, `https:`, and explicitly allowed `blob:`).
+ * @zh 按严格协议白名单校验 URL（仅允许相对路径、`http:`、`https:` 及显式允许的 `blob:`）。
+ * @param rawUrl - rawUrl parameter (`string`) / 原始 URL 参数（`string`）
+ * @param allowBlob - allowBlob parameter (`boolean`) / 是否显式允许 `blob:` 协议参数（`boolean`）
+ * @returns Result of type `boolean` / 类型为 `boolean` 的返回值
+ */
+export function isAllowedSafeUrl(rawUrl: string, allowBlob = false): boolean {
+  if (hasAsciiControlChar(rawUrl)) {
+    return false;
+  }
+  const trimmed = rawUrl.trim();
+  if (!trimmed) {
+    return true;
+  }
+  if (isScriptUrl(trimmed)) {
+    return false;
+  }
+  // 禁止协议相对路径（//host/...）及反斜杠伪装路径（\\host/...）
+  if (trimmed.startsWith('//') || trimmed.startsWith('\\\\')) {
+    return false;
+  }
+  // 明确的相对路径：单斜杠根相对、点相对、查询串或片段
+  if (
+    trimmed.startsWith('/')
+    || trimmed.startsWith('./')
+    || trimmed.startsWith('../')
+    || trimmed.startsWith('?')
+    || trimmed.startsWith('#')
+  ) {
+    return true;
+  }
+  const schemeMatch = URL_SCHEME_RE.exec(trimmed);
+  if (!schemeMatch) {
+    // 无协议前缀时仅允许不含冒号在首个分隔符之前的相对路径
+    const firstSep = trimmed.search(/[/?#]/);
+    const head = firstSep === -1 ? trimmed : trimmed.slice(0, firstSep);
+    return !head.includes(':');
+  }
+  const scheme = schemeMatch[1].toLowerCase();
+  if (scheme === 'http' || scheme === 'https') {
+    return HTTP_HTTPS_URL_RE.test(trimmed);
+  }
+  if (scheme === 'blob') {
+    return allowBlob && BLOB_URL_RE.test(trimmed);
+  }
+  return false;
+}
+
+/**
+ * Checks whether an inline CSS style string is free of script execution and disallowed `url(...)` protocols.
+ * @zh 校验内联 CSS 样式字符串是否不含脚本执行构造与非法 `url(...)` 协议。
+ * @param rawStyle - rawStyle parameter (`string`) / 原始样式字符串参数（`string`）
+ * @param allowBlob - allowBlob parameter (`boolean`) / 是否显式允许 `blob:` 协议参数（`boolean`）
+ * @returns Result of type `boolean` / 类型为 `boolean` 的返回值
+ */
+function isSafeInlineStyle(rawStyle: string, allowBlob = false): boolean {
+  if (hasAsciiControlChar(rawStyle)) {
+    return false;
+  }
+  const normalized = normalizeCssForCheck(rawStyle);
+  if (UNSAFE_CSS_PATTERN_RE.test(normalized)) {
+    return false;
+  }
+  CSS_URL_CALL_RE.lastIndex = 0;
+  let match: RegExpExecArray | null = CSS_URL_CALL_RE.exec(normalized);
+  while (match !== null) {
+    const candidate = (match[2] || '').trim();
+    if (!isAllowedSafeUrl(candidate, allowBlob)) {
+      return false;
+    }
+    match = CSS_URL_CALL_RE.exec(normalized);
+  }
+  return true;
+}
+
 /**
  * Angular pipe `SafeurlPipe` (name: 'safeurl') transforming values for safeurl pipe display in templates.
  * @zh Angular 管道 `SafeurlPipe`（name: 'safeurl'），在模板中转换数据以用于Safeurl管道展示。
@@ -23,18 +145,47 @@ export class SafeurlPipe implements PipeTransform {
   /**
    * Executes `transform` to handle transform.
    * @zh 执行 `transform`，用于转换。
-   * @param value - value parameter (`any`) / 值参数（`any`）
+   * @param value - value parameter (`string`) / 值参数（`string`）
    * @param type - type parameter (`string`) / 类型参数（`string`）
-   * @returns Result of type `SafeStyle | SafeResourceUrl | SafeHtml | SafeUrl | SafeScript` / 类型为 `SafeStyle | SafeResourceUrl | SafeHtml | SafeUrl | SafeScript` 的返回值
+   * @param allowBlob - allowBlob parameter (`boolean`) / 是否显式允许 `blob:` 协议参数（`boolean`）
+   * @returns Result of type `SafeStyle | SafeResourceUrl | SafeHtml | SafeUrl` / 类型为 `SafeStyle | SafeResourceUrl | SafeHtml | SafeUrl` 的返回值
    */
-  public transform(value, type: string): SafeHtml | SafeStyle | SafeScript | SafeUrl | SafeResourceUrl {
+  public transform(
+    value: string | null | undefined,
+    type: string,
+    allowBlob = false,
+  ): SafeHtml | SafeStyle | SafeUrl | SafeResourceUrl {
+    const raw = value == null ? '' : String(value);
     switch (type) {
-      case 'html': return this.sanitizer.bypassSecurityTrustHtml(value);
-      case 'style': return this.sanitizer.bypassSecurityTrustStyle(value);
-      case 'script': return this.sanitizer.bypassSecurityTrustScript(value);
-      case 'url': return this.sanitizer.bypassSecurityTrustUrl(value);
-      case 'resourceUrl': return this.sanitizer.bypassSecurityTrustResourceUrl(value);
-      default: throw new Error(`Invalid safe type specified: ${type}`);
+      case 'html':
+        return this.sanitizer.bypassSecurityTrustHtml(sanitizeHtmlString(raw));
+      case 'style':
+        if (!isSafeInlineStyle(raw, allowBlob)) {
+          return this.sanitizer.bypassSecurityTrustStyle('');
+        }
+        return this.sanitizer.bypassSecurityTrustStyle(raw);
+      case 'url': {
+        const trimmed = raw.trim();
+        if (!trimmed) {
+          return this.sanitizer.bypassSecurityTrustUrl('');
+        }
+        if (!isAllowedSafeUrl(raw, allowBlob)) {
+          return this.sanitizer.bypassSecurityTrustUrl('about:blank');
+        }
+        return this.sanitizer.bypassSecurityTrustUrl(trimmed);
+      }
+      case 'resourceUrl': {
+        const trimmed = raw.trim();
+        if (!trimmed) {
+          return this.sanitizer.bypassSecurityTrustResourceUrl('about:blank');
+        }
+        if (!isAllowedSafeUrl(raw, allowBlob)) {
+          return this.sanitizer.bypassSecurityTrustResourceUrl('about:blank');
+        }
+        return this.sanitizer.bypassSecurityTrustResourceUrl(trimmed);
+      }
+      default:
+        throw new Error(`Invalid safe type specified: ${type}`);
     }
   }
 }

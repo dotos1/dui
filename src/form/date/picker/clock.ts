@@ -4,7 +4,7 @@
  */
 
 /* tslint:disable */
-import {AfterContentInit, Component, ElementRef, EventEmitter, Input, Output, ChangeDetectionStrategy} from "@angular/core";
+import {AfterContentInit, Component, ElementRef, EventEmitter, Input, OnDestroy, Output, ChangeDetectionStrategy} from "@angular/core";
 import {DatetimeAdapter} from "@dotos1/dui/form/date/adapter";
 import {MatDatetimepickerFilterType} from "./datetimepicker-filtertype";
 
@@ -53,7 +53,7 @@ export type MatClockView = "hour" | "minute";
   standalone: false,
   changeDetection: ChangeDetectionStrategy.Default
 })
-export class MatDatetimepickerClock<D> implements AfterContentInit {
+export class MatDatetimepickerClock<D> implements AfterContentInit, OnDestroy {
 
   /**
    * Output event emitter `_userSelection` (`EventEmitter<void>`) firing when user selection occurs.
@@ -299,16 +299,45 @@ export class MatDatetimepickerClock<D> implements AfterContentInit {
   }
 
   /**
+   * Angular lifecycle hook invoked just before the component is destroyed to remove global document listeners.
+   * @zh Angular 生命周期钩子：组件销毁前统一清理全局 document 鼠标与触摸事件监听器。
+   */
+  ngOnDestroy(): void {
+    this._timeChanged = false;
+    this._removeDocumentListeners();
+  }
+
+  /**
+   * Removes all global document mouse and touch listeners registered during clock pointer dragging.
+   * @zh 移除时钟拖拽期间注册在全局 document 上的全部鼠标与触摸事件监听器。
+   */
+  private _removeDocumentListeners(): void {
+    if (typeof document === "undefined") {
+      return;
+    }
+    document.removeEventListener("mousemove", this.mouseMoveListener);
+    document.removeEventListener("touchmove", this.mouseMoveListener);
+    document.removeEventListener("mouseup", this.mouseUpListener);
+    document.removeEventListener("touchend", this.mouseUpListener);
+    document.removeEventListener("touchcancel", this.mouseUpListener);
+  }
+
+  /**
    * Handles mousedown events on the clock body.
    * @zh 执行 `_handleMousedown`，用于连接手柄鼠标按下。
    */
   _handleMousedown(event) {
     this._timeChanged = false;
     this.setTime(event);
+    if (typeof document === "undefined") {
+      return;
+    }
+    this._removeDocumentListeners();
     document.addEventListener("mousemove", this.mouseMoveListener);
     document.addEventListener("touchmove", this.mouseMoveListener);
     document.addEventListener("mouseup", this.mouseUpListener);
     document.addEventListener("touchend", this.mouseUpListener);
+    document.addEventListener("touchcancel", this.mouseUpListener);
   }
 
   /**
@@ -326,10 +355,7 @@ export class MatDatetimepickerClock<D> implements AfterContentInit {
    * @zh 执行 `_handleMouseup`，用于连接手柄鼠标抬起。
    */
   _handleMouseup() {
-    document.removeEventListener("mousemove", this.mouseMoveListener);
-    document.removeEventListener("touchmove", this.mouseMoveListener);
-    document.removeEventListener("mouseup", this.mouseUpListener);
-    document.removeEventListener("touchend", this.mouseUpListener);
+    this._removeDocumentListeners();
     if (this._timeChanged) {
       this.selectedChange.emit(this.activeDate);
       if (!this._hourView) {
@@ -423,8 +449,13 @@ export class MatDatetimepickerClock<D> implements AfterContentInit {
     let triggerRect = trigger.getBoundingClientRect();
     let width = trigger.offsetWidth;
     let height = trigger.offsetHeight;
-    let pageX = event.pageX !== undefined ? event.pageX : event.touches[0].pageX;
-    let pageY = event.pageY !== undefined ? event.pageY : event.touches[0].pageY;
+    const firstTouch: { pageX: number; pageY: number } | null =
+      event.touches && event.touches.length > 0 ? event.touches[0] : null;
+    if (event.pageX === undefined && !firstTouch) {
+      return;
+    }
+    let pageX = event.pageX !== undefined ? event.pageX : firstTouch.pageX;
+    let pageY = event.pageY !== undefined ? event.pageY : firstTouch.pageY;
     let x = (width / 2) - (pageX - triggerRect.left - window.pageXOffset);
     let y = (height / 2) - (pageY - triggerRect.top - window.pageYOffset);
     let radian = Math.atan2(-x, y);

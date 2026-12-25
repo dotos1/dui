@@ -10,7 +10,7 @@ import { Dui } from '@dotos1/dui/core';
 import { TranslateService } from '@dotos1/dui/translator';
 import { isEmpty, isObjectLike } from 'lodash-es';
 import { Observable, Subject, of } from 'rxjs';
-import { debounceTime, delay, filter, map, takeUntil, takeWhile, tap } from 'rxjs/operators';
+import { debounceTime, delay, filter, map, takeUntil, tap } from 'rxjs/operators';
 import { MatField } from '../base/mat.field';
 import { OptionsService } from './options.service';
 
@@ -151,7 +151,7 @@ export class TextFieldComponent extends MatField implements OnInit, AfterViewIni
       if (this.field.remote) {
         this.isAlive = true;
         this.optionService.options.pipe(
-          takeWhile(() => this.isAlive)).subscribe(serviceData => {
+          takeUntil(this._onDestroy)).subscribe(serviceData => {
             // `this.field.params` is a single object reused (and mutated) across every
             // search -- comparing serviceData.params against it was always comparing an
             // object against itself, so a slow response could silently overwrite a

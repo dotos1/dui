@@ -155,12 +155,24 @@ export class SplitComponent {
    * @zh 执行 `refreshStyle`，用于刷新样式。
    */
   private refreshStyle(): void {
-    const span = this.elRef.nativeElement.children[0];
+    const span = this.elRef.nativeElement?.children?.[0];
     this.renderer.setStyle(this.elRef.nativeElement, 'flex-basis', `${this.size}px`);
     this.renderer.setStyle(this.elRef.nativeElement, 'background-color', (this.color !== '') ? this.color : `#eeeeee`);
-    const state: 'disabled' | 'row' | 'column' = (this.disabled === true) ? 'disabled' : this.direction;
-    this.renderer.addClass(span, this.getCSS(state));
-    this.renderer.setStyle(this.elRef.nativeElement, 'cursor', this.getCursor(state));
+    const state: 'disabled' | 'row' | 'column' | undefined = (this.disabled === true) ? 'disabled' : this.direction;
+    if (span) {
+      this.renderer.removeClass(span, 'vertical');
+      this.renderer.removeClass(span, 'horizontal');
+      const cls = this.getCSS(state);
+      if (cls) {
+        this.renderer.addClass(span, cls);
+      }
+    }
+    const cursor = this.getCursor(state);
+    if (cursor) {
+      this.renderer.setStyle(this.elRef.nativeElement, 'cursor', cursor);
+    } else {
+      this.renderer.removeStyle(this.elRef.nativeElement, 'cursor');
+    }
   }
   /**
    * Executes `getCSS` to handle get css.
@@ -168,13 +180,14 @@ export class SplitComponent {
    * @param state - state parameter (`"row" | "disabled" | "column"`) / 状态参数（`"row" | "disabled" | "column"`）
    * @returns Result of type `string` / 类型为 `string` 的返回值
    */
-  private getCSS(state: 'disabled' | 'row' | 'column'): string {
+  private getCSS(state: 'disabled' | 'row' | 'column' | undefined): string {
       switch (state) {
           case 'row':
               return 'vertical';
           case 'column':
               return 'horizontal';
           case 'disabled':
+          default:
               return '';
       }
   }
@@ -184,7 +197,7 @@ export class SplitComponent {
    * @param state - state parameter (`"row" | "disabled" | "column"`) / 状态参数（`"row" | "disabled" | "column"`）
    * @returns Result of type `string` / 类型为 `string` 的返回值
    */
-  private getCursor(state: 'disabled' | 'row' | 'column'): string {
+  private getCursor(state: 'disabled' | 'row' | 'column' | undefined): string {
     switch (state) {
       case 'row':
         return 'col-resize';
@@ -192,6 +205,8 @@ export class SplitComponent {
         return 'row-resize';
       case 'disabled':
         return 'default';
+      default:
+        return '';
     }
   }
 }

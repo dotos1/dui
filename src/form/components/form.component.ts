@@ -32,6 +32,19 @@ import { buildRowWrapFlexStyle } from './flex-style.util';
 /** 手机长表单每批渲染的字段数 */
 const PHONE_RENDER_BATCH = 30;
 
+/** 原型污染防护：禁止路径遍历与删除的危险键名集合 */
+const UNSAFE_MODEL_KEYS = new Set<string>(['__proto__', 'constructor', 'prototype']);
+
+/**
+ * Checks whether a property key is a prototype-pollution target (`__proto__`, `constructor`, `prototype`).
+ * @zh 检查属性键名是否属于原型污染危险键（`__proto__`、`constructor`、`prototype`）。
+ * @param key - key parameter (`string`) / 键名参数（`string`）
+ * @returns Result of type `boolean` / 类型为 `boolean` 的返回值
+ */
+function isUnsafeModelKey(key: string | undefined): boolean {
+  return !key || UNSAFE_MODEL_KEYS.has(key);
+}
+
 /**
  * Angular component `FormComponent` (selector: 'dui-form') providing form component presentation and interaction in `src/form/components`.
  * @zh Angular 组件 `FormComponent`（selector: 'dui-form'），提供表单组件的视图渲染与交互逻辑（位于 `src/form/components`）。
@@ -383,10 +396,23 @@ export class FormComponent implements DoCheck, OnChanges, OnDestroy {
       && field['autoClear']
       && !field.formControl.parent
     ) {
-      const paths = name.split('.');
-      const k = paths.pop();
-      const m = paths.reduce((model, path) => model[path] || {}, this.model);
-      delete m[k];
+      const paths: string[] = typeof name === 'string' ? name.split('.') : [];
+      if (paths.length > 0 && !paths.some((segment: string) => isUnsafeModelKey(segment))) {
+        const k = paths.pop();
+        let target: Record<string, unknown> | null =
+          this.model && typeof this.model === 'object' ? (this.model as Record<string, unknown>) : null;
+        for (const segment of paths) {
+          if (!target || !Object.prototype.hasOwnProperty.call(target, segment)) {
+            target = null;
+            break;
+          }
+          const next = target[segment];
+          target = next && typeof next === 'object' ? (next as Record<string, unknown>) : null;
+        }
+        if (target && k && Object.prototype.hasOwnProperty.call(target, k)) {
+          delete target[k];
+        }
+      }
     } else {
       assignModelValue(this.model, name.split('.'), value);
     }
