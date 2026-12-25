@@ -4,7 +4,9 @@
  */
 
 import { Input, Output, EventEmitter, Injectable } from '@angular/core';
+import { sanitizeHtmlString } from '@dotos1/dui/base';
 import { t as i18nT } from '@dotos1/dui/translator';
+import { escapeHtml, escapeStyleContent, sanitizeStylesheetUrl } from './print-sanitize';
 
 /**
  * Prints arbitrary HTML content (a string or element) via a hidden iframe or a popup window,
@@ -133,20 +135,18 @@ export class PrintService {
   private getHead(): string {
     let styles: string = '',
       links: string = '';
-    if (this.printCSS) {
+    if (Array.isArray(this.printCSS)) {
       this.printCSS.forEach((url) => {
-        links += `<link href="${url}" rel="stylesheet">`;
+        const safeUrl = sanitizeStylesheetUrl(url);
+        if (safeUrl) {
+          links += `<link href="${escapeHtml(safeUrl)}" rel="stylesheet">`;
+        }
       });
     }
     if (this.printStyle) {
-      styles = `<style>${this.printStyle}</style>`;
+      styles = `<style>${escapeStyleContent(this.printStyle)}</style>`;
     }
-    const escapedTitle = (this.popTitle || '')
-      .replace(/&/g, '&amp;')
-      .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;')
-      .replace(/"/g, '&quot;')
-      .replace(/'/g, '&#39;');
+    const escapedTitle = escapeHtml(this.popTitle || '');
     return `<head><title>${escapedTitle}</title>${styles}${links}</head>`;
   }
 
@@ -162,7 +162,7 @@ export class PrintService {
       if (this.printHTML.outerHTML) {
         html = this.printHTML.outerHTML;
       } else {
-        html = this.printHTML;
+        html = sanitizeHtmlString(String(this.printHTML));
       }
     }
     return `<body><object id="eNgxPrintWB" style="display: none;" height="0" classid="clsid:8856F961-340A-11D0-A96B-00C04FD705A2"></object>${html}</body>`;
@@ -274,7 +274,7 @@ export class PrintService {
 	 */
   print(printHTML?) {
     this.printHTML = printHTML ? printHTML : this.printHTML;
-    if (!this.printHTML.outerHTML) {
+    if (this.printHTML && !this.printHTML.outerHTML) {
       const div: HTMLDivElement = document.createElement('div');
       div.style.position = 'absolute';
       div.style.border = '0';
@@ -283,7 +283,7 @@ export class PrintService {
       div.style.left = '0';
       div.style.top = '0';
 
-      div.innerHTML = this.printHTML;
+      div.innerHTML = sanitizeHtmlString(String(this.printHTML));
       this.printHTML = div;
     }
     const timeoutId = setTimeout(() => {

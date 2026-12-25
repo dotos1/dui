@@ -560,11 +560,11 @@ export class ResizableDirective implements OnInit, OnDestroy {
 
           return (
             merge(
-              mousemove$.pipe(take(1)).pipe(map((coords) => [ coords])),
+              mousemove$.pipe(take(1)).pipe(map((coords) => [null, coords])),
               mousemove$.pipe(pairwise())
             ) as Observable<
               [
-                { clientX: number; clientY: number },
+                { clientX: number; clientY: number } | null,
                 { clientX: number; clientY: number }
               ]
             >
@@ -572,8 +572,11 @@ export class ResizableDirective implements OnInit, OnDestroy {
             .pipe(
               map(([previousCoords, newCoords]) => {
                 return [
-                  previousCoords ? getDiff(previousCoords) : previousCoords,
-                  newCoords? getDiff(newCoords): previousCoords,
+                  previousCoords ? getDiff(previousCoords) : null,
+                  getDiff(newCoords),
+                ] as [
+                  { clientX: number; clientY: number } | null,
+                  { clientX: number; clientY: number }
                 ];
               })
             )

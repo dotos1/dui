@@ -126,10 +126,15 @@ export class Container extends ComponentBase {
     if (!raw) {
       return;
     }
-    delete this.items;
     if (raw instanceof MixedCollection) {
+      // 重新 init 时调用方会先清空视图容器：视图已没有而集合还留着旧子项，后面再 add 会按错误的位置插入，所以一并清掉；
+      // 视图还在（卡片重新 init 不清容器）就保留已有子项
+      if (this.viewContainer && this.viewContainer.length === 0) {
+        delete this.items;
+      }
       return;
     }
+    delete this.items;
     this.add(raw as ContainerItem | ContainerItem[]);
   }
 
@@ -257,12 +262,30 @@ export class Container extends ComponentBase {
       console.warn('[dui] Container.insert：子项没有创建出组件（xtype 缺失或未注册），已跳过', comp);
       return null;
     }
-    index = Math.min(index, this.items.length);
     if (c.ownerCt === this) {
       this.items.remove(c);
     }
+    index = Math.max(0, Math.min(index, this.items.length));
     this.items.insert(index, c);
-    c.onAdded(this, index);
+    if (c.onAdded) {
+      c.onAdded(this, index);
+    }
+    if (this.viewContainer && c.reference?.hostView) {
+      const hostView = c.reference.hostView;
+      const existingViewIndex =
+        typeof this.viewContainer.indexOf === 'function'
+          ? this.viewContainer.indexOf(hostView)
+          : -1;
+      const viewIndex =
+        typeof this.viewContainer.length === 'number'
+          ? Math.min(index, existingViewIndex !== -1 ? Math.max(0, this.viewContainer.length - 1) : this.viewContainer.length)
+          : index;
+      if (existingViewIndex !== -1 && typeof this.viewContainer.move === 'function') {
+        this.viewContainer.move(hostView, viewIndex);
+      } else {
+        this.viewContainer.insert(hostView, viewIndex);
+      }
+    }
     this.onAdd(c);
     return c;
   }
@@ -304,7 +327,9 @@ export class Container extends ComponentBase {
    */
   remove(comp: ComponentBase | string | number, autoDestroy?: boolean): ComponentBase {
     const c = this.getComponent(comp);
-    this.doRemove(c, autoDestroy);
+    if (c) {
+      this.doRemove(c, autoDestroy);
+    }
     return c;
   }
 
@@ -323,10 +348,17 @@ export class Container extends ComponentBase {
    * @param autoDestroy - auto destroy parameter (`boolean`) / 自动销毁参数（`boolean`）
    */
   doRemove(c: ComponentBase, autoDestroy?: boolean): void {
-    this.items.remove(c);
+    if (!c) {
+      return;
+    }
+    if (this.items) {
+      this.items.remove(c);
+    }
     this.onRemove(c);
-    if (autoDestroy === true || autoDestroy !== false && this.autoDestroy) {
-      c.destroy();
+    if (autoDestroy === true || (autoDestroy !== false && this.autoDestroy)) {
+      if (typeof c.destroy === 'function') {
+        c.destroy();
+      }
     }
   }
 

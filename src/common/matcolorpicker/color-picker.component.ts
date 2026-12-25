@@ -9,6 +9,24 @@ import { MatColors } from '@dotos1/dui/core/color';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 
 /**
+ * Type alias `MatPaletteEntry` representing a Material color palette dictionary with optional contrast map.
+ * @zh 类型别名 `MatPaletteEntry`，表示带可选对比色映射表的 Material 调色板条目。
+ */
+type MatPaletteEntry = Record<string, string | Record<string, string> | undefined> & {
+  contrast?: Record<string, string>;
+};
+
+/**
+ * Checks whether an unknown value is a palette entry object.
+ * @zh 检查未知值是否为调色板条目对象。
+ * @param value - Value to check (`unknown`) / 待检查的值（`unknown`）
+ * @returns Result of type `boolean` / 类型为 `boolean` 的返回值
+ */
+function isPaletteEntry(value: unknown): value is MatPaletteEntry {
+  return value !== null && typeof value === 'object';
+}
+
+/**
  * Constant/variable `MATERIAL_COLOR_PICKER_VALUE_ACCESSOR` defining material color picker value accessor in `src/common/matcolorpicker`.
  * @zh 常量/变量 `MATERIAL_COLOR_PICKER_VALUE_ACCESSOR`，定义 `src/common/matcolorpicker` 中的MATERIAL颜色选择器值访问器。
  */
@@ -101,7 +119,13 @@ export class ColorPickerComponent implements ControlValueAccessor {
   constructor() {
     // Set the defaults
     this.colorChanged = new EventEmitter();
-    this.colors = MatColors.all;
+    const filteredColors: Record<string, MatPaletteEntry> = {};
+    for (const [key, palette] of Object.entries<unknown>(MatColors.all)) {
+      if (isPaletteEntry(palette) && 'contrast' in palette) {
+        filteredColors[key] = palette;
+      }
+    }
+    this.colors = filteredColors;
     this.hues = ['50', '100', '200', '300', '400', '500', '600', '700', '800', '900', 'A100', 'A200', 'A400', 'A700'];
     this.selectedHue = '500';
     this.view = 'palettes';
@@ -120,13 +144,24 @@ export class ColorPickerComponent implements ControlValueAccessor {
    */
   @Input()
   set color(value) {
-    if (!value || value === '' || this._color === value) {
+    if (value == null || this._color === value) {
       return;
     }
-    const colorParts = value.split('-');
-    this.selectedHue = colorParts[colorParts.length - 1];
-    colorParts.pop();
-    this.selectedPalette = colorParts.join('-');
+    if (value === '') {
+      this._color = '';
+      this.selectedPalette = '';
+      this.selectedHue = '';
+      return;
+    }
+    const colorParts = String(value).split('-');
+    if (colorParts.length >= 2) {
+      this.selectedHue = colorParts[colorParts.length - 1];
+      colorParts.pop();
+      this.selectedPalette = colorParts.join('-');
+    } else {
+      this.selectedPalette = colorParts[0];
+      this.selectedHue = '500';
+    }
     this._color = value;
   }
 
@@ -159,8 +194,14 @@ export class ColorPickerComponent implements ControlValueAccessor {
    * @zh Angular 表单 `ControlValueAccessor` 接口方法：写入外部传入的值。
    */
   writeValue(color): void {
-    // Return if null
-    if (!color) {
+    // Preserve existing null/undefined no-op behavior verified by color-picker.component.spec.ts
+    if (color == null) {
+      return;
+    }
+    if (color === '') {
+      this.view = 'palettes';
+      this.color = '';
+      this.updateSelectedColor(false);
       return;
     }
     this.color = color;
@@ -175,6 +216,9 @@ export class ColorPickerComponent implements ControlValueAccessor {
     event.stopPropagation();
     this.view = 'hues';
     this.selectedPalette = palette;
+    if (palette && !this.selectedHue) {
+      this.selectedHue = '500';
+    }
     this.updateSelectedColor();
   }
 
@@ -217,14 +261,25 @@ export class ColorPickerComponent implements ControlValueAccessor {
       return;
     }
 
+    const rawPalette: unknown = this.selectedPalette ? MatColors.getColor(this.selectedPalette) : null;
+    const paletteObj: MatPaletteEntry | null = isPaletteEntry(rawPalette) ? rawPalette : null;
+    const colorClass = this.selectedPalette && this.selectedHue
+      ? `${this.selectedPalette}-${this.selectedHue}`
+      : '';
+    const bgVal = paletteObj ? paletteObj[this.selectedHue] : undefined;
+    const bg: string = typeof bgVal === 'string' ? bgVal : '';
+    const fgVal = paletteObj?.contrast ? paletteObj.contrast[this.selectedHue] : undefined;
+    const fg: string = typeof fgVal === 'string' ? fgVal : '';
+
     // Set the selected color object
     this.selectedColor = {
       palette: this.selectedPalette,
       hue: this.selectedHue,
-      class: this.selectedPalette + '-' + this.selectedHue,
-      bg: !this.selectedPalette ? '' : MatColors.getColor(this.selectedPalette)[this.selectedHue],
-      fg: !this.selectedPalette ? '' : MatColors.getColor(this.selectedPalette).contrast[this.selectedHue]
+      class: colorClass,
+      bg,
+      fg
     };
+    this._color = colorClass;
 
     if (emitModelChange) {
       // Emit the color changed event

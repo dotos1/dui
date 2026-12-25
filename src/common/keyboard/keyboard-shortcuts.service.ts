@@ -14,6 +14,7 @@ import {
 } from "./keys";
 import {
     BehaviorSubject,
+    EMPTY,
     fromEvent,
     Observable,
     of,
@@ -28,6 +29,7 @@ import {
     ShortcutInput
 } from "./keyboard-shortcuts.interfaces";
 import {
+    catchError,
     filter,
     first,
     map,
@@ -126,26 +128,66 @@ export class KeyboardShortcutsService implements OnDestroy {
 
 
     /**
+     * Checks whether the event target is an editable `contenteditable` element or descendant.
+     * @zh 检查事件目标是否为可编辑的 `contenteditable` 元素或其子节点。
+     * @param target - Event target to inspect (`EventTarget`) / 待检查的事件目标（`EventTarget`）
+     * @returns Result of type `boolean` / 类型为 `boolean` 的返回值
+     */
+    private isTargetContentEditable(target: EventTarget | null): boolean {
+        if (!target || typeof target !== "object") {
+            return false;
+        }
+        const htmlTarget = target as Partial<HTMLElement>;
+        if (typeof htmlTarget.isContentEditable === "boolean") {
+            return htmlTarget.isContentEditable;
+        }
+        let current: Element | null =
+            typeof (target as Partial<Element>).getAttribute === "function"
+                ? (target as Element)
+                : (target as Partial<Node>).parentElement ?? null;
+        while (current) {
+            const attr = current.getAttribute("contenteditable");
+            if (attr !== null) {
+                const normalized = attr.trim().toLowerCase();
+                if (normalized === "false") {
+                    return false;
+                }
+                if (normalized === "" || normalized === "true" || normalized === "plaintext-only") {
+                    return true;
+                }
+            }
+            current = current.parentElement;
+        }
+        return false;
+    }
+
+    /**
      * Property `isAllowed` (`(shortcut: ParsedShortcut) => boolean`) storing is allowed.
      * @zh 属性 `isAllowed`（类型：`(shortcut: ParsedShortcut) => boolean`），用于存储或配置是否为允许的。
      */
-    private isAllowed = (shortcut: ParsedShortcut) => {
-        const target = shortcut.event.target as HTMLElement;
-        const isContentEditable = !!target.getAttribute("contenteditable");
-        const nodeName = isContentEditable ? AllowIn.ContentEditable : target.nodeName;
-        if (target === shortcut.target) {
-            return true;
-        }
-        // if (shortcut.allowIn.includes(AllowIn.ContentEditable)) {
-        //     return !!target.getAttribute("contenteditable");
-        // }
-        if (shortcut.allowIn.length) {
-            return !difference(this._ignored, shortcut.allowIn).includes(nodeName);
-        }
-        if (isContentEditable) {
+    private isAllowed = (shortcut: ParsedShortcut): boolean => {
+        try {
+            const target = shortcut?.event?.target ?? null;
+            if (target && target === shortcut.target) {
+                return true;
+            }
+            const isContentEditable = this.isTargetContentEditable(target);
+            const targetNodeName =
+                target && typeof (target as Partial<Node>).nodeName === "string"
+                    ? (target as Node).nodeName
+                    : "";
+            const nodeName = isContentEditable ? AllowIn.ContentEditable : targetNodeName;
+            if (shortcut.allowIn && shortcut.allowIn.length) {
+                return !difference(this._ignored, shortcut.allowIn).includes(nodeName);
+            }
+            if (isContentEditable) {
+                return false;
+            }
+            return !this._ignored.includes(targetNodeName as AllowIn);
+        } catch (error) {
+            console.error("[KeyboardShortcuts] isAllowed check failed:", error);
             return false;
         }
-        return !this._ignored.includes(target.nodeName as AllowIn);
     };
 
 
@@ -237,6 +279,10 @@ export class KeyboardShortcutsService implements OnDestroy {
         tap((shortcut) => runShortcutCommand(shortcut.command, { event: shortcut.event, key: shortcut.key })),
         tap((shortcut) => this._pressed.next({ event: shortcut.event, key: shortcut.key })),
         takeUntil(this.keyup$),
+        catchError((error: unknown) => {
+            console.error("[KeyboardShortcuts] keydownCombo$ error:", error);
+            return EMPTY;
+        }),
         repeat()
     );
 
@@ -351,6 +397,10 @@ export class KeyboardShortcutsService implements OnDestroy {
         tap((shortcut) => runShortcutCommand(shortcut.command, { event: shortcut.event, key: shortcut.key })),
         tap((shortcut) => this._pressed.next({ event: shortcut.event, key: shortcut.key })),
         takeUntil(this.resetCounter$),
+        catchError((error: unknown) => {
+            console.error("[KeyboardShortcuts] keydownSequence$ error:", error);
+            return EMPTY;
+        }),
         repeat()
     );
 

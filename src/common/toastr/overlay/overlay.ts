@@ -34,12 +34,19 @@ export class Overlay {
    */
   private _document = inject(DOCUMENT);
 
-  // Namespace panes by overlay container
+  // Namespace panes for the default global overlay container
   /**
-   * Property `_paneElements` (`Map<ToastContainerDirective, Record<string, HTMLElement>>`) storing pane elements (default: `new Map()`).
-   * @zh 属性 `_paneElements`（类型：`Map<ToastContainerDirective, Record<string, HTMLElement>>`），用于存储或配置窗格元素列表（默认值：`new Map()`）。
+   * Property `_defaultPaneElements` (`Record<string, HTMLElement>`) storing default pane elements (default: `{}`).
+   * @zh 属性 `_defaultPaneElements`（类型：`Record<string, HTMLElement>`），用于存储默认全局容器的窗格元素集合（默认值：`{}`）。
    */
-  private _paneElements: Map<ToastContainerDirective, Record<string, HTMLElement>> = new Map();
+  private _defaultPaneElements: Record<string, HTMLElement> = {};
+
+  // Namespace panes by custom overlay container without strongly retaining destroyed directives
+  /**
+   * Property `_paneElements` (`WeakMap<ToastContainerDirective, Record<string, HTMLElement>>`) storing pane elements (default: `new WeakMap()`).
+   * @zh 属性 `_paneElements`（类型：`WeakMap<ToastContainerDirective, Record<string, HTMLElement>>`），用于按自定义容器弱引用存储窗格元素集合（默认值：`new WeakMap()`）。
+   */
+  private _paneElements: WeakMap<ToastContainerDirective, Record<string, HTMLElement>> = new WeakMap();
 
 
   /**
@@ -61,17 +68,24 @@ export class Overlay {
     positionClass: string = '',
     overlayContainer?: ToastContainerDirective,
   ): HTMLElement {
-    if (!this._paneElements.get(overlayContainer as ToastContainerDirective)) {
-      this._paneElements.set(overlayContainer as ToastContainerDirective, {});
+    if (!overlayContainer) {
+      if (!this._defaultPaneElements[positionClass]) {
+        this._defaultPaneElements[positionClass] = this._createPaneElement(positionClass);
+      }
+      return this._defaultPaneElements[positionClass];
     }
 
-    if (!this._paneElements.get(overlayContainer as ToastContainerDirective)![positionClass]) {
-      this._paneElements.get(overlayContainer as ToastContainerDirective)![
-        positionClass
-      ] = this._createPaneElement(positionClass, overlayContainer);
+    let containerPanes = this._paneElements.get(overlayContainer);
+    if (!containerPanes) {
+      containerPanes = {};
+      this._paneElements.set(overlayContainer, containerPanes);
     }
 
-    return this._paneElements.get(overlayContainer as ToastContainerDirective)![positionClass];
+    if (!containerPanes[positionClass]) {
+      containerPanes[positionClass] = this._createPaneElement(positionClass, overlayContainer);
+    }
+
+    return containerPanes[positionClass];
   }
 
   /**
@@ -87,7 +101,9 @@ export class Overlay {
     const pane = this._document.createElement('div');
 
     pane.id = 'toast-container';
-    pane.classList.add(positionClass);
+    if (positionClass) {
+      pane.classList.add(positionClass);
+    }
     pane.classList.add('toast-container');
 
     if (!overlayContainer) {
