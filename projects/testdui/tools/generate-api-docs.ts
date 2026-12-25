@@ -338,7 +338,11 @@ function main(): void {
     generatedAt: new Date().toISOString(),
     categories: ALL_CATEGORY_IDS.map((id) => manifestCategories.get(id)),
   };
-  fs.writeFileSync(path.join(OUT_ROOT, 'manifest.json'), JSON.stringify(manifest, null, 2));
+  // 过滤调试模式只处理部分模块，不能用它覆盖已有的完整清单。
+  const manifestPath = path.join(OUT_ROOT, 'manifest.json');
+  if (!filter || !fs.existsSync(manifestPath)) {
+    fs.writeFileSync(manifestPath, JSON.stringify(manifest, null, 2));
+  }
 
   console.log(
     `[docs:generate] done. ${entryPoints.length - failures}/${entryPoints.length} entry points succeeded.`
