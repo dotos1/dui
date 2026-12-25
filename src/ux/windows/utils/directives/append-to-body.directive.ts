@@ -54,6 +54,16 @@ export class AppendToBodyDirective implements AfterViewInit, OnDestroy, OnChange
      * @zh 属性 `initialStylePosition`（类型：`string`），用于存储或配置初始样式位置。
      */
     private initialStylePosition: string;
+    /**
+     * Property `isDestroyed` (`boolean`) tracking whether the directive has been destroyed (default: `false`).
+     * @zh 属性 `isDestroyed`（类型：`boolean`），标记指令是否已销毁以防止微任务竞态重挂（默认值：`false`）。
+     */
+    private isDestroyed = false;
+    /**
+     * Property `hasAppliedStyles` (`boolean`) tracking whether absolute positioning styles have been applied (default: `false`).
+     * @zh 属性 `hasAppliedStyles`（类型：`boolean`），标记是否已记录原始位置样式并应用定位样式（默认值：`false`）。
+     */
+    private hasAppliedStyles = false;
 
     /**
      * Property `_config` (`AppendToBodyConfig`) storing config (default: `new AppendToBodyConfig()`).
@@ -83,7 +93,12 @@ export class AppendToBodyDirective implements AfterViewInit, OnDestroy, OnChange
         // When used in pair with `FixedToParentDirective`,
         // this solves the problem of incorrect determining of
         // the parent element by `FixedToParentDirective`.
-        queueMicrotask(() => this.processElement());
+        queueMicrotask(() => {
+            if (this.isDestroyed) {
+                return;
+            }
+            this.processElement();
+        });
     }
 
     /**
@@ -91,6 +106,7 @@ export class AppendToBodyDirective implements AfterViewInit, OnDestroy, OnChange
      * @zh Angular 生命周期钩子：在组件、指令或服务销毁前调用，用于释放订阅与清理资源。
      */
     public ngOnDestroy(): void {
+        this.isDestroyed = true;
         this.hostRef?.nativeElement?.remove();
     }
 
@@ -99,9 +115,11 @@ export class AppendToBodyDirective implements AfterViewInit, OnDestroy, OnChange
      * @zh Angular 生命周期钩子：当数据绑定的输入属性发生变更时调用。
      */
     public ngOnChanges(): void {
-        this._config = { ...this._config, ...this.parameters };
+        const overrides: Partial<AppendToBodyConfig> =
+            this.parameters && typeof this.parameters === 'object' ? this.parameters : {};
+        this._config = { ...this._config, ...overrides };
 
-        if (this.targetElement) {
+        if (!this.isDestroyed && this.targetElement) {
             this.processElement();
         }
     }
@@ -111,6 +129,9 @@ export class AppendToBodyDirective implements AfterViewInit, OnDestroy, OnChange
      * @zh 执行 `processElement`，用于处理元素。
      */
     private processElement(): void {
+        if (this.isDestroyed || !this.targetElement) {
+            return;
+        }
         if (this._config.isEnabled) {
             this.applyNeededStyles();
             this.appendElementToBody();
@@ -125,7 +146,10 @@ export class AppendToBodyDirective implements AfterViewInit, OnDestroy, OnChange
      * @zh 执行 `applyNeededStyles`，用于应用Needed样式集合。
      */
     private applyNeededStyles(): void {
-        this.initialStylePosition = this.targetElement.style.position;
+        if (!this.hasAppliedStyles) {
+            this.initialStylePosition = this.targetElement.style.position;
+            this.hasAppliedStyles = true;
+        }
         this.targetElement.style.position = 'absolute';
     }
 
@@ -134,8 +158,14 @@ export class AppendToBodyDirective implements AfterViewInit, OnDestroy, OnChange
      * @zh 执行 `appendElementToBody`，用于追加元素转换为主体。
      */
     private appendElementToBody(): void {
-        this.parentElement.removeChild(this.targetElement);
-        this.document.body.appendChild(this.targetElement);
+        const body = this.document?.body;
+        if (!body || this.targetElement.parentElement === body) {
+            return;
+        }
+        if (this.targetElement.parentElement) {
+            this.targetElement.parentElement.removeChild(this.targetElement);
+        }
+        body.appendChild(this.targetElement);
     }
 
     /**
@@ -143,10 +173,13 @@ export class AppendToBodyDirective implements AfterViewInit, OnDestroy, OnChange
      * @zh 执行 `appendElementToParent`，用于追加元素转换为父级。
      */
     private appendElementToParent(): void {
-        try {
-            this.document.body?.removeChild?.(this.targetElement);
-            this.parentElement?.appendChild?.(this.targetElement);
-        } catch (error) {}
+        const body = this.document?.body;
+        if (body && this.targetElement.parentElement === body) {
+            body.removeChild(this.targetElement);
+        }
+        if (this.parentElement && this.targetElement.parentElement !== this.parentElement) {
+            this.parentElement.appendChild(this.targetElement);
+        }
     }
 
     /**
@@ -154,8 +187,9 @@ export class AppendToBodyDirective implements AfterViewInit, OnDestroy, OnChange
      * @zh 执行 `resetAppliedNeededStyles`，用于重置AppliedNeeded样式集合。
      */
     private resetAppliedNeededStyles(): void {
-        if (this.initialStylePosition) {
-            this.targetElement.style.position = this.initialStylePosition;
+        if (this.hasAppliedStyles) {
+            this.targetElement.style.position = this.initialStylePosition ?? '';
+            this.hasAppliedStyles = false;
         }
     }
 }

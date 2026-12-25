@@ -17,7 +17,9 @@ function _window(){
  * Injectable Angular service `MultiWindowRef` managing multi window ref state and operations in `src/ux/multi-window/providers`.
  * @zh 可注入的 Angular 服务 `MultiWindowRef`，管理 `src/ux/multi-window/providers` 中的多窗口引用状态与业务操作。
  */
-@Injectable()
+@Injectable({
+  providedIn: 'root',
+})
 export class MultiWindowRef {
   /**
    * Gets the current native window (`nativeWindow: any`).

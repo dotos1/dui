@@ -534,8 +534,9 @@ export class IconPickerComponent implements TriggerPopup, OnInit, OnDestroy {
   selectFontIcon(icon){
     let val: Record<string, unknown> = {};
     val['type'] = 'EXTRA';
-    let id=this.toHex(icon.id.charCodeAt(0));
-    val['value'] = 'EXTRA:' + icon.name + ':'+ id + ':' + icon.url;
+    const codePoint: number = typeof icon?.id === 'string' && icon.id.length > 0 ? (icon.id.codePointAt(0) ?? 0) : 0;
+    const id = this.toHex(codePoint);
+    val['value'] = 'EXTRA:' + icon.name + ':' + id + ':' + icon.url;
     val['text'] = icon.name;
     this.host._selectAndClose(val);
     this.host.close();
@@ -546,7 +547,11 @@ export class IconPickerComponent implements TriggerPopup, OnInit, OnDestroy {
     * @param d - d parameter (`any`) / d参数（`any`）
     */
    toHex(d) {
-    return  ("0"+(Number(d).toString(16))).slice(-2).toUpperCase()
+    const num = Number(d);
+    if (!Number.isFinite(num) || num < 0) {
+      return '00';
+    }
+    return Math.trunc(num).toString(16).toUpperCase().padStart(2, '0');
   }
   /**
    * Executes `_handleKeydown` to handle handle keydown.
