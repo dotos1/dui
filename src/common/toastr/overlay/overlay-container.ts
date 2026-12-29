@@ -59,4 +59,34 @@ export class OverlayContainer implements OnDestroy {
     this._document.body.appendChild(container);
     this._containerElement = container;
   }
+
+  /**
+   * Moves the container above dialogs that are already open. CDK overlays live in the browser top layer
+   * (popover), which no `z-index` can beat, so the container joins the top layer as well; the last one shown is on top.
+   * Browsers without the Popover API keep the previous behaviour.
+   * @zh 把提示条容器提到已打开的对话框之上。CDK 浮层在浏览器顶层（popover）里，`z-index` 再大也盖不过，
+   * 所以容器也进顶层，后显示的在最上面。不支持 Popover API 的浏览器保持原来的行为。
+   */
+  bringToFront(): void {
+    const container = this.getContainerElement();
+    if (typeof container.showPopover !== 'function' || !container.isConnected) {
+      return;
+    }
+    if (container.getAttribute('popover') !== 'manual') {
+      container.setAttribute('popover', 'manual');
+      // 去掉浏览器给 popover 的缺省外观；提示条自己按视口定位，容器不占地方
+      Object.assign(container.style, {
+        position: 'fixed', inset: 'auto', width: '0', height: '0', margin: '0', padding: '0',
+        border: '0', background: 'transparent', color: 'inherit', overflow: 'visible',
+      });
+    }
+    if (container.matches(':popover-open')) {
+      const others = Array.from(this._document.querySelectorAll('[popover]:popover-open')).some((el) => el !== container);
+      if (!others) {
+        return; // 没有别的浮层，不用重新显示（重新显示会让还在的提示条动画重来）
+      }
+      container.hidePopover();
+    }
+    container.showPopover();
+  }
 }

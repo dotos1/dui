@@ -55,8 +55,11 @@ export class Overlay {
    * @zh 为给定的定位样式类（及可选的自定义容器）创建一个新的、以对应面板元素为载体的 `OverlayRef`。
    */
   create(positionClass?: string, overlayContainer?: ToastContainerDirective): OverlayRef {
-
-    return this._createOverlayRef(this.getPaneElement(positionClass, overlayContainer));
+    const pane = this.getPaneElement(positionClass, overlayContainer);
+    if (!overlayContainer) {
+      this._overlayContainer.bringToFront();
+    }
+    return this._createOverlayRef(pane);
   }
 
   /**
