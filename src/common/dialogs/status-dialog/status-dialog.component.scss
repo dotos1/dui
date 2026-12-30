@@ -59,6 +59,7 @@
   }
 
   .dui-dialog-message {
+    white-space: pre-line;
     font-feature-settings: 'clig' off, 'liga' off;
     color: var(--cv-theme-on-surface-variant);
     line-height: var(--mat-dialog-supporting-text-line-height);

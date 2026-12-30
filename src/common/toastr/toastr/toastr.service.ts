@@ -333,6 +333,10 @@ export class ToastrService {
     if (!config.toastComponent) {
       throw new Error('toastComponent required');
     }
+    // 消息按纯文本显示时，<br> 换成换行符，其它标签照原文显示
+    if (message && !config.enableHtml) {
+      message = message.replace(/<br\s*\/?>/gi, '\n');
+    }
     // max opened and auto dismiss = true
     // if timeout = 0 resetting it would result in setting this.hideTime = Date.now(). Hence, we only want to reset timeout if there is
     // a timeout at all
