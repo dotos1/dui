@@ -10,6 +10,27 @@ import { FORM_VALIDATORS, defineHiddenProp, isPromise, observe, clone, isObject 
 import { updateValidity } from '../field-form/utils';
 import { isObservable } from 'rxjs';
 import { map } from 'rxjs/operators';
+/** 值是纯文本 / 数字的控件；下拉、选择器等的值是对象，拿表达式去比会永远不通过 */
+const REGEX_XTYPES = ['text-field', 'textarea-field', 'number-field'];
+
+/**
+ * 服务端下发的校验表达式在 `regex` 上，校验器只认 `pattern`。没有写 `pattern` 时把 `regex` 接过去，整值匹配
+ * （与字符串 `pattern` 一致）。表达式编译不了（如只有 Java 认的写法）就不校验并记日志，不能让表单用不了。
+ */
+function applyRegexAsPattern(field: FieldConfigCache) {
+  const def = field as FieldConfigCache & { regex?: unknown; pattern?: unknown; xtype?: string };
+  const regex = def.regex;
+  if (def.pattern || typeof regex !== 'string' || !regex || !REGEX_XTYPES.includes(def.xtype ?? '')) {
+    return;
+  }
+  try {
+    // \p{…} 只有带 u 标志才是「Unicode 属性」
+    def.pattern = new RegExp(`^(?:${regex})$`, /\\[pP]\{/.test(regex) ? 'u' : '');
+  } catch (e) {
+    console.warn(`[dui form] 字段 ${String(def.name)} 的校验表达式无法解析，已忽略：${regex}`, e);
+  }
+}
+
 /**
  * Class `FieldValidationExtension` encapsulating field validation extension data structures and logic in `src/core/form/extensions/field-validation`.
  * @zh 类 `FieldValidationExtension`，封装 `src/core/form/extensions/field-validation` 中的字段校验Extension数据结构与处理逻辑。
@@ -28,6 +49,7 @@ export class FieldValidationExtension implements FormExtension {
    * @param field - field parameter (`FieldConfigCache`) / 字段参数（`FieldConfigCache`）
    */
   onPopulate(field: FieldConfigCache) {
+    applyRegexAsPattern(field);
     this.initFieldValidation(field, 'validators');
     this.initFieldValidation(field, 'asyncValidators');
   }
