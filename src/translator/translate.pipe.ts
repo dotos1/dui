@@ -71,8 +71,10 @@ export class TranslatePipe implements PipeTransform, OnDestroy {
    * @param translations - translations parameter (`any`) / 翻译文本参数（`any`）
    */
   updateValue(key: string, interpolateParams?: Object, translations?): void {
-    let onTranslation = (res: string) => {
-      this.value = res !== undefined ? res : key;
+    let onTranslation = (res: unknown) => {
+      // 键正好与词典里的一组词条同名（如选项文字 DELETE 对上 DELETE.* 分组）时取到的是对象，照原文显示
+      const group = typeof res === 'object' && res !== null && !Array.isArray(res);
+      this.value = res === undefined || group ? key : (res as string);
       this.lastKey = key;
       this._ref.markForCheck();
     };
