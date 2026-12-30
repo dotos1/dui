@@ -5,9 +5,9 @@ import { FieldValidationExtension } from './field-validation';
 
 /** 走真的扩展：服务端给录入框下发的是 `regex`（不是 `pattern`） */
 function valid(def: Record<string, unknown>, value: unknown): boolean {
-  const field = { name: 'code', ...def } as unknown as FieldConfigCache;
-  new FieldValidationExtension({} as FormConfig).onPopulate(field);
-  const validators = (field as unknown as { _validators: Parameters<typeof Validators.compose>[0] })._validators;
+  const field: FieldConfigCache = { name: 'code', ...def };
+  new FieldValidationExtension(new FormConfig()).onPopulate(field);
+  const validators = field._validators;
   const control = new FormControl(value);
   const compose = Validators.compose(validators ?? []);
   return !compose || compose(control) === null;
