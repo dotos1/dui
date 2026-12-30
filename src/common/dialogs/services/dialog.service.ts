@@ -24,6 +24,7 @@ import {
   StatusDialogComponent,
   StatusDialogDetailsLabels,
 } from '../status-dialog/status-dialog.component';
+import { brToNewline } from '../line-breaks';
 
 /**
  * Interface `IDialogConfig` defining the contract and properties for i dialog config.
@@ -356,7 +357,7 @@ export class DialogService {
     const alertDialogComponent: AlertDialogComponent =
       dialogRef.componentInstance;
     alertDialogComponent.title = config.title;
-    alertDialogComponent.message = config.message;
+    alertDialogComponent.message = brToNewline(config.message);
     if (config.closeButton) {
       alertDialogComponent.closeButton = config.closeButton;
     }
@@ -388,7 +389,7 @@ export class DialogService {
     const confirmDialogComponent: ConfirmDialogComponent =
       dialogRef.componentInstance;
     confirmDialogComponent.title = config.title;
-    confirmDialogComponent.message = config.message;
+    confirmDialogComponent.message = brToNewline(config.message);
     if (config.acceptButton) {
       confirmDialogComponent.acceptButton = config.acceptButton;
     }
@@ -426,7 +427,7 @@ export class DialogService {
     const promptDialogComponent: PromptDialogComponent =
       dialogRef.componentInstance;
     promptDialogComponent.title = config.title;
-    promptDialogComponent.message = config.message;
+    promptDialogComponent.message = brToNewline(config.message);
     promptDialogComponent.formControl.setValue(config.value);
     if (config.minLength !== undefined) {
       promptDialogComponent.minlength = config.minLength;
@@ -585,7 +586,7 @@ export class DialogService {
     const statusDialogComponent: StatusDialogComponent =
       dialogRef.componentInstance;
     statusDialogComponent.title = config.title;
-    statusDialogComponent.message = config.message;
+    statusDialogComponent.message = brToNewline(config.message);
     statusDialogComponent.state = config.state;
     statusDialogComponent.details = config.details;
     if (config.detailsLabels) {
