@@ -422,6 +422,7 @@ export class FieldSelect extends MatField implements OnInit,OnDestroy {
       readonly?: boolean;
       multiple?: boolean;
       inputValue?: unknown;
+      options?: unknown;
     } = this.field;
     if (!(this.formControl?.disabled || f.disabled || f.readonly) || f.multiple) {
       return '';
@@ -431,7 +432,16 @@ export class FieldSelect extends MatField implements OnInit,OnDestroy {
     if (v === undefined || v === null || v === '' || t === undefined || t === null || t === '') {
       return '';
     }
-    return String(t);
+    const text = String(t);
+    // 服务端只给了代码(没给显示文字)时,inputValue 就是值本身:对得上选项就显示选项标签
+    if (text === String(v) && Array.isArray(f.options)) {
+      const hit: unknown = f.options.find((o: unknown) => getOptionValue(o, f) === v);
+      const label: unknown = hit === undefined ? undefined : getOptionLabel(hit, f);
+      if (label !== undefined && label !== null && label !== '') {
+        return String(this.translate.instant(String(label)));
+      }
+    }
+    return text;
   }
 
   private selectable<T>(list: T[]): T[] {
