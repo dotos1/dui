@@ -75,3 +75,28 @@ describe('FieldSelect(b8c5e5c 复核)', () => {
     });
   });
 });
+
+describe('FieldSelect 停用态回显', () => {
+  const options = [{ text: '询价单', value: 'draft' }, { text: '询价已发送', value: 'sent' }];
+  const echo = (inputValue: unknown, opts: unknown[] = options): FieldSelect =>
+    fakeSelect(
+      { labelProp: 'text', valueProp: 'value', options: opts, inputValue },
+      { translate: { instant: (k: string) => k } },
+    );
+  const read = (self: FieldSelect) => {
+    Object.defineProperty(self, 'formControl', { value: { disabled: true, value: 'draft' } });
+    return self.echoText;
+  };
+
+  it('服务端只给代码时显示选项标签', () => {
+    expect(read(echo('draft'))).toBe('询价单');
+  });
+
+  it('服务端给了显示文字时照用', () => {
+    expect(read(echo('服务端文字'))).toBe('服务端文字');
+  });
+
+  it('对不上任何选项时仍显示回显值', () => {
+    expect(read(echo('draft', []))).toBe('draft');
+  });
+});
