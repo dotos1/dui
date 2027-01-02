@@ -527,6 +527,10 @@ setActiveNodeLabel(label: string) {
     if (!nowNode) {
       nowNode = treeModel.getFirstRoot();
     }
+    // 空树没有根节点，没有可回放的历史节点
+    if (!nowNode) {
+      return;
+    }
     if (nowNode.data.params) {
       this.config.click(nowNode);
       treeModel.setActiveNode(nowNode, true);
