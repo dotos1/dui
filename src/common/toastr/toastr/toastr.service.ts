@@ -334,7 +334,7 @@ export class ToastrService {
       throw new Error('toastComponent required');
     }
     // 消息按纯文本显示时，<br> 换成换行符，其它标签照原文显示
-    if (message && !config.enableHtml) {
+    if (typeof message === 'string' && !config.enableHtml) {
       message = message.replace(/<br\s*\/?>/gi, '\n');
     }
     // max opened and auto dismiss = true
